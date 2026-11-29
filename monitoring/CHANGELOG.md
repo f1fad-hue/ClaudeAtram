@@ -78,9 +78,15 @@ before OPEC+ met (13:00 GMT). The data date is Friday 27 Nov, New York's half da
 
 **Checks:** engine 274/274; audit 311/311; validator 28/28; held-out 29/29; mutants 99/99 caught.
 
+**The owner's decisions, 29 Nov, after publishing:**
+- **Holdings:** flag the three lists stale. From 30 Nov, Global Technology's, Global Dividend's and Nasdaq Equity
+  Income's weights are hidden, as for other funds past 60 days, until a 31 Oct or 30 Nov list is found in two sources.
+  The review command now states this as the standing rule.
+- **Geopolitics:** keep 1.11.
+
 **Due before the next review:**
 - **30 Nov:**
-  - the weekly full fund check and **the holdings decision**;
+  - the weekly full fund check, and **flagging the three holdings lists stale**, per the owner's decision;
   - January Brent's expiry (February becomes the front month);
   - the month-end band review;
   - Manila shut.

@@ -106,7 +106,9 @@ Evidence rules (apply to everything below)
     - its target fund, share class and currency;
     - the target's own charge for that class, its mandate and its benchmark;
     - its top-10 holdings with as-of dates (the Look-through and Stock level sections;
-      60-day limit).
+      60-day limit). A list past 60 days with no replacement in two sources is flagged stale
+      and its weights are hidden, until a newer list is found in two sources (my decision,
+      29 Nov 2026).
   ◦ Compare each feeder's 1-year peso return with its target's. A gap well beyond the fee
     stack means a fee or a target is wrong. If either return can't be found, record the
     test as not run.
