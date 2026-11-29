@@ -2,6 +2,97 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-11-29 — v136: the review run from REVIEW_COMMAND.md - to 27 Nov across Thanksgiving; volatility and geopolitics cut on their stated triggers; Treasuries re-quoted; Brent's base re-anchored
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Sunday 29 Nov, 12:00 UTC,
+before OPEC+ met (13:00 GMT). The data date is Friday 27 Nov, New York's half day:
+- New York was shut on 26 Nov for Thanksgiving.
+- Brent settled on 26 Nov on ICE; WTI did not settle.
+- Manila is shut on 30 Nov for Bonifacio Day.
+
+**Sources:** this container reaches only package registries; every primary site was read through search (lesson 155).
+
+**Funds:** no ATRAM or target-manager notice found. The weekly full check is due on 30 Nov.
+- **Holdings:** three 30 Sep top-10 lists reach their 60-day limit today: Global Technology, Global Dividend and Nasdaq
+  Equity Income. No 31 Oct list is in two sources:
+  - Global Dividend: Trustnet only.
+  - Global Technology: the newest dated lists are 31 Aug and 20 Sep.
+  - Nasdaq Equity Income: a 14 Oct snapshot.
+- **The owner's decision for 30 Nov**, as v124 set it: carry the managers' own documents alone, or flag the three lists
+  stale.
+
+| Market | v135 | v136 | Note |
+|---|---|---|---|
+| S&P 500 / Nasdaq / Dow | 7,201.09 / 23,733.54 / 50,018.70 (24 Nov) | 7,297.49 / 24,129.50 / 50,774.94 (27 Nov) | 25 Nov: −0.25% / −0.62% / +0.33% on the proposed tariffs and the PCE; 27 Nov: +1.60% / +2.31% / +1.18%. The S&P's best week since April 2025 (+5.6%); the Dow's since October 2022 |
+| VIX | 26.36 (24 Nov) | 23.81 (27 Nov) | 28.29 on 25 Nov (+7.32%), back above 5 Nov's 28.18; then −15.8%, its lowest close since 16 Nov. Investing.com's 26.80 for 26 Nov is Cboe's Thanksgiving overnight value, not a close |
+| Brent (January) | $91.40 | $95.44 | $94.61 on 25 Nov (Ras Tanura claim), $96.57 on 26 Nov (Jazan strike), −$1.13 on 27 Nov; +3.10% on the week, its first weekly gain in November. Y/y +51.01% on a **re-anchored** base, $63.20 on 28 Nov 2025 |
+| WTI (January) | $82.05 | $83.08 | $83.68 on 25 Nov; no 26 Nov settle |
+| Nikkei | 57,011.62 (25 Nov) | 58,711.11 (27 Nov) | +0.86%, then +2.11% |
+| KOSPI | 4,697.51 (25 Nov) | 4,915.68 (27 Nov) | +0.29%, then +4.34%, on hopes of a larger stabilisation fund |
+| PSEi | 5,493.41 (25 Nov) | 5,611.97 (27 Nov) | −0.06%, then +2.22% at the session high |
+| USD/PHP | 63.675 | 63.73 | 63.72 on 26 Nov |
+| US 2 / 10 / 30-year | 4.63 / 4.92 / 5.31% (20 Nov) | 4.69 / 4.94 / 5.33% (27 Nov) | **Re-quoted** on the Treasury's par table, the 20 Nov readings at their five-day limit. The 2-year's 4.72% (Weekly Spread; StreetStats) is another print |
+| FedWatch, December | 97.8% (25 Nov) | 98.9% (27 Nov) | Longbridge; MarketIntelLabs |
+| Bank of Korea | 3.00% | **3.25%** (26 Nov, 5-2) | Growth forecasts lifted: 2026 to 3.9%, 2027 to 4.1% |
+
+**Other inputs:**
+- **Tokyo's November core CPI:** 2.9%, against 3.0% expected.
+- **US tariff proposal, 25 Nov:** 14 trading partners, the highest 20%, on China.
+- **FactSet's 20 Nov edition:** 17.1x, in one source only, so 18.3x stays carried.
+- **Hormuz:** PortWatch's newest published day is 22 Nov, with 1 transit (refreshed at its 14-day limit).
+- **Calendar:** the 25 Nov US releases and the 26 Nov Bank of Korea decision are retired. Added: Philippine November
+  inflation on 4 Dec (BSP sees 7.2-8.2%) and US November CPI on 10 Dec.
+
+**What moved:**
+- **Volatility cut 1.22 → 1.0**, the step the v135 note set for a close back above 5 Nov's 28.18; 25 Nov's 28.29 was
+  one. 27 Nov's 23.81 is the first close back under it.
+- **Geopolitics cut 1.22 → 1.11**, on the trigger the note carried: a strike on Gulf energy facilities, once priced.
+  - On 26 Nov a projectile hit Aramco's Jazan refinery and killed a worker (Saudi energy ministry, via Al Jazeera).
+  - Brent rose on both days and had its first weekly gain in November.
+  - **Half a step, not the usual 0.22.** A full step lands on 1.0, and the engine's 11 Sep rule keeps the floor for a
+    state with nothing worse modelled; the stress test still models a full closure at $130. This is the review's
+    judgment, and the owner may overrule it.
+- **Effect:** the headline gauge goes 2.28 → 2.25. The budget reading holds at 2.93 and the budget at 25%. A, B, C and
+  D, their payouts and C's 67.5% stock share (cap 68%) are unchanged. The held-out re-run matches all 29 recorded
+  figures.
+
+**Errors found and fixed (none published):**
+1. The 10-year passage printed the latest close beside "its first close under 5% since 10 Nov", a fact of 20 Nov
+   alone. It also quoted the 2-year and 30-year "a session earlier" with 20 Nov's sources. After the roll it would have
+   called 27 Nov's 4.94% the first close under 5%. The 20 Nov sentence now reads its own series point, and the 27 Nov
+   figures have their own sentence and sources.
+2. The Asia note's "the Bank of Korea on hold at 3.00% since 22 Oct" became false on 26 Nov. It now describes the hike,
+   with a fixed key for 22 Oct's rate.
+3. The calendar's self-test asserted one event by name ("US October PCE"), so retiring that past event broke the build.
+   It now asks for any US release.
+4. The role-key check (lesson 195) missed a unit sign: "}% on 25 Nov" slipped through. It is widened.
+5. The peso sentence would have read "recovered to 63.72 on 26 Nov", which was a weakening. It now steps through 24,
+   25 and 26 Nov.
+6. "1 centavos" now reads "1 centavo".
+7. The geopolitics note's "Since the 20 Nov close, and so in no price here" had been stale since 23 Nov. It is removed.
+8. The OPEC+ entry said Brent was lower on the week on the surplus outlook. It now says 3.10% higher on the week, its
+   first weekly gain in November.
+9. Two draft errors were caught by the checks before publishing:
+   - an unformatted placeholder;
+   - geopolitics first set at the floor, which the floor check refused.
+
+**Checks:** engine 274/274; audit 311/311; validator 28/28; held-out 29/29; mutants 99/99 caught.
+
+**Due before the next review:**
+- **30 Nov:**
+  - the weekly full fund check and **the holdings decision**;
+  - January Brent's expiry (February becomes the front month);
+  - the month-end band review;
+  - Manila shut.
+- OPEC+'s outcome (29 Nov, after the cut-off).
+- FedWatch's five-day limit, 2 Dec.
+- Philippine November inflation and the US jobs report, both 4 Dec.
+- The Fed, 9 Dec; US November CPI, 10 Dec.
+- Asian Multi-Asset Income's 2025 payout record.
+- The D stickiness rule, still awaiting the owner.
+
+Not personal financial advice.
+
 ## 2026-11-25 — v135: the review run from REVIEW_COMMAND.md - to 24-25 Nov; volatility raised to 1.22; FedWatch re-quoted; a published peso error fixed
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Wednesday 25 Nov, 18:45 UTC.

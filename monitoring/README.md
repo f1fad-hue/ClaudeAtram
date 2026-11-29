@@ -215,6 +215,11 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+196. A TRIGGER WRITTEN INTO A NOTE MUST BE CHECKED AGAINST THE MODEL'S OTHER RULES WHEN IT IS WRITTEN. The
+   geopolitics note promised "a step toward the floor" on a strike on Gulf energy facilities. From 1.22 the usual step
+   lands on 1.0, which the 11 Sep rule forbids while the stress test models a full closure, and the conflict surfaced
+   only when the trigger fired, mid-review, with a judgment call to make. Write each trigger with its destination
+   score ("would take it to 1.11"), and test the destination against the engine's rules on the day it is written.
 195. A KEY NAMED FOR ITS ROLE MUST NOT BE QUOTED BESIDE A FIXED DATE. `usdphp_prev` means "the close before the
    latest". v132's roll moved it to 20 Nov's 63.81 while its sentence still read "firmed to ... on 19 Nov", and the page
    printed the wrong close for three versions with every check passing: the figure existed and so did the date. Give a
