@@ -215,6 +215,22 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+200. A ROLL IS NOT DONE UNTIL THE DOCUMENTS AROUND THE NUMBERS ARE ROLLED TOO. v136 changed the README's data date
+   and left its paragraph describing 23-24 Nov, and v135 and v136 cited some forty sources in their notes and added none
+   to the Sources list. Nothing checked either: the audit reads the README's date and the register's headlines only.
+   The review command now names both, and the paragraph is rewritten, not re-dated.
+199. A WORD CHOSEN BY A CONDITION MUST BE RIGHT ON BOTH SIDES OF IT. The volatility note said an overtaken futures
+   strip is "a floor under the near-term volatility, not a ceiling" - written when the VIX had risen past it. On 30 Nov
+   the VIX fell 22.8% below the strip's spot, and the same words printed: below the spot a stale strip prices more
+   volatility than the market does, a ceiling. When a flag fires in either direction, write both branches.
+198. SERIES THAT ROLL TOGETHER MUST BE CHECKED TOGETHER. v137's draft rolled the 2- and 30-year to 30 Nov and left the
+   10-year's series at 27 Nov, and the note read "it closed at 4.94% on 27 Nov, the month's last session". Every check
+   passed: each tenor was inside its five-day limit. The engine now requires the three tenors to share a date, or the
+   one left behind to carry a dispute or withheld record for the newer day.
+197. A DATE PATTERN MUST KNOW EVERY MONTH. The check that a close is quoted beside its own day read "(\d+) (Sep|Oct|
+   Nov)", written in September. On 1 Dec "1 Dec" was not a day at all, so a sentence naming "30 Nov" and "1 Dec" counted
+   as naming 30 Nov alone and four correct sentences failed; a wrong one naming only December would have passed. Every
+   date regex now lists all twelve months.
 196. A TRIGGER WRITTEN INTO A NOTE MUST BE CHECKED AGAINST THE MODEL'S OTHER RULES WHEN IT IS WRITTEN. The
    geopolitics note promised "a step toward the floor" on a strike on Gulf energy facilities. From 1.22 the usual step
    lands on 1.0, which the 11 Sep rule forbids while the stress test models a full closure, and the conflict surfaced

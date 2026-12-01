@@ -2,6 +2,119 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-01 — v137: the review run from REVIEW_COMMAND.md - to 30 Nov and 1 Dec; volatility raised to 1.22 on its stated step; January Brent's expiry; November's band review; two holdings lists flagged stale, one refreshed; the review command audited and rewritten
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md. Check and analyze this command prompt
+to cover everthing the pages and tabs. Update it and make better and recommended". Cut-off: Tuesday 1 Dec, 12:00 UTC.
+The data date is 1 Dec:
+- Seoul, Tokyo and Manila at their 1 Dec closes, and the 1 Dec T-bill auction.
+- New York, the VIX, Treasuries and the Brent and WTI settles at 30 Nov, the month's last session.
+- Manila was shut on 30 Nov for Bonifacio Day.
+
+**Sources:** this container reaches only package registries; every primary site was read through search (lesson 155).
+
+**Periodic items:** the weekly full fund check (the first review of the week); January Brent's expiry (30 Nov); the
+month-end band review for November; three holdings lists past 60 days; FedWatch at two days from its limit.
+
+| Market | v136 | v137 | Note |
+|---|---|---|---|
+| S&P 500 / Nasdaq / Dow | 7,297.49 / 24,129.50 / 50,774.94 (27 Nov) | 7,344.73 / 24,479.21 / 50,823.73 (30 Nov) | +0.65% / +1.45% / +0.10%, the AI and memory-chip names rebounding (the Motley Fool; the Company Chronicle; Yahoo) |
+| VIX | 23.81 (27 Nov) | 21.96 (30 Nov) | −7.77% (CappNotes; StockMarketWatch; the Company Chronicle); 21.68 and 21.72 are other prints |
+| Brent | $95.44 (January) | $95.66 (January's last day) | +$0.22; February settled $90.44, $5.22 under, the front month from 1 Dec; −18.7% in November on the front month |
+| WTI (January) | $83.08 | $82.40 | −0.82%, its biggest monthly fall since March 2020 |
+| Nikkei | 58,711.11 (27 Nov) | 60,355.85 (1 Dec) | +2.32% on 30 Nov, back above 60,000, then +0.47% |
+| KOSPI | 4,915.68 (27 Nov) | 5,284.58 (1 Dec) | +6.21% on 30 Nov (a buy-side sidecar, the stabilisation fund), then +1.21% as November's exports doubled |
+| PSEi | 5,611.97 (27 Nov) | 5,568.44 (1 Dec) | −0.78%, ICTSI −7.99%; the factory PMI 48.4 |
+| USD/PHP | 63.73 | **held** at 63.73 (27 Nov) | 1 Dec's 63.79 is in one report (GMA); within two days of its limit (2 Dec) |
+| US 2 / 10 / 30-year | 4.69 / 4.94 / 5.33% (27 Nov) | 4.74 / 4.93 / 5.31% (30 Nov) | The Treasury's par curve (via Econlearn and AllInvestView); FRED's T10Y2Y, 0.19, agrees |
+| FedWatch, December | 98.9% (27 Nov) | **100.0%** (30 Nov) | Re-quoted: two reads agree on a hike at 100, splitting it 94.1/5.9 and 95.8/4.2 |
+| T-bills 91/182/364 | 6.584 / 6.758 / 6.956% (23 Nov) | 6.564 / 6.752 / 6.968% (1 Dec) | −2.0 / −0.6 / +1.2bp: fourteen straight weekly rises end |
+
+**Other inputs:**
+- **OPEC+ (29 Nov):** no 2027 targets; first-quarter targets kept; a decision in June or sooner, after a capacity review
+  in March (Bloomberg, via BusinessDay; AP; Rigzone). Retired from the calendar.
+- **The Gulf:** on 29 Nov a US aircraft destroyed an IRGC sea drone trying to lay mines in the Strait, before any were
+  laid; Central Command says the main routes are clear. The IRGC claims tanker mine strikes (unconfirmed). On 30 Nov
+  Iran said its two-day proposal to reopen the Strait stays on the table if the US meets its terms.
+- **Releases:** China's official November PMI 49.4 (non-manufacturing 49.7); Korea's November exports a record
+  $121.64bn, +100.2%, chips +264.9%; the Philippines' factory PMI 48.4 from 49.1; Governor Ueda's 30 Nov remarks.
+- **Not found:** a VIX futures board for 30 Nov in two sources (the 19 Nov strip is kept, now flagged overtaken); FactSet
+  published no edition on 27 Nov (Thanksgiving), so 18.3x stays; no PortWatch week after 22 Nov; ISM's November PMI is
+  out after the cut-off.
+
+**What moved:**
+- **Volatility raised 1.0 → 1.22**, the step the v136 note set: 30 Nov's 21.96 is the second close running under
+  5 Nov's 28.18. The next step: a close under 19.5 takes it to 1.44; one back above 28.18 to 1.0.
+- **Geopolitics held at 1.11**, as the owner decided on 29 Nov. The 29 Nov drone strike is a strike on a mine-layer,
+  not "a clash with the convoy": no ship was hit and oil fell. Iran's offer is not the talks resuming.
+- **Effect:** the headline gauge goes 2.25 → 2.27 (volatility moves only the gauge). The budget reading holds at 2.93
+  and the budget at 25%. A, B, C and D, their payouts and C's 67.5% stock share (cap 68%) are unchanged.
+
+**November's month-end band review:** 2.93 on the 30 Nov closes, the hold band again (October's 2.93 was too). Two
+reviews now share the hold band; a raise would need two in a raise band, and the geopolitics and VIX guards still block.
+
+**The weekly fund check (search results only):**
+- **Notices:** no ATRAM notice found. Fidelity's 9-12 Nov notices (liquidity tools, swing pricing, Articles) are
+  recorded since v124; nothing changes a fee or mandate. No notice from J.P. Morgan, HSBC, Invesco, Allianz, Schroders
+  or BlackRock.
+- **Trust fees:** no change found.
+- **Holdings (the owner's rule of 29 Nov):**
+  - **Nasdaq Equity Income REFRESHED** to the US-listed JEPQ's 31 Oct factsheet, in two sources (J.P. Morgan's sheet;
+    Fidelity's 30 Oct table): Apple 7.0, NVIDIA 7.0, Microsoft 5.6, Micron 4.3, Alphabet 4.1, Amazon 3.8, AMD 3.5,
+    Meta 2.7, Tesla 2.4, Walmart 2.0.
+  - **Global Technology FLAGGED STALE:** no 31 Oct list in two sources. Its weights are hidden; the note names its last
+    leaders.
+  - **Global Dividend FLAGGED STALE:** the only 31 Oct list found is the UK sister fund's (Trustnet), not the target. Its
+    stock weights are hidden; its country mix, which sets the model, stays, shown with its own 30 Sep date.
+- **Payers:** Nasdaq Equity Income's target paid $0.5392 a share in November (MarketChameleon; TopDividendETFs). Rates
+  not re-read, so the payout record keeps its date.
+- **The 1-year gap test** was not run: uitf.com.ph is blocked.
+- **The held-out re-run** matches all 29 recorded figures.
+
+**Errors found and fixed (none published):**
+1. **The 10-year was not rolled.** The draft rolled the 2- and 30-year to 30 Nov and left the 10-year at 27 Nov; its note
+   read "it closed at 4.94% on 27 Nov, the month's last session". Every check passed. Fixed, with a new engine check: the
+   three tenors share a date, or the one left behind records why (lesson 198).
+2. **A date pattern knew only September to November.** The check that a close is quoted beside its own day did not read
+   "1 Dec" as a day, so four correct sentences failed and a wrong December one would have passed. Every month is now in
+   both date patterns (lesson 197).
+3. **The overtaken strip's wording ran one way.** With the VIX 22.8% below the strip's spot, the note would have called
+   the strip "a floor under near-term volatility"; below the spot it is a ceiling. Both directions are now written
+   (lesson 199).
+4. **The README's data paragraph had been stale since v136**, which re-dated it and left the 23-24 Nov text. Rewritten.
+5. **The Sources list had no v135 or v136 entries** for the sources their notes cite. v137's 38 are added; v135's and
+   v136's are listed as due (their links were not kept in this session).
+6. The T-bill sentences said "rose" and "a 14th straight weekly rise" as typed words; the 1 Dec auction fell. The verb is
+   now read from each move's sign, and the run is quoted to 23 Nov.
+7. An 11 Nov sentence ("risen 1.60% and 1.31%") did not name its indices, and the S&P's 27 Nov 1.60% matched the
+   Nasdaq's figure there. The sentence now names both.
+8. A comment had slid onto the wrong input line in the draft; moved back.
+9. Draft errors caught by the checks before publishing: February's prior placed in `brent_roll_priors` before 1 Dec's
+   settle exists (the roll check refused it; it is now its own input until then); the Nikkei's prior close not rolled;
+   an unread input.
+
+**The review command (the owner's second request):** audited against the rendered page (`struct.js`: five tabs, thirty
+sections) and against the checks. Ten gaps found and closed: a run sheet; one table of freshness clocks; a known-traps
+checklist; a rule for stated triggers; procedures for a month-end review and a contract roll; the Sources list; the
+README's paragraph; stale holdings with a model country mix; a section map with element ids and what to check; a report
+template. See the table at the top of `monitoring/REVIEW_COMMAND.md`.
+
+**Checks:** engine 273/273 (two 60-day holdings checks fall away with the hidden lists; one added); audit 309/309;
+validator 28/28; held-out 29/29; mutants 99/99 caught.
+
+**Due before the next review:**
+- **2 Dec:** the peso's five-day limit (held at 27 Nov) - 1 Dec's close needs a second source.
+- When 1 Dec's Brent settle is carried, move February's $90.44 into `brent_roll_priors["2026-12-01"]`.
+- A VIX futures board for a current close (the 19 Nov strip is overtaken).
+- US ISM manufacturing (1 Dec, after the cut-off); Philippine November inflation and the US jobs report, both 4 Dec; the
+  Fed, 9 Dec; US November CPI, 10 Dec; the BSP and the ECB, 17 Dec; the BoJ, 18 Dec.
+- 31 Oct or 30 Nov holdings for Global Technology and Global Dividend, in two sources.
+- FactSet's 4 Dec edition (its 20 Nov 17.1x is in one source).
+- The v135 and v136 sources to add to the Sources list.
+- Asian Multi-Asset Income's 2025 payout record; the D stickiness rule, still awaiting the owner.
+
+Not personal financial advice.
+
 ## 2026-11-29 — v136: the review run from REVIEW_COMMAND.md - to 27 Nov across Thanksgiving; volatility and geopolitics cut on their stated triggers; Treasuries re-quoted; Brent's base re-anchored
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Sunday 29 Nov, 12:00 UTC,
