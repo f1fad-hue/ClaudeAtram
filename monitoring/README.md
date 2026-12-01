@@ -215,6 +215,10 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+201. A RECURRING RELEASE NEEDS A CALENDAR, NOT A MEMORY. The euro area's flash PMIs came out on 23 Nov and seven
+   reviews passed without recording them; the Europe note led with October's "four-month low" while November's flash
+   had already printed. Each review went looking for the news it expected. The review command now has a monthly release
+   checklist, and a review checks every row whose dates it spans.
 200. A ROLL IS NOT DONE UNTIL THE DOCUMENTS AROUND THE NUMBERS ARE ROLLED TOO. v136 changed the README's data date
    and left its paragraph describing 23-24 Nov, and v135 and v136 cited some forty sources in their notes and added none
    to the Sources list. Nothing checked either: the audit reads the README's date and the register's headlines only.

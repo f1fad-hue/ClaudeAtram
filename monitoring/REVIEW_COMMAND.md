@@ -21,6 +21,10 @@ What the audit of it found, and what changed:
 | 9 | The section map named sections but not the element that fills each, or what to check | v137 run of `struct.js` against the page | **Section map**, with ids and checks |
 | 10 | The report back had a list, not a shape | v132-v136 reports | **Report template** |
 
+**v138 (1 Dec, the same day):** a second review on an unchanged data date showed three more gaps, now closed: a
+procedure for a same-day review; a monthly release checklist (the euro area's 23 Nov flash PMIs had gone unrecorded for a
+week); and three traps (a lost f-string prefix, standard search missing recent items, a missed release).
+
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
 ```text
@@ -99,8 +103,8 @@ Evidence rules (apply to everything below)
   ◦ the PH T-bill auction (weekly, Monday; a holiday moves it).
   Say which sessions were updated and which were held, and why.
 • Add the economic releases and central-bank decisions since the last review, including any
-  released while you work: US, PH, euro area, Japan, Korea, China. Month starts bring the
-  PMIs (China's official and private, the Philippines', ISM) and Korea's exports.
+  released while you work: US, PH, euro area, Japan, Korea, China. Go through the monthly
+  release checklist (below) for the dates the review spans, so none is skipped.
 • Add the valuation and earnings inputs: FactSet's weekly forward P/E and earnings season
   (no edition on a US holiday week), and the Nasdaq-100 and Asia forward P/E.
 • Add a new IMF outlook when one is out (January, April, July, October).
@@ -434,6 +438,20 @@ of its limit.
 | Held-out re-run | on or after the data date | the data date | Portfolios: adding funds |
 | Payout record | re-dated only when re-read | — | Portfolios: C, payout card |
 
+## Monthly release checklist
+
+Roughly where each recurring release falls; confirm each date in two calendars. A review checks every row whose date it
+spans.
+
+| When | Releases |
+|---|---|
+| Last day to 3rd | China's official PMIs (last day); ISM manufacturing (1st business day), US JOLTS; the Philippines', the euro area's and Japan's final manufacturing PMIs; Korea's exports (1st); FactSet resumes after a US holiday week |
+| 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th); the US jobs report (first Friday) |
+| 8th to 15th | US CPI and PPI; China's CPI, PPI and trade; Japan's corporate goods prices; the Fed (eight meetings a year) |
+| 15th to 20th | US retail sales; China's activity data; euro area final HICP; Japan's GDP (quarterly) |
+| 20th to 25th | Flash PMIs (euro area, Japan, US); Michigan's final sentiment |
+| 25th to month-end | US PCE and GDP revisions; Tokyo CPI; the BoK, the BSP, the ECB and the BoJ by their own calendars; Brent's front contract expires on the last business day two months before delivery |
+
 ## Known traps
 
 Each has cost a review a published error or a rebuild. Go through them at step 8.
@@ -454,6 +472,9 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | The README's paragraph | v136 rolled its date and left the 23-24 Nov text | Rewrite the paragraph (lesson 200) |
 | The Sources list | v135 and v136 cited sources in notes and added none to the list | Add every new source (lesson 200) |
 | A sister fund's list | Trustnet's 31 Oct Global Dividend list is the UK OEIC's, not the SICAV the feeder holds | A list is the target's own, or it is not used |
+| A release missed for a week | The euro area's 23 Nov flash PMIs were not recorded until 1 Dec (v138) | The monthly release checklist |
+| A lost f-string prefix | Splicing a sentence into an f-string left `{MACRO[...]}` printed raw (v138; the placeholder check caught it) | Run the engine after each splice |
+| Search mode | Standard search often misses items from the last few days; v138's standard searches found none of v136's sources | Extended search for anything recent |
 
 ## Procedures
 
@@ -481,6 +502,11 @@ is not in the reading.
 drop the oldest; re-derive the z-scores and the reversal.
 
 **C's age cap**: on the owner's birthday the cap steps down one point; re-run C and say whether the cap binds.
+
+**A second review on the same data date** (no session closed since the last): keep AS_OF; re-date REVIEW_DATE's note;
+set DRIVER_PREV to the scores just published, so a score that moved last time now reads HELD; carry the releases and news
+since the last cut-off (marked as after the close where they are); re-try anything held on one source; skip the periodic
+items already done that day; re-run every check, the held-out script and the mutants.
 
 **Stated trigger fires**: apply the step, write the next one, check it against the floor rule and the guards, and say in
 the summary which trigger fired.

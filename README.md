@@ -43,13 +43,14 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 1 Dec 2026 (reviewed 1 Dec, 12:00 UTC): Seoul, Tokyo and Manila at their 1 Dec closes (the
+market assumptions. Market data as of 1 Dec 2026 (reviewed 1 Dec, 16:35 UTC; no session closed after 12:00): Seoul, Tokyo and Manila at their 1 Dec closes (the
 KOSPI 5,284.58, +1.21%, and the Nikkei 60,355.85, +0.47%, each a fourth straight gain; the PSEi 5,568.44, -0.78%) and
 the 1 Dec T-bill auction (91-day 6.564%, ending fourteen weekly rises); New York, the VIX, Treasuries and oil at 30 Nov,
 the month's last session (the S&P 500 7,344.73, +0.65%; the Nasdaq 24,479.21, +1.45%; the VIX 21.96, -7.77%; the
 10-year 4.93%; Brent $95.66 on the January contract's last day, February $90.44; WTI's January $82.40); FedWatch at
 30 Nov (a December hike at 100%); the peso held at 27 Nov's 63.73, Manila shut on 30 Nov and 1 Dec's close in one
-source. Not personal financial advice.
+source. US ISM manufacturing (55.4) and October job openings (7.74m) came out on 1 Dec, after the 30 Nov close.
+Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income | D · Nasdaq Income-led |
 |---|---|---|---|---|

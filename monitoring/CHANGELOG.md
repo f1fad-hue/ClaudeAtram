@@ -2,6 +2,57 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-01 — v138: the review run again the same day - ISM, JOLTS and the euro area's PMIs added; the Gulf on 1 Dec; nothing moved
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Tuesday 1 Dec, 16:35 UTC,
+four and a half hours after v137's. **No session closed in between**: New York, the VIX, Treasuries and the Brent and
+WTI settles for 1 Dec were still open, so the data date stays 1 Dec (Asia, Manila) and 30 Nov (New York, oil). The
+periodic items (the weekly fund check, the month-end review) were done in v137 the same day.
+
+**Added (releases after the 30 Nov close, marked as such):**
+- **ISM manufacturing, November:** 55.4 from 55.5, against 55.0 expected, an eleventh month of expansion; prices 70.2,
+  down 5.0 (ISM's release; Advisor Perspectives; StockAnalysis).
+- **JOLTS, October:** 7.74m openings from a revised 7.53m, against 7.45m expected, the most since May 2024 (Reuters, via
+  Investing.com; StockAnalysis).
+- **Euro area PMIs, November:** composite flash 51.7, unchanged; services flash 51.2 against 51.8 expected;
+  manufacturing confirmed at 53.0 on 1 Dec, a 54-month high (investingLive; FX.co; IndexBox).
+- **The Gulf, 1 Dec:** the IRGC again claimed tanker mine strikes on a route it calls unauthorised, unconfirmed by UKMTO
+  or the JMIC; Qatar says its efforts to revive the US-Iran talks go on. Neither is a stated trigger, and neither is in a
+  price yet.
+- 11 sources added to the list.
+
+**Held:**
+- **The peso** at 27 Nov's 63.73. 1 Dec's close is still in one report (GMA); the UN's 63.715 operational rate and
+  Trading Economics' 63.766 are not closes. **Its five-day limit is 2 Dec.**
+- **FedWatch** at 30 Nov's 100.0%. Reads after ISM (94/6 on FXStreet; a 3.6% half-point on Panthere) still put a hike at
+  100.
+- **Every score.** Volatility now reads HELD at 1.22 against v137's published scores (`DRIVER_PREV` rolled to v137).
+- The gauge (2.27), the budget (2.93, hold at 25%), A, B, C and D, and their payouts.
+
+**Errors found and fixed:**
+1. **The euro area's November flash PMIs (23 Nov) were never recorded** - v124 to v137 missed them, and the Europe note
+   still led with October's "four-month low". Added; the review command now carries a monthly release checklist.
+2. **"Its prices index is 75.2"** (ISM, October) was present tense and had gone stale with November's 70.2. Now "was".
+3. Draft slip caught by the placeholder check: two spliced sentences lost their f-string prefix.
+
+**Not done:** the v135 and v136 sources for the Sources list - v138's standard-mode searches found none of their
+articles; extended searches are due.
+
+**The review command:** a same-day review procedure, a monthly release checklist and three traps added (see its v138 note).
+
+**Checks:** engine 273/273; audit 309/309; validator 28/28; held-out 29/29; mutants 99/99 caught.
+
+**Due before the next review:**
+- **2 Dec:** the peso's limit - 1 Dec's or 2 Dec's close in two sources.
+- New York, the VIX, Treasuries and oil for 1 Dec; when 1 Dec's Brent settle is carried, move February's $90.44 into
+  `brent_roll_priors["2026-12-01"]`.
+- A VIX futures board for a current close; ISM services (3 Dec); the euro area's final composite (3 Dec); Philippine
+  inflation and the US jobs report (4 Dec); FactSet's 4 Dec edition.
+- 31 Oct or 30 Nov holdings for Global Technology and Global Dividend; the v135 and v136 sources.
+- Asian Multi-Asset Income's 2025 payout record; the D stickiness rule, still awaiting the owner.
+
+Not personal financial advice.
+
 ## 2026-12-01 — v137: the review run from REVIEW_COMMAND.md - to 30 Nov and 1 Dec; volatility raised to 1.22 on its stated step; January Brent's expiry; November's band review; two holdings lists flagged stale, one refreshed; the review command audited and rewritten
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md. Check and analyze this command prompt
