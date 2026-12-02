@@ -1,7 +1,8 @@
 """What two held-out funds would do if admitted (2026-10-22), on the engine's own basis,
 and what a disputed fee on an admitted fund would do (2026-10-23).
 
-Run: python3 model/heldout_sens.py (about 40 seconds after the engine's own build).
+Run: python3 model/heldout_sens.py (several minutes from v139: A and B are searched over every 5%-grid mix of
+twelve funds, 84,672,315 of them, for each held-out fund).
 Its results are recorded in engine.py as useq_w_* and gbi_w_*, and in Global
 Allocation's fee note; re-run it when any of those fees, or the universe, change.
 
@@ -45,10 +46,8 @@ def run(spec):
     E._UF, E._US, E._UC = E.F + E.F_ADD + [fb], specs, C
     E._UN = n; E._VOL = [f["vol"] for f in E._UF]; E._ADJ = [f["dd_k_adj"] for f in specs]
     E._CASH = [f["cash_like"] for f in specs]
-    pk = {"a": E._Pick(), "b": E._Pick()}
-    for seq, (idx, u) in enumerate(E.univ_mixes()):
-        ms = E._measure(idx, u, ["net_10y", "net_macro"])
-        pk["a"].add(ms[0] + (seq, idx, u)); pk["b"].add(ms[1] + (seq, idx, u))
+    # v139: A and B over every 5%-grid mix of the funds (no cap, floor or fund limit), by the engine's vectorised search
+    pk = E.univ_scan({"a": ("net_10y", E.DD_CAP), "b": ("net_macro", E.DD_CAP)})[0]
     pk["d"] = E._Pick()                      # D: Nasdaq Equity Income the largest of two to five funds
     for seq, (idx, u) in enumerate(E.d_mixes()):
         pk["d"].add(E._measure(idx, u, ["net_macro"])[0] + (seq, idx, u))
@@ -72,10 +71,8 @@ def run_override(fid, **over):
     E._US, E._UC, E._UN = E.UNIV[1], E.UNIV[2], len(E.UNIV[1])
     E._VOL = [f["vol"] for f in E._UF]; E._ADJ = [f["dd_k_adj"] for f in E._US]
     E._CASH = [f["cash_like"] for f in E._US]
-    pk = {"a": E._Pick(), "b": E._Pick()}
-    for seq, (idx, u) in enumerate(E.univ_mixes()):
-        ms = E._measure(idx, u, ["net_10y", "net_macro"])
-        pk["a"].add(ms[0] + (seq, idx, u)); pk["b"].add(ms[1] + (seq, idx, u))
+    # v139: A and B over every 5%-grid mix of the funds (no cap, floor or fund limit), by the engine's vectorised search
+    pk = E.univ_scan({"a": ("net_10y", E.DD_CAP), "b": ("net_macro", E.DD_CAP)})[0]
     pk["d"] = E._Pick()                      # D: Nasdaq Equity Income the largest of two to five funds
     for seq, (idx, u) in enumerate(E.d_mixes()):
         pk["d"].add(E._measure(idx, u, ["net_macro"])[0] + (seq, idx, u))

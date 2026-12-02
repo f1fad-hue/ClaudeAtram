@@ -2,6 +2,77 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-02 — v139: A and B with no single-fund cap, no cash floor and no fund limit - every 5% mix of the eleven funds searched; B lands on D's mix
+
+The owner's instructions, after asking why A and B shared one mix and why D led on the 10-year CAGR: "Then remove the
+cap to portfolio a and b", then "Remove also the 5% cash floor and the five fund limit". **The decision is the owner's,
+recorded as a choice, not a finding.** No market input moved; the data date stays 1 Dec. C and D keep their own rules
+(D's two-to-five-fund limit is its own, from 12 Nov, and stays).
+
+**The rule:** A and B are still the highest net total-return CAGR after all fees inside the 25% budget (A on the
+10-year view, B on the 1/3/5/10-year), now over **every 5%-step mix of the eleven funds - 30,045,015** (322,725 under
+the old limits). The engine searches them in one numpy pass and re-measures every mix within reach of a rounding edge
+or the budget with its stdlib arithmetic, so the picks are exact; the audit re-derives them on its own grid (built the
+other way round, volatility from a Cholesky factor). The engine now needs numpy.
+
+**What moved:**
+
+| | A (10-year view) | B (1/3/5/10-year view) |
+|---|---|---|
+| v138, under the limits | 5% cash, 35% Nasdaq Equity Income, 10% Global Technology, 25% Global Infra Equity, 25% Asian Multi-Asset Income - 7.24% / −24.9% | the same mix - 7.13% / −24.9% |
+| **v139, no limits** | **50% Nasdaq Equity Income, 20% Global Infra Equity, 20% Asian Multi-Asset Income, 10% Global Health Care - 7.29% / −24.9%** | **50% Nasdaq Equity Income, 20% Asian Multi-Asset Income, 15% Global Health Care, 15% Global Infra Equity - 7.19% / −24.9% (D's mix)** |
+| Inside the budget | 6,934,300 (2 at its CAGR) | 6,862,335 (3 at its CAGR) |
+| Payout, last 12 months, on ₱1,000,000 | 6.90%, ₱69,000 (₱58,500 net) from 5.49%, ₱54,900 | the same |
+| Payout, next 12 months (forecast) | 7.40%, ₱74,000 from 5.84% | the same |
+
+- **The cap was binding**: both held Nasdaq Equity Income at exactly 35%. Without it the rule lifts it to 50%.
+- **The cash floor was binding**: both held the minimum 5%. Without it they hold none; Asian Multi-Asset Income's lower
+  volatility holds the budget instead, at a higher return than cash.
+- **The five-fund limit was not binding**: both still hold four funds.
+- **Global Technology drops out** of both: once Nasdaq Equity Income can rise past 35%, a second US mega-cap tech
+  sleeve (correlation 0.88) no longer earns its drawdown.
+- **B is now D's mix**, because D's rule (Nasdaq Equity Income the largest) does not bind once B can choose freely. A
+  holds 5pp more Global Infra Equity and 5pp less Global Health Care than B.
+
+**What it costs:** half the money with one manager and one target ETF (J.P. Morgan's Nasdaq covered-call fund), no
+peso cash to rebalance from, and every fund unhedged. The drawdown model prices volatility, correlation and gap risk,
+but not one manager or one strategy holding half the money. That risk is now in A and B as well as D.
+
+**The held-out re-run** (`model/heldout_sens.py`, now about 5 minutes): US Equity Opportunity at 1.20% would take 10%
+of A and 5% of B (15 and 15), none of either at 1.50%; Global Bond Income at its 0.69% institutional charge 55% of A and
+B (35 and 35), at 1.59% 15% of A (30); Global Infra at a 1.00% target charge 15% of A and B (10 and 25), at 1.10% 10%
+and 15% (none of either); Asian Multi-Asset Income at 1.20% 35% of A and 25% of B (as before). D came back identical.
+The engine's typed record holds the new figures, and the script's self-check reads none different.
+
+**Errors found and fixed:**
+1. **Every sentence written around a limit**: "100% in any one and at least 0% cash", "A and B both hold 0% in the
+   money market ... keeps each inside the budget", "within the 100% single-fund limit", "past the 100% cap A and B
+   keep", "fills the money market to the cap", C's "without the single-fund cap" (implying A and B had one), D's
+   "without the single-fund cap or the cash floor". The validator passed them all. Limits now go through one phrase
+   helper with a no-limit branch, and each sentence is conditional on whether a limit exists.
+2. **D's fund limit was the review's limit** (`D_MAX_FUNDS = UNIV_MAX_FUNDS`), so lifting A and B's limit would have
+   let D grow to eleven funds; the engine's own check caught it. D's limit is now its own constant (2 to 5).
+3. **The audit's pure-Python enumeration of 30 million mixes did not finish**; it was rewritten on numpy with exact
+   rechecks, and its scan is cached by a hash of its inputs and source.
+4. **A new input, the limits' removal date, was read by nothing** (the audit's dead-input check); it is now in the
+   payload and printed on the page.
+5. **CLAIMS' payout rows carried C's figures from before v131's age rule** (9.51%, 10.16% and 8.93% against today's
+   7.71%, 8.36% and 7.13%), stale for nine versions. They were found while A and B's rows were rewritten and are now
+   corrected.
+6. **Three mutants** assumed the old limits. The cap and cash-floor mutants tested limits that no longer exist (m_cash
+   would have planted a negative weight in A); both now move 5% within A or B and are caught as a wrong pick. m_holds
+   planted "none of A, B or D holds it" on Global Technology, which A and B no longer hold, so the plant became true and
+   went uncaught (98/99); it now plants on A's largest holding, read from the payload.
+
+**When B and D are the same mix**, the page says so once ("D holds B's mix") instead of listing the mix twice.
+
+**Checks:** engine 273/273; audit 309/309; validator 28/28; held-out 29/29; mutants 99/99 caught.
+
+**For the owner:** with B and D now the same mix, D adds nothing of its own. Options: keep D as the Nasdaq-led
+reference, give D a different rule, or retire it. Nothing changes until you decide.
+
+Not personal financial advice.
+
 ## 2026-12-01 — v138: the review run again the same day - ISM, JOLTS and the euro area's PMIs added; the Gulf on 1 Dec; nothing moved
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Tuesday 1 Dec, 16:35 UTC,

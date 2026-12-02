@@ -65,8 +65,8 @@ volatility tilt since v107 (`VOL_SENS` retired) - the volatility curve sets each
 volatility and so its expected drawdown. Never change a score without rewriting
 its rationale to cite the new evidence. Re-run the engine: it re-chooses A and B
 by the one rule over the whole universe (C and D by the same rule over their own sets) (eleven funds from the owner's 22-fund list
-since 2026-10-22) within the review's limits - at most 5 funds, at most 35% in any one, at least 5% in the money
-market - on the 5% grid, each
+since 2026-10-22) - A and B over every mix, with no single-fund cap, no cash floor and no fund limit since v139
+(owner, 2 Dec 2026; at most 5 funds, 35% in any one and 5% cash until v138) - on the 5% grid, each
 summing to 100. A fund may be held at 0%. Every pick, and every what-if, sits inside ONE
 drawdown budget: **the band's step from the owner's 25% base** (`DD_CAP = DDG_RECOMMENDED`,
 v77; the base `DD_BUDGET_OWNER`, set 2026-10-27, v75). Never type a budget: the band moves it
@@ -215,6 +215,15 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+202. A LIMIT LIFTED IS A RULE CHANGED IN EVERY SENTENCE THAT NAMED IT. The owner removed A and B's cap, cash
+   floor and fund limit on 2 Dec. The engine change was ten lines of rule and a new search (30,045,015 mixes, numpy
+   with every mix near a rounding edge re-measured by the stdlib arithmetic; the audit on its own grid). The rest was
+   prose: "100% in any one and at least 0% cash", "keeps each inside the budget" over a 0% cash line, "past the
+   35% cap A and B keep", "fills the money market to the cap" - every sentence written around a limit printed
+   nonsense once the limit was gone, and the validator passed them all. Write limits through one phrase helper with
+   a no-limit branch, and read every tab after a rule change. Two more: a pure-Python audit of 30 million mixes did not
+   finish, so a search's size decides its tool; and four CLAIMS payout figures for C had been stale since v131,
+   found only because A and B's rows were rewritten beside them.
 201. A RECURRING RELEASE NEEDS A CALENDAR, NOT A MEMORY. The euro area's flash PMIs came out on 23 Nov and seven
    reviews passed without recording them; the Europe note led with October's "four-month low" while November's flash
    had already printed. Each review went looking for the news it expected. The review command now has a monthly release

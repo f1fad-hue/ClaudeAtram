@@ -169,35 +169,102 @@ ck("every budget step prints the CAGR its own search ranked on, and re-derives f
 
 # The rule, re-run: maximum growth on the portfolio's own view inside the budget (raw
 # drawdown), a shallower drawdown breaking exact ties - over every mix the limits allow.
-def mixes():
-    others = list(range(1, NU))
-    slots = LIM["max_funds"] - 1
-    for n in range(0, slots + 1):
-        for combo in itertools.combinations(others, n):
-            for ws in itertools.product(range(5, LIM["max_w"] + 1, 5), repeat=n):
-                rest = 100 - sum(ws)
-                if rest < LIM["min_cash"] or rest > LIM["max_w"]: continue   # cash is capped like any fund
-                w = [0] * NU; w[0] = rest
-                for i, x in zip(combo, ws): w[i] = x
-                yield w
-ALLPTS = {}   # v122: every mix's printed (CAGR, drawdown) on a view, for the frontier and best-ratio checks
-def pick(key):
-    """The published rule: feasible if both the raw and the printed drawdown are inside the
-    budget; the best printed CAGR; within it the shallowest printed, then raw, drawdown."""
-    feas, n_tot = [], 0
-    pts = ALLPTS.setdefault(key, [])
-    for w in mixes():
-        n_tot += 1
-        rd, vd, dd_, r, v = figures(w, key)
-        pts.append((rd, abs(dd_)))
-        ddr = max((pk(w) * v - MU * r) * SC, 0.0)
-        if ddr > CAP + 1e-9 or abs(dd_) > CAP + 1e-9: continue
-        feas.append((rd, abs(dd_), ddr, w))
-    top = max(x[0] for x in feas)
-    band = [x for x in feas if x[0] >= top - 1e-9]
-    return min(band, key=lambda x: (x[1], x[2]))[3], len(feas), len(band), n_tot
+# v139: THE LIMITS ARE GONE (owner, 2 Dec 2026: no single-fund cap, no cash floor, no fund limit), so "every mix the
+# limits allow" is every 5%-grid mix of the eleven funds - 30,045,015 - which no Python walk covers in time. This pass is
+# numpy, written apart from the engine's: the grid built column by column from the right, each mix's volatility
+# through a Cholesky factor of the matrix, the drawdown coefficient from the funds' published k. A mix that lands
+# within 1e-7 of a rounding boundary (volatility at 2dp, drawdown at 1dp) or of the budget is re-measured by
+# figures() above, the reader's exact route, so the picks and counts are the exact rule's.
+import numpy as np
+def grid(n, total=20):
+    """Every composition of `total` 5% units into n funds, built right to left."""
+    T = [np.array([[m]], np.int8) for m in range(total + 1)]
+    for p_ in range(2, n + 1):
+        T2 = [None] * (total + 1)
+        for m in (range(total + 1) if p_ < n else [total]):
+            T2[m] = np.concatenate([np.concatenate([T[m - x], np.full((len(T[m - x]), 1), x, np.int8)], axis=1)
+                                    for x in range(m, -1, -1)])
+        T = T2
+    return T[total]
+# The scan's results are cached outside the repo, keyed by every input it reads AND this file's own source, so the
+# mutation run (99 audits) re-scans only when a mutant changes what the scan reads; a changed audit re-scans too.
+import hashlib, tempfile
+_SCAN_KEY = hashlib.sha256(json.dumps({"vol": [f["vol"] for f in FU], "n10": [f["net_10y"] for f in FU],
+    "nm": [f["net_macro"] for f in FU], "k": [f["dd_k"] for f in FU], "C": C, "K0": K0, "MU": MU, "SC": SC, "CAP": CAP,
+    "LIM": LIM, "cash": sorted(CASH)}, sort_keys=True).encode() + open(__file__, "rb").read()).hexdigest()[:24]
+_SCAN_FILE = os.path.join(tempfile.gettempdir(), f"atram_audit_scan_{_SCAN_KEY}.json")
+_CACHED = None
+if os.path.exists(_SCAN_FILE):
+    try: _CACHED = json.load(open(_SCAN_FILE))
+    except Exception: _CACHED = None
+if _CACHED is None:
+    GRID = grid(NU)
+    _lim_ok = ((GRID > 0).sum(1) <= LIM["max_funds"]) & (GRID.max(1) * 5 <= LIM["max_w"]) & (GRID[:, 0] * 5 >= LIM["min_cash"])
+    GRID = GRID[_lim_ok]
+    _code = (GRID.astype(np.int64) * (21 ** np.arange(NU, dtype=np.int64))).sum(1)
+    _GRID_OK = (len(np.unique(_code)) == len(GRID) and bool((GRID.astype(np.int64).sum(1) == 20).all())
+                and len(GRID) == (math.comb(20 + NU - 1, NU - 1) if (LIM["max_funds"] >= NU and LIM["max_w"] >= 100
+                                                                      and LIM["min_cash"] == 0) else len(GRID)))
+    _GRID_N = len(GRID)
+    del _code
+else:
+    _GRID_OK, _GRID_N = _CACHED["grid_ok"], _CACHED["grid_n"]
+ck(f"the audit's grid is every 5%-grid mix the limits allow, each once ({_GRID_N})", _GRID_OK)
+_VOLU = np.array([f["vol"] for f in FU]); _CM = np.array(C, float)
+try:
+    _L = np.linalg.cholesky(_CM)
+except np.linalg.LinAlgError:
+    _ev, _evec = np.linalg.eigh(_CM); _L = _evec * np.sqrt(np.clip(_ev, 0, None))
+_NC = np.array([i not in CASH for i in range(NU)]); _KADJ = np.array([FU[i]["dd_k"] - K0 for i in range(NU)])
+def _wl(row): return [int(x) * 5 for x in row]
+def scan(key, block=2_000_000):
+    """Every mix on one view: the feasible count, the best-CAGR band, and over EVERY mix the best printed CAGR at each
+    printed drawdown and the best return per drawdown - all with boundary mixes re-measured exactly."""
+    if key not in N100: N100[key] = [round(f[key] * 100) for f in FU]
+    n100 = np.array(N100[key], np.int64); net = np.array([f[key] for f in FU])
+    nf, top, band, by_dd, ratio = 0, -1e9, [], {}, None
+    for s0 in range(0, len(GRID), block):
+        u = GRID[s0:s0 + block]; w = u.astype(np.float64) / 20.0
+        v = np.linalg.norm((w * _VOLU) @ _L, axis=1)
+        eq = w[:, _NC].sum(1)
+        k = np.where(eq > 0, K0 + (w[:, _NC] @ _KADJ[_NC]) / np.where(eq > 0, eq, 1.0), K0)
+        s_ = u.astype(np.int64) @ n100
+        rd = ((s_ + 10) // 20) / 100.0
+        r = w @ net
+        vd = np.round(v, 2)
+        pre = np.maximum((k * vd - MU * rd) * SC, 0.0)
+        dd = np.round(pre, 1); raw = np.maximum((k * v - MU * r) * SC, 0.0)
+        fl = (np.abs(v * 100 - np.floor(v * 100) - 0.5) < 1e-7) | (np.abs(pre * 10 - np.floor(pre * 10) - 0.5) < 1e-7) \
+             | (np.abs(raw - CAP) < 1e-7)
+        for i in np.nonzero(fl)[0]:
+            wl = _wl(u[i]); rd_, vd_, dd_, r_, v_ = figures(wl, key)
+            rd[i], dd[i], raw[i] = rd_, abs(dd_), max((pk(wl) * v_ - MU * r_) * SC, 0.0)
+        ok = (raw <= CAP + 1e-9) & (dd <= CAP + 1e-9)
+        nf += int(ok.sum())
+        if ok.any():
+            cb = float(rd[ok].max())
+            if cb > top + 1e-9: top, band = cb, []
+            for i in np.nonzero(ok & (rd >= top - 1e-9))[0]:
+                band.append((float(rd[i]), float(dd[i]), float(raw[i]), _wl(u[i])))
+        b10 = np.rint(dd * 10).astype(np.int64)
+        for b_ in np.unique(b10):
+            m_ = float(rd[b10 == b_].max()); d_ = b_ / 10
+            by_dd[d_] = max(m_, by_dd.get(d_, -1e9))
+        pos = dd > 0
+        if pos.any():
+            q = np.where(pos, rd / np.where(pos, dd, 1.0), -1.0)
+            fq = max(float(q.max()), ratio if ratio is not None else -1.0) - 0.0011
+            for i in np.nonzero(q >= fq)[0]:
+                rt = round(float(rd[i]) / float(dd[i]), 3)
+                ratio = rt if ratio is None else max(ratio, rt)
+    band = [x for x in band if x[0] >= top - 1e-9]
+    return min(band, key=lambda x: (x[1], x[2]))[3], nf, len(band), len(GRID), by_dd, ratio
+SCAN = {}
+if _CACHED is not None:
+    SCAN = {k_: (v_[0], v_[1], v_[2], v_[3], {float(d_): c_ for d_, c_ in v_[4].items()}, v_[5]) for k_, v_ in _CACHED["scan"].items()}
 for lab, P, key in (("A", PAA, "net_10y"), ("B", PBB, "net_macro")):
-    w_, nf, nb, nt = pick(key)
+    if key not in SCAN: SCAN[key] = scan(key)
+    w_, nf, nb, nt = SCAN[key][:4]
     ck(f"{lab} is the rule's pick on its own view, re-run over all {nt} mixes ({nf} feasible, {nb} at the best CAGR)",
        w_ == [int(x) for x in P["weights"]] and nf == P["n_feasible"] and nb == P["band_n"],
        f"{w_} ({nf}, {nb}) vs {P['weights']} ({P['n_feasible']}, {P['band_n']})")
@@ -205,14 +272,20 @@ for lab, P, key in (("A", PAA, "net_10y"), ("B", PBB, "net_macro")):
 # v122: THE PORTFOLIOS TAB'S "FEASIBLE SET" CHART, re-derived from every mix the limits allow (only the engine checked it
 # until v122). Each frontier point's figures follow from its weights; no mix has a higher CAGR at no more drawdown; B is
 # on it; and the best pure ratio is the highest return per drawdown of any mix.
-_FR = D["universe"]["frontier"]; _pm = ALLPTS["net_macro"]
+if _CACHED is None:
+    try:
+        json.dump({"grid_ok": _GRID_OK, "grid_n": _GRID_N,
+                   "scan": {k_: [v_[0], v_[1], v_[2], v_[3], {str(d_): c_ for d_, c_ in v_[4].items()}, v_[5]] for k_, v_ in SCAN.items()}},
+                  open(_SCAN_FILE, "w"))
+    except OSError:
+        pass
+_FR = D["universe"]["frontier"]; _BYDD, _RATIO = SCAN["net_macro"][4], SCAN["net_macro"][5]
 _frd = [(figures([int(round(x)) for x in f["weights"]], "net_macro"), f) for f in _FR]
 ck(f"every frontier point re-derives from its weights and is within the limits ({len(_FR)} points)",
    all((r_[0], r_[2]) == (f["cagr"], f["dd"]) and abs(f["dd"]) == f["maxdd"] and sum(f["weights"]) == 100
        and sum(1 for x in f["weights"] if x) <= LIM["max_funds"] and max(f["weights"]) <= LIM["max_w"] and f["weights"][0] >= LIM["min_cash"]
        for r_, f in _frd), f"{[(f['cagr'], f['dd'], r_[0], r_[2]) for r_, f in _frd if (r_[0], r_[2]) != (f['cagr'], f['dd'])][:3]}")
-_best_by_dd = {}
-for c_, d_ in _pm: _best_by_dd[d_] = max(c_, _best_by_dd.get(d_, -1e9))
+_best_by_dd = dict(_BYDD)
 _dds = sorted(_best_by_dd); _run, _cum = -1e9, {}
 for d_ in _dds: _run = max(_run, _best_by_dd[d_]); _cum[d_] = _run    # the best CAGR at this drawdown or less
 import bisect as _bs
@@ -226,7 +299,7 @@ ck("Portfolio B is a frontier point", any([int(round(x)) for x in f["weights"]] 
 _BR = D["universe"]["best_ratio"]; _brr = figures([int(round(x)) for x in _BR["weights"]], "net_macro")
 ck(f"the best pure ratio ({_BR['ret_per_dd']}) re-derives from its weights and is the highest of any mix",
    (_brr[0], _brr[2]) == (_BR["cagr"], _BR["maxdd"]) and _BR["ret_per_dd"] == round(_BR["cagr"] / abs(_BR["maxdd"]), 3)
-   and _BR["ret_per_dd"] == max(round(c_ / d_, 3) for c_, d_ in _pm if d_ > 0), f"{_brr[:3]} / {_BR}")
+   and _BR["ret_per_dd"] == _RATIO, f"{_brr[:3]} / {_BR} / {_RATIO}")
 # v122: THE VOLATILITY TERM STRUCTURE (Portfolios tab, "How each drawdown is estimated"), re-derived from its own rows:
 # variance adds over time, so each span's forward follows from the implied vols either side; realised is implied less
 # the variance risk premium; a one-sigma move is the implied vol times the root of the years.

@@ -18,10 +18,11 @@ def m_tilt(d): _fund(d, 2)["tilt_trend"] = round(_fund(d, 2)["tilt_trend"] + 0.2
 def m_fdd(d): _fund(d, 1)["dd_macro"] = round(_fund(d, 1)["dd_macro"] - 0.5, 1)               # a fund drawdown off its model
 def m_wsum(d): w = d["portfolio_b"]["weights"]; w[0] += 5                                      # weights no longer 100
 def m_grid(d): w = d["portfolio_a"]["weights"]; w[0] -= 2; w[1] += 2                           # off the 5% grid
-def m_cap(d):                                                                                  # a fund over 35%
+def m_cap(d):                                                                                  # B moved 5% into its largest fund (a fund over 35% until v139)
     w = d["portfolio_b"]["weights"]; i = max(range(1, len(w)), key=lambda k: w[k]); j = next(k for k in range(1, len(w)) if w[k] and k != i)
     w[i] += 5; w[j] -= 5
-def m_cash(d): w = d["portfolio_a"]["weights"]; i = max(range(1, len(w)), key=lambda k: w[k]); w[0] -= 5; w[i] += 5   # cash under 5%
+def m_cash(d):                                                                                 # A's cash moved 5% (cash under 5% until v139)
+    w = d["portfolio_a"]["weights"]; i = max(range(1, len(w)), key=lambda k: w[k]); s = -5 if w[0] >= 5 else 5; w[0] += s; w[i] -= s
 def m_cagr(d): d["portfolio_b"]["macro"]["cagr"] = round(d["portfolio_b"]["macro"]["cagr"] + 0.01, 2)   # a headline CAGR 0.01 off
 def m_vol(d): d["portfolio_d"]["macro"]["vol"] = round(d["portfolio_d"]["macro"]["vol"] + 0.02, 2)
 def m_dd(d): d["portfolio_a"]["ten"]["maxdd"] = round(d["portfolio_a"]["ten"]["maxdd"] + 0.1, 1)
@@ -177,8 +178,11 @@ def m_front(d): f = d["universe"]["frontier"][3]; f["cagr"] = round(f["cagr"] + 
 def m_volts(d): v = d["vol_ts"][1]; v["forward"] = round(v["forward"] + 0.3, 2)               # a term-structure forward off its implied vols (v122)
 def m_corrpsd(d):                                                                              # a correlation matrix no data could produce (v122)
     c = d["portfolio_b"]["corr"]; c[1][3] = c[3][1] = -0.95
-def m_holds(d):                                                                                # "none holds it" said of a fund A and B hold (v98)
-    f = next(f for f in d["funds"] if f["id"] == "ATRGTEC"); f["target_check"]["text"] += " And none of A, B or D holds it."
+def m_holds(d):                                                                                # "none holds it" said of a fund A holds (v98)
+    # v139: A's largest holding, read from the payload - Global Technology, typed here until v138, left A and B when
+    # their limits went, and the planted sentence became true.
+    w, ids = d["portfolio_a"]["weights"], d["portfolio_a"]["ids"]; fid = ids[max(range(len(w)), key=lambda k: w[k])]
+    f = next(f for f in d["funds"] + d["portfolio_b"]["funds"] if f["id"] == fid); f["target_check"]["text"] += " And none of A, B or D holds it."
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 

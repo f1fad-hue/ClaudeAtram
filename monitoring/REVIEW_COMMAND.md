@@ -25,6 +25,10 @@ What the audit of it found, and what changed:
 procedure for a same-day review; a monthly release checklist (the euro area's 23 Nov flash PMIs had gone unrecorded for a
 week); and three traps (a lost f-string prefix, standard search missing recent items, a missed release).
 
+**v139 (2 Dec):** A and B lost their limits at my request - no single-fund cap, no cash floor, no fund limit. Step 6
+states the new rule and asks for each one's largest weight, its cash share and whether B lands on D's mix; step 9 gives
+the new run times (the engine about 50 s, the held-out script about 5 minutes) and the numpy requirement.
+
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
 ```text
@@ -260,9 +264,10 @@ Evidence rules (apply to everything below)
 6. Portfolios A, B, C and D (Portfolios tab)
 • Re-run the selection under the current rules: the highest net total-return CAGR after all
   fees inside the drawdown budget. A shallower drawdown breaks only exact ties.
-  ◦ A and B: at most 5 funds, at most 35% in any one, at least 5% in the peso money market,
-    5% steps. A is chosen on the 10-year view; B on the 1/3/5/10-year view, weighted
-    10/20/20/50.
+  ◦ A and B: every mix of the eleven funds in 5% steps - no single-fund cap, no cash floor,
+    no fund limit (my choice, 2 Dec 2026; 5 funds, 35% and 5% cash until v138). A is chosen
+    on the 10-year view; B on the 1/3/5/10-year view, weighted 10/20/20/50. Say when B lands
+    on D's mix, and report the largest single-fund weight and the cash share of each.
   ◦ C: two to five of its five funds, on the 1/3/5/10-year view:
     - Peso Money Market (a cash buffer, not required), Nasdaq Equity Income, Asia Equity,
       Global Dividend and Asian Multi-Asset Income;
@@ -290,7 +295,7 @@ Evidence rules (apply to everything below)
   ◦ the 25% base, the band, its 2.80-3.20 hold, its 0.15 steps and its guards;
   ◦ the budget gauge's spans (months 1-6 and 7-12, years 2-3 and 4-5) and their
     10/10/40/40 weights;
-  ◦ the selection rule, the limits, D's rule and the fund list;
+  ◦ the selection rule, A and B having no limits, D's rule and the fund list;
   ◦ C's fund set, its 110 − age rule and how a fund's stock share is counted;
   ◦ the 1/3/5/10-year weights, and the valuation tilt applying to years 1-5 only;
   ◦ the 1-5 scales, the score triggers' floor rule;
@@ -329,13 +334,17 @@ Evidence rules (apply to everything below)
 • Files, and what each does:
   ◦ model/engine.py: every input (markets, funds, payouts, the owner's birth date as
     OWNER_BIRTH); the scores, the forecasts, the searches for A-D and the payload; its own
-    checks. `python3 model/engine.py` runs the checks; `--json` prints the payload.
-  ◦ model/heldout_sens.py: the held-out and disputed-fee re-runs (about 70 s). It self-checks
+    checks. `python3 model/engine.py` runs the checks (about 50 s); `--json` prints the payload.
+    A and B's search over 30,045,015 mixes needs numpy; every mix near a rounding edge or the
+    budget is re-measured by the stdlib arithmetic.
+  ◦ model/heldout_sens.py: the held-out and disputed-fee re-runs (about 5 minutes; run it in
+    the background). It self-checks
     the figures it has recorded; re-date heldout_run_date when it is re-run.
   ◦ monitoring/harness/rebuild.sh: writes model/data.json and embeds it in dashboard.html.
   ◦ monitoring/harness/audit.py: an independent re-implementation. From the inputs and the
     payload it re-derives the picks, the payouts, the budget, the dates, the register and
-    the text rules.
+    the text rules. Its own numpy grid takes about 90 s cold; the scan is cached in the temp
+    directory, keyed by its inputs and the audit's source, so a re-run takes seconds.
   ◦ monitoring/harness/validate.js: renders the page at phone width with Playwright. It
     checks that every section is filled, nothing overflows, and no paragraph over 90 words
     shows; `--live` checks the published copy.

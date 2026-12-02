@@ -2,7 +2,10 @@
 """
 ATRAM 4-Fund Portfolio Engine
 =============================
-Deterministic, auditable model. Pure stdlib (no numpy) so it runs anywhere.
+Deterministic, auditable model. Pure stdlib except one numpy pass: from v139 the A/B search covers every
+5%-grid mix of the eleven funds (30,045,015 of them), which a Python loop cannot walk in time. The pass is
+vectorised, and any mix it measures within a hair of a rounding or budget boundary is re-measured with the
+stdlib arithmetic (_measure), so the picks, counts and frontier are exactly what the loop would give.
 
 Everything below is derived from the VERIFIED INPUTS block, which cites the
 authoritative source for each number. Change an input -> every downstream
@@ -15,6 +18,7 @@ import datetime as _dt
 import json, math, re, sys
 from decimal import Decimal, ROUND_HALF_UP
 from itertools import combinations, product
+import numpy as _np
 
 # Two different dates, which this model had been conflating. AS_OF is the market
 # data date - the last trading session every price, yield and level comes from.
@@ -1315,8 +1319,12 @@ MACRO = {
     # what remains is the review's date, scope and search limits.
     "pd_review_date": "2026-10-21",
     # The review's search, shared by both picks: at most 5 funds, at most 35% in any
-    # one, at least 5% in peso cash, on the 5% grid.
-    "pd_review_max_funds": 5, "pd_review_max_w": 35, "pd_review_min_cash": 5,
+    # one, at least 5% in peso cash, on the 5% grid - until v139. LIMITS REMOVED (owner, 2026-12-02: "Then remove
+    # the cap to portfolio a and b", then "Remove also the 5% cash floor and the five fund limit"): A and B may now
+    # hold any of the eleven funds in any 5% steps - no single-fund cap (100), no cash floor (0), no fund limit
+    # (all eleven). The 5% grid stays, so a fund held is held at 5% or more.
+    "pd_review_max_funds": 11, "pd_review_max_w": 100, "pd_review_min_cash": 0,
+    "pd_limits_removed_date": "2026-12-02",
     # THE 21 OCT REVIEW'S OWN PICK (pa_review_*) RETIRED 2026-11-01 (v87): it described a
     # search on the old -27.17% budget that called Global Health Care unmodelled, A no longer
     # matches it, and its two-week clock would have failed on 5 Nov. A, B and C are re-chosen
@@ -1369,7 +1377,12 @@ MACRO = {
     # 1.20% 25% of B (20%) and 25% of D (30%); Global Infra at 1.00% 10% of A (15%), 25% of B (none) and 15% of D
     # (20%), at 1.10% none of A or B and 10% of D (15%). The live picks reproduce (A 7.24% / -24.9%, B 7.14% /
     # -24.9%, D 7.20% / -25.0%).
-    "useq_w_a_listed": 15, "useq_w_b_listed": 15, "useq_w_a_peer": 15, "useq_w_b_peer": 10,   # v124: B 10 at the peer fee (0 until v123, stale since v119)
+    # RE-RUN 2 Dec 2026 (v139) with A and B over every 5%-grid mix - no cap, cash floor or fund limit (the
+    # owner, 2 Dec): US Equity Opportunity 10% of A and 5% of B at 1.20% (15, 15), none of either at 1.50%
+    # (15, 10); Global Bond Income 55% of A and B at the 0.69% charge (35, 35), 15% of A at 1.59% (30); Global
+    # Infra at 1.00% 15% of A and B (10, 25), at 1.10% 10% of A and 15% of B (none of either). D's, under its
+    # own unchanged rule, came back identical. The live picks reproduce (A 7.29% / -24.9%, B and D 7.19% / -24.9%).
+    "useq_w_a_listed": 10, "useq_w_b_listed": 5, "useq_w_a_peer": 0, "useq_w_b_peer": 0,
     # RE-RUN 2026-10-30 on the 30 Oct inputs (v84): every weight below came back identical.
     # (Portfolio C's weights in these runs - useq_w_c_*, gbi_w_c_*, amip_w_c_alt, ginf_w_c_alt and
     # ginf_cagr_c_alt - RETIRED in v101 with C itself.)
@@ -1381,8 +1394,8 @@ MACRO = {
     # RE-RUN 2026-11-17 (v113) at the corrected 1.00% trust fee: every weight came back identical but Global
     # Bond Income's at its target's retail 1.59% charge - 20% of A (25%) and none of B (20%); D 10% as before.
     # The live picks reproduce (A 7.31% / -24.9%, B 7.20% / -24.9%, D 7.25% / -24.8%).
-    "gbi_w_a_low": 35, "gbi_w_b_low": 35,
-    "gbi_w_a_high": 30, "gbi_w_b_high": 5,
+    "gbi_w_a_low": 55, "gbi_w_b_low": 55,
+    "gbi_w_a_high": 15, "gbi_w_b_high": 5,
     # ASIA EQUITY OPPORTUNITY's mandate floor, as its look-through note quotes it (v92: the note's
     # "70%" had been traced only by coincidence, to two unrelated inputs since retired).
     "aseq_mandate_div_min_pct": 70,
@@ -1394,8 +1407,8 @@ MACRO = {
     # The run (heldout_sens, 16 Nov - v107's forecasts - at the live budget and rule): the fund's net on
     # the 1/3/5/10-year view at each alternative, its weight in A, B and D, and their CAGRs on their own views.
     "ginf_net_alt": [7.06, 6.96],
-    "ginf_w_a_alt": [10, 0], "ginf_w_b_alt": [25, 0],
-    "ginf_cagr_a_alt": [7.20, 7.20], "ginf_cagr_b_alt": [7.08, 7.07],
+    "ginf_w_a_alt": [15, 10], "ginf_w_b_alt": [15, 15],
+    "ginf_cagr_a_alt": [7.25, 7.24], "ginf_cagr_b_alt": [7.16, 7.14],
     "ginf_w_d_alt": [15, 15], "ginf_cagr_d_alt": [7.16, 7.14],   # v124: D keeps its 15% at either (B 7.09, D 10% / 7.15 until v123, stale since v119)
     # OTHER TARGET-CHARGE FIGURES FOUND IN v93, recorded beside the charges carried (TARGET_CHECKS):
     "aseq_target_alt": 1.82,          # Investing.com, an HKD class, undated (one source)
@@ -1432,7 +1445,7 @@ MACRO = {
     # Nasdaq Equity Income's target charge as confirmed in v93 (justETF; Fidelity UK): the
     # forecast's fee_target must equal it while the check reads "confirmed".
     "qiap_target_confirmed": 0.35,
-    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-01",
+    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-02",
     # ASIAN MULTI-ASSET INCOME'S DISPUTED TRUST FEE (v75 CLAIMS; on the page from v77): ATRAM's
     # page has 1.50%, carried; the October 2025 KIID and uitf.com.ph 1.20%. Re-run 2026-10-28
     # (heldout_sens.run_refee) under the maximum-growth rule at 25%: the fund's net rises
@@ -7127,7 +7140,7 @@ def _uf100():
     return _UF100
 _ADJ = [f["dd_k_adj"] for f in _US]
 _CASH = [f["cash_like"] for f in _US]
-_MAXU, _CASHU = round(UNIV_MAX_W * 20), round(UNIV_MIN_CASH * 20)
+# (v139: _MAXU and _CASHU, the cap and floor in units, retired with the limits.)
 _IQ = UNIV_IDS.index("ATRQIAP")
 
 def _comps(total, parts, lo, hi):
@@ -7139,18 +7152,6 @@ def _comps(total, parts, lo, hi):
     for x in range(lo, min(hi, total - lo * (parts - 1)) + 1):
         for rest in _comps(total - x, parts - 1, lo, hi):
             yield (x,) + rest
-
-def univ_mixes():
-    """Every limit-respecting mix as (indices, units) - units of 5%, indices ascending."""
-    others = list(range(1, _UN))
-    free = UNIV_MAX_FUNDS - 1                                # funds beside cash
-    for k in range(0, free + 1):
-        for sup in combinations(others, k):
-            idx = tuple(sorted((0,) + sup))
-            for comp in _comps(20, k + 1, 1, _MAXU):
-                if comp[0] < _CASHU:
-                    continue
-                yield idx, comp
 
 def _measure(idx, units, cols):
     """Raw and published figures for one mix on each column, by summarise()'s arithmetic."""
@@ -7223,25 +7224,128 @@ _PK.update({("b", k): _Pick() for k in _WI_KEYS})
 # one in force.
 DDG_STEPS = tuple(sorted({b[2] for b in DDG_BANDS} - {DD_CAP}))
 _PKX = {(x, c): _Pick(c) for x in "ab" for c in DDG_STEPS}
+# v139: THE SEARCH, VECTORISED. With no cap, floor or fund limit the set is every 5%-grid mix of the eleven funds,
+# 30,045,015 of them (20 units in 11 parts), and the loop below this comment used to walk 322,725. It is now one numpy
+# pass in blocks, measuring each mix by _measure's formulas; a mix measured within 1e-7 of a rounding boundary (the
+# volatility at 2dp, the drawdown at 1dp) or of a budget it is tested against is re-measured by _measure itself, so
+# every printed figure, count and pick is the stdlib arithmetic's. The _Pick objects, the frontier buckets and the best
+# ratio are filled exactly as the loop filled them.
 _FRONT_BUCKET, _BEST_RATIO_M, UNIV_N_TOTAL = {}, None, 0
-for _seq, (_idx, _u) in enumerate(univ_mixes()):
-    _ms = _measure(_idx, _u, _COLS_U)
-    UNIV_N_TOTAL += 1
-    _a = _ms[0] + (_seq, _idx, _u); _b = _ms[1] + (_seq, _idx, _u)
-    _PK["a"].add(_a); _PK["b"].add(_b)
-    for _c in DDG_STEPS:
-        _PKX[("a", _c)].add(_a); _PKX[("b", _c)].add(_b)
-    for _k, _m in zip(_WI_KEYS, _ms[2:]):
-        _PK[("b", _k)].add(_m + (_seq, _idx, _u))
-    # the macro frontier and the best pure ratio, over every limit-respecting mix
-    _cur = _FRONT_BUCKET.get(abs(_b[1]))
-    if _cur is None or _key(_b) < _key(_cur):
-        _FRONT_BUCKET[abs(_b[1])] = _b
-    if _b[1]:
-        _rt = round(_b[0] / abs(_b[1]), 3)
-        if (_BEST_RATIO_M is None or _rt > _BEST_RATIO_M[0]
-                or (_rt == _BEST_RATIO_M[0] and _key(_b) < _key(_BEST_RATIO_M[1]))):
-            _BEST_RATIO_M = (_rt, _b)
+_GRID_CACHE = {}
+def univ_grid(n=None, total=20):
+    """Every composition of `total` units of 5% into n funds (each 0 or more), as an int8 array; row = seq."""
+    n = _UN if n is None else n
+    if (n, total) not in _GRID_CACHE:
+        T = [_np.array([[m]], dtype=_np.int8) for m in range(total + 1)]
+        for p_ in range(2, n + 1):
+            ms_ = range(total + 1) if p_ < n else [total]
+            T2 = [None] * (total + 1)
+            for m in ms_:
+                T2[m] = _np.concatenate([_np.concatenate([_np.full((len(T[m - x]), 1), x, _np.int8), T[m - x]], axis=1)
+                                        for x in range(m + 1)])
+            T = T2
+        _GRID_CACHE[(n, total)] = T[total]
+    return _GRID_CACHE[(n, total)]
+
+def univ_mixes():
+    """Every limit-respecting mix as (indices, units), in the grid's order (kept for callers that walk it)."""
+    for row in univ_grid():
+        idx = tuple(i for i in range(_UN) if row[i])
+        yield idx, tuple(int(row[i]) for i in idx)
+
+def _row_mix(row):
+    idx = tuple(int(i) for i in _np.nonzero(row)[0])
+    return idx, tuple(int(row[i]) for i in idx)
+
+def univ_scan(jobs, frontier_col=None, block=2_000_000):
+    """The rule over the whole grid. jobs: {name: (column, cap)} -> {name: _Pick filled}. With frontier_col, also the
+    frontier buckets and the best pure ratio on that column, over every mix (feasible or not). Returns
+    (picks, buckets, best_ratio, n_total). Reads the search's globals (_UF, _US, _UC, ...), which the held-out
+    script rebinds."""
+    G_ = univ_grid()
+    vol = _np.array(_VOL, float); C_ = _np.array(_UC, float); adj = _np.array(_ADJ, float)
+    nc = ~_np.array(_CASH, bool)
+    cols = sorted({c for c, _ in jobs.values()} | ({frontier_col} if frontier_col else set()))
+    R = {c: _np.array([f[c] for f in _UF], float) for c in cols}
+    R100 = {c: _np.array([round(f[c] * 100) for f in _UF], _np.int64) for c in cols}
+    caps_of = {c: sorted({cap for c2, cap in jobs.values() if c2 == c}) for c in cols}
+    picks = {k: _Pick(cap) for k, (c, cap) in jobs.items()}
+    buckets, best_ratio = {}, None
+    eps = 1e-7
+    def near_half(x):          # within eps of a .5 boundary in its last printed place
+        return _np.abs(x - _np.floor(x) - 0.5) < eps
+    for s0 in range(0, len(G_), block):
+        u = G_[s0:s0 + block]
+        w = u.astype(_np.float64) / 20.0
+        sv = w * vol
+        v = _np.sqrt(_np.maximum(((sv @ C_) * sv).sum(1), 0.0))
+        eq = w[:, nc].sum(1)
+        k = _np.where(eq > 0, DD_K + (w[:, nc] @ adj[nc]) / _np.where(eq > 0, eq, 1.0), DD_K)
+        vd = _np.round(v, 2)
+        flag_v = near_half(v * 100)
+        for c in cols:
+            s_ = u.astype(_np.int64) @ R100[c]
+            rd = _np.where(s_ >= 0, (s_ + 10) // 20, -((-s_ + 10) // 20)) / 100.0
+            mu = w @ R[c]
+            raw = _np.maximum((k * v - DD_MU * mu) * DD_HORIZON_SCALAR, 0.0)
+            pre = _np.maximum((k * vd - DD_MU * rd) * DD_HORIZON_SCALAR, 0.0)
+            dd = _np.round(pre, 1)
+            flag = flag_v | near_half(pre * 10)
+            for cap in caps_of[c]:
+                flag |= _np.abs(raw - cap) < eps
+            for i in _np.nonzero(flag)[0]:          # re-measured exactly, by the stdlib arithmetic
+                r_d, d_d, raw_e = _measure(*_row_mix(u[i]), [c])[0]
+                rd[i], dd[i], raw[i] = r_d, abs(d_d), abs(raw_e)
+            for name, (c2, cap) in jobs.items():
+                if c2 != c:
+                    continue
+                P = picks[name]
+                ok = (raw <= cap + 1e-9) & (dd <= cap + 1e-9)
+                nok = int(ok.sum())
+                if not nok:
+                    continue
+                P.n += nok
+                cb = float(rd[ok].max())
+                if cb > P.best:
+                    P.best = cb
+                    P.band = [x for x in P.band if x[0] >= cb - PIN_TIE_PP - 1e-9]
+                for i in _np.nonzero(ok & (rd >= P.best - PIN_TIE_PP - 1e-9))[0]:
+                    idx, un = _row_mix(u[i])
+                    P.band.append(_measure(idx, un, [c])[0] + (s0 + int(i), idx, un))
+            if c == frontier_col:
+                seq = _np.arange(s0, s0 + len(u))
+                bk = _np.rint(dd * 10).astype(_np.int64)
+                order = _np.lexsort((seq, raw, -rd, bk))
+                first = order[_np.concatenate(([True], bk[order][1:] != bk[order][:-1]))]
+                for i in first:
+                    idx, un = _row_mix(u[i])
+                    m_ = _measure(idx, un, [c])[0] + (s0 + int(i), idx, un)
+                    cur = buckets.get(abs(m_[1]))
+                    if cur is None or _key(m_) < _key(cur):
+                        buckets[abs(m_[1])] = m_
+                pos = dd > 0
+                if pos.any():
+                    q = _np.where(pos, rd / _np.where(pos, dd, 1.0), -1.0)
+                    floor_q = max(float(q.max()), best_ratio[0] if best_ratio else -1.0) - 0.0011
+                    for i in _np.nonzero(q >= floor_q)[0]:
+                        idx, un = _row_mix(u[i])
+                        m_ = _measure(idx, un, [c])[0] + (s0 + int(i), idx, un)
+                        if not m_[1]:
+                            continue
+                        rt = round(m_[0] / abs(m_[1]), 3)
+                        if best_ratio is None or rt > best_ratio[0] or (rt == best_ratio[0] and _key(m_) < _key(best_ratio[1])):
+                            best_ratio = (rt, m_)
+    return picks, buckets, best_ratio, len(G_)
+
+_JOBS = {"a": ("net_10y", DD_CAP), "b": ("net_macro", DD_CAP)}
+_JOBS.update({("b", k_): (_WI_COL[k_], DD_CAP) for k_ in _WI_KEYS})
+_JOBS.update({(x, c): ("net_10y" if x == "a" else "net_macro", c) for x in "ab" for c in DDG_STEPS})
+_scan, _FRONT_BUCKET, _BEST_RATIO_M, UNIV_N_TOTAL = univ_scan(_JOBS, frontier_col="net_macro")
+for _j, _P in _scan.items():
+    if isinstance(_j, tuple) and _j[1] in DDG_STEPS and _j[0] in "ab" and not isinstance(_j[1], str):
+        _PKX[_j] = _P
+    else:
+        _PK[_j] = _P
 
 # PORTFOLIO D (owner, 2026-11-07: "Make portfolio D with atram nasdaq equity income plus 2 other
 # fund with 3, 5, 10yrs horizon and with in the drawdown band"). Asked which limits it keeps, the
@@ -7265,7 +7369,9 @@ for _seq, (_idx, _u) in enumerate(univ_mixes()):
 # first) does. Each count's own best is published beside it, so the reader sees what one fund more
 # or fewer would return. Six and seven funds, outside the limit, were checked when the rule was set
 # (7.14% and 7.12% on 12 Nov, both below five's) and are not searched.
-D_MIN_FUNDS, D_MAX_FUNDS = 2, UNIV_MAX_FUNDS
+# v139: D's five-fund limit is its own (owner, 12 Nov: "two to five funds"); it read the review's limit until A and
+# B's was removed on 2 Dec, and is kept at five here so D does not change with them.
+D_MIN_FUNDS, D_MAX_FUNDS = 2, 5
 D_RULE_DATE = "2026-11-12"
 def d_mixes():
     """Every D mix as (indices ascending, units of 5%): Nasdaq Equity Income and one to four other
@@ -10002,7 +10108,8 @@ def payload():
                      "blocked_by": DDG_BLOCKED_BY, "reviews": DDG_REVIEWS,
                      "alt": {f"{c:.0f}": v for c, v in ddg_alt().items()}},
         "universe": {"limits": {"max_funds": UNIV_MAX_FUNDS, "max_w": round(UNIV_MAX_W * 100),
-                           "min_cash": round(UNIV_MIN_CASH * 100)},
+                           "min_cash": round(UNIV_MIN_CASH * 100), "n_funds": len(UNIV_IDS),
+                           "removed_date": MACRO["pd_limits_removed_date"]},
                 "n_total": UNIV_N_TOTAL,
                 "n_list": len(UNIV_IDS) + len(MACRO["list22_held_out"]),
                 "held_out": [{"short": a, "why": b} for a, b in MACRO["list22_held_out"]],
@@ -11911,7 +12018,7 @@ def report():
                         and all(x < w[_iq] for j, x in enumerate(w) if j != _iq))
     checks.append(("Portfolio D holds Nasdaq Equity Income as its largest holding among two to five funds, each at least 5%, on the 5% grid",
                    _dlead(_dw) and sum(1 for x in _dw if x) == _pd["n_funds"]
-                   and (_pd["min_funds"], _pd["max_funds"]) == (D_MIN_FUNDS, D_MAX_FUNDS) == (2, MACRO["pd_review_max_funds"])
+                   and (_pd["min_funds"], _pd["max_funds"]) == (D_MIN_FUNDS, D_MAX_FUNDS) == (2, 5)
                    and _pd["fund"] == "ATRQIAP" and _pd["column"] == "net_macro" and p["dd_model"]["d_k"] == round(port_k(PD_W, UNIV), 5)))
     # The set's size, counted a second way: for each number of funds, the ways to choose the
     # others times the 5%-step splits with Nasdaq strictly the largest, found by brute force over
@@ -12108,7 +12215,7 @@ def report():
     checks.append(("the held-out funds' what-if weights were run at the live drawdown budget and rule, on or before today",
                    MACRO["heldout_run_cap"] == p["dd_budget"]["cap"] and MACRO["heldout_run_tie"] == PIN_TIE_PP
                    # run in this review, or on the date of an owner's rule change after it (v99: D's)
-                   and AS_OF <= MACRO["heldout_run_date"] <= max(REVIEW_DATE, D_RULE_DATE)
+                   and AS_OF <= MACRO["heldout_run_date"] <= max(REVIEW_DATE, D_RULE_DATE, MACRO["pd_limits_removed_date"])
                    # the disputed-fee re-run (same run, same budget and rule): a lower fee than the
                    # one carried, weights inside the limits, and the note on the page quoting them
                    and MACRO["amip_trust_alt"] < next(f["fee_feeder"] for f in UNIV[1] if f["id"] == "ATRAMIP")
