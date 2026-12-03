@@ -756,6 +756,23 @@ for lab, ser in (("VIX", M["vix_history"]), ("Brent", M["brent_history"]), ("10-
 for key, lim in (("ph_tbill_date", 14), ("hormuz_transits_date", 14)):
     age = (REV - d(M[key])).days
     ck(f"{key} within {lim}d of the review ({age}d, {lim - age}d left)", 0 <= age <= lim)
+# v140: THE RELEASE CLOCK, written again here: each monthly series' newest month in the payload ends no more than 45 days
+# before the review (the euro area's September HICP stood as the latest until v140). Months are read from the key names.
+_MONS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+for fam in ("us_cpi", "us_core_cpi", "us_ppi", "us_pce", "us_core_pce", "us_payrolls", "us_adp", "us_retail", "us_ism_mfg",
+            "ph_cpi", "ph_pmi", "ea_hicp", "ea_pmi_comp", "kr_cpi", "china_pmi", "china_cpi", "china_ppi", "jp_tokyo_core_cpi"):
+    months = set()
+    for k in M:
+        if k.startswith(fam + "_"):
+            tag = k[len(fam) + 1:].split("_")[0]
+            if tag in _MONS:
+                months.add(_MONS.index(tag) + 1)
+    newest = max(months, key=lambda m_: (m_ <= REV.month, m_)) if months else None
+    if newest:
+        yr = REV.year if newest <= REV.month else REV.year - 1
+        end = (dt.date(yr + 1, 1, 1) if newest == 12 else dt.date(yr, newest + 1, 1)) - dt.timedelta(days=1)
+    ck(f"the newest {fam} month carried ended within 45 days of the review ({end if newest else 'none'})",
+       bool(newest) and (REV - end).days <= 45)
 for k, v in D["lookthrough"].items():
     if v.get("as_of"):
         age = (REV - d(v["as_of"])).days

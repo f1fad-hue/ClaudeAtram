@@ -43,13 +43,17 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 1 Dec 2026 (reviewed 1 Dec, 16:35 UTC; no session closed after 12:00): Seoul, Tokyo and Manila at their 1 Dec closes (the
-KOSPI 5,284.58, +1.21%, and the Nikkei 60,355.85, +0.47%, each a fourth straight gain; the PSEi 5,568.44, -0.78%) and
-the 1 Dec T-bill auction (91-day 6.564%, ending fourteen weekly rises); New York, the VIX, Treasuries and oil at 30 Nov,
-the month's last session (the S&P 500 7,344.73, +0.65%; the Nasdaq 24,479.21, +1.45%; the VIX 21.96, -7.77%; the
-10-year 4.93%; Brent $95.66 on the January contract's last day, February $90.44; WTI's January $82.40); FedWatch at
-30 Nov (a December hike at 100%); the peso held at 27 Nov's 63.73, Manila shut on 30 Nov and 1 Dec's close in one
-source. US ISM manufacturing (55.4) and October job openings (7.74m) came out on 1 Dec, after the 30 Nov close.
+market assumptions. Market data as of 2 Dec 2026 (reviewed 3 Dec, 00:07 UTC, before Asia's 3 Dec closes): New York,
+oil, Seoul, Tokyo, Manila and the peso at their 2 Dec closes - the S&P 500 7,401.26 (-0.04%) and the Nasdaq 24,689.01
+(-0.45%) as money rotated out of tech, after +0.81% and +1.31% on 1 Dec when the President floated a US stake in Nvidia;
+the KOSPI 5,348.86 (+1.22%) and the Nikkei 60,632.73 (+0.46%), each a fifth straight gain; the PSEi 5,539.55 (-0.52%) and
+the peso 63.93, 14 centavos weaker, after the World Bank cut its 2026 Philippine growth forecast to 2.5%; February Brent
+$95.33 and January WTI $86.99, up more than 5% over two sessions on the IRGC's tanker-mine claims and Houthi missiles
+fired at Riyadh. The VIX is at 1 Dec's 19.26, under its 19.5 long run (2 Dec's close in one source), which raised
+volatility to 1.44 on its stated step; Treasuries at 1 Dec's par curve (10-year 5.06%, back over 5%; 2 Dec's not yet
+published); FedWatch at 2 Dec, after ADP's 76k (a December hike at 100.0%); the 1 Dec T-bill auction (91-day 6.564%).
+The euro area's November flash inflation, 3.7% from 4.0% (1 Dec), is carried from this review; v120-v138 had September's
+3.8% as the latest.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income | D · Nasdaq Income-led |

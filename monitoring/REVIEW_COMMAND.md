@@ -10,7 +10,7 @@ What the audit of it found, and what changed:
 
 | # | Gap in the v132 command | Found how | Now |
 |---|---|---|---|
-| 1 | No order of work: a review had to infer the sequence, and the mutation run (15 min) blocks edits to four files | v137 run | **Run sheet** (step 0) |
+| 1 | No order of work: a review had to infer the sequence, and the mutation run (about 5 min since v139) blocks edits to four files | v137 run | **Run sheet** (step 0) |
 | 2 | Freshness limits scattered across the engine, the audit and the steps | v137 audit of the checks | **One table of clocks** |
 | 3 | The traps learned in reviews were only in the runbook's lessons | lessons 155, 192-196 and v137's | **Known traps** checklist (step 8) |
 | 4 | No rule for applying the next step a note states, or for when it collides with the model's other rules | v136 (geopolitics at the floor) | Step 4, **stated triggers** |
@@ -28,6 +28,20 @@ week); and three traps (a lost f-string prefix, standard search missing recent i
 **v139 (2 Dec):** A and B lost their limits at my request - no single-fund cap, no cash floor, no fund limit. Step 6
 states the new rule and asks for each one's largest weight, its cash share and whether B lands on D's mix; step 9 gives
 the new run times (the engine about 50 s, the held-out script about 5 minutes) and the numpy requirement.
+
+**v140 (3 Dec), at my request ("Update above the command prompt that covers everything!"):** an audit of this file
+against the rendered page and the v138-v140 runs found eight more gaps, now closed:
+
+| # | Gap | Found how | Now |
+|---|---|---|---|
+| 1 | No clock on a monthly print quoted as "the latest": the euro area's September inflation (3.8%) was published as current for two months, October's 4.0% never carried | v140 read of the inflation note | A **release clock**, enforced by the engine and the audit (each of 18 series' newest month within 45 days) and in the clocks table; step 1 checks every "latest" print against the checklist |
+| 2 | The release checklist had no row for the euro area's flash inflation (the last business day or the 1st), Korea's CPI, ADP or the World Bank's and ADB's country updates | v140 | Rows added |
+| 3 | No procedure for a rule change: v139's limits went in ten lines of code and some twenty sentences of prose | v139 | **A rule change by the owner**, in Procedures |
+| 4 | The section map's Report row stopped at section 6; the page has D, the conclusion and the what-ifs | v140 `struct.js` run | Row rewritten; Feasible set row checks the limit wording |
+| 5 | Words fixed in the six-month and year-1 readings ("over its long run", "in correction") went false when the data moved | v140 | Known trap; step 4 covers the readings' wording |
+| 6 | A key named `_prev` that is not a role (`wb_ph_gdp_2026_prev`) trips the role-key check; a move written "Brent rose $4.35" reads as a $4.35 price | v140 | Known traps |
+| 7 | The run times were stale: the mutation run takes about 5 minutes since v139, not 15 | v139-v140 runs | Step 9 and the run sheet |
+| 8 | The web-fetch agent cannot reach news hosts here (DNS), only search | v140 | Before-you-start note |
 
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
@@ -58,7 +72,10 @@ Before you start
   ◦ the agencies: the US Treasury, the Fed, BLS, FRED, IMF PortWatch, the Bureau of the
     Treasury, PSA, BSP;
   ◦ uitf.com.ph, atram.com.ph and the target managers' sites.
-  If only search reaches them, say so (lesson 155) and read the primary through search.
+  If only search reaches them, say so (lesson 155) and read the primary through search. The
+  web-fetch agent cannot resolve news or agency hosts here either (v140); search is the route.
+• Check the tools: `python3 -c "import numpy"` (A and B's search needs it) and Playwright
+  for the page check.
 • State the cut-off time (UTC) and any market holiday (US, PH, Japan, Korea, ICE). Say
   which sessions had closed by then: New York, Manila, Tokyo, Seoul, the Brent and WTI
   settles, Treasuries, the T-bill auction. If the work pauses, move the cut-off forward at
@@ -109,6 +126,10 @@ Evidence rules (apply to everything below)
 • Add the economic releases and central-bank decisions since the last review, including any
   released while you work: US, PH, euro area, Japan, Korea, China. Go through the monthly
   release checklist (below) for the dates the review spans, so none is skipped.
+• Check every monthly print a note quotes as the latest (CPI, HICP, PCE, PMIs, payrolls,
+  ADP, retail sales, GDP) against the checklist: if a newer one is out, carry it, and say
+  which month the quoted one is (the release clock). A figure published as "the euro area
+  is at 3.8%" two releases late is wrong, not old.
 • Add the valuation and earnings inputs: FactSet's weekly forward P/E and earnings season
   (no edition on a US holiday week), and the Nasdaq-100 and Asia forward P/E.
 • Add a new IMF outlook when one is out (January, April, July, October).
@@ -226,7 +247,9 @@ Evidence rules (apply to everything below)
   ◦ the headline gauge;
   ◦ each fund's and each portfolio's net 10-year total-return CAGR and drawdown.
   Say so when it moves only the gauge.
-• Re-read the driver readings (six months, year 1) and re-date them, even if none moved.
+• Re-read the driver readings (six months, year 1) and re-date them, even if none moved. Read
+  their words against the data too: "over its long run", "in correction" and "after the
+  close" in a reading are level words like any other and need their conditional.
 • Roll the trend window when a quarter closes and its returns are published.
 • Check that each of these still follows from its inputs:
   ◦ the correlations (Correlated sentiment);
@@ -267,7 +290,8 @@ Evidence rules (apply to everything below)
   ◦ A and B: every mix of the eleven funds in 5% steps - no single-fund cap, no cash floor,
     no fund limit (my choice, 2 Dec 2026; 5 funds, 35% and 5% cash until v138). A is chosen
     on the 10-year view; B on the 1/3/5/10-year view, weighted 10/20/20/50. Say when B lands
-    on D's mix, and report the largest single-fund weight and the cash share of each.
+    on D's mix, and report the largest single-fund weight and the cash share of each. While B
+    equals D, D adds nothing of its own: say so, and keep my decision on D on the list.
   ◦ C: two to five of its five funds, on the 1/3/5/10-year view:
     - Peso Money Market (a cash buffer, not required), Nasdaq Equity Income, Asia Equity,
       Global Dividend and Asian Multi-Asset Income;
@@ -349,7 +373,10 @@ Evidence rules (apply to everything below)
     checks that every section is filled, nothing overflows, and no paragraph over 90 words
     shows; `--live` checks the published copy.
   ◦ monitoring/harness/mutate.py: plants errors (mutants) in the published payload; the
-    audit must catch every one (`-j 4`, about 15 minutes). It copies engine.py, CLAIMS.md,
+    audit must catch every one (`-j 4`, about 5 minutes; longer when a mutant moves an input
+    the audit's scan cache is keyed on). A mutant that tests a rule must read its target from
+    the payload, not name a fund: a fund the picks drop makes the planted error true (v139's
+    m_holds). It copies engine.py, CLAIMS.md,
     README.md and dashboard.html per mutant: don't edit those while it runs.
   ◦ dashboard.html: the page. Its script renders the payload; the concise fold runs last.
 • Code-review checklist:
@@ -446,6 +473,7 @@ of its limit.
 | Target-fund checks | dated this review | the review date | Funds: target notes; Report |
 | Held-out re-run | on or after the data date | the data date | Portfolios: adding funds |
 | Payout record | re-dated only when re-read | — | Portfolios: C, payout card |
+| Monthly prints quoted as the latest (CPI, HICP, PCE, PMIs, payrolls, ADP, retail sales) | the newest release out by the review date, per the checklist; mechanically, each series' newest month carried ends within 45 days (engine and audit, v140) | the review date | Macro: inflation, growth, regions; Budget: year 1 |
 
 ## Monthly release checklist
 
@@ -454,8 +482,9 @@ spans.
 
 | When | Releases |
 |---|---|
-| Last day to 3rd | China's official PMIs (last day); ISM manufacturing (1st business day), US JOLTS; the Philippines', the euro area's and Japan's final manufacturing PMIs; Korea's exports (1st); FactSet resumes after a US holiday week |
+| Last day to 3rd | China's official PMIs (last day); ISM manufacturing (1st business day), US JOLTS; the Philippines', the euro area's and Japan's final manufacturing PMIs; **the euro area's flash HICP (the last business day or the 1st)**; Korea's exports (1st) and **CPI (around the 2nd)**; **ADP (the Wednesday before the jobs report)**; FactSet resumes after a US holiday week |
 | 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th); the US jobs report (first Friday) |
+| Irregular | The World Bank's and the ADB's country updates (the Philippines; East Asia), the IMF's Article IV and WEO updates, BSP's month-ahead inflation range (late month) |
 | 8th to 15th | US CPI and PPI; China's CPI, PPI and trade; Japan's corporate goods prices; the Fed (eight meetings a year) |
 | 15th to 20th | US retail sales; China's activity data; euro area final HICP; Japan's GDP (quarterly) |
 | 20th to 25th | Flash PMIs (euro area, Japan, US); Michigan's final sentiment |
@@ -484,6 +513,12 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A release missed for a week | The euro area's 23 Nov flash PMIs were not recorded until 1 Dec (v138) | The monthly release checklist |
 | A lost f-string prefix | Splicing a sentence into an f-string left `{MACRO[...]}` printed raw (v138; the placeholder check caught it) | Run the engine after each splice |
 | Search mode | Standard search often misses items from the last few days; v138's standard searches found none of v136's sources | Extended search for anything recent |
+| A print quoted as the latest, two releases late | The euro area's September 3.8% stood as current to v139; October's 4.0% was never carried and November's 3.7% flash was missed by v138 | The release clock (lesson 203) |
+| Level words in the readings | Volatility's six-month reading said "over its long run" with the VIX under it, the year-1 reading "into correction" with the S&P 5% off its record (v140) | Conditionals in the readings too |
+| A key named `_prev` that is not a role | `wb_ph_gdp_2026_prev` beside "2 Dec" tripped the role-key check (v140) | Name a key by its date or edition (`_oct`), keep `_prev` for "the close before the latest" |
+| A move read as a level | "February Brent rose $4.35 to $94.79" put a $4.35 Brent price in the prose checks (v140) | Write a move as a percentage, or "by $X" after the level |
+| A planted error that became true | m_holds planted "none holds it" on Global Technology, which A and B dropped in v139 | Mutants read their target from the payload |
+| A limit lifted | v139: "100% in any one", "at least 0% cash", "past the cap A and B keep" | The rule-change procedure; write limits through one helper with a no-limit branch |
 
 ## Procedures
 
@@ -518,9 +553,18 @@ since the last cut-off (marked as after the close where they are); re-try anythi
 items already done that day; re-run every check, the held-out script and the mutants.
 
 **Stated trigger fires**: apply the step, write the next one, check it against the floor rule and the guards, and say in
-the summary which trigger fired.
+the summary which trigger fired. Anchor the next step to a level in the series (v140: "a close under 16.61, 4 Nov's"),
+add the move to the driver's history comment, and check that its six-month and year-1 readings still run from the new
+score toward neutral.
 
-## Every section, and the step that covers it (v137, from the rendered page)
+**A rule change by the owner** (v139): record the owner's words in the changelog first. Then, in order: the engine's
+inputs and rule (a limit lifted is a constant changed, and any rule that borrowed it - D's fund limit - gets its own);
+the search's size, and whether the audit can still enumerate it; every sentence that names the rule, through one
+helper with both branches; the held-out record (re-run, then re-type every figure that moved); the mutants written
+for the old rule; the claims register's rule rows, the README's rule text and table, this file's step 6; then read
+every tab. Report what each portfolio holds now, what the rule was binding, and any new concentration.
+
+## Every section, and the step that covers it (v137, from the rendered page; re-run v140)
 
 Five tabs, thirty sections, read from the page with `struct.js` on 1 Dec 2026. A review that skips a row has not covered
 the page; the page check confirms each renders.
@@ -542,7 +586,7 @@ the page; the page check confirms each renders.
 | Portfolios | Portfolio C (`clede`, `cpay`, `ccount`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
 | Portfolios | Portfolio D (`dlede`, `dcount`) | Each count's best; the number of funds; near-ties | 6 |
 | Portfolios | Headline forecast (`ptab`, `payvs`, `inctab`, `lenswin`) | The A-D table and payout rows; the payout card (next vs last 12 months; 2025 folded); who wins where | 3, 6 |
-| Portfolios | Feasible set (`frontier`, `nfeas`) | Mixes searched and inside the budget; the frontier; the extremes | 6 |
+| Portfolios | Feasible set (`frontier`, `nfeas`, `sixlim`, `capnote`, `extremes`) | Mixes searched and inside the budget; the frontier; the extremes; the limit wording matches the rule in force (no cap, floor or fund limit for A and B since v139) | 6 |
 | Portfolios | Stress test (`stab`) | Scenario oil levels against today's markets | 6 |
 | Portfolios | In pesos (`pesotab`) | ₱1,000,000 over ten years ties to each CAGR and drawdown | 6 |
 | Portfolios | How each drawdown is estimated (`fvoltab`, `ddktab`) | The volatility term structure, betas, k, the cash floor | 4, 6 |
@@ -553,7 +597,7 @@ the page; the page check confirms each renders.
 | Budget | What each step buys (`ddsteps`) | A to D at 20% to 30%, and B in a closure | 5, 6 |
 | Budget | Why (`ddwhy`) | The rule and its history | 5 |
 | Report | Rationale report (`whyalloc`, `rlede`) | Why B, read against the Portfolios tab | 7 |
-| Report | The setup to Portfolio C (`fedrange`, `oddsdec`) | Six sections: the setup's live figures, volatility, the weights, Global Technology, cash, C | 1, 7 |
+| Report | The setup to the what-ifs (`fedrange`, `oddsdec`, `rweights`, `rcashwhy`, `rccard`, `rdcard`, `concl`, `rone`, `wikey`, `wiasia`) | Seven numbered sections - the setup's live figures, volatility, the weights, Global Technology, cash, C, D - then the conclusion, the one-sentence verdict and "What would change this view" | 1, 6, 7 |
 | Report | Keeping this current (`catalysts`, `postponed`) | Past events retired; the next ones before each central bank; anything postponed | 1, 7 |
 | Report | Sources (`sources`) | Every cited source listed once with a working link; disputes name their sources | 7 |
 | Report | Method & limits (`feeest`, `nfunds`) | Fee estimates, correlations, the footer's dates | 7 |
@@ -563,7 +607,7 @@ the page; the page check confirms each renders.
 ```text
 ATRAM review vN - <date>, cut-off <time> UTC
 
-A/B/C/D: <unchanged | what changed>. Budget: <reading> of 5, <hold | step> at <budget>%.
+A/B/C/D: <unchanged | what changed>. Budget: <reading> of 5, <hold | step> at <budget>%. Rules: <any change>.
 Nasdaq Equity Income: <what moved>.
 
 | | A | B | C | D |

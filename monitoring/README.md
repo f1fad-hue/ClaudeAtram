@@ -215,6 +215,12 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+203. A PRINT WITH NO CLOCK IS CURRENT UNTIL SOMEONE NOTICES. The euro area's September inflation, 3.8%, was quoted as
+   "the euro area is at" from v120 to v139. October's 4.0% came and went uncarried, and v138 - whose cut-off was six hours
+   after November's flash - missed that too. Every market close here has a five-day clock; the monthly releases had
+   none, so nothing failed. Each of eighteen monthly series now carries a clock in the engine and the audit (its newest
+   month must end within 45 days of the review), the release checklist gained the flash HICP, and step 1 asks of every
+   "latest" print whether a newer one is out. A clock is what turns "old" into "wrong" before a reader has to.
 202. A LIMIT LIFTED IS A RULE CHANGED IN EVERY SENTENCE THAT NAMED IT. The owner removed A and B's cap, cash
    floor and fund limit on 2 Dec. The engine change was ten lines of rule and a new search (30,045,015 mixes, numpy
    with every mix near a rounding edge re-measured by the stdlib arithmetic; the audit on its own grid). The rest was

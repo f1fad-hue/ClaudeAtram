@@ -183,6 +183,9 @@ def m_holds(d):                                                                 
     # their limits went, and the planted sentence became true.
     w, ids = d["portfolio_a"]["weights"], d["portfolio_a"]["ids"]; fid = ids[max(range(len(w)), key=lambda k: w[k])]
     f = next(f for f in d["funds"] + d["portfolio_b"]["funds"] if f["id"] == fid); f["target_check"]["text"] += " And none of A, B or D holds it."
+def m_relclk(d):                                                                               # a monthly series left two releases behind (v140)
+    for k in [k for k in d["macro"] if k.startswith("ea_hicp_") and not k.startswith("ea_hicp_sep")]:
+        d["macro"].pop(k)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 

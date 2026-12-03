@@ -2,6 +2,77 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-03 — v140: the review to 2 Dec; volatility raised to 1.44 on its stated step; the Gulf's tanker claims priced in oil; the euro area's inflation two releases late, fixed, and a release clock added; the review command audited again
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md. Update above the command prompt that
+covers everything!" Cut-off: Thursday 3 Dec, 00:07 UTC, before Asia's 3 Dec closes. **Data date 2 Dec**: New York, the
+Brent and WTI settles, Seoul, Tokyo, Manila and the peso at 2 Dec; the VIX at 1 Dec (2 Dec's close in one source);
+Treasuries at 1 Dec's par curve (2 Dec's not yet published); FedWatch at 2 Dec. No periodic item fell due: the weekly
+fund check and November's band review were done in v137 (1 Dec), and no contract expired.
+
+**What moved:**
+- **Volatility RAISED 1.22 → 1.44**, the step v137's note set: the VIX closed at **19.26 on 1 Dec** (−12.3%), under its
+  19.5 long run, its lowest close since 12 Nov (24/7 Wall St.; Saxo; Macrotrends). The next step is written in its place:
+  a close under 4 Nov's 16.61 takes it to 1.67; two closes back above 19.5 take it to 1.22. It moves the headline gauge
+  only: **2.27 → 2.29**. No fund's forecast, drawdown or pick moved.
+- **Nothing else moved.** A, B, C and D hold their v139 weights; the budget gauge reads 2.93, hold at 25%.
+
+**Markets (two sources each, every close chained from the last):**
+- **New York**: 1 Dec S&P +0.81% to 7,404.20, Nasdaq +1.31% to 24,800.05, the chip names leading after the President
+  floated a US stake in Nvidia; 2 Dec S&P −0.04% to 7,401.26, Nasdaq −0.45% to 24,689.01, Dow +0.63% to 51,257.32 as money
+  rotated into health care (the AP; Vista Partners; JournalArta; the Motley Fool; Business Upturn).
+- **Oil**: February Brent **$94.79 (+4.81%) on 1 Dec** off its own 30 Nov $90.44 (the roll prior v137 held), then
+  **$95.33 (+0.6%) on 2 Dec**; January WTI $86.41 (+4.87%) and $86.99 (+0.67%) (The Circuitry; the Nation; Bloomberg, via
+  Rigzone; Newsquawk). CMB News' 94.68 for 1 Dec is a dispute. **The year-ago base was re-anchored** to the exact
+  anniversary, 2 Dec 2025's $62.45 (Reuters, via The Star; Yahoo's history): +52.7% y/y.
+- **Treasuries** (1 Dec, par): 2-year 4.84, 10-year **5.06** (back over 5%, on October's job openings), 30-year 5.41.
+- **FedWatch** (2 Dec, after ADP's 76k): a December hike at 100.0%, a half-point at 8.0-8.5% (CNBC; Squawk News).
+- **Asia** (2 Dec): the KOSPI +1.22% to 5,348.86 and the Nikkei +0.46% to 60,632.73, each a fifth straight gain; the PSEi
+  −0.52% to 5,539.55; the peso 63.79 on 1 Dec (now in two sources) and **63.93 on 2 Dec**, 14 centavos weaker.
+- **Releases**: ADP 76k in November (80k expected; October revised to 67k); Korea's CPI 2.7% (core 2.9%); the World
+  Bank cut its 2026 Philippine growth forecast to **2.5% from 3.7%** (2 Dec); the euro area's November flash, **3.7%**.
+- **The Gulf**: on 1 Dec the IRGC claimed three tankers mined, unconfirmed and called false by a US official, and Saudi
+  defences intercepted Houthi cruise missiles fired at Riyadh; on 2 Dec an LNG carrier was hit off Khasab (UKMTO
+  verified), and the President said the US is not seeking a deal with Iran. **Geopolitics HELD at 1.11**: no terminal
+  shut and no clash with the convoy, the stated trigger; the market priced the claims in oil instead.
+
+**Held**: the VIX's 2 Dec close (18.39 in AD HOC News, 18.37 in TheStreet, `vix_disputed_2dec`); Treasuries' 2 Dec
+(market closes only); the VIX futures board (19 Nov, OVERTAKEN, a ceiling; one tracker puts 1 Dec in contango at 19.60 /
+20.27, one source); the holdings lists for Global Technology and Global Dividend (no newer list found).
+
+**Errors found and fixed:**
+1. **The euro area's inflation was two releases late.** The inflation note, the Europe region and its year-1 reading
+   quoted September's 3.8% as current from v120 to v139; October's 4.0% was never carried, and v138 missed November's
+   flash (1 Dec, before its cut-off). Now 3.7% (November flash), from 4.0%. **A release clock** is added to the engine
+   and, written again, to the audit: each of eighteen monthly series must carry a month ending within 45 days of the
+   review. Planted (September as the newest euro month), it fails; a mutant now plants it too.
+2. **Level words in the readings**: volatility's six-month reading said "over its long run" with the VIX under it, and
+   its year-1 reading "a sell-off that has taken the S&P into correction" with the S&P 5% off its record. Both are now
+   conditional.
+3. Draft slips the checks caught: two spliced sentences lost their f-prefix again (the placeholder check); a duplicate
+   key (`kr_cpi_oct`); a non-role key named `_prev` beside a typed date; "Brent rose $4.35" read as a $4.35 Brent price;
+   two sources already on the list added twice; a figure quoted without its own day (the Nasdaq's 1 Dec move).
+
+**The review command** (at the owner's request): audited against the rendered page (`struct.js`) and the v138-v140 runs.
+Eight gaps closed - a release clock and the step-1 check of every "latest" print; release-checklist rows for the euro
+area's flash HICP, Korea's CPI, ADP and the World Bank's and ADB's updates; a **rule-change procedure** (from v139); the
+section map's Report and Feasible-set rows; level words in the readings; two naming traps; the run times; the blocked
+web-fetch route. See its v140 note.
+
+**Checks:** engine 274/274; audit 328/328; validator 28/28; held-out 29/29; mutants 100/100 caught (one added: the release clock).
+
+**Due before the next review:**
+- **4 Dec**: the US November jobs report, Philippine November inflation (BSP's range 7.2-8.2%), FactSet's edition; ISM
+  services and the euro area's final composite PMI (3 Dec).
+- The VIX's 2 Dec close in a second source; Treasuries' 2 Dec par row; a current VIX futures board.
+- 31 Oct or 30 Nov holdings for Global Technology and Global Dividend; the v135 and v136 sources.
+- The weekly fund check on the first review from Monday 7 Dec.
+
+**Your decisions**: what to do with D while B holds the same mix (keep it as a reference, give it a new rule, or retire
+it); the D stickiness rule; Asian Multi-Asset Income's 2025 payout record is still assumed.
+
+Not personal financial advice.
+
 ## 2026-12-02 — v139: A and B with no single-fund cap, no cash floor and no fund limit - every 5% mix of the eleven funds searched; B lands on D's mix
 
 The owner's instructions, after asking why A and B shared one mix and why D led on the 10-year CAGR: "Then remove the
