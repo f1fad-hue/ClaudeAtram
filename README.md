@@ -43,18 +43,17 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 2 Dec 2026 (reviewed 3 Dec, 00:54 UTC; no session closed after the 00:07 cut-off, so
-v141 re-ran the same data date): New York,
-oil, Seoul, Tokyo, Manila and the peso at their 2 Dec closes - the S&P 500 7,401.26 (-0.04%) and the Nasdaq 24,689.01
-(-0.45%) as money rotated out of tech, after +0.81% and +1.31% on 1 Dec when the President floated a US stake in Nvidia;
-the KOSPI 5,348.86 (+1.22%) and the Nikkei 60,632.73 (+0.46%), each a fifth straight gain; the PSEi 5,539.55 (-0.52%) and
-the peso 63.93, 14 centavos weaker, after the World Bank cut its 2026 Philippine growth forecast to 2.5%; February Brent
-$95.33 and January WTI $86.99, up more than 5% over two sessions on the IRGC's tanker-mine claims and Houthi missiles
-fired at Riyadh. The VIX is at 1 Dec's 19.26, under its 19.5 long run (2 Dec's close in three prints, 18.37-18.39, no two alike), which raised
-volatility to 1.44 on its stated step; Treasuries at 1 Dec's par curve (10-year 5.06%, back over 5%; 2 Dec's not yet
-published); FedWatch at 2 Dec, after ADP's 76k (a December hike at 100.0%); the 1 Dec T-bill auction (91-day 6.564%).
-The euro area's November flash inflation, 3.7% from 4.0% (1 Dec), is carried from this review; v120-v138 had September's
-3.8% as the latest.
+market assumptions. Market data as of 3 Dec 2026 (reviewed 3 Dec, 10:35 UTC, after Asia's 3 Dec sessions and before New
+York's): Seoul, Tokyo, Manila and the peso at their 3 Dec closes - the KOSPI 5,518.27 (+3.17%), its first close above 5,500
+since 4 Nov, and the Nikkei 61,609.90 (+1.61%), each a sixth straight gain; the PSEi 5,642.88 (+1.87%) on bargain hunting
+before November's inflation report (4 Dec); the peso 64.148, 21.8 centavos weaker, its weakest close since the record 64.17
+of 27 Oct, as the dollar rose to a 21-month high. New York, oil and FedWatch at 2 Dec - the S&P 500 7,401.26 (-0.04%) and
+the Nasdaq 24,689.01 (-0.45%) as money rotated out of tech; February Brent $95.33 and January WTI $86.99, up more than 5%
+over two sessions on the IRGC's tanker-mine claims (another on 3 Dec, unconfirmed); a December hike at 100.0%. The VIX
+is at 2 Dec's 18.38 (-4.57%), its lowest close since 11 Nov and a second under its 19.5 long run (volatility held at 1.44);
+Treasuries at 1 Dec's par curve (10-year 5.06%; 2 Dec's in one source only); the 1 Dec T-bill auction (91-day 6.564%).
+November's services PMIs came in on 3 Dec: China 51.4 (from 50.8), Japan 50.9 (a six-month low) and the euro area's final
+composite 51.9 (above its 51.7 flash).
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

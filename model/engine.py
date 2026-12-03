@@ -28,7 +28,10 @@ import numpy as _np
 # NO WEEKDAY IS TYPED HERE. The comment on REVIEW_DATE said "(Saturday)" on a
 # Sunday, because a weekday written beside a date is a second copy of the date
 # that nobody updates. Both weekdays are derived and checked below instead.
-AS_OF = "2026-12-02"        # newest completed session carried (v140, kept in v141): Wednesday 2 Dec's in New York, the Brent and WTI
+AS_OF = "2026-12-03"        # newest completed session carried (v143): Thursday 3 Dec's in Seoul, Tokyo and Manila and the
+                            # peso's; the VIX at 2 Dec (now in agreeing sources); New York, the Brent and WTI settles and
+                            # FedWatch held at 2 Dec (3 Dec not yet traded at the cut-off); Treasuries held at 1 Dec's par
+                            # curve (2 Dec's in one source). v140-v142: Wednesday 2 Dec's in New York, the Brent and WTI
                             # settles, Seoul, Tokyo, Manila and the peso; the VIX at 1 Dec (2 Dec's close in one source at
                             # 18.39, another print 18.37); Treasuries at 1 Dec's par curve (2 Dec's not yet published);
                             # FedWatch at 2 Dec, after ADP. v137: Tuesday 1 Dec's in Seoul, Tokyo and Manila and the
@@ -49,7 +52,9 @@ AS_OF = "2026-12-02"        # newest completed session carried (v140, kept in v1
                             # Seoul, Tokyo and Manila, the VIX's, the peso's and the Treasury curve's; from v118
                             # the oil settles too (Brent's January, WTI's December on its last trading day). The
                             # VIX futures board, VIX3M and FedWatch's read are 19 Nov's; the 16 Nov T-bill auction
-REVIEW_DATE = "2026-12-03"  # when this review was worked through (v141: Thursday 3 Dec, 00:54 UTC, no session closed since
+REVIEW_DATE = "2026-12-03"  # when this review was worked through (v143: Thursday 3 Dec, 10:35 UTC, after Seoul, Tokyo and
+                            # Manila closed their 3 Dec sessions and before New York opened; v142: 3 Dec, D retired, no data
+                            # moved; v141: Thursday 3 Dec, 00:54 UTC, no session closed since
                             # v140; v140: 3 Dec, 00:07 UTC, before Asia's 3 Dec sessions closed; v138: Tuesday 1 Dec, 16:35 UTC; v137: 1 Dec, 12:00 UTC; v136: Sunday 29 Nov)
 
 # ----------------------------------------------------------------------------
@@ -834,6 +839,10 @@ MACRO = {
     # expected (investingLive; FX.co; Spazio Crypto). Manufacturing 52.9 flash, confirmed at 53.0 on 1 Dec from 52.7, a
     # 54-month high (IndexBox; InstaForex).
     "ea_pmi_comp_nov_flash": 51.7, "ea_pmi_svc_nov_flash": 51.2, "ea_pmi_svc_nov_flash_consensus": 51.8,
+    # v143: the euro area's November finals (S&P Global/HCOB, 3 Dec): composite 51.9, above its 51.7 flash and October's 51.7;
+    # services 51.4, above a 51.2 flash and level with October; new business about flat and services staffing cut at the
+    # fastest pace in nearly six years (Reuters, via KFGO; PIQ Markets; MLQ; FX.co).
+    "ea_pmi_comp_nov": 51.9, "ea_pmi_svc_nov": 51.4,
     "ea_pmi_mfg_nov": 53.0, "ea_pmi_mfg_oct": 52.7,
     # v95: September retail volumes, Eurostat's 6 Nov release (10:00 UTC, before v94's run, which
     # missed it): -0.7% on the month against -0.1% expected, +0.4% on the year, August revised to
@@ -874,6 +883,14 @@ MACRO = {
     # CHINA'S PRIVATE SERVICES PMI, October (RatingDog/S&P Global, 4 Nov): 50.8 from 51.6, the
     # weakest since July; composite 52.0 from 52.4 (FXStreet; investingLive; Reuters via Yahoo).
     "china_svc_pmi_oct": 50.8, "china_svc_pmi_sep": 51.6,
+    # v143: China's private services PMI, November (RatingDog/S&P Global, 3 Dec): 51.4 from 50.8, against 50.6 expected; the
+    # composite 52.3; staffing fell for the first time since April and confidence hit a four-month low (Reuters, via WHTC;
+    # PIQ Markets).
+    "china_svc_pmi_nov": 51.4, "china_svc_pmi_nov_consensus": 50.6,
+    # v143: Japan's services PMI, November final (S&P Global, 3 Dec): 50.9 from 51.7, a six-month low, above its 50.5 flash;
+    # the composite 51.7 from 52.1; firms' optimism the lowest since August 2020 (Reuters, via Investing.com; PIQ Markets;
+    # Trading Economics).
+    "jp_svc_pmi_nov": 50.9, "jp_svc_pmi_oct": 51.7,
     # v98: CHINA'S OCTOBER PRICES (NBS, 9 Nov): CPI +0.7% on the year from 0.9%, against 0.8%
     # expected; PPI +5.7% from 5.0%, against 5.3% expected, the fastest since June 2022, on energy
     # and AI-related electronics (Xinhua; SCMP; AFP, via the Manila Times).
@@ -1085,16 +1102,20 @@ MACRO = {
     # opening at 63.85 and trading 63.83-63.96, on US yields and Fed hike bets and the World Bank's growth cut (GMA, "Peso
     # weakens to near P64"; the Manila Times, "Peso weakens further"). 63.73 + 0.06 = 63.79; 63.79 + 0.14 = 63.93. Trading
     # Economics' 63.965 is a live quote.
-    "usdphp": 63.93,           # 2 Dec
-    "usdphp_date": "2026-12-02",
-    "usdphp_prev": 63.79,      # 1 Dec close
+    # v143: 3 Dec P64.148, 21.8 centavos weaker, a fifth straight fall and its weakest close since the record 64.17 of 27 Oct,
+    # as the dollar rose to a 21-month high on bets on more Fed hikes (the Inquirer, "Peso falls to weakest close in over a
+    # month as dollar rallies"; GMA, "Peso dives to P64.148:$1"). 63.93 + 0.218 = 64.148.
+    "usdphp": 64.148,          # 3 Dec
+    "usdphp_date": "2026-12-03",
+    "usdphp_prev": 63.93,      # 2 Dec close
+    "usdphp_1dec": 63.79,
     "usdphp_27nov": 63.73, "usdphp_26nov": 63.72,
     "usdphp_24nov": 63.775, "usdphp_25nov": 63.675,
     "usdphp_20nov": 63.81,     # 20 Nov under its own key, for its prose
     "usdphp_23nov": 63.845,    # 23 Nov under its own key
-    "usdphp_prev_date": "2026-12-01",
+    "usdphp_prev_date": "2026-12-02",
     "usdphp_2dec_open": 63.85, "usdphp_2dec_range": [63.83, 63.96],
-    "usdphp_chg": 0.14,
+    "usdphp_chg": 0.218,
     "usdphp_13nov": 63.72, "usdphp_16nov": 63.94, "usdphp_17nov": 63.67, "usdphp_18nov": 63.71, "usdphp_19nov": 63.665,
     "usdphp_20nov_open": 63.77, "usdphp_20nov_range": [63.745, 63.92],
     "usdphp_12nov": 63.70,     # 12 Nov's close, for the PH note's own sentence
@@ -1226,13 +1247,17 @@ MACRO = {
     # v140: 2 Dec -28.89 (-0.52%) to 5539.55, on the growth outlook (the World Bank cut its 2026 forecast to 2.5% the same day)
     # and higher global bond yields; industrials the only sector up (the Inquirer, "PSEi extends decline on profit-taking,
     # inflation worries"; the Tribune, "PSEi slips 0.52%"; the Manila Times). 5568.44 - 28.89 = 5539.55.
-    "psei": 5539.55, "psei_chg_pts": -28.89, "psei_chg_pct": -0.52,
-    "psei_date": "2026-12-02",
+    # v143: 3 Dec +103.33 (+1.87%) to 5642.88, at the session high after a low of 5,564.29, on bargain hunting after two days
+    # of falls and positioning before November's inflation report on 4 Dec (GMA, "PSEi rebounds by 1.87% on bargain
+    # hunting"; Business Upturn). 5539.55 + 103.33 = 5642.88.
+    "psei": 5642.88, "psei_chg_pts": 103.33, "psei_chg_pct": 1.87,
+    "psei_date": "2026-12-03",
+    "psei_2dec": 5539.55, "psei_2dec_chg_pct": -0.52,
     "psei_1dec": 5568.44, "psei_1dec_chg_pct": -0.78,
     "psei_27nov": 5611.97, "psei_27nov_chg_pct": 2.22, "ictsi_1dec_chg_pct": -7.99,
     "psei_25nov": 5493.41, "psei_25nov_chg_pct": 0.68, "psei_26nov": 5490.13, "psei_26nov_chg_pct": -0.06,
     "psei_24nov": 5456.14, "psei_24nov_chg_pct": 1.93, "psei_23nov": 5353.07,
-    "psei_prev": 5568.44, "psei_23nov_high": 5419.49, "psei_23nov_level": 5400, "psei_disputed_23nov": [5353.07, 5399.0],
+    "psei_prev": 5539.55, "psei_23nov_high": 5419.49, "psei_23nov_level": 5400, "psei_disputed_23nov": [5353.07, 5399.0],
     "psei_13nov_chg_pct": -1.18,
     "psei_low_since": "April 2020",         # 20 Nov's close (the Inquirer; GMA)
     "psei_16nov_low_since": "May 2020",
@@ -2384,7 +2409,11 @@ MACRO = {
         # v140: 1 Dec 19.26, -2.70 (-12.3%), its lowest close since 12 Nov, as stocks rose and the chip names led (24/7 Wall
         # St., "Fear is draining out of the stock market"; Saxo's options brief; Macrotrends). 21.96 - 2.70 = 19.26. 2 Dec's
         # close is 18.39 in one report (AD HOC News, -4.52%) and 18.37 in another (TheStreet) - held (vix_disputed_2dec).
+        # v143: 2 Dec 18.38, -4.57%, its lowest close since 11 Nov, as the Dow rose and the Nasdaq fell on Nvidia - now in
+        # agreeing sources (Yahoo Finance's quote; Investing.com's table; StockMarketWatch's digest). 19.26 x (1 - 0.0457) =
+        # 18.38. AD HOC News' 18.39, TheStreet's 18.37 and Nacionale's 18.35 stay as other prints (vix_disputed_2dec).
         ("2026-12-01", 19.26),
+        ("2026-12-02", 18.38),
     ],
     # EACH SESSION'S REPORTED MOVE, at the precision it was reported. The series
     # above was self-checking only in a comment ("each day's percentage move must
@@ -2411,7 +2440,7 @@ MACRO = {
         "2026-11-06": -9.01, "2026-11-09": -22.31, "2026-11-10": -2.31,
         "2026-11-11": -10.12, "2026-11-12": 6.92, "2026-11-13": 3.21,
         "2026-11-16": 18.70, "2026-11-17": 11.13, "2026-11-18": -3.53, "2026-11-19": 15.80,
-        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3,
+        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3, "2026-12-02": -4.57,
     },
     # 28 Sep WITHHELD: two reports, 16.07 ("+1.20, +8.07%") and 16.30 ("+1.43,
     # +9.62%), and BOTH reproduce from 14.87 - the chain cannot choose, and one
@@ -3242,8 +3271,11 @@ MACRO = {
     # v140: 2 Dec +276.88 (+0.46%) to 60632.73, a fifth straight gain, after touching 61,764.47 (+2.33%) as the AI and chip
     # names rallied, then fading on profit-taking (AD HOC News; The Library; BigGo Finance). 60355.85 + 276.88 = 60632.73. A
     # print of 60,623 (+0.44%) is another (nikkei_disputed_2dec).
-    "nikkei_latest": 60632.73, "nikkei_latest_chg_pct": 0.46, "nikkei_latest_chg_pts": 276.88,
-    "nikkei_latest_date": "2026-12-02", "nikkei_disputed_24nov": [58778.0],
+    # v143: 3 Dec +977.17 (+1.61%) to 61609.90, a sixth straight gain, the tech names leading, SoftBank Group up nearly 9% and
+    # Kioxia over 7% (Longbridge; Investing.com, +1.61%; TradingKey; MarketScreener). 60632.73 + 977.17 = 61609.90.
+    "nikkei_latest": 61609.90, "nikkei_latest_chg_pct": 1.61, "nikkei_latest_chg_pts": 977.17,
+    "nikkei_latest_date": "2026-12-03", "nikkei_disputed_24nov": [58778.0],
+    "nikkei_2dec": 60632.73, "nikkei_2dec_chg_pct": 0.46,
     "nikkei_disputed_2dec": [60623.0], "nikkei_2dec_high": 61764.47,
     "nikkei_1dec": 60355.85, "nikkei_1dec_chg_pct": 0.47,
     "nikkei_disputed_1dec": [60349.00, 60436.46],
@@ -3254,7 +3286,7 @@ MACRO = {
     "nikkei_25nov": 57011.62, "nikkei_25nov_chg_pct": -2.78,
     "nikkei_24nov": 58644.63, "nikkei_24nov_chg_pct": 3.91,   # 24 Nov under its own keys, for its prose
     "advantest_24nov_chg_pct": 12.5,         # FourWeekMBA (Yahoo's data); Rallies.ai
-    "nikkei_latest_prev": 60355.85,       # v140: 1 Dec's close
+    "nikkei_latest_prev": 60632.73,       # v143: 2 Dec's close
     "nikkei_11nov_chg_pct": 1.31,
     "nikkei_10nov_chg_pct": 2.87,
     "nikkei_9nov_chg_pct": 2.33, "nikkei_6nov_chg_pct": -5.96,
@@ -3406,15 +3438,20 @@ MACRO = {
     # (kospi_disputed_30nov).
     # v140: 2 Dec +64.28 (+1.22%) to 5348.86, a fifth straight gain, after rising more than 3% to 5,461.10 as foreigners
     # bought the chipmakers (Seoul Economic Daily; PIQ Markets; AD HOC News). 5284.58 + 64.28 = 5348.86.
-    "kospi_latest": 5348.86, "kospi_latest_chg_pts": 64.28, "kospi_latest_chg_pct": 1.22,
-    "kospi_latest_date": "2026-12-02", "kospi_latest_prev": 5284.58,
+    # v143: 3 Dec +169.41 (+3.17%) to 5518.27, a sixth straight gain and its first close above 5,500 since 4 Nov, after
+    # 5,548.02 intraday, as pension funds and foreigners (a net 739.5bn won) bought Samsung Electronics, SK Hynix and the
+    # power-equipment makers, the last on US permitting reform (Seoul Economic Daily; SBS; the Korea Times; MLQ).
+    # 5348.86 + 169.41 = 5518.27.
+    "kospi_latest": 5518.27, "kospi_latest_chg_pts": 169.41, "kospi_latest_chg_pct": 3.17,
+    "kospi_latest_date": "2026-12-03", "kospi_latest_prev": 5348.86,
+    "kospi_2dec": 5348.86, "kospi_2dec_chg_pct": 1.22, "kr_foreign_buy_3dec_bn_won": 739.5, "kospi_3dec_high": 5548.02, "kospi_round_level_3dec": 5500,
     "kospi_1dec": 5284.58, "kospi_1dec_chg_pct": 1.21, "kospi_2dec_high": 5461.10,
     "kospi_30nov": 5221.17, "kospi_30nov_chg_pct": 6.21, "kospi_disputed_30nov": [5158.98],
     "kospi_27nov": 4915.68, "kospi_27nov_chg_pct": 4.34,
     "kospi_26nov": 4711.21, "kospi_26nov_chg_pct": 0.29,
     "vix_disputed_26nov": [26.80],   # Cboe's Thanksgiving overnight session (Investing.com; CNBC's -2.99 base), not a close
     "vix_disputed_30nov": [21.68, 21.72],   # v137: the Weekend Spread's and Vistap's prints against 21.96
-    "vix_disputed_2dec": [18.37, 18.38, 18.39],   # TheStreet's, StockMarketWatch's (v141) and AD HOC News' 2 Dec closes; no two agree
+    "vix_disputed_2dec": [18.35, 18.37, 18.39],   # v143: Nacionale's, TheStreet's and AD HOC News' 2 Dec prints, against the 18.38 carried
     "vix_futs_1dec_one_source": [19.60, 20.27],   # v140: thetrading.tools' 1 Dec settlements, December and January - one source
     "kospi_25nov": 4697.51, "kospi_25nov_chg_pct": -6.16,
     # v136: Tokyo's November CPI (27 Nov): core 2.9% from 2.6%, against 3.0% expected, the fastest since July 2025; core
@@ -4479,6 +4516,50 @@ US_LATEST_REASON = {
                    "MarketScreener; CappNotes; AP)"),
 }
 ASIA_LATEST_REASON = {
+    ("2026-12-03", "2026-12-03"): (
+        "Seoul and Tokyo rose for a sixth session on 3 Dec: the KOSPI "
+        f"{'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to "
+        f"{MACRO['kospi_latest']:,.2f}, its first close above {MACRO['kospi_round_level_3dec']:,} since 4 Nov, after {MACRO['kospi_3dec_high']:,.2f} intraday, "
+        f"as pension funds and foreigners - a net {MACRO['kr_foreign_buy_3dec_bn_won']}bn won - bought Samsung Electronics, SK "
+        "Hynix and the power-equipment makers, the last on US permitting reform (Seoul Economic Daily; SBS; the Korea Times; "
+        "MLQ), and the Nikkei "
+        f"{'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to "
+        f"{MACRO['nikkei_latest']:,.2f}, the tech names leading, SoftBank Group up nearly 9% (Longbridge; Investing.com; "
+        f"TradingKey), though Japan's services PMI was confirmed at {MACRO['jp_svc_pmi_nov']} for November, a six-month low, from "
+        f"{MACRO['jp_svc_pmi_oct']} (Reuters, via Investing.com; PIQ Markets); China's private services PMI rose to "
+        f"{MACRO['china_svc_pmi_nov']} from {MACRO['china_svc_pmi_oct']}, against {MACRO['china_svc_pmi_nov_consensus']} expected, "
+        "though staffing fell (Reuters, via WHTC; PIQ Markets). On 2 Dec the KOSPI had risen "
+        f"{MACRO['kospi_2dec_chg_pct']:.2f}% to {MACRO['kospi_2dec']:,.2f}, after rising more than 3% to "
+        f"{MACRO['kospi_2dec_high']:,.2f} as foreigners bought the chipmakers (Seoul Economic Daily; PIQ Markets; AD HOC News), "
+        f"as Korea's November inflation eased to {MACRO['kr_cpi_nov']}% from {MACRO['kr_cpi_oct']}%, core up to "
+        f"{MACRO['kr_core_cpi_nov']}% (the Korea Times; Korea JoongAng Daily), and the Nikkei "
+        f"{MACRO['nikkei_2dec_chg_pct']:.2f}% to {MACRO['nikkei_2dec']:,.2f}, after touching {MACRO['nikkei_2dec_high']:,.2f}, as "
+        "early buying of the AI names faded into profit-taking (AD HOC News; The Library; BigGo Finance). "
+        "On 1 Dec the KOSPI had risen "
+        f"{MACRO['kospi_1dec_chg_pct']:.2f}% to {MACRO['kospi_1dec']:,.2f} as Korea's November exports doubled to a record "
+        f"${MACRO['kr_exports_nov_bn']}bn, up {MACRO['kr_exports_nov_yoy']}% on the year, chips up {MACRO['kr_chip_exports_nov_yoy']}% "
+        f"(Seoul Economic Daily; the Korea Times; Yonhap, via MLQ; CNBC), and the Nikkei {MACRO['nikkei_1dec_chg_pct']:.2f}% to "
+        f"{MACRO['nikkei_1dec']:,.2f} (CNBC; Longbridge). On 30 Nov the KOSPI had jumped "
+        f"{MACRO['kospi_30nov_chg_pct']:.2f}% to {MACRO['kospi_30nov']:,.2f}, a buy-side sidecar set off during the session, as "
+        "financial firms agreed to fund the stock-market stabilisation fund and the chipmakers rallied (the Asia Business "
+        f"Daily, citing the Korea Exchange; Seoul Economic Daily; PIQ Markets), and the Nikkei {MACRO['nikkei_30nov_chg_pct']:.2f}% "
+        f"to {MACRO['nikkei_30nov']:,.2f}, its highest close since 13 Nov, though {abs(MACRO['nikkei_nov_chg_pct'])}% lower over "
+        "November (Xinhua, via Bernama; Longbridge); that day Governor Ueda said Japan must sustain 2% inflation, then that "
+        "he meant no signal for December (Seoul Economic Daily; investingLive), and China's official factory PMI rose to "
+        f"{MACRO['china_pmi_nov']} in November from {MACRO['china_pmi_oct']}, still under 50, its non-manufacturing PMI flat at "
+        f"{MACRO['china_nmpmi_nov']} (PIQ Markets; QNC News). On 27 Nov they had risen {MACRO['kospi_27nov_chg_pct']:.2f}% and "
+        f"{MACRO['nikkei_27nov_chg_pct']:.2f}%, the KOSPI to {MACRO['kospi_27nov']:,.2f} on hopes of a larger stabilisation fund "
+        f"and the Nikkei to {MACRO['nikkei_27nov']:,.2f}, setting aside Tokyo's core inflation of {MACRO['jp_tokyo_core_cpi_nov']}% "
+        f"in November, up from {MACRO['jp_tokyo_core_cpi_oct']}% but under the {MACRO['jp_tokyo_core_cpi_nov_consensus']}% "
+        "expected (Yahoo Finance; Longbridge; Trading Economics). On 26 Nov the Bank of Korea raised its rate to "
+        f"{MACRO['bok_rate']:.2f}% from {MACRO['bok_rate_prev']:.2f}%, with two members for a hold, its highest since November "
+        f"2024, and lifted its growth forecasts to {MACRO['bok_gdp_2026_fcst']}% for 2026 and {MACRO['bok_gdp_2027_fcst']}% for "
+        f"2027, from {MACRO['bok_gdp_2026_fcst_prev']}% and {MACRO['bok_gdp_2027_fcst_prev']}% (Korea JoongAng Daily; Reuters; "
+        f"Central Banking). On 25 Nov the KOSPI had closed at {MACRO['kospi_25nov']:,.2f}, its lowest since "
+        f"{MACRO['kospi_low_since_23nov']}, Samsung Electronics down {abs(MACRO['samsung_25nov_chg_pct']):.2f}% and SK Hynix "
+        f"{abs(MACRO['skhynix_25nov_chg_pct']):.2f}% (the Korea Daily; TradingKey), and on 20 Nov they had fallen "
+        f"{abs(MACRO['kospi_20nov_chg_pct']):.2f}% and {abs(MACRO['nikkei_20nov_chg_pct']):.2f}% (SBS; Investing.com) - on "
+        f"the week to 20 Nov {abs(MACRO['kospi_wk_20nov_pct'])}% and {abs(MACRO['nikkei_wk_20nov_pct'])}%."),
     ("2026-12-02", "2026-12-02"): (
         "Seoul and Tokyo rose for a fifth session on 2 Dec: the KOSPI "
         f"{'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to "
@@ -4601,6 +4682,9 @@ ASIA_LATEST_REASON = {
         "(Xinhua; Jiji, via AD HOC News)."),
 }
 PH_PESO_REASON = {
+    "2026-12-03": (f", a fifth straight fall and its weakest close since the record {MACRO['usdphp_record']:.2f} of "
+                   f"{_dday('usdphp_record_date')}, as the dollar rose to a 21-month high on bets on more Fed hikes (the Inquirer; "
+                   "GMA, on BAP data)"),
     "2026-12-02": (", on US yields, bets on more Fed hikes and the World Bank's cut to its growth forecast, after opening at "
                    f"{MACRO['usdphp_2dec_open']:.2f} and trading between {MACRO['usdphp_2dec_range'][0]:.2f} and "
                    f"{MACRO['usdphp_2dec_range'][1]:.2f} (GMA; the Manila Times, on BAP data)"),
@@ -4613,6 +4697,18 @@ PH_PESO_REASON = {
                    "Tribune, on BAP data)"),
 }
 PSEI_REASON = {
+    "2026-12-03": (", at the session high, on bargain hunting after two days of falls and positioning before November's "
+                   "inflation report on 4 Dec, which is expected to show prices rising more slowly (GMA; Business Upturn); on 2 Dec it "
+                   f"had fallen {abs(MACRO['psei_2dec_chg_pct']):.2f}% to {MACRO['psei_2dec']:,.2f} on the growth outlook - the World "
+                   f"Bank cut its 2026 forecast for the Philippines to {MACRO['wb_ph_gdp_2026']}% from {MACRO['wb_ph_gdp_2026_oct']}% "
+                   f"that day, and 2027's to {MACRO['wb_ph_gdp_2027']}% from {MACRO['wb_ph_gdp_2027_oct']}% (BusinessWorld; Rappler; "
+                   "the Manila Standard) - and higher global bond yields (the Inquirer; the Tribune), and on 1 Dec "
+                   f"{abs(MACRO['psei_1dec_chg_pct']):.2f}% to {MACRO['psei_1dec']:,.2f}, ICTSI down "
+                   f"{abs(MACRO['ictsi_1dec_chg_pct']):.2f}%, while November's factory PMI fell to {MACRO['ph_pmi_nov']} from "
+                   f"{MACRO['ph_pmi_oct']}, under 50 (BusinessWorld; the Inquirer; Business Upturn), Manila having been shut on 30 Nov "
+                   f"for Bonifacio Day; on 27 Nov it had risen {MACRO['psei_27nov_chg_pct']:.2f}% to {MACRO['psei_27nov']:,.2f} (the "
+                   f"Tribune; Business Upturn), and on 20 Nov fallen {abs(MACRO['psei_20nov_chg_pct']):.2f}% to "
+                   f"{MACRO['psei_20nov']:,.2f}, its lowest close since {MACRO['psei_low_since']} (the Inquirer; GMA; the Tribune)"),
     "2026-12-02": (", on the growth outlook - the World Bank cut its 2026 forecast for the Philippines to "
                    f"{MACRO['wb_ph_gdp_2026']}% from {MACRO['wb_ph_gdp_2026_oct']}% that day, and 2027's to {MACRO['wb_ph_gdp_2027']}% "
                    f"from {MACRO['wb_ph_gdp_2027_oct']}%, on dear energy, delayed public works and the typhoons (BusinessWorld; "
@@ -4749,7 +4845,7 @@ REGIONS = {
     },
     "EUROPE": {
         "3Y": 2.22, "5Y": 2.56, HZ_LABEL: 2.56,
-        "why": f"Held. The ECB held its deposit rate at {MACRO['ecb_depo']:.2f}% on {_dday('ecb_oct_decision_date')}, after the 10 Sep hike, and made no commitment on December; inflation was {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}% in October and {MACRO['ea_hicp_sep_final']}% in September, energy {MACRO['ea_energy_nov_flash']}% and core {MACRO['ea_core_nov_flash']}% from {MACRO['ea_core_oct']}% (Eurostat; FourWeekMBA); Lagarde said she will step down early, in February. The October composite PMI was confirmed at {MACRO['ea_pmi_comp_oct']}, under its {MACRO['ea_pmi_comp_oct_flash']} flash and a four-month low, France the weakest, and services at {MACRO['ea_pmi_svc_oct']}, under a {MACRO['ea_pmi_svc_oct_flash']} flash; November's flash held the composite at {MACRO['ea_pmi_comp_nov_flash']}, services slipping to {MACRO['ea_pmi_svc_nov_flash']} against {MACRO['ea_pmi_svc_nov_flash_consensus']} expected, Germany strong and France contracting, and manufacturing was confirmed on 1 Dec at {MACRO['ea_pmi_mfg_nov']}, a 54-month high (investingLive; FX.co; IndexBox); September's retail volumes fell {abs(MACRO['ea_retail_sep_mom'])}% on the month against a {abs(MACRO['ea_retail_sep_consensus'])}% fall expected, led down by Germany (Eurostat; Quartz). The 10-year OAT-Bund spread eased to {MACRO['fr_oat_spread_14oct']}bp on 14 Oct from about {MACRO['fr_oat_spread_bp']}bp as the Assembly took up a budget meant to cut the deficit to {MACRO['fr_deficit_target']}% of GDP from {MACRO['fr_deficit_2026']}%. Europe is the largest net energy importer here, facing Brent +" f"{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']} against IMF growth of {MACRO['imf_ea_2026']}% this year; the offset is real - at {MACRO['sxxp_fwd_pe']:.1f}x forward it is the cheapest large market after Asia. "
+        "why": f"Held. The ECB held its deposit rate at {MACRO['ecb_depo']:.2f}% on {_dday('ecb_oct_decision_date')}, after the 10 Sep hike, and made no commitment on December; inflation was {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}% in October and {MACRO['ea_hicp_sep_final']}% in September, energy {MACRO['ea_energy_nov_flash']}% and core {MACRO['ea_core_nov_flash']}% from {MACRO['ea_core_oct']}% (Eurostat; FourWeekMBA); Lagarde said she will step down early, in February. The October composite PMI was confirmed at {MACRO['ea_pmi_comp_oct']}, under its {MACRO['ea_pmi_comp_oct_flash']} flash and a four-month low, France the weakest, and services at {MACRO['ea_pmi_svc_oct']}, under a {MACRO['ea_pmi_svc_oct_flash']} flash; November's final composite, out on 3 Dec, was {MACRO['ea_pmi_comp_nov']}, above its {MACRO['ea_pmi_comp_nov_flash']} flash, and services {MACRO['ea_pmi_svc_nov']} against a {MACRO['ea_pmi_svc_nov_flash']} flash, Germany strong and France contracting, though new business was about flat and services firms cut staff at the fastest pace in nearly six years (Reuters, via KFGO; PIQ Markets; MLQ), and manufacturing was confirmed on 1 Dec at {MACRO['ea_pmi_mfg_nov']}, a 54-month high (investingLive; FX.co; IndexBox); September's retail volumes fell {abs(MACRO['ea_retail_sep_mom'])}% on the month against a {abs(MACRO['ea_retail_sep_consensus'])}% fall expected, led down by Germany (Eurostat; Quartz). The 10-year OAT-Bund spread eased to {MACRO['fr_oat_spread_14oct']}bp on 14 Oct from about {MACRO['fr_oat_spread_bp']}bp as the Assembly took up a budget meant to cut the deficit to {MACRO['fr_deficit_target']}% of GDP from {MACRO['fr_deficit_2026']}%. Europe is the largest net energy importer here, facing Brent +" f"{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']} against IMF growth of {MACRO['imf_ea_2026']}% this year; the offset is real - at {MACRO['sxxp_fwd_pe']:.1f}x forward it is the cheapest large market after Asia. "
                  "THREE YEARS: 2.22. The largest energy importer pays the most while oil stays "
                  f"high - December 2027 Brent was quoted at ${MACRO['brent_dec2027_hi']} on 22 Oct (another "
                  f"table has ${MACRO['brent_dec2027_lo']}) - "
@@ -4878,8 +4974,11 @@ REGIONS = {
                 f"{MACRO['usdphp_24nov']:.3f} on 24 Nov and {MACRO['usdphp_25nov']:.3f} on 25 Nov on lower oil and bets on a BSP hike "
                 f"(the Manila Times; BusinessWorld; GMA), eased to {MACRO['usdphp_26nov']:.2f} on 26 Nov on hawkish Fed bets and the "
                 f"Gulf (BusinessWorld; the Manila Times) and {MACRO['usdphp_27nov']:.2f} on 27 Nov (the Manila Times; GMA), weakened "
-                f"to {MACRO['usdphp_prev']:.2f} on {_dday('usdphp_prev_date')}, after Manila's Bonifacio Day holiday, on the factory "
-                "PMI and a firm dollar (Malaya Business Insight; BusinessWorld; GMA), and closed at "
+                f"to {MACRO['usdphp_1dec']:.2f} on 1 Dec, after Manila's Bonifacio Day holiday, on the factory "
+                "PMI and a firm dollar (Malaya Business Insight; BusinessWorld; GMA), "
+                + (f"and {MACRO['usdphp_prev']:.2f} on {_dday('usdphp_prev_date')} on US yields, Fed hike bets and the World Bank's "
+                   "growth cut (GMA; the Manila Times), " if MACRO["usdphp_prev_date"] == "2026-12-02" else "")
+                + "and closed at "
                 f"{MACRO['usdphp']:.3f}".rstrip("0") + f" on {_dday('usdphp_date')}, {abs(MACRO['usdphp_chg_ctvo']):g} centavo{'' if abs(MACRO['usdphp_chg_ctvo']) == 1 else 's'} "
                 f"{'stronger' if MACRO['usdphp_chg_ctvo'] < 0 else 'weaker'}"
                 # v110: the latest close's own reason and sources, keyed by its date
@@ -5019,7 +5118,7 @@ _STRIP_OVER = abs(_STRIP_MOVE) > STRIP_OVERTAKEN_PCT
 # volatility note "CUT to 1.5" - v94's moves - in a review that held both.
 # The last review's scores, on 1-5: v120's, unchanged since v117's two moves (v119 carried v117's 1-10
 # scores across by the fixed map 1 -> 1, 5.5 -> 3, 10 -> 5 at 2dp, which is what the page published).
-DRIVER_PREV = ("v140", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
+DRIVER_PREV = ("v141", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
                        "Growth momentum": 2.44, "Corporate earnings": 3.67, "Valuation support": 4.33,
                        "Volatility & risk appetite": 1.44, "Geopolitics & energy": 1.11})
 # (Defined above DRIVERS from v117, whose notes quote the score they move from.)
@@ -5027,6 +5126,8 @@ DRIVER_PREV = ("v140", {"Monetary policy & liquidity": 1.44, "Inflation trajecto
 # v118: what the latest VIX close was, keyed by its session (see US_SUMMARY_BY_DATE), so the claim cannot
 # outlive the close it describes; the "highest close" is also read from the series.
 VIX_LATEST_REASON = {
+    "2026-12-02": ("its lowest close since 11 Nov, as the Dow rose and the Nasdaq fell with Nvidia (Yahoo Finance's quote; "
+                   "Investing.com; StockMarketWatch's digest)"),
     "2026-12-01": "its lowest close since 12 Nov, as stocks rose and the chip names led (24/7 Wall St.; Saxo's options brief; Macrotrends)",
     "2026-11-30": ("as stocks rose into the month-end, the AI and chip names leading (CappNotes' Closing Look; StockMarketWatch's "
                    "digest; the Company Chronicle)"),
@@ -5201,14 +5302,17 @@ DRIVERS = [
      f"{MACRO['ea_pmi_comp_oct']} for October, a four-month low, from {MACRO['ea_pmi_comp_sep']}, its services PMI revised down "
      f"to {MACRO['ea_pmi_svc_oct']} from a {MACRO['ea_pmi_svc_oct_flash']} flash, and its September retail volumes fell "
      f"{abs(MACRO['ea_retail_sep_mom'])}% on the month against a {abs(MACRO['ea_retail_sep_consensus'])}% fall expected "
-     "(Eurostat; Sharecast); November's flash held the composite at "
-     f"{MACRO['ea_pmi_comp_nov_flash']}, services slipping to {MACRO['ea_pmi_svc_nov_flash']} against "
-     f"{MACRO['ea_pmi_svc_nov_flash_consensus']} expected, and manufacturing was confirmed on 1 Dec at {MACRO['ea_pmi_mfg_nov']}, "
+     "(Eurostat; Sharecast); November's composite was confirmed on 3 Dec at "
+     f"{MACRO['ea_pmi_comp_nov']}, above its {MACRO['ea_pmi_comp_nov_flash']} flash, services at {MACRO['ea_pmi_svc_nov']} "
+     "against a flash that had slipped short of forecast, with staffing cut (Reuters, via KFGO; PIQ Markets), and "
+     f"manufacturing was confirmed on 1 Dec at {MACRO['ea_pmi_mfg_nov']}, "
      f"from {MACRO['ea_pmi_mfg_oct']}, a 54-month high (investingLive; FX.co; IndexBox). Japan's economy shrank at a "
      f"{abs(MACRO['jp_gdp_q3_saar'])}% annual rate in the third quarter against {MACRO['jp_gdp_q3_consensus']}% growth "
      f"expected, private consumption down {abs(MACRO['jp_consumption_q3'])}% and net exports taking "
      f"{abs(MACRO['jp_netexports_q3_pp'])} points off on dear energy imports (the Cabinet Office's first estimate, via "
-     "Xinhua and AP). Michigan sentiment ended October at "
+     "Xinhua and AP); its services PMI eased to "
+     f"{MACRO['jp_svc_pmi_nov']} in November, a six-month low, and China's private services PMI rose to {MACRO['china_svc_pmi_nov']} "
+     "(Reuters, via Investing.com and WHTC; PIQ Markets). Michigan sentiment ended October at "
      f"{MACRO['us_umich_oct']}, revised up from a first read of {MACRO['us_umich_oct_prelim']} but the lowest since May's "
      f"record low of {MACRO['us_umich_record_low']}, and its first November read rose to {MACRO['us_umich_nov_prelim']}, a "
      f"three-month high, against {MACRO['us_umich_nov_consensus']} expected, year-ahead inflation expectations easing to "
@@ -5334,6 +5438,7 @@ DRIVERS = [
     # RAISED 1.22 -> 1.44 (v140, 2026-12-03): the step the v137 note set - the VIX closed at 19.26 on 1 Dec, under its long-run
     # 19.5. Next step written in the note: a close under 4 Nov's 16.61 to 1.67; two closes back above 19.5 to 1.22.
     # HELD (v141, 2026-12-03, the same data date): no session closed since v140.
+    # HELD (v143, 2026-12-03): 2 Dec's 18.38, now carried, is a second close under 19.5 and above 16.61 - neither trigger.
     ("Volatility & risk appetite", 0.1, 1.44,
      "HELD at 1.44, where v140 (3 Dec) raised it from 1.22 on the step v137 set for a close under the long run: the VIX "
      f"{'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} "
@@ -5372,10 +5477,11 @@ DRIVERS = [
      f"the {VIX3M_BOUND_PCT:.0f}% bound; on forward vol it sits at "
      f"{VOL_BLEND:.2f}, {abs(VOL_RAMP):.2f} {'below' if VOL_RAMP < 0 else 'above'} the long run. "
      + (f"On 30 Nov it had closed at {_vh_close('2026-11-30'):.2f}, the second close running under the "
-        f"{_vh_close('2026-11-05'):.2f} of 5 Nov, which took the score back to 1.22 from the floor; {_dday('vix_latest_date')}'s "
-        f"close under {MACRO['vix_longrun']} is the step that note set. 2 Dec's close is "
-        f"{min(MACRO['vix_disputed_2dec']):.2f} to {max(MACRO['vix_disputed_2dec']):.2f} in three reports that disagree "
-        "(TheStreet; StockMarketWatch's digest; AD HOC News), not carried, and under the long run in each. Next: a close under "
+        f"{_vh_close('2026-11-05'):.2f} of 5 Nov, which took the score back to 1.22 from the floor; 1 Dec's close of "
+        f"{_vh_close('2026-12-01'):.2f}, under {MACRO['vix_longrun']}, was the step that note set, and "
+        + (f"{_dday('vix_latest_date')}'s is another under it, neither trigger below. " if MACRO["vix_latest_date"] != "2026-12-01" else "")
+        + f"AD HOC News' {max(MACRO['vix_disputed_2dec']):.2f}, TheStreet's {sorted(MACRO['vix_disputed_2dec'])[1]:.2f} and "
+        f"Nacionale's {min(MACRO['vix_disputed_2dec']):.2f} for 2 Dec are other prints. Next: a close under "
         f"{_vh_close('2026-11-04'):.2f}, 4 Nov's, the last before November's spike, would take it to 1.67; two closes running back "
         f"above {MACRO['vix_longrun']} would take it back to 1.22, and one above {_vh_close('2026-11-05'):.2f} to 1.0. "
         if MACRO["vix_latest"] < MACRO["vix_longrun"] else
@@ -5406,7 +5512,9 @@ DRIVERS = [
      f"${dict(MACRO['brent_history'])['2026-12-01']:.2f}, the market pricing the claims. On 2 Dec an LNG carrier was hit by an unknown projectile "
      "off Khasab, Oman, which UKMTO verified, the IRGC claimed two more mine strikes, and the President said the US is not "
      "looking for an agreement with Iran (ABC News; Al Jazeera; HNGN); Qatar says its efforts to revive the talks go on "
-     "(Khaleej Times). Held: a tanker hit near the Strait is the strike November saw most weeks, not a terminal shut or "
+     "(Khaleej Times). On 3 Dec the IRGC said another tanker hit a mine in the eastern Strait as it left by the "
+     "southern route, under US air cover, a claim not independently confirmed (Fars, via Business Recorder; Asharq "
+     "Al-Awsat). Held: a tanker hit near the Strait is the strike November saw most weeks, not a terminal shut or "
      "a clash with the convoy, the trigger that would cut it, and the President's word moves away from the settlement that "
      "would raise it. OPEC+ met on 29 Nov and set no "
      "2027 targets: it keeps its current ones through the first quarter and decides in June, or sooner, after its capacity "
@@ -5736,6 +5844,7 @@ US_SUMMARY_BY_DATE = {
     "2026-11-20": f"Held: the Nasdaq {'rose' if MACRO['nasdaq_chg_pct'] > 0 else 'fell'} {abs(MACRO['nasdaq_chg_pct']):.2f}% and the S&P {'rose' if MACRO['spx_chg_pct'] > 0 else 'fell'} {abs(MACRO['spx_chg_pct']):.2f}% on {_dday('equity_date')}, the S&P's seventh straight fall, taking it and the Dow into correction - the S&P down {abs(MACRO['spx_wk_20nov_pct'])}% in the week to 20 Nov, its worst since April 2025 - though Nvidia beat and raised on 17 Nov; claims are low at {MACRO['us_claims_nov14'] // 1000}k, and FedWatch has a December hike at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}.",
 }
 ASIA_SUMMARY_BY_DATE = {
+    ("2026-12-03", "2026-12-03"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} on {_dday('kospi_latest_date')}, a sixth straight gain for both, the KOSPI back above {MACRO['kospi_round_level_3dec']:,}; China's private services PMI rose to {MACRO['china_svc_pmi_nov']} in November and Japan's eased to {MACRO['jp_svc_pmi_nov']}, a six-month low, after Korea's November exports doubled to a record ${MACRO['kr_exports_nov_bn']}bn on chips.",
     ("2026-12-02", "2026-12-02"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} on {_dday('kospi_latest_date')}, a fifth straight gain for both, after the KOSPI's {MACRO['kospi_30nov_chg_pct']:.2f}% jump on 30 Nov on the stabilisation fund; Korea's November exports doubled to a record ${MACRO['kr_exports_nov_bn']}bn on chips and its inflation eased to {MACRO['kr_cpi_nov']}%, and China's official factory PMI was {MACRO['china_pmi_nov']} in November, still under 50.",
     ("2026-12-01", "2026-12-01"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} on {_dday('kospi_latest_date')}, a fourth straight gain for both, after the KOSPI's {MACRO['kospi_30nov_chg_pct']:.2f}% jump on 30 Nov on the stabilisation fund; Korea's November exports doubled to a record ${MACRO['kr_exports_nov_bn']}bn on chips, and China's official factory PMI was {MACRO['china_pmi_nov']} in November, still under 50.",
     ("2026-11-27", "2026-11-27"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} on {_dday('kospi_latest_date')} as the chip stocks rebounded, two days after the KOSPI's lowest close since {MACRO['kospi_low_since_23nov']}; the Bank of Korea raised its rate to {MACRO['bok_rate']:.2f}% on {_dday('bok_decision_date')}, Tokyo's core inflation rose to {MACRO['jp_tokyo_core_cpi_nov']}% in November, and China's October retail sales rose only {MACRO['china_retail_oct']}% and industrial output {MACRO['china_ip_oct']}%, both under forecast.",
@@ -5745,6 +5854,7 @@ ASIA_SUMMARY_BY_DATE = {
     ("2026-11-20", "2026-11-20"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% on {_dday('kospi_latest_date')} as the AI chip sell-off spread from Wall Street, {abs(MACRO['kospi_wk_20nov_pct'])}% and {abs(MACRO['nikkei_wk_20nov_pct'])}% in the week to 20 Nov; Japan's economy shrank at a {abs(MACRO['jp_gdp_q3_saar'])}% annual rate in the third quarter, and China's October retail sales rose only {MACRO['china_retail_oct']}% and industrial output {MACRO['china_ip_oct']}%, both under forecast.",
 }
 PH_SUMMARY_BY_DATE = {
+    ("2026-12-03", "2026-12-03"): f"Held: third-quarter growth slowed to {MACRO['ph_gdp_q3']}% against {MACRO['ph_gdp_q3_poll']}% expected, the World Bank cut its 2026 forecast to {MACRO['wb_ph_gdp_2026']}% on 2 Dec, and November's inflation is due on 4 Dec; the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on {_dday('psei_date')} on bargain hunting, while the peso closed at {f"{MACRO['usdphp']:.3f}".rstrip("0")}, {abs(MACRO['usdphp_chg_ctvo']):g} centavos {'stronger' if MACRO['usdphp_chg_ctvo'] < 0 else 'weaker'}, its weakest close since the record of {_dday('usdphp_record_date')}, and 91-day bills {'rose' if MACRO['ph_tbill_chg_bp'][0] > 0 else 'fell'} to {MACRO['ph_tbill_91']}% at the {_dday('ph_tbill_date')} auction{', ending ' + _nword(MACRO['ph_tbill_weekly_rises']) + ' straight weekly rises' if MACRO['ph_tbill_chg_bp'][0] <= 0 else ''}.",
     ("2026-12-02", "2026-12-02"): f"Held: third-quarter growth slowed to {MACRO['ph_gdp_q3']}% against {MACRO['ph_gdp_q3_poll']}% expected, the World Bank cut its 2026 forecast to {MACRO['wb_ph_gdp_2026']}% from {MACRO['wb_ph_gdp_2026_oct']}% on 2 Dec, and November's inflation is due on 4 Dec; the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on {_dday('psei_date')}, the peso closed at {MACRO['usdphp']:.2f}, {abs(MACRO['usdphp_chg_ctvo']):g} centavos {'stronger' if MACRO['usdphp_chg_ctvo'] < 0 else 'weaker'}, and 91-day bills {'rose' if MACRO['ph_tbill_chg_bp'][0] > 0 else 'fell'} to {MACRO['ph_tbill_91']}% at the {_dday('ph_tbill_date')} auction{', ending ' + _nword(MACRO['ph_tbill_weekly_rises']) + ' straight weekly rises' if MACRO['ph_tbill_chg_bp'][0] <= 0 else ''}.",
     ("2026-12-01", "2026-11-27"): f"Held: third-quarter growth slowed to {MACRO['ph_gdp_q3']}% against {MACRO['ph_gdp_q3_poll']}% expected, November's factory PMI fell to {MACRO['ph_pmi_nov']} and November's inflation is due on 4 Dec; the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on {_dday('psei_date')} on ICTSI's fall; the peso is held at {f"{MACRO['usdphp']:.3f}".rstrip("0")} from {_dday('usdphp_date')}, and 91-day bills {'rose' if MACRO['ph_tbill_chg_bp'][0] > 0 else 'fell'} to {MACRO['ph_tbill_91']}% at the {_dday('ph_tbill_date')} auction{', ending ' + _nword(MACRO['ph_tbill_weekly_rises']) + ' straight weekly rises' if MACRO['ph_tbill_chg_bp'][0] <= 0 else ''}.",
     ("2026-11-27", "2026-11-27"): f"Held: third-quarter growth slowed to {MACRO['ph_gdp_q3']}% against {MACRO['ph_gdp_q3_poll']}% expected, with October inflation at {MACRO['ph_cpi_oct']}% and November's due on 4 Dec; the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on {_dday('psei_date')}, at the session high, a week after its lowest close since {MACRO['psei_low_since']}; the peso closed at {f"{MACRO['usdphp']:.3f}".rstrip("0")} on {_dday('usdphp_date')}, {abs(MACRO['usdphp_chg_ctvo']):g} centavo{'' if abs(MACRO['usdphp_chg_ctvo']) == 1 else 's'} {'stronger' if MACRO['usdphp_chg_ctvo'] < 0 else 'weaker'}, and 91-day bills rose to {MACRO['ph_tbill_91']}% at the {_dday('ph_tbill_date')} auction, a {MACRO['ph_tbill_weekly_rises']}th straight weekly rise.",
@@ -5762,7 +5872,7 @@ SUMMARY = {
     "Volatility & risk appetite": f"Held at 1.44, raised from 1.22 on 3 Dec on the step the note set: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, its lowest close since 12 Nov, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve carried, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in backwardation{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
     "Geopolitics & energy": f"Held at 1.11: the IRGC claimed mine strikes on tankers on 1 and 2 Dec, unconfirmed, an LNG carrier was hit off Oman and Houthi missiles were fired at Riyadh, and the President ruled out a deal - none a terminal shut or a clash with the convoy; February Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')} after rising {MACRO['brent_1dec_chg_pct']:.2f}% on 1 Dec, having fallen {abs(MACRO['brent_nov_chg_pct'])}% in November.",
     "US": US_SUMMARY_BY_DATE[MACRO["equity_date"]],
-    "EUROPE": f"Held: the ECB kept its deposit rate at {MACRO['ecb_depo']:.2f}% on {_dday('ecb_oct_decision_date')} with inflation at {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}%, the composite PMI held at {MACRO['ea_pmi_comp_nov_flash']} in November's flash, services slipping to {MACRO['ea_pmi_svc_nov_flash']}, while manufacturing was confirmed at a 54-month high of {MACRO['ea_pmi_mfg_nov']}.",
+    "EUROPE": f"Held: the ECB kept its deposit rate at {MACRO['ecb_depo']:.2f}% on {_dday('ecb_oct_decision_date')} with inflation at {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}%, the composite PMI confirmed at {MACRO['ea_pmi_comp_nov']} for November, above its {MACRO['ea_pmi_comp_nov_flash']} flash, services at {MACRO['ea_pmi_svc_nov']}, while manufacturing was confirmed at a 54-month high of {MACRO['ea_pmi_mfg_nov']}.",
     "ASIA": ASIA_SUMMARY_BY_DATE[(MACRO["kospi_latest_date"], MACRO["nikkei_latest_date"])],
     "PHILIPPINES": PH_SUMMARY_BY_DATE[(MACRO["psei_date"], MACRO["usdphp_date"])],
 }
@@ -7830,8 +7940,50 @@ def run_scenarios(w, key, u=None):
 # 8. SOURCES
 # ----------------------------------------------------------------------------
 SOURCES = [
+    # v143: 3 Dec - Seoul, Tokyo, Manila and the peso; the VIX's 2 Dec close; China's, Japan's and the euro area's services
+    # PMIs; the Gulf
+    ('Seoul Economic Daily', 'KOSPI closes up 169.41 points, or 3.17%, at 5,518.27, 3 Dec 2026',
+     'https://en.sedaily.com/market/2026/12/03/kospi-closes-up-16941-points-or-317-percent-at-551827'),
+    ('SBS', 'KOSPI reclaims 5,500 level with 3.2% gain for sixth straight session, 3 Dec 2026',
+     'https://news.sbs.co.kr/english/article.do?news_id=N1008876378'),
+    ('The Korea Times', 'KOSPI rises for 6th day to hit 5,500, 3 Dec 2026',
+     'https://koreatimes.co.kr/economy/20261203/kospi-rises-for-6th-day-to-hit-5500'),
+    ('MLQ', 'Kospi jumps 3.2% to 5,518 as power-equipment stocks surge; Nikkei up 1.6%, 3 Dec 2026',
+     'https://mlq.ai/news/kospi-jumps-32-to-5518-as-power-equipment-stocks-surge-nikkei-up-16/'),
+    ('Longbridge', 'Japanese stocks close at 61,609, up 977 points, 3 Dec 2026',
+     'https://longbridge.com/en/news/307575730'),
+    ('Investing.com', 'Japan stocks higher at close of trade; Nikkei 225 up 1.61%, 3 Dec 2026',
+     'https://www.investing.com/news/stock-market-news/japan-stocks-higher-at-close-of-trade-nikkei-225-up-161-5063436'),
+    ('TradingKey', 'Japan, South Korea stocks extend gains as the KOSPI closes up 3.17%; SoftBank rises nearly 9%, 3 Dec 2026',
+     'https://www.tradingkey.com/analysis/stocks/more/262332781-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey'),
+    ('GMA News', 'PSEi rebounds by 1.87% on bargain hunting, 3 Dec 2026',
+     'https://www.gmanetwork.com/news/money/economy/1011569/psei-rebounds-by-1-87-on-bargain-hunting/story/'),
+    ('Business Upturn', 'PSEi climbs 1.87% to close at session high of 5,642.88, 3 Dec 2026',
+     'https://businessupturn.com/asia/southeast-asia/philippines/psei-climbs-1-87-to-close-at-session-high-of-5-642-88/'),
+    ('GMA News', 'Peso dives to P64.148:$1, 3 Dec 2026',
+     'https://gmanetwork.com/news/money/economy/1011578/peso-dives-to-p64-148-1/story'),
+    ('Philippine Daily Inquirer', 'Peso falls to weakest close in over a month as dollar rallies, 3 Dec 2026',
+     'https://business.inquirer.net/623891/peso-falls-to-weakest-close-in-over-a-month-as-dollar-rallies'),
+    ('Rates.my, citing Yahoo Finance', 'US stocks today, 3 Dec 2026: the VIX 18.38 at 2 Dec\'s close, -4.6%, its lowest since 11 Nov',
+     'https://rates.my/insights/us-stocks-today-3-december-2026'),
+    ('Reuters via WHTC', "China's services activity growth quickens, but employment falls, private PMI shows - 51.4 in November",
+     'https://whtc.com/2026/12/02/chinas-services-activity-growth-quickens-but-employment-falls-private-pmi-shows/'),
+    ('PIQ Markets', 'China services PMI rises to 51.4 in November, employment falls',
+     'https://piqmarkets.com/story/china-services-pmi-rises-to-51-4-in-november-employment-falls'),
+    ('Reuters via Investing.com', "Japan's services expansion slows to six-month low in November, PMI shows - 50.9",
+     'https://www.investing.com/news/economic-indicators/japans-services-expansion-slows-to-sixmonth-low-in-november-pmi-shows-5062975'),
+    ('PIQ Markets', 'Japan services PMI falls to 50.9 in November, six-month low',
+     'https://piqmarkets.com/story/japan-services-pmi-falls-to-50-9-in-november-six-month-low'),
+    ('Reuters via KFGO', 'Euro zone services growth constrained by high costs and political uncertainty, PMI shows - 3 Dec 2026',
+     'https://kfgo.com/2026/12/03/euro-zone-services-growth-constrained-by-high-costs-and-political-uncertainty-pmi-shows/'),
+    ('PIQ Markets', 'Euro zone services PMI holds at 51.4 as demand stalls again',
+     'https://piqmarkets.com/story/euro-zone-services-pmi-holds-at-51-4-as-demand-stalls-again'),
+    ('Business Recorder (Reuters, citing Fars)', "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz, 3 Dec 2026",
+     'https://www.brecorder.com/news/40451912/irans-revolutionary-guards-say-tanker-hit-sea-mine-in-strait-of-hormuz-fars-reports'),
+    ('Asharq Al-Awsat', "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz, 3 Dec 2026",
+     'https://english.aawsat.com/world/5348529-irans-revolutionary-guards-say-tanker-hit-sea-mine-strait-hormuz'),
     # v141: the same data date - a third print for the VIX's 2 Dec close
-    ('StockMarketWatch', "Market Digest, Wednesday 2 Dec 2026 - the VIX -4.57% to 18.38 (vix_disputed_2dec)",
+    ('StockMarketWatch', "Market Digest, Wednesday 2 Dec 2026 - the VIX -4.57% to 18.38, carried from v143",
      'https://stockmarketwatch.com/digest/2026-12-02'),
     # v140: 1-2 Dec - New York, oil, the VIX, Treasuries, ADP and FedWatch, Seoul, Tokyo, Manila, the peso, the euro area's
     # flash inflation, the World Bank on the Philippines, and the Gulf

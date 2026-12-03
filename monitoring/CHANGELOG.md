@@ -2,6 +2,51 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-03 — v143: Asia, Manila and the peso to 3 Dec; the VIX's 2 Dec close carried; November's services PMIs
+
+The owner's instruction (given while v142 was in progress): "Run the ATRAM review in monitoring/REVIEW_COMMAND.md".
+Run on top of v142. Cut-off: Thursday 3 Dec, 10:35 UTC. **Closed since v141:** Seoul, Tokyo and Manila's 3 Dec sessions
+and the BAP peso close. **Not yet:** New York's 3 Dec session (opens 14:30 UTC), the Brent and WTI settles, Treasuries'
+2 Dec par row in a second source. No market holiday. Periodic items: none due (the weekly fund check and November's band
+review were done on 1 Dec; no expiry; no holdings list reaches 60 days; C's age cap steps down on 30 Dec).
+
+**Rolled (two sources each, each chaining from the prior close):**
+- KOSPI **5,518.27** (+169.41, +3.17%), a sixth straight gain, its first close above 5,500 since 4 Nov, pension funds and
+  foreigners buying the chipmakers and power-equipment makers (Seoul Economic Daily; SBS; the Korea Times; MLQ).
+- Nikkei **61,609.90** (+977.17, +1.61%), a sixth straight gain, SoftBank Group up nearly 9% (Longbridge; Investing.com;
+  TradingKey).
+- PSEi **5,642.88** (+103.33, +1.87%), at the session high, on bargain hunting before November's inflation report (GMA;
+  Business Upturn).
+- Peso **64.148**, 21.8 centavos weaker, a fifth straight fall and its weakest close since the record 64.17 of 27 Oct, as
+  the dollar rose to a 21-month high (the Inquirer; GMA, on BAP data). Year-to-date loss of purchasing power 8.35%.
+- VIX **18.38** on 2 Dec (−4.57%), its lowest close since 11 Nov: held in v140-v141 with no two prints alike, now in
+  agreeing sources (Yahoo Finance's quote; Investing.com; StockMarketWatch's digest). AD HOC News' 18.39, TheStreet's 18.37
+  and Nacionale's 18.35 stay as other prints.
+- **Releases (3 Dec):** China's private services PMI 51.4 from 50.8 (50.6 expected), staffing down; Japan's services PMI
+  50.9 final, a six-month low; the euro area's final composite 51.9 (flash 51.7) and services 51.4 (flash 51.2), services
+  staffing cut at the fastest pace in nearly six years. In the Asia, Europe and growth notes.
+- **The Gulf:** the IRGC said another tanker hit a mine in the eastern Strait on 3 Dec; not independently confirmed (Fars,
+  via Business Recorder; Asharq Al-Awsat). Geopolitics held at 1.11: the strike November saw most weeks, not a terminal
+  shut or a clash with the convoy.
+
+**Held:** New York, Brent ($95.33) and WTI ($86.99), and FedWatch (100.0%) at 2 Dec, the session not yet traded; the
+Treasury curve at 1 Dec - StreetStats has 2 Dec at 4.87 / 5.07 / 5.41%, one source, and FRED's 0.21 10-2 spread for 2 Dec
+does not reconcile with its 0.20.
+
+**What moved:** no score. Volatility HELD at 1.44 - 18.38 is a second close under 19.5 and above 16.61, neither trigger;
+its note now says 1 Dec's close fired v140's step and 2 Dec's is another under it. A, B and C, their payouts, the budget
+(2.93, hold at 25%) and the headline gauge are v142's. ATRAM: no notice found since July's PERA funds.
+
+**Errors found (in the work, caught by the checks):** the roll left two chain inputs on 2 Dec (`nikkei_latest_prev`, the
+peso's `usdphp_chg`), and the Asia note typed "5,500" with no input behind it; three PMI figures were added that nothing
+read. All fixed before the commit.
+
+**Checks:** engine 270/270; audit 316/316; validator 27/27; held-out 20/20; mutants 98/98 caught.
+
+**Due before the next review:** New York's 3 Dec close, the VIX, the Brent and WTI settles and ISM services (15:00 UTC); the
+Treasuries' 2 Dec and 3 Dec par rows; Philippine November inflation and the US jobs report (4 Dec); the Fed on 8-9 Dec
+and BSP on 17 Dec.
+
 ## 2026-12-03 — v142: Portfolio D retired; house cleanup
 
 The owner's instruction, after confirming A and B have no allocation limits: **"Then remove portfolio D and do house
