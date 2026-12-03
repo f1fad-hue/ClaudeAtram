@@ -40,11 +40,11 @@ const file = process.argv[2], live = process.argv.includes("--live");
           if (!bar || !ts.length) return false; const r = bar.getBoundingClientRect(), w = ts.map(t => t.getBoundingClientRect());
           return Math.abs(w[0].left - r.left) < 1.5 && Math.abs(w[w.length - 1].right - r.right) < 1.5
             && w.every(x => Math.abs(x.width - r.width / ts.length) < 1.5); })(),
-        donuts: ["donutA", "donutB", "donutC", "donutD"].map(i => !!document.querySelector(`#${i} svg`)),
+        donuts: ["donutA", "donutB", "donutC"].map(i => !!document.querySelector(`#${i} svg`)),
+        dgone: !document.getElementById("donutD") && !document.getElementById("dsec") && !document.getElementById("rdcard"),
         vs, shorts: D.portfolio_b.shorts,
         gaugenow: (document.getElementById("gaugenow") || {}).textContent,
         lede: (document.getElementById("pblede") || {}).textContent || "",
-        dlede: (document.getElementById("dlede") || {}).textContent || "",
         clede: (document.getElementById("clede") || {}).textContent || "",
         ccount: [...document.querySelectorAll("#ccount tbody tr")].map(r => r.textContent.trim()),
         cpay: [...document.querySelectorAll("#cpay tbody tr")].map(r => r.textContent.trim()),
@@ -59,7 +59,6 @@ const file = process.argv[2], live = process.argv.includes("--live");
         ddnote: (document.querySelector("#ddbarnote") || {}).textContent || "",
         ddw: [...document.querySelectorAll("#ddtab tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim()))
                .find(r => r[0].startsWith("Weight")) || [],
-        donutD: !!document.querySelector("#donutD svg"),
         // v119: every surface that shows a macro driver, for the retired 1-10 scale; v120: and every regional one
         drvtxt: ["#drivers", "#dptab", "#dpnote", "#ddy1", "#ddy1note", "#ddy1why", "#ddval", "#ddvalnote", "#ddguards",
                  "#rtab", "#rwhy", "#abytab"]
@@ -94,18 +93,16 @@ const file = process.argv[2], live = process.argv.includes("--live");
     ck("no duplicate element ids", info.dup.length === 0, `${info.dup.slice(0, 5)}`);
     ck("every external reference is https", info.http.length === 0, `${info.http.slice(0, 3)}`);
     // v125 (owner, 23 Nov): C is the dividend-income portfolio - two to five of the income funds and the money market
-    ck("four donuts drawn, A, B, C and D", info.donuts.length === 4 && info.donuts.every(Boolean), `${info.donuts}`);
-    const W = { A: D.portfolio_a.weights, B: D.portfolio_b.weights, C: D.portfolio_c.weights, D: D.portfolio_d.weights };
+    // v142 (owner, 3 Dec: "Then remove portfolio D and do house cleanup"): three donuts, D's section and card gone
+    ck("three donuts drawn, A, B and C, and nothing of D left on the page", info.donuts.length === 3 && info.donuts.every(Boolean)
+      && info.dgone && !("portfolio_d" in D), `${info.donuts} ${info.dgone}`);
+    const W = { A: D.portfolio_a.weights, B: D.portfolio_b.weights, C: D.portfolio_c.weights };
     const shown = info.vs.map(r => [r[0], r.slice(1).map(c => c === "–" ? 0 : parseInt(c))]);
-    const want = info.shorts.map((s, i) => [s, [W.A[i], W.B[i], W.C[i], W.D[i]]]).filter(x => x[1].some(Boolean));
-    ck("the A-B-C-D weights table is the payload's, row for row", JSON.stringify(shown) === JSON.stringify(want),
+    const want = info.shorts.map((s, i) => [s, [W.A[i], W.B[i], W.C[i]]]).filter(x => x[1].some(Boolean));
+    ck("the A-B-C weights table is the payload's, row for row", JSON.stringify(shown) === JSON.stringify(want),
       `${JSON.stringify(shown)} vs ${JSON.stringify(want)}`);
     ck("the Report's gauge is the payload's", info.gaugenow === D.gauge.toFixed(2), `${info.gaugenow} vs ${D.gauge}`);
     const pc = x => x.toFixed(2) + "%";
-    const dmix = D.portfolio_d.weights.map((w, j) => [w, j]).filter(x => x[0]).map(([w, j]) => `${w}% ${D.portfolio_b.shorts[j]}`);
-    ck("Portfolio D's section draws its donut and states its mix, 1/3/5/10-year CAGR and drawdown",
-      info.donutD && dmix.every(x => info.dlede.includes(x)) && info.dlede.includes(pc(D.portfolio_d.macro.cagr))
-      && info.dlede.includes("\u2212" + Math.abs(D.portfolio_d.macro.maxdd).toFixed(1) + "%"), info.dlede.slice(0, 200));
     const cmix = D.portfolio_c.weights.map((w, j) => [w, j]).filter(x => x[0]).map(([w, j]) => `${w}% ${D.portfolio_b.shorts[j]}`);
     const cbc = D.portfolio_c.by_count, cpy = D.portfolio_c.payout, cf = D.portfolio_c.funds;
     const cpRows = info.cpay.filter((_, i) => i % 2 === 0), cpSub = info.cpay.filter((_, i) => i % 2 === 1);
@@ -131,7 +128,7 @@ const file = process.argv[2], live = process.argv.includes("--live");
     ck("every paragraph on every tab shows 90 words or fewer, the rest folded under More",
       longest[0] <= 90 && info.folds > 20, `longest ${longest[0]} words: ${longest[1]}; ${info.folds} folds`);
     // v126 (owner, 23 Nov): each portfolio's income over the trailing 12 months, in the headline table and its own card
-    const INCp = ["portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d"].map(k => D[k].income);
+    const INCp = ["portfolio_a", "portfolio_b", "portfolio_c"].map(k => D[k].income);
     const pz = v => "\u20b1" + v.toLocaleString("en-US");
     const tot = info.inc.find(r => r[0].startsWith("A year, at the targets")), net = info.inc.find(r => r[0].startsWith("A year, net"));
     const payF = D.portfolio_b.ids.filter(id => D.fund_payout[id].freq && INCp.some(x => x.funds.some(r => r.id === id)));
@@ -157,9 +154,9 @@ const file = process.argv[2], live = process.argv.includes("--live");
       JSON.stringify(prY) + " " + JSON.stringify(info.pr[0]));
     // v130 (owner, 23 Nov: "dividend payout 12 ttm vs dividend payout 1yr forecast"; "Make it vs"): the versus table
     ck("the payout versus table sets each portfolio's last 12 months against its next 12, with the change, as the payload has them",
-      info.payvs.length === 4 && info.ptabFw.length === 2
+      info.payvs.length === 3 && info.ptabFw.length === 2
       && INCp.every((x, k) => { const r = info.payvs[k];
-           return r[0] === ["A", "B", "C", "D"][k] && r[1].startsWith(f2(x.ttm_pct)) && r[1].includes(pz(x.per_1m)) && r[2] === "vs"
+           return r[0] === ["A", "B", "C"][k] && r[1].startsWith(f2(x.ttm_pct)) && r[1].includes(pz(x.per_1m)) && r[2] === "vs"
              && r[3].startsWith(f2(x.fwd_pct)) && r[3].includes(pz(x.fwd_per_1m)) && r[4].startsWith(sg(x.fwd_change_pp))
              && info.ptabFw[0][k + 1] === f2(x.fwd_pct) && info.ptabFw[1][k + 1] === sg(x.fwd_change_pp); }),
       JSON.stringify(info.payvs[0]) + " " + JSON.stringify(info.ptabFw));
@@ -184,10 +181,10 @@ const file = process.argv[2], live = process.argv.includes("--live");
     const tabsSeen = new Set(info.secs.map(x => x.tab));
     const stubs = info.secs.filter(x => x.n < 150 || x.empty.some(id => !(id === "postponed" && !(D.postponed || []).length)));
     ck(`every section on all ${tabsSeen.size} tabs renders (${info.secs.length} sections), none a stub and nothing in it left empty`,
-      tabsSeen.size === 5 && info.secs.length >= 30 && stubs.length === 0,
+      tabsSeen.size === 5 && info.secs.length >= 29 && stubs.length === 0,
       stubs.map(x => `${x.tab}/${x.eb || "?"}: ${x.n} chars, empty ${x.empty}`).slice(0, 3).join(" | "));
-    ck("the Portfolios lede states A's 10-year, B's, C's and D's 1/3/5/10-year CAGR",
-      [pc(D.portfolio_a.ten.cagr), pc(D.portfolio_b.macro.cagr), pc(D.portfolio_c.macro.cagr), pc(D.portfolio_d.macro.cagr)].every(x => info.lede.includes(x)),
+    ck("the Portfolios lede states A's 10-year, B's and C's 1/3/5/10-year CAGR",
+      [pc(D.portfolio_a.ten.cagr), pc(D.portfolio_b.macro.cagr), pc(D.portfolio_c.macro.cagr)].every(x => info.lede.includes(x)),
       info.lede.slice(0, 160));
     await p.close();
   }

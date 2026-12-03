@@ -43,7 +43,14 @@ ck("the review date is on or after the data date", REV >= AS_OF, f"{REV} vs {AS_
 ck("the data date is a weekday", AS_OF.weekday() < 5, f"{AS_OF:%A}")
 for k in ("optimized",):
     ck(f"retired key '{k}' is absent", k not in D)
-PAA, PBB, PCC, PDD = D["portfolio_a"], D["portfolio_b"], D["portfolio_c"], D["portfolio_d"]
+PAA, PBB, PCC = D["portfolio_a"], D["portfolio_b"], D["portfolio_c"]
+# PORTFOLIO D RETIRED (owner, 2026-12-03, v142: "Then remove portfolio D and do house cleanup"): nothing of D is
+# left in the payload - no portfolio_d, no D coefficient, no D in any what-if or budget step, no D held-out input.
+ck("Portfolio D is retired: no portfolio_d, no d_k, no D in any what-if or budget step, no D held-out input",
+   "portfolio_d" not in D and "d_k" not in D["dd_model"]
+   and all("d" not in v for v in D["universe"]["what_if"].values())
+   and all("d" not in a_ for a_ in D["dd_gauge"]["alt"].values())
+   and not any(re.fullmatch(r"[a-z]+_(w|cagr)_d_[a-z0-9_]+", k) for k in D["macro"]))
 # PORTFOLIO C (owner, 2026-11-23, v125): the dividend-income portfolio - the four income funds and the money
 # market (the owner's three funds v111-v124); the 50%-pinned C retired on 12 Nov (v101) left held-out inputs,
 # which stay gone. C is re-picked below, every what-if and budget step held to its set.
@@ -60,7 +67,7 @@ ck("the 21 Oct review record stays retired (no review, match flag or outside lis
 sec("B. FUNDS: fees, nets, tilts and drawdowns")
 FU = D["funds"] + PBB["funds"]
 IDS = [f["id"] for f in FU]
-ck("the universe is the payload's ids, in order", IDS == PBB["ids"] == PAA["ids"] == PCC["ids"] == PDD["ids"], f"{IDS}")
+ck("the universe is the payload's ids, in order", IDS == PBB["ids"] == PAA["ids"] == PCC["ids"], f"{IDS}")
 DM = D["dd_model"]; K0, MU, SC = DM["k"], DM["mu_coef"], DM["horizon_scalar"]
 ck("the drawdown horizon scalar is sqrt(horizon / calibration)", abs(SC - math.sqrt(DM["horizon_y"] / DM["calib_y"])) < 1e-6)
 CASH = {i for i, f in enumerate(FU) if f["id"] == "ATRPHMM"}
@@ -88,7 +95,7 @@ for f in FU:
             dd_ = round(-max((f["dd_k"] * f["vol"] - MU * f[col]) * SC, 0.0), 1)
             ck(f"{i_}: {ddk} reproduces from k, vol and {col}", abs(dd_ - f[ddk]) <= 0.11, f"{dd_} vs {f[ddk]}")
     ck(f"{i_}: fees and volatility are positive and sane", 0 < f["fee_total"] < 5 and 0 < f["vol"] < 40)
-# v107: the published valuation channel is the one re-derived above, on B and D's year split.
+# v107: the published valuation channel is the one re-derived above, on B and C's year split (D retired v142).
 _VC = D["val_channel"]
 ck("the valuation channel's blend is its path on the 10/20/20/50 year split", abs(_VC["blend_5"] - _vb) < 0.0006
    and _VC["w"] == D["hz_split"] == {"1Y": 0.1, "3Y": 0.2, "5Y": 0.2, "10Y": 0.5}
@@ -142,7 +149,6 @@ def figures(w, key):
     v = math.sqrt(math.fsum(w[i] / 100 * w[j] / 100 * FU[i]["vol"] * FU[j]["vol"] * C[i][j] for i in range(NU) for j in range(NU)))
     vd = round(v, 2)
     return rd, vd, round(-max((pk(w) * vd - MU * rd) * SC, 0.0), 1), r, v
-PIN = IDS.index("ATRQIAP")
 for lab, P in (("A", PAA), ("B", PBB)):
     w = [int(x) for x in P["weights"]]
     ck(f"{lab}: {NU} weights on the 5% grid summing to 100", len(w) == NU and sum(w) == 100 and all(x % 5 == 0 for x in w), f"{w}")
@@ -315,29 +321,6 @@ ck("the volatility term structure re-derives: forwards from the implied vols, re
    and abs(D["vol_channel"]["blend"] - sum(v["forward"] * D["hz_weights"][v["label"]] for v in _VT)) < 0.006,
    f"{_VT}")
 
-# PORTFOLIO D (v96, owner 2026-11-07; re-set v99, owner 2026-11-12): Nasdaq Equity Income as the
-# largest holding of two to five funds, each at least 5%, with no single-fund cap and no cash floor;
-# the rule picks the number of funds. Re-checked and re-picked here from its own generator, not the
-# engine's: Nasdaq's weight is the outer loop here, the fund set the engine's.
-wD = [int(x) for x in PDD["weights"]]
-nD = sum(1 for x in wD if x)
-ck("D: 11 weights on the 5% grid summing to 100", len(wD) == NU and sum(wD) == 100 and all(x % 5 == 0 for x in wD), f"{wD}")
-ck("D: Nasdaq Equity Income the largest holding of two to five funds, each at least 5%",
-   PDD["fund"] == "ATRQIAP" and wD[PIN] >= 5 and 2 <= nD <= 5 == PDD["max_funds"] and PDD["min_funds"] == 2
-   and nD == PDD["n_funds"] and all(x < wD[PIN] for j_, x in enumerate(wD) if j_ != PIN), f"{wD}")
-for view, key in (("macro", "net_macro"), ("base", "net_base"), ("ten", "net_10y")):
-    rd, vd, dd_, _, _ = figures(wD, key); S = PDD[view]
-    ck(f"D {view}: CAGR / vol / drawdown re-derive ({rd} / {vd} / {dd_})",
-       (rd, vd, dd_) == (S["cagr"], S["vol"], S["maxdd"]), f"vs {S['cagr']} / {S['vol']} / {S['maxdd']}")
-    ck(f"D {view}: return per drawdown and the 10-year peso value follow from the printed figures",
-       abs(S["ret_per_dd"] - round(S["cagr"] / abs(S["maxdd"]), 3)) < 0.0011
-       and abs(S["terminal_1m"] - 1e6 * (1 + S["cagr"] / 100) ** 10) < 2, f"{S['ret_per_dd']} / {S['terminal_1m']}")
-ck("D: inside the drawdown budget on its 1/3/5/10-year view", abs(PDD["macro"]["maxdd"]) <= CAP + 1e-9 and PDD["dd_cap"] == CAP,
-   f"{PDD['macro']['maxdd']} vs {CAP}")
-_gD = [r_ for r_ in PDD["scenarios"] if r_["name"].startswith("Grind")]
-ck("D: its grind-on stress row is its own-horizon headline", len(_gD) == 1
-   and (_gD[0]["cagr"], _gD[0]["vol"], _gD[0]["maxdd"]) == (PDD["macro"]["cagr"], PDD["macro"]["vol"], PDD["macro"]["maxdd"]))
-ck("D: its drawdown coefficient is its own mix", abs(D["dd_model"]["d_k"] - round(pk(wD), 5)) < 1e-6)
 def _splits(total, parts, lo, hi):
     if parts == 0:
         if total == 0: yield ()
@@ -345,41 +328,9 @@ def _splits(total, parts, lo, hi):
     for x in range(lo, min(hi, total) + 1, 5):
         for rest in _splits(total - x, parts - 1, lo, hi):
             yield (x,) + rest
-def d_mixes_audit():
-    others = [i for i in range(NU) if i != PIN]
-    for q in range(5, 101, 5):                       # Nasdaq's weight, the largest
-        for k in range(1, 5):                        # one to four other funds
-            for sup in itertools.combinations(others, k):
-                for sp in _splits(100 - q, k, 5, q - 5):
-                    w = [0] * NU; w[PIN] = q
-                    for i_, x in zip(sup, sp): w[i_] = x
-                    yield w
-_fD, _nD, _nDn = [], 0, {}
-for w in d_mixes_audit():
-    _nD += 1; n_ = sum(1 for x in w if x); _nDn[n_] = _nDn.get(n_, 0) + 1
-    rd, vd, dd_, r, v = figures(w, "net_macro")
-    ddr = max((pk(w) * v - MU * r) * SC, 0.0)
-    if ddr > CAP + 1e-9 or abs(dd_) > CAP + 1e-9: continue
-    _fD.append((rd, abs(dd_), ddr, w, n_))
-def _pickD(rows):
+def _pick(rows):
     t_ = max(x[0] for x in rows); b_ = [x for x in rows if x[0] >= t_ - 1e-9]
     return min(b_, key=lambda x: (x[1], x[2], x[4])), b_
-_winD, _bD = _pickD(_fD); _wD = _winD[3]
-ck(f"D is the rule's pick on the 1/3/5/10-year view, re-run over all {_nD} of its mixes ({len(_fD)} feasible, {len(_bD)} at the best CAGR)",
-   _wD == wD and len(_fD) == PDD["n_feasible"] and len(_bD) == PDD["band_n"] and _nD == PDD["n_total"],
-   f"{_wD} ({len(_fD)}, {len(_bD)}, {_nD}) vs {wD} ({PDD['n_feasible']}, {PDD['band_n']}, {PDD['n_total']})")
-_bcD = {b_["n"]: b_ for b_ in PDD["by_count"]}
-_bc_ok, _bc_bad = sorted(_bcD) == [2, 3, 4, 5], []
-for n_ in range(2, 6):
-    rows_ = [x for x in _fD if x[4] == n_]
-    (r_, d_, _, w_, _), _ = _pickD(rows_)
-    b_ = _bcD.get(n_, {})
-    if not (b_.get("weights") == w_ and b_.get("cagr") == r_ and abs(b_.get("maxdd", 0)) == d_
-            and b_.get("n_feasible") == len(rows_) and b_.get("n_total") == _nDn.get(n_)):
-        _bc_ok = False; _bc_bad.append(n_)
-ck("D: each count's best (two to five funds) re-derives, and D's count is the best of them",
-   _bc_ok and max(PDD["by_count"], key=lambda b_: (b_["cagr"], -abs(b_["maxdd"]), -b_["n"]))["n"] == nD,
-   f"counts off: {_bc_bad}")
 
 # PORTFOLIO C, THE DIVIDEND-INCOME PORTFOLIO (v125, owner 2026-11-23): two to five of the four income-paying
 # funds and Peso Money Market, each at least 5%, no main fund and no single-fund cap; the one rule on the
@@ -439,7 +390,7 @@ for k in range(2, 6):
             ddr = max((pk(w) * v - MU * r) * SC, 0.0)
             if ddr > CAP + 1e-9 or abs(dd_) > CAP + 1e-9: continue
             _fC.append((rd, abs(dd_), ddr, w, k))
-_winC, _bC = _pickD(_fC)
+_winC, _bC = _pick(_fC)
 ck(f"C is the rule's pick on the 1/3/5/10-year view, re-run over all {_nC} of its mixes ({len(_fC)} feasible, {len(_bC)} at the best CAGR)",
    _winC[3] == wC and len(_fC) == PCC["n_feasible"] and len(_bC) == PCC["band_n"] and _nC == PCC["n_total"],
    f"{_winC[3]} ({len(_fC)}, {len(_bC)}, {_nC}) vs {wC} ({PCC['n_feasible']}, {PCC['band_n']}, {PCC['n_total']})")
@@ -449,7 +400,7 @@ for n_ in range(2, 6):
     rows_ = [x for x in _fC if x[4] == n_]; b_ = _bcC.get(n_, {})
     ok_ = b_.get("n_total") == _nCn.get(n_) and b_.get("n_feasible") == len(rows_) and b_.get("shallowest") == _shC.get(n_)
     if rows_:
-        (r_, d_, _, w_, _), _ = _pickD(rows_)
+        (r_, d_, _, w_, _), _ = _pick(rows_)
         ok_ = ok_ and b_.get("weights") == w_ and b_.get("cagr") == r_ and abs(b_.get("maxdd", 0)) == d_
     else:
         ok_ = ok_ and "weights" not in b_ and abs(_shC.get(n_, 0)) > CAP + 1e-9
@@ -475,7 +426,7 @@ ck("every admitted fund has a payout record; each payer a frequency, a trailing-
 _h0 = lambda x: int(Decimal(repr(x)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 _h2 = lambda x: float(Decimal(repr(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 _inc_bad = []
-for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC), ("D", PDD)):
+for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC)):
     g_ = n_ = mo_ = qu_ = 0.0; none_ = 0; rows_ = []
     for f, x in zip(IDS, Q["weights"]):
         if not x: continue
@@ -494,7 +445,7 @@ ck("each portfolio's trailing-12-month income re-derives from its weights, the p
 # 1yr return"): each portfolio's payout a year earlier re-derived from its funds' prior-year rates, with its pesos, the
 # change from it and the weight whose prior year is assumed; v127's 1-year return fields are gone.
 _pr_bad = []
-for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC), ("D", PDD)):
+for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC)):
     I_ = Q["income"]; miss_ = [f for f, x in zip(IDS, Q["weights"]) if x and FPAY[f]["prior"] is None]
     pg_ = None if miss_ else sum(x * FPAY[f]["prior"] for f, x in zip(IDS, Q["weights"]) if x)
     want_ = (miss_, None if pg_ is None else _h2(pg_ / 100), None if pg_ is None else _h0(pg_ * 100),
@@ -505,7 +456,7 @@ for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC), ("D", PDD)):
 # v130 (owner 2026-11-23: "dividend payout 12 ttm vs dividend payout 1yr forecast"; "Make it vs"): each portfolio's
 # next 12 months at its funds' latest annualised rates, its pesos and the change from the last 12 months
 _fw_bad = []
-for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC), ("D", PDD)):
+for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC)):
     I_ = Q["income"]; miss_ = [f for f, x in zip(IDS, Q["weights"]) if x and FPAY[f]["fwd"] is None]
     fg_ = None if miss_ else sum(x * FPAY[f]["fwd"] for f, x in zip(IDS, Q["weights"]) if x)
     want_ = (miss_, None if fg_ is None else _h2(fg_ / 100), None if fg_ is None else _h0(fg_ * 100),
@@ -653,7 +604,7 @@ _trp = {h: round(sum(_ts[h].values()) / len(_ts[h]), 2) for h in _sp}
 _trp["1Y"] = round(sum(_ty1.values()) / len(_ty1), 2)
 # v108: THE FOUR ANALYSES, YEAR BY YEAR, re-derived cell by cell from their own inputs: the regions'
 # spans, the two tilt drivers' year 1 / implied years 2-3 / paths, the five markets' trend spans and the
-# valuation path; A reads the last span, B and D all four at 10/20/20/50, each the blend the forecasts use.
+# valuation path; A reads the last span, B and C all four at 10/20/20/50, each the blend the forecasts use.
 # v109: THE GAUGE'S REACH re-derived from each stylized case's own inputs - the six-driver macro part,
 # the trend's momentum then reversal, the valuation path, each span stepped back toward neutral - and
 # the band it lands in. The band is sized to it: the worst case reaches 20%, the best 29% or more, and
@@ -685,7 +636,7 @@ _abx = ([("Regional ranking", [r["1Y"], r["Y23"], r["5Y"], r["10Y"]], r["blend"]
         + [("Market trend", [_trp["1Y"], _trp["3Y"], _trp["5Y"], 3.0],
             sum(v["blend"] for v in _TR["sleeves"].values()) / len(_TR["sleeves"]))]
         + [("Market valuation", [_vlp1, _vlp["3Y"], _vlp["5Y"], _xv["path"]["10Y"]], D["val_channel"]["blend_5"])])
-ck("the four analyses year by year: every cell from its inputs, A on years 6-10 alone, B and D at 10/20/20/50, each row its forecasts' blend",
+ck("the four analyses year by year: every cell from its inputs, A on years 6-10 alone, B and C at 10/20/20/50, each row its forecasts' blend",
    len(_AB["rows"]) == len(_abx) and _AB["w_bd"] == _abw and _AB["w_a"] == [0.0, 0.0, 0.0, 1.0]
    and all(r["analysis"] == an and r["v"] == v and r["a"] == v[-1]
            and r["bd"] == round(sum(w * x for w, x in zip(_abw, v)), 2) and abs(r["bd"] - bl) < 0.0101
@@ -738,7 +689,7 @@ ck("each guard reads what it guards: two month-end reviews in the band, geopolit
    all(_gz[n]["ok"] == _ok[n] for n in _ok) and _gz["vix"]["reading"] == M["vix_latest"] and _gz["geopolitics"]["reading"] == _geo,
    f"{ {n: (_gz[n]['ok'], _ok[n]) for n in _ok} }")
 ck(f"the budget in force is the band's step only when every guard that applies is clear ({_rec:.0f}%), and the picks ran at it",
-   D["dd_budget"]["cap"] == G["recommended_cap"] == _rec and all(P["dd_cap"] == CAP == _rec for P in (PAA, PBB, PCC, PDD)),
+   D["dd_budget"]["cap"] == G["recommended_cap"] == _rec and all(P["dd_cap"] == CAP == _rec for P in (PAA, PBB, PCC)),
    f"{D['dd_budget']['cap']} / {G['recommended_cap']} vs {_rec}")
 
 # ---------------------------------------------------------------------------
@@ -1068,10 +1019,10 @@ ck("the curve is flagged overtaken, on the page and in the volatility note, exac
    D["vol_channel"]["overtaken"] == _over and ("OVERTAKEN" in _vnote) == _over
    and ("no longer overtaken" in _vnote) == (not _over), f"{_over}")
 _pids = D["portfolio_a"]["ids"]
-_none = [f for f in _ALLF if "none of A, B or D holds it" in f["target_check"]["text"]]
-ck("a target check that says none of A, B or D holds its fund is true of all three",
+_none = [f for f in _ALLF if "none of A, B or C holds it" in f["target_check"]["text"]]
+ck("a target check that says none of A, B or C holds its fund is true of all three",
    bool(_none) and all(D[k]["weights"][_pids.index(f["id"])] == 0
-                       for f in _none for k in ("portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d")),
+                       for f in _none for k in ("portfolio_a", "portfolio_b", "portfolio_c")),
    f"{[f['id'] for f in _none]}")
 
 sec("H. THE CLAIMS REGISTER")

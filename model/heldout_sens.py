@@ -8,13 +8,13 @@ Allocation's fee note; re-run it when any of those fees, or the universe, change
 
 Imports the engine, builds the held-out fund with build_fund() and the factor model,
 re-binds the search's globals to the eleven funds plus that one, and re-runs the rule
-for A (the 10-year view), B (the 1/3/5/10-year view) and D (B's view, Nasdaq Equity Income the
-largest of two to five funds; v96, re-set v99). The 50%-pinned C left with its retirement in
-v101; the C of v125, the income portfolio, holds only its five named funds (the four income payers and
+for A (the 10-year view) and B (the 1/3/5/10-year view). D (B's view, Nasdaq Equity Income the
+largest of two to five funds; v96, re-set v99) left with its retirement on 3 Dec 2026 (v142), as the
+50%-pinned C left with its retirement in v101; the C of v125, the income portfolio, holds only its five named funds (the four income payers and
 the money market), so no held-out fund can enter it until it is admitted. The
 trust fee of Global Bond Income is read from the engine (gbi_trust_listed; 0.90 typed here
 until v113, when ATRAM's own page was found at 1.00). For the disputed fee it rebuilds the admitted fund in place and
-re-runs the same three."""
+re-runs the same two."""
 import json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E
@@ -48,11 +48,8 @@ def run(spec):
     E._CASH = [f["cash_like"] for f in specs]
     # v139: A and B over every 5%-grid mix of the funds (no cap, floor or fund limit), by the engine's vectorised search
     pk = E.univ_scan({"a": ("net_10y", E.DD_CAP), "b": ("net_macro", E.DD_CAP)})[0]
-    pk["d"] = E._Pick()                      # D: Nasdaq Equity Income the largest of two to five funds
-    for seq, (idx, u) in enumerate(E.d_mixes()):
-        pk["d"].add(E._measure(idx, u, ["net_macro"])[0] + (seq, idx, u))
     out = {}
-    for k in "abd":
+    for k in "ab":
         w, band, win = pk[k].result()
         out[k] = {"w": [round(x * 100) for x in w], "cagr": win[0], "dd": win[1], "new_w": round(w[-1] * 100)}
     return fb, out
@@ -62,8 +59,8 @@ def run_refee(fid, trust):
     return run_override(fid, fee_feeder=trust)
 
 def run_override(fid, **over):
-    """Re-run A, B and D with an admitted fund rebuilt with any fee overridden (v93: also
-    the target-fund charge, for a disputed share class; D from v96; C left in v101)."""
+    """Re-run A and B with an admitted fund rebuilt with any fee overridden (v93: also
+    the target-fund charge, for a disputed share class; D v96-v141; C left in v101)."""
     ix = E.UNIV_IDS.index(fid)
     spec = dict(E.UNIV[1][ix], **over)
     fb = E.build_fund(spec)
@@ -73,11 +70,8 @@ def run_override(fid, **over):
     E._CASH = [f["cash_like"] for f in E._US]
     # v139: A and B over every 5%-grid mix of the funds (no cap, floor or fund limit), by the engine's vectorised search
     pk = E.univ_scan({"a": ("net_10y", E.DD_CAP), "b": ("net_macro", E.DD_CAP)})[0]
-    pk["d"] = E._Pick()                      # D: Nasdaq Equity Income the largest of two to five funds
-    for seq, (idx, u) in enumerate(E.d_mixes()):
-        pk["d"].add(E._measure(idx, u, ["net_macro"])[0] + (seq, idx, u))
     out = {}
-    for k in "abd":
+    for k in "ab":
         w, band, win = pk[k].result()
         out[k] = {"w": [round(x * 100) for x in w], "cagr": win[0], "dd": win[1], "fund_w": round(w[ix] * 100)}
     E._UF = E.UNIV[0]
@@ -90,7 +84,7 @@ if __name__ == "__main__":
     for lab, sp in (("useq_listed", spec_useq(E.MACRO["useq_trust_listed"])), ("useq_peer", spec_useq(E.MACRO["useq_trust_peer"])),
                     ("gbi_inst", spec_gbi(0.69)), ("gbi_retail", spec_gbi(1.59))):
         t = time.time(); fb, out = run(sp); res[lab] = out
-        for k in "abd":
+        for k in "ab":
             got[{"useq_listed": f"useq_w_{k}_listed", "useq_peer": f"useq_w_{k}_peer",
                  "gbi_inst": f"gbi_w_{k}_low", "gbi_retail": f"gbi_w_{k}_high"}[lab]] = out[k]["new_w"]
         print(f"{lab:12} fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']} vol {fb['vol']} dd {fb['dd_macro']}  ({time.time()-t:.0f}s)")
@@ -110,7 +104,7 @@ if __name__ == "__main__":
     for i_, chg in enumerate(E.MACRO["ginf_target_alt"]):
         t = time.time(); fb, out = run_override("M_GINF", fee_target=chg)
         got[("ginf_net_alt", i_)] = fb["net_macro"]
-        for k in "abd":
+        for k in "ab":
             got[(f"ginf_w_{k}_alt", i_)] = out[k]["fund_w"]; got[(f"ginf_cagr_{k}_alt", i_)] = out[k]["cagr"]
         print(f"ginf_{round(chg * 100)}     fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']}  ({time.time()-t:.0f}s)")
         for k, v in out.items():
@@ -118,7 +112,7 @@ if __name__ == "__main__":
             print(f"   {k.upper()}: {v['fund_w']}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
     # Asian Multi-Asset Income: 1.50% carried, 1.20% on the October 2025 KIID (2026-10-28).
     t = time.time(); fb, out = run_refee("ATRAMIP", E.MACRO["amip_trust_alt"])
-    for k in "abd": got[f"amip_w_{k}_alt"] = out[k]["fund_w"]
+    for k in "ab": got[f"amip_w_{k}_alt"] = out[k]["fund_w"]
     print(f"amip_alt     fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']}  ({time.time()-t:.0f}s)")
     for k, v in out.items():
         mix = ", ".join(f"{x}% {s}" for x, s in zip(v["w"], shorts) if x)

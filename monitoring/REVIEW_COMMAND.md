@@ -46,6 +46,10 @@ against the rendered page and the v138-v140 runs found eight more gaps, now clos
 **v141 (3 Dec, the same day):** run 47 minutes after v140's cut-off, with no session closed. The same-day procedure now
 says how a score that just moved is restated as HELD, and that the report opens by naming the next closes.
 
+**v142 (3 Dec):** Portfolio D retired at my request ("Then remove portfolio D and do house cleanup"). The portfolios are
+A, B and C throughout: the text block, steps 2, 5, 6, 9 and 11, the section map (29 sections; Report's numbered
+sections now six) and the report template. D had held B's mix since v139.
+
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
 ```text
@@ -53,7 +57,7 @@ ATRAM review: bring the dashboard up to today, check every number on every tab a
 code that makes it, fix what's wrong, clean up, keep it concise, and publish it to
 https://claude.ai/artifact/6z2thyg2HaHjFtcbjKhnUY
 (code: f1fad-hue/ClaudeAtram, branch claude/android-portfolio-macro-dashboard-awmpce).
-The portfolios are A, B, C and D. C is my dividend-income portfolio. I hold Nasdaq Equity Income.
+The portfolios are A, B and C. C is my dividend-income portfolio. I hold Nasdaq Equity Income.
 
 0. Run sheet (do the steps in this order)
   1. Pre-flight: read the runbook and the newest changelog entry; carry its "due" list;
@@ -189,7 +193,7 @@ Evidence rules (apply to everything below)
   The peso translation must stay inside its PPP bracket. Check the Side by side and Fee
   transparency tables against the slides.
 • For each held-out fund, say what still blocks it, including any target fund not yet
-  named. Re-run model/heldout_sens.py for A, B and D; it must report "recorded figures
+  named. Re-run model/heldout_sens.py for A and B; it must report "recorded figures
   that differ from this run: none". C holds only its five named funds; a held-out income
   fund joins it only once admitted.
 
@@ -284,17 +288,18 @@ Evidence rules (apply to everything below)
   Record the month-end review when one is due (Procedures).
 • Report the budget in force. The band runs from 20% to 30%, one point a step; it holds at
   25% from 2.80 to 3.20 and moves one step per 0.15 of the reading.
-• Report what each step does to A, B, C and D, and to B in a Hormuz closure. The band's
+• Report what each step does to A, B and C, and to B in a Hormuz closure. The band's
   budget is every portfolio's budget.
 
-6. Portfolios A, B, C and D (Portfolios tab)
+6. Portfolios A, B and C (Portfolios tab)
 • Re-run the selection under the current rules: the highest net total-return CAGR after all
   fees inside the drawdown budget. A shallower drawdown breaks only exact ties.
   ◦ A and B: every mix of the eleven funds in 5% steps - no single-fund cap, no cash floor,
     no fund limit (my choice, 2 Dec 2026; 5 funds, 35% and 5% cash until v138). A is chosen
-    on the 10-year view; B on the 1/3/5/10-year view, weighted 10/20/20/50. Say when B lands
-    on D's mix, and report the largest single-fund weight and the cash share of each. While B
-    equals D, D adds nothing of its own: say so, and keep my decision on D on the list.
+    on the 10-year view; B on the 1/3/5/10-year view, weighted 10/20/20/50. Report the largest
+    single-fund weight and the cash share of each, and flag any fund at 40% or more: the
+    drawdown model does not price one manager's concentration. (Portfolio D, Nasdaq Equity
+    Income the largest of two to five funds, was retired on 3 Dec 2026, v142.)
   ◦ C: two to five of its five funds, on the 1/3/5/10-year view:
     - Peso Money Market (a cash buffer, not required), Nasdaq Equity Income, Asia Equity,
       Global Dividend and Asian Multi-Asset Income;
@@ -304,11 +309,6 @@ Evidence rules (apply to everything below)
       Multi-Asset Income counts as half stocks and the money market as none.
     The rule picks the number of funds, and each count's best is shown. Report C's stock
     share against its cap, and say when the cap rather than the budget binds.
-  ◦ D: Nasdaq Equity Income strictly the largest of two to five funds, on the 1/3/5/10-year
-    view:
-    - each at least 5%, in 5% steps;
-    - no single-fund cap and no cash floor.
-    The rule picks the number of funds, and each count's best is shown.
 • Flag any pick in a near-tie: more than one mix printing the best CAGR, or a runner-up
   within 0.01pp. Say what would flip it, and say plainly when a change of mix is a tie-break,
   not a view.
@@ -322,7 +322,7 @@ Evidence rules (apply to everything below)
   ◦ the 25% base, the band, its 2.80-3.20 hold, its 0.15 steps and its guards;
   ◦ the budget gauge's spans (months 1-6 and 7-12, years 2-3 and 4-5) and their
     10/10/40/40 weights;
-  ◦ the selection rule, A and B having no limits, D's rule and the fund list;
+  ◦ the selection rule, A and B having no limits, and the fund list;
   ◦ C's fund set, its 110 − age rule and how a fund's stock share is counted;
   ◦ the 1/3/5/10-year weights, and the valuation tilt applying to years 1-5 only;
   ◦ the 1-5 scales, the score triggers' floor rule;
@@ -360,7 +360,7 @@ Evidence rules (apply to everything below)
 9. The code (programming)
 • Files, and what each does:
   ◦ model/engine.py: every input (markets, funds, payouts, the owner's birth date as
-    OWNER_BIRTH); the scores, the forecasts, the searches for A-D and the payload; its own
+    OWNER_BIRTH); the scores, the forecasts, the searches for A, B and C and the payload; its own
     checks. `python3 model/engine.py` runs the checks (about 50 s); `--json` prints the payload.
     A and B's search over 30,045,015 mixes needs numpy; every mix near a rounding edge or the
     budget is re-measured by the stdlib arithmetic.
@@ -429,11 +429,11 @@ Evidence rules (apply to everything below)
 
 11. Report back, briefly (the template below)
 • Start with three lines:
-  ◦ what changed for A, B, C and D;
+  ◦ what changed for A, B and C;
   ◦ the budget in force;
   ◦ what moved for Nasdaq Equity Income, the fund I hold.
-• A table of A, B, C and D: weights, net total-return CAGR and drawdown, what changed and
-  why. Add C's and D's number of funds, C's stock share against its age cap, and the
+• A table of A, B and C: weights, net total-return CAGR and drawdown, what changed and
+  why. Add C's number of funds, C's stock share against its age cap, and the
   drawdown band's reading and guards.
 • Each portfolio's payout: the last 12 months against the next 12, with the share resting
   on an assumed rate.
@@ -564,7 +564,7 @@ add the move to the driver's history comment, and check that its six-month and y
 score toward neutral.
 
 **A rule change by the owner** (v139): record the owner's words in the changelog first. Then, in order: the engine's
-inputs and rule (a limit lifted is a constant changed, and any rule that borrowed it - D's fund limit - gets its own);
+inputs and rule (a limit lifted is a constant changed, and any rule that borrowed it gets its own, as D's fund limit did in v139);
 the search's size, and whether the audit can still enumerate it; every sentence that names the rule, through one
 helper with both branches; the held-out record (re-run, then re-type every figure that moved); the mutants written
 for the old rule; the claims register's rule rows, the README's rule text and table, this file's step 6; then read
@@ -572,7 +572,7 @@ every tab. Report what each portfolio holds now, what the rule was binding, and 
 
 ## Every section, and the step that covers it (v137, from the rendered page; re-run v140)
 
-Five tabs, thirty sections, read from the page with `struct.js` on 1 Dec 2026. A review that skips a row has not covered
+Five tabs, twenty-nine sections (thirty until D's retirement, v142), read from the page with `struct.js` on 1 Dec 2026. A review that skips a row has not covered
 the page; the page check confirms each renders.
 
 | Tab | Section (element ids) | What to check | Step |
@@ -588,10 +588,9 @@ the page; the page check confirms each renders.
 | Funds | Fee transparency (`feetab`, `feenote`) | Feeder and target layers; estimates marked | 2 |
 | Funds | Look-through (`ltab`) | Regions and sectors underneath | 2 |
 | Funds | Stock level (`stocks`) | Top holdings dated within 60 days, or a declared gap with "not published" | 2 |
-| Portfolios | A vs B vs C vs D (`donutA`-`donutD`, `abytab`, `addfunds`) | Weights, the four analyses year by year, adding funds (the held-out re-run) | 4, 6 |
+| Portfolios | A vs B vs C (`donutA`-`donutC`, `abytab`, `addfunds`) | Weights, the four analyses year by year, adding funds (the held-out re-run) | 4, 6 |
 | Portfolios | Portfolio C (`clede`, `cpay`, `ccount`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
-| Portfolios | Portfolio D (`dlede`, `dcount`) | Each count's best; the number of funds; near-ties | 6 |
-| Portfolios | Headline forecast (`ptab`, `payvs`, `inctab`, `lenswin`) | The A-D table and payout rows; the payout card (next vs last 12 months; 2025 folded); who wins where | 3, 6 |
+| Portfolios | Headline forecast (`ptab`, `payvs`, `inctab`, `lenswin`) | The A-C table and payout rows; the payout card (next vs last 12 months; 2025 folded); who wins where | 3, 6 |
 | Portfolios | Feasible set (`frontier`, `nfeas`, `sixlim`, `capnote`, `extremes`) | Mixes searched and inside the budget; the frontier; the extremes; the limit wording matches the rule in force (no cap, floor or fund limit for A and B since v139) | 6 |
 | Portfolios | Stress test (`stab`) | Scenario oil levels against today's markets | 6 |
 | Portfolios | In pesos (`pesotab`) | ₱1,000,000 over ten years ties to each CAGR and drawdown | 6 |
@@ -600,10 +599,10 @@ the page; the page check confirms each renders.
 | Budget | What each view says (`ddtab`) | 6M, 7-12M, 2-3Y, 4-5Y and the 10Y anchor | 5 |
 | Budget | The research by span (`ddy1`, `ddy1why`) | Driver, valuation and trend readings, re-dated | 4, 5 |
 | Budget | The bands and the guards (`ddbands`, `ddguards`) | Two month-end reviews in a band; geopolitics' floor; the VIX guard | 5 |
-| Budget | What each step buys (`ddsteps`) | A to D at 20% to 30%, and B in a closure | 5, 6 |
+| Budget | What each step buys (`ddsteps`) | A to C at 20% to 30%, and B in a closure | 5, 6 |
 | Budget | Why (`ddwhy`) | The rule and its history | 5 |
 | Report | Rationale report (`whyalloc`, `rlede`) | Why B, read against the Portfolios tab | 7 |
-| Report | The setup to the what-ifs (`fedrange`, `oddsdec`, `rweights`, `rcashwhy`, `rccard`, `rdcard`, `concl`, `rone`, `wikey`, `wiasia`) | Seven numbered sections - the setup's live figures, volatility, the weights, Global Technology, cash, C, D - then the conclusion, the one-sentence verdict and "What would change this view" | 1, 6, 7 |
+| Report | The setup to the what-ifs (`fedrange`, `oddsdec`, `rweights`, `rcashwhy`, `rccard`, `concl`, `rone`, `wikey`, `wiasia`) | Six numbered sections - the setup's live figures, volatility, the weights, Global Technology, cash, C - then the conclusion, the one-sentence verdict and "What would change this view" | 1, 6, 7 |
 | Report | Keeping this current (`catalysts`, `postponed`) | Past events retired; the next ones before each central bank; anything postponed | 1, 7 |
 | Report | Sources (`sources`) | Every cited source listed once with a working link; disputes name their sources | 7 |
 | Report | Method & limits (`feeest`, `nfunds`) | Fee estimates, correlations, the footer's dates | 7 |
@@ -613,14 +612,14 @@ the page; the page check confirms each renders.
 ```text
 ATRAM review vN - <date>, cut-off <time> UTC
 
-A/B/C/D: <unchanged | what changed>. Budget: <reading> of 5, <hold | step> at <budget>%. Rules: <any change>.
+A/B/C: <unchanged | what changed>. Budget: <reading> of 5, <hold | step> at <budget>%. Rules: <any change>.
 Nasdaq Equity Income: <what moved>.
 
-| | A | B | C | D |
+| | A | B | C |
 | Weights | ... |
 | Net total-return CAGR / drawdown | ... |
 | Payout, last 12 → next 12 months | ... |
-(C: <n> funds, stocks <x>% against a <cap>% cap. D: <n> funds. Band guards: ...)
+(C: <n> funds, stocks <x>% against a <cap>% cap. Band guards: ...)
 
 What moved: <scores, with the trigger or evidence>. Markets: <one line each>.
 Funds: <notices, fees, holdings, payers>.

@@ -708,7 +708,7 @@
   "list22_held_out": [
    [
     "US Equity Opportunity",
-    "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A, B or D (owner's hold, 2026-10-21)"
+    "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A or B (owner's hold, 2026-10-21)"
    ],
    [
     "Global Bond Income",
@@ -773,11 +773,6 @@
   "useq_w_b_listed": 5,
   "useq_w_a_peer": 0,
   "useq_w_b_peer": 0,
-  "useq_w_d_listed": 5,
-  "useq_w_d_peer": 0,
-  "gbi_w_d_low": 30,
-  "gbi_w_d_high": 5,
-  "amip_w_d_alt": 25,
   "gbi_trust_listed": 1.0,
   "gbi_target_low": 0.69,
   "gbi_target_high": 1.59,
@@ -807,14 +802,6 @@
    7.24
   ],
   "ginf_cagr_b_alt": [
-   7.16,
-   7.14
-  ],
-  "ginf_w_d_alt": [
-   15,
-   15
-  ],
-  "ginf_cagr_d_alt": [
    7.16,
    7.14
   ],
@@ -2851,7 +2838,7 @@
     "date": "2026-12-03",
     "first": "2026-11-16",
     "status": "disputed",
-    "text": "TRUST FEE DISPUTED, found at this review: ATRAM's fund page now shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still has 1.20%. It is one source, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or D holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). Only a top five was found, past the 60-day limit. The feeder returned 18.23% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found."
+    "text": "TRUST FEE DISPUTED, found at this review: ATRAM's fund page now shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still has 1.20%. It is one source, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or C holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). Only a top five was found, past the 60-day limit. The feeder returned 18.23% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found."
    },
    "net_noval": 7.19,
    "net_neutral": 7.36,
@@ -3697,7 +3684,6 @@
   "a_k": 1.65,
   "b_k": 1.65,
   "c_k": 1.65,
-  "d_k": 1.65,
   "note": "1.65 is the calibration anchor, not the coefficient every sleeve uses. Each fund carries a declared adjustment for the shape of its own left tail; the portfolio coefficient is the weighted average across the equity sleeves. The whole quantity is then scaled by sqrt(horizon / calibration window), because expected maximum drawdown grows with the square root of the horizon - the -20% and -33% anchors are rolling FIVE-year medians and cannot simply be relabelled for a longer mandate."
  },
  "baseline": {
@@ -4544,28 +4530,6 @@
      "n_feasible": 4065,
      "best": 6.59,
      "hormuz_dd": -37.0
-    },
-    "d": {
-     "weights": [
-      15,
-      35,
-      0,
-      0,
-      0,
-      10,
-      20,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 6.7,
-     "maxdd": -20.0,
-     "vol": 10.59,
-     "ret_per_dd": 0.335,
-     "n_feasible": 4868,
-     "best": 6.7,
-     "hormuz_dd": -36.7
     }
    },
    "21": {
@@ -4634,28 +4598,6 @@
      "n_feasible": 4314,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      10,
-      40,
-      0,
-      0,
-      0,
-      10,
-      15,
-      0,
-      0,
-      25,
-      0
-     ],
-     "cagr": 6.8,
-     "maxdd": -21.0,
-     "vol": 11.05,
-     "ret_per_dd": 0.324,
-     "n_feasible": 7706,
-     "best": 6.8,
-     "hormuz_dd": -38.5
     }
    },
    "22": {
@@ -4724,28 +4666,6 @@
      "n_feasible": 4440,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      10,
-      45,
-      0,
-      0,
-      0,
-      10,
-      15,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 6.89,
-     "maxdd": -21.9,
-     "vol": 11.46,
-     "ret_per_dd": 0.315,
-     "n_feasible": 11394,
-     "best": 6.89,
-     "hormuz_dd": -40.1
     }
    },
    "23": {
@@ -4814,28 +4734,6 @@
      "n_feasible": 4499,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      5,
-      40,
-      0,
-      0,
-      0,
-      15,
-      20,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.0,
-     "maxdd": -23.0,
-     "vol": 11.97,
-     "ret_per_dd": 0.304,
-     "n_feasible": 16089,
-     "best": 7.0,
-     "hormuz_dd": -41.9
     }
    },
    "24": {
@@ -4904,28 +4802,6 @@
      "n_feasible": 4531,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      45,
-      0,
-      0,
-      0,
-      15,
-      15,
-      0,
-      0,
-      25,
-      0
-     ],
-     "cagr": 7.1,
-     "maxdd": -24.0,
-     "vol": 12.43,
-     "ret_per_dd": 0.296,
-     "n_feasible": 22363,
-     "best": 7.1,
-     "hormuz_dd": -43.8
     }
    },
    "25": {
@@ -4994,28 +4870,6 @@
      "n_feasible": 4545,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      15,
-      15,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.19,
-     "maxdd": -24.9,
-     "vol": 12.85,
-     "ret_per_dd": 0.289,
-     "n_feasible": 30274,
-     "best": 7.19,
-     "hormuz_dd": -45.3
     }
    },
    "26": {
@@ -5084,28 +4938,6 @@
      "n_feasible": 4547,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      55,
-      0,
-      0,
-      0,
-      10,
-      20,
-      0,
-      0,
-      15,
-      0
-     ],
-     "cagr": 7.28,
-     "maxdd": -25.9,
-     "vol": 13.32,
-     "ret_per_dd": 0.281,
-     "n_feasible": 39911,
-     "best": 7.28,
-     "hormuz_dd": -47.1
     }
    },
    "27": {
@@ -5174,28 +5006,6 @@
      "n_feasible": 4548,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      60,
-      0,
-      0,
-      0,
-      10,
-      20,
-      0,
-      0,
-      10,
-      0
-     ],
-     "cagr": 7.37,
-     "maxdd": -27.0,
-     "vol": 13.79,
-     "ret_per_dd": 0.273,
-     "n_feasible": 51467,
-     "best": 7.37,
-     "hormuz_dd": -48.8
     }
    },
    "28": {
@@ -5264,28 +5074,6 @@
      "n_feasible": 4548,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      55,
-      0,
-      5,
-      0,
-      10,
-      20,
-      0,
-      0,
-      10,
-      0
-     ],
-     "cagr": 7.45,
-     "maxdd": -27.9,
-     "vol": 14.16,
-     "ret_per_dd": 0.267,
-     "n_feasible": 64600,
-     "best": 7.45,
-     "hormuz_dd": -50.5
     }
    },
    "29": {
@@ -5354,28 +5142,6 @@
      "n_feasible": 4548,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      45,
-      5,
-      5,
-      0,
-      15,
-      30,
-      0,
-      0,
-      0,
-      0
-     ],
-     "cagr": 7.53,
-     "maxdd": -29.0,
-     "vol": 14.61,
-     "ret_per_dd": 0.26,
-     "n_feasible": 78492,
-     "best": 7.53,
-     "hormuz_dd": -52.1
     }
    },
    "30": {
@@ -5444,28 +5210,6 @@
      "n_feasible": 4548,
      "best": 6.61,
      "hormuz_dd": -38.4
-    },
-    "d": {
-     "weights": [
-      0,
-      60,
-      0,
-      5,
-      0,
-      10,
-      25,
-      0,
-      0,
-      0,
-      0
-     ],
-     "cagr": 7.6,
-     "maxdd": -29.8,
-     "vol": 14.99,
-     "ret_per_dd": 0.255,
-     "n_feasible": 92226,
-     "best": 7.6,
-     "hormuz_dd": -53.5
     }
    }
   }
@@ -5483,7 +5227,7 @@
   "held_out": [
    {
     "short": "US Equity Opportunity",
-    "why": "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A, B or D (owner's hold, 2026-10-21)"
+    "why": "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A or B (owner's hold, 2026-10-21)"
    },
    {
     "short": "Global Bond Income",
@@ -6667,23 +6411,6 @@
      "cagr": 6.55,
      "maxdd": -21.0
     },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      15,
-      15,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.11,
-     "maxdd": -25.0
-    },
     "a": {
      "cagr": 7.29,
      "maxdd": -24.9
@@ -6723,23 +6450,6 @@
      ],
      "cagr": 6.64,
      "maxdd": -19.7
-    },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      10,
-      20,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.27,
-     "maxdd": -24.9
     },
     "a": {
      "cagr": 7.29,
@@ -6781,23 +6491,6 @@
      "cagr": 6.58,
      "maxdd": -20.9
     },
-    "d": {
-     "weights": [
-      10,
-      50,
-      0,
-      0,
-      0,
-      20,
-      20,
-      0,
-      0,
-      0,
-      0
-     ],
-     "cagr": 7.16,
-     "maxdd": -24.9
-    },
     "a": {
      "cagr": 7.19,
      "maxdd": -25.0
@@ -6837,23 +6530,6 @@
      ],
      "cagr": 6.61,
      "maxdd": -20.9
-    },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      15,
-      15,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.19,
-     "maxdd": -24.9
     },
     "a": {
      "cagr": 7.29,
@@ -6896,23 +6572,6 @@
      "cagr": 6.63,
      "maxdd": -20.9
     },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      10,
-      20,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.21,
-     "maxdd": -25.0
-    },
     "a": {
      "cagr": 7.29,
      "maxdd": -24.9
@@ -6952,23 +6611,6 @@
      ],
      "cagr": 6.61,
      "maxdd": -20.9
-    },
-    "d": {
-     "weights": [
-      0,
-      50,
-      0,
-      0,
-      0,
-      15,
-      15,
-      0,
-      0,
-      20,
-      0
-     ],
-     "cagr": 7.19,
-     "maxdd": -24.9
     },
     "a": {
      "cagr": 7.29,
@@ -7278,7 +6920,7 @@
      "date": "2026-12-03",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15% - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%) and D 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10%, B 15% and D 15% (7.14%). The newest full holdings list found is a year old. The feeder returned 19.35% in pesos in the year to 5 Nov (uitf.com.ph); the one target figure found is undated, so the gap test was not run. No events found."
+     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15% - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10% (7.24%) and B 15% (7.14%). The newest full holdings list found is a year old. The feeder returned 19.35% in pesos in the year to 5 Nov (uitf.com.ph); the one target figure found is undated, so the gap test was not run. No events found."
     },
     "net_noval": 7.17,
     "net_neutral": 7.34,
@@ -7461,7 +7103,7 @@
     "region": "ASIA",
     "target": "Target fund: Schroder Asian Asset Income Fund (named at launch, Sep 2022). Benchmark: 50% MSCI AC Asia Pacific ex Japan + 50% Bloomberg EM Asia.",
     "target_verified": true,
-    "fee_note": "1.50% ATRAM trust fee incl. distribution fee (ATRAM's fund page; DragonFi) + ~1.54% target-fund charge (ESTIMATE: Schroders' published class A figure, Mar 2025; the class the feeder holds is not published). DISPUTED: the October 2025 KIID and uitf.com.ph list a 1.20% trust fee; at it, A would hold 35% of this fund and B 25%, and D its 25%",
+    "fee_note": "1.50% ATRAM trust fee incl. distribution fee (ATRAM's fund page; DragonFi) + ~1.54% target-fund charge (ESTIMATE: Schroders' published class A figure, Mar 2025; the class the feeder holds is not published). DISPUTED: the October 2025 KIID and uitf.com.ph list a 1.20% trust fee; at it, A would hold 35% of this fund and B 25%",
     "gross_note": "Half equity, half bonds, as its benchmark: the Asia equity build (JPM LTCMA 2027 EM equity 7.1% + 1.0% re-rating - 0.5% dividend drag) and 6.1% for Asian credit (the LTCMA's US investment-grade figure, a proxy).",
     "code": "ATRAMIP",
     "fee_feeder": 1.5,
@@ -7594,7 +7236,7 @@
      "date": "2026-12-03",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "TRUST FEE CORRECTED at this review: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or D holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock lists at 1.77% (30 Oct 2026; 1.78% in August), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder returned 13.55% in pesos in the year to 4 Nov (ATRAM's page); the target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found."
+     "text": "TRUST FEE CORRECTED at this review: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or C holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock lists at 1.77% (30 Oct 2026; 1.78% in August), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder returned 13.55% in pesos in the year to 4 Nov (ATRAM's page); the target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found."
     },
     "net_noval": 5.99,
     "net_neutral": 6.1,
@@ -8277,266 +7919,6 @@
     "cagr": 6.61,
     "vol": 10.97,
     "maxdd": -20.9
-   }
-  ],
-  "dd_cap": 25.0,
-  "in_budget": true
- },
- "portfolio_d": {
-  "weights": [
-   0,
-   50,
-   0,
-   0,
-   0,
-   15,
-   15,
-   0,
-   0,
-   20,
-   0
-  ],
-  "ids": [
-   "ATRPHMM",
-   "ATRQIAP",
-   "ATRASEQ",
-   "ATRGTEC",
-   "ATRGLDV",
-   "ATRGHCP",
-   "M_GINF",
-   "M_GEO",
-   "M_GCT",
-   "ATRAMIP",
-   "M_GALL"
-  ],
-  "income": {
-   "ttm_pct": 6.9,
-   "net_pct": 5.85,
-   "per_1m": 69000,
-   "per_1m_net": 58500,
-   "monthly_1m": 4750,
-   "quarterly_1m": 3000,
-   "no_payout_w": 30,
-   "funds": [
-    {
-     "id": "ATRQIAP",
-     "w": 50,
-     "freq": "monthly",
-     "ttm": 11.4,
-     "net": 9.9,
-     "per_1m": 57000
-    },
-    {
-     "id": "ATRAMIP",
-     "w": 20,
-     "freq": "quarterly",
-     "ttm": 6.0,
-     "net": 4.5,
-     "per_1m": 12000
-    }
-   ],
-   "prior_pct": 6.45,
-   "prior_per_1m": 64500,
-   "change_pp": 0.45,
-   "prior_missing": [],
-   "prior_assumed_w": 20,
-   "fwd_pct": 7.4,
-   "fwd_per_1m": 74000,
-   "fwd_change_pp": 0.5,
-   "fwd_missing": []
-  },
-  "macro": {
-   "weights": [
-    0.0,
-    50.0,
-    0.0,
-    0.0,
-    0.0,
-    15.0,
-    15.0,
-    0.0,
-    0.0,
-    20.0,
-    0.0
-   ],
-   "cagr": 7.19,
-   "vol": 12.85,
-   "maxdd": -24.9,
-   "ret_per_dd": 0.289,
-   "sharpe_like": 0.017,
-   "terminal_1m": 2002363,
-   "worst_1m_from_open": 751000
-  },
-  "base": {
-   "weights": [
-    0.0,
-    50.0,
-    0.0,
-    0.0,
-    0.0,
-    15.0,
-    15.0,
-    0.0,
-    0.0,
-    20.0,
-    0.0
-   ],
-   "cagr": 7.04,
-   "vol": 12.85,
-   "maxdd": -25.0,
-   "ret_per_dd": 0.282,
-   "sharpe_like": 0.006,
-   "terminal_1m": 1974518,
-   "worst_1m_from_open": 750000
-  },
-  "ten": {
-   "weights": [
-    0.0,
-    50.0,
-    0.0,
-    0.0,
-    0.0,
-    15.0,
-    15.0,
-    0.0,
-    0.0,
-    20.0,
-    0.0
-   ],
-   "cagr": 7.28,
-   "vol": 12.85,
-   "maxdd": -24.8,
-   "ret_per_dd": 0.294,
-   "sharpe_like": 0.024,
-   "terminal_1m": 2019239,
-   "worst_1m_from_open": 752000
-  },
-  "column": "net_macro",
-  "fund": "ATRQIAP",
-  "n_funds": 4,
-  "min_funds": 2,
-  "max_funds": 5,
-  "by_count": [
-   {
-    "n": 2,
-    "weights": [
-     0,
-     65,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     35,
-     0
-    ],
-    "cagr": 7.07,
-    "maxdd": -25.0,
-    "n_feasible": 8,
-    "n_total": 90
-   },
-   {
-    "n": 3,
-    "weights": [
-     0,
-     55,
-     0,
-     0,
-     0,
-     0,
-     20,
-     0,
-     0,
-     25,
-     0
-    ],
-    "cagr": 7.16,
-    "maxdd": -24.9,
-    "n_feasible": 333,
-    "n_total": 2430
-   },
-   {
-    "n": 4,
-    "weights": [
-     0,
-     50,
-     0,
-     0,
-     0,
-     15,
-     15,
-     0,
-     0,
-     20,
-     0
-    ],
-    "cagr": 7.19,
-    "maxdd": -24.9,
-    "n_feasible": 4394,
-    "n_total": 26760
-   },
-   {
-    "n": 5,
-    "weights": [
-     0,
-     40,
-     0,
-     5,
-     0,
-     10,
-     20,
-     0,
-     0,
-     25,
-     0
-    ],
-    "cagr": 7.19,
-    "maxdd": -25.0,
-    "n_feasible": 25539,
-    "n_total": 145110
-   }
-  ],
-  "rule_date": "2026-11-12",
-  "band_n": 3,
-  "n_feasible": 30274,
-  "n_total": 174390,
-  "scenarios": [
-   {
-    "name": "Hormuz escalation",
-    "desc": "Already partly running since the late-August tanker strikes. This row models the tail: full Strait closure and Brent to $130+ from $95. Global CPI re-accelerates, the Fed is forced to hike, and multiples compress hardest at the long end.",
-    "cagr": 3.74,
-    "vol": 20.56,
-    "maxdd": -45.3
-   },
-   {
-    "name": "Hawkish repricing",
-    "desc": "A second hike on top of the one the dot plot already has (median 4.1% for end-2026) - 4 of 18 participants see it. The Fed hikes into a 4.1% unemployment rate; duration-heavy growth de-rates.",
-    "cagr": 5.11,
-    "vol": 16.71,
-    "maxdd": -35.4
-   },
-   {
-    "name": "AI capex digestion",
-    "desc": "Partly running since 5 Nov: the Nasdaq fell 5.52% into correction on 5 Nov, and the KOSPI 5.28% on 5 Nov and 6.02% on 6 Nov, on fears for the AI build-out, before any earnings cut. This row models the cut: the semis order book rolls over and the 52.5% Asia EPS estimate is cut. Hits the AI supply chain and mega-cap tech together.",
-    "cagr": 4.86,
-    "vol": 18.64,
-    "maxdd": -40.1
-   },
-   {
-    "name": "Disinflation restart",
-    "desc": "Oil mean-reverts to $65, headline CPI falls to 2%, Fed cuts. The bull case: multiples expand, vol collapses.",
-    "cagr": 9.29,
-    "vol": 10.28,
-    "maxdd": -17.4
-   },
-   {
-    "name": "Grind-on base case",
-    "desc": "Vol drifts up to the 19-20 the futures curve already prices, earnings hold, no policy accident. The modelled path.",
-    "cagr": 7.19,
-    "vol": 12.85,
-    "maxdd": -24.9
    }
   ],
   "dd_cap": 25.0,

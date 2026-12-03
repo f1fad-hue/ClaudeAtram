@@ -2,6 +2,41 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-03 — v142: Portfolio D retired; house cleanup
+
+The owner's instruction, after confirming A and B have no allocation limits: **"Then remove portfolio D and do house
+cleanup"**. D - Nasdaq Equity Income strictly the largest of two to five funds, each at least 5%, no cap or cash floor,
+on B's rule, view and budget (v96, re-set v99) - had held B's mix exactly since v139 (50% Nasdaq Equity Income, 20%
+Asian Multi-Asset Income, 15% Global Health Care, 15% Global Infra Equity; 7.19% / −24.9%). Its search was separate, so
+**no other pick moved**: A, B and C, their payouts and the budget are v141's.
+
+**Removed:**
+- Engine: D's search (174,390 mixes), its constants and generator, `portfolio_d`, D's drawdown coefficient (`d_k`),
+  D in every what-if and budget step, the report entry, and D's nine held-out figures (`useq_w_d_*`, `gbi_w_d_*`,
+  `amip_w_d_alt`, `ginf_w_d_alt`, `ginf_cagr_d_alt`). New check: nothing of D is in the payload. Six checks that ran
+  over "abd" now run over "abc", so C is covered where D was.
+- Page: D's donut, its section, Report card 7, D's column in the budget steps and every "A, B, C and D". The
+  drawdown table read `DM.d_k` and would have thrown once it was gone; the page's error check found it. The Report's
+  one-sentence verdict now names a concentration of 40% or more in one fund (B holds 50% in Nasdaq Equity Income),
+  which the drawdown model does not price.
+- Audit: D's checks and its own re-run of D's 174,390 mixes; an independent check that D stays gone.
+- Validator: three donuts, an A-B-C table, and a check that nothing of D is left on the page.
+- Mutants: D's four (`m_dshift`, `m_dextra`, `m_dlead`, `m_dcount`) went; `m_vol`, `m_inc` and `m_fwd` now mutate C,
+  B and A; new `m_dback` and `m_dwhatif` plant D back in the payload and a what-if.
+- Held-out script: D left both runs; it now compares 20 recorded figures, not 29.
+- Docs: the README's table and rule text, the register's rule, payout and D rows (D marked RETIRED, kept as history),
+  the review command (text block, steps 2, 5, 6, 9 and 11, the section map and the report template) and the runbook.
+
+**House cleanup:** `univ_mixes` (no caller since the vectorised search, v139) removed from the engine; the audit's
+`_pickD` renamed `_pick` (C uses it); stale "B and D" comments on the 10/20/20/50 split now say B and C. No stray
+files; no dead page helpers.
+
+**Errors found:** none in the published figures. Two in the work: the what-if check first rejected the payload's
+`stress_pp` key (now a subset check), and the page's drawdown table read D's coefficient (above).
+
+**Checks:** engine 270/270 (274 in v141: D's own checks went, one was added); audit 315/315 (328: D's re-run went, one
+added); validator 27/27; held-out 20/20; mutants 98/98 caught (100: four went, two added).
+
 ## 2026-12-03 — v141: the review run again on the same data date - nothing moved; the VIX's 2 Dec close still disputed
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Thursday 3 Dec, 00:54 UTC,

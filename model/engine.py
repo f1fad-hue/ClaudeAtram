@@ -17,7 +17,7 @@ Run:  python3 engine.py            -> human-readable audit report
 import datetime as _dt
 import json, math, re, sys
 from decimal import Decimal, ROUND_HALF_UP
-from itertools import combinations, product
+from itertools import combinations
 import numpy as _np
 
 # Two different dates, which this model had been conflating. AS_OF is the market
@@ -1341,7 +1341,7 @@ MACRO = {
         # v89: a search shows uitf.com.ph's USD-class page at 1.50% p.a. against the 1.20% recorded
         # here; the site cannot be read from the review environment, so neither is confirmed. At
         # 1.50% the held-out run gives it none of A, B or C.
-        ["US Equity Opportunity", "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A, B or D (owner's hold, 2026-10-21)"],
+        ["US Equity Opportunity", "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A or B (owner's hold, 2026-10-21)"],
         # v113: the trust fee is 1.00% on ATRAM's own fund page, uitf.com.ph's NAVpu page and DragonFi - the
         # 0.90% carried as its one listing since v63 was wrong (runbook 154). Still held out: the target.
         ["Global Bond Income", "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"],
@@ -1431,7 +1431,8 @@ MACRO = {
     # ginf_cagr_c_alt - RETIRED in v101 with C itself.)
     # v96: Portfolio D in the same re-runs (model/heldout_sens.py, 7 Nov).
     # v99: re-run 12 Nov under D's new rule (Nasdaq the largest of two to five funds).
-    "useq_w_d_listed": 5, "useq_w_d_peer": 0, "gbi_w_d_low": 30, "gbi_w_d_high": 5, "amip_w_d_alt": 25,   # v124: 5 and 5 (10 and 10 until v123, stale since v119)
+    # (D's weights in these runs - useq_w_d_*, gbi_w_d_*, amip_w_d_alt, ginf_w_d_alt and ginf_cagr_d_alt - RETIRED in
+    # v142 with D itself.)
     # v113: 1.00% on ATRAM's fund page, uitf.com.ph and DragonFi (0.90% carried to v112 from one listing).
     "gbi_trust_listed": 1.00, "gbi_target_low": 0.69, "gbi_target_high": 1.59,
     # RE-RUN 2026-11-17 (v113) at the corrected 1.00% trust fee: every weight came back identical but Global
@@ -1448,11 +1449,10 @@ MACRO = {
     # published, so 0.80% is carried and the two alternatives are run (heldout_sens).
     "ginf_target_alt": [1.00, 1.10],
     # The run (heldout_sens, 16 Nov - v107's forecasts - at the live budget and rule): the fund's net on
-    # the 1/3/5/10-year view at each alternative, its weight in A, B and D, and their CAGRs on their own views.
+    # the 1/3/5/10-year view at each alternative, its weight in A and B, and their CAGRs on their own views.
     "ginf_net_alt": [7.06, 6.96],
     "ginf_w_a_alt": [15, 10], "ginf_w_b_alt": [15, 15],
     "ginf_cagr_a_alt": [7.25, 7.24], "ginf_cagr_b_alt": [7.16, 7.14],
-    "ginf_w_d_alt": [15, 15], "ginf_cagr_d_alt": [7.16, 7.14],   # v124: D keeps its 15% at either (B 7.09, D 10% / 7.15 until v123, stale since v119)
     # OTHER TARGET-CHARGE FIGURES FOUND IN v93, recorded beside the charges carried (TARGET_CHECKS):
     "aseq_target_alt": 1.82,          # Investing.com, an HKD class, undated (one source)
     "aseq_mgmt_fee": 1.5,             # J.P. Morgan's HK factsheet, end-Aug 2026
@@ -6329,8 +6329,7 @@ ADD_FUNDS = [
                     "~1.54% target-fund charge (ESTIMATE: Schroders' published class A figure, Mar 2025; "
                     "the class the feeder holds is not published). DISPUTED: the October 2025 KIID and "
                     f"uitf.com.ph list a {MACRO['amip_trust_alt']:.2f}% trust fee; at it, A would hold "
-                    f"{MACRO['amip_w_a_alt']}% of this fund and B {MACRO['amip_w_b_alt']}%, "
-                    f"and D its {MACRO['amip_w_d_alt']}%",
+                    f"{MACRO['amip_w_a_alt']}% of this fund and B {MACRO['amip_w_b_alt']}%",
         # Half the page's Asia equity sleeve, half Asian credit. No 2027 LTCMA figure for
         # Asian credit was found, so US investment grade stands in for it.
         "gross_usd": round(0.5 * (MACRO["ltcma_em_eq"] + MACRO["asia_rerating"] - MACRO["asia_div_drag"])
@@ -6746,7 +6745,7 @@ TARGET_CHECKS = {
         f"{_FB['ATRASEQ']['fee_feeder']:.2f}% carried from the earlier KIIDS; uitf.com.ph's listing still has "
         f"{MACRO['aseq_trust_listing']:.2f}%. It is one source, so the figure carried is kept; at "
         f"{MACRO['aseq_trust_page']:.2f}% its net total-return CAGR falls "
-        f"{MACRO['aseq_trust_page'] - _FB['ATRASEQ']['fee_feeder']:.2f}pp, and none of A, B or D holds it, so none "
+        f"{MACRO['aseq_trust_page'] - _FB['ATRASEQ']['fee_feeder']:.2f}pp, and none of A, B or C holds it, so none "
         "can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). "
         f"Its {MACRO['aseq_mgmt_fee']}% management fee is published; the {_ft('ATRASEQ')} charge carried is an "
         f"estimate, and Investing.com lists {MACRO['aseq_target_alt']}% for an HKD class (undated, one source). "
@@ -6789,11 +6788,10 @@ TARGET_CHECKS = {
         f"{MACRO['ginf_target_bc']:.2f}%, ZD {MACRO['ginf_target_zd']:.2f}% - and the class held is not published. "
         f"At {_GA('ginf_target_alt', 0):.2f}% its net total-return CAGR on the 1/3/5/10-year view is {_GA('ginf_net_alt', 0):.2f}%; "
         f"A would hold {_GA('ginf_w_a_alt', 0)}% ({_GA('ginf_cagr_a_alt', 0):.2f}% on its 10-year view), B "
-        f"{_GA('ginf_w_b_alt', 0)}% ({_GA('ginf_cagr_b_alt', 0):.2f}%) and D {_GA('ginf_w_d_alt', 0)}% "
-        f"({_GA('ginf_cagr_d_alt', 0):.2f}%). "
+        f"{_GA('ginf_w_b_alt', 0)}% ({_GA('ginf_cagr_b_alt', 0):.2f}%). "
         f"At {_GA('ginf_target_alt', 1):.2f}% it nets "
-        f"{_GA('ginf_net_alt', 1):.2f}%, and A holds {_GA('ginf_w_a_alt', 1)}%, B {_GA('ginf_w_b_alt', 1)}% and D "
-        f"{_GA('ginf_w_d_alt', 1)}% ({_GA('ginf_cagr_d_alt', 1):.2f}%). The newest "
+        f"{_GA('ginf_net_alt', 1):.2f}%, and A holds {_GA('ginf_w_a_alt', 1)}% ({_GA('ginf_cagr_a_alt', 1):.2f}%) and B "
+        f"{_GA('ginf_w_b_alt', 1)}% ({_GA('ginf_cagr_b_alt', 1):.2f}%). The newest "
         "full holdings list found is a year old. The feeder returned "
         f"{MACRO['feeder_1y']['M_GINF']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); the one "
         "target figure found is undated, so the gap test was not run. No events found."),
@@ -6831,7 +6829,7 @@ TARGET_CHECKS = {
         f"TRUST FEE CORRECTED at this review: {_FB['M_GALL']['fee_feeder']:.2f}% on ATRAM's fund page, DragonFi and "
         f"uitf.com.ph's A PHP class, against the {_FB['M_GALL']['fee_feeder_prev']:.2f}% carried from an older fact "
         f"sheet; its net total-return CAGR falls {_FB['M_GALL']['fee_feeder'] - _FB['M_GALL']['fee_feeder_prev']:.2f}pp, and none of "
-        "A, B or D holds it, so none changes. "
+        "A, B or C holds it, so none changes. "
         "Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 "
         f"USD class, which BlackRock lists at {MACRO['gall_a2_ocf']}% (30 Oct 2026; {MACRO['gall_a2_ocf_aug']}% in "
         f"August), against the {_ft('M_GALL')} on ATRAM's fact sheet carried here - the class or the charge is wrong. "
@@ -7297,7 +7295,6 @@ def _uf100():
 _ADJ = [f["dd_k_adj"] for f in _US]
 _CASH = [f["cash_like"] for f in _US]
 # (v139: _MAXU and _CASHU, the cap and floor in units, retired with the limits.)
-_IQ = UNIV_IDS.index("ATRQIAP")
 
 def _comps(total, parts, lo, hi):
     """Every way to split `total` units into `parts` ordered parts, each in [lo, hi]."""
@@ -7403,12 +7400,6 @@ def univ_grid(n=None, total=20):
         _GRID_CACHE[(n, total)] = T[total]
     return _GRID_CACHE[(n, total)]
 
-def univ_mixes():
-    """Every limit-respecting mix as (indices, units), in the grid's order (kept for callers that walk it)."""
-    for row in univ_grid():
-        idx = tuple(i for i in range(_UN) if row[i])
-        yield idx, tuple(int(row[i]) for i in idx)
-
 def _row_mix(row):
     idx = tuple(int(i) for i in _np.nonzero(row)[0])
     return idx, tuple(int(row[i]) for i in idx)
@@ -7503,58 +7494,13 @@ for _j, _P in _scan.items():
     else:
         _PK[_j] = _P
 
-# PORTFOLIO D (owner, 2026-11-07: "Make portfolio D with atram nasdaq equity income plus 2 other
-# fund with 3, 5, 10yrs horizon and with in the drawdown band"). Asked which limits it keeps, the
-# owner chose "No caps, no cash floor": Nasdaq Equity Income and exactly two other funds of the
-# eleven, each at least 5%, on the 5% grid, with no single-fund cap and no cash floor. Otherwise
-# the one rule: the highest net CAGR on the 1/3/5/10-year view whose drawdown is inside the band's
-# budget, as computed and as shown; a shallower drawdown decides only exact ties. Its own pass,
-# at the live budget, at every gauge step and on every what-if column; A, B and C read nothing
-# of it. (The D of v66-v73, the since-retired C's set over four funds, was retired on 27 Oct and is
-# unrelated.)
-# D RE-SET (owner, 2026-11-12, v99: "Update portfolio D as the atram nasdaq equity income as main fund
-# with best and recommended number of allocations in a portfolio based on the macroeconomic sentiment,
-# market trend, volatility, regional rankings deep analysis of 3, 5, 10yrs and with in the drawdown
-# band"). The number of funds is no longer fixed at three: the rule chooses it. D's set is every mix
-# of Nasdaq Equity Income, as the LARGEST holding (strictly - it is the main fund), with one to four
-# other funds, each at least 5%, on the 5% grid; still no single-fund cap and no cash floor (the
-# owner's choice of 7 Nov), and at most five funds, the review's own limit, which the owner has not
-# waived. The one rule then picks over the whole set, so the best number of funds is the number in
-# the best mix: the highest net CAGR on the 1/3/5/10-year view inside the band's budget, a shallower
-# drawdown deciding exact ties - and, should two counts still tie, the enumeration order (fewer funds
-# first) does. Each count's own best is published beside it, so the reader sees what one fund more
-# or fewer would return. Six and seven funds, outside the limit, were checked when the rule was set
-# (7.14% and 7.12% on 12 Nov, both below five's) and are not searched.
-# v139: D's five-fund limit is its own (owner, 12 Nov: "two to five funds"); it read the review's limit until A and
-# B's was removed on 2 Dec, and is kept at five here so D does not change with them.
-D_MIN_FUNDS, D_MAX_FUNDS = 2, 5
-D_RULE_DATE = "2026-11-12"
-def d_mixes():
-    """Every D mix as (indices ascending, units of 5%): Nasdaq Equity Income and one to four other
-    funds, each at least one unit, Nasdaq strictly the largest - no cap and no cash floor."""
-    others = [i for i in range(_UN) if i != _IQ]
-    for k in range(D_MIN_FUNDS - 1, D_MAX_FUNDS):
-        for sup in combinations(others, k):
-            idx = tuple(sorted((_IQ,) + sup)); qa = idx.index(_IQ)
-            for comp in _comps(20, len(idx), 1, 20):
-                if all(x < comp[qa] for a, x in enumerate(comp) if a != qa):
-                    yield idx, comp
-_PK["d"] = _Pick()
-_PK.update({("dn", n): _Pick() for n in range(D_MIN_FUNDS, D_MAX_FUNDS + 1)})   # each count's own best
-UNIV_N_D_BY = {n: 0 for n in range(D_MIN_FUNDS, D_MAX_FUNDS + 1)}
-_PK.update({("d", k): _Pick() for k in _WI_KEYS})
-_PKX.update({("d", c): _Pick(c) for c in DDG_STEPS})
-UNIV_N_D = 0
-for _seq, (_idx, _u) in enumerate(d_mixes()):
-    _ms = _measure(_idx, _u, _COLS_U)
-    UNIV_N_D += 1; UNIV_N_D_BY[len(_idx)] += 1
-    _dm = _ms[1] + (_seq, _idx, _u)
-    _PK["d"].add(_dm)
-    _PK[("dn", len(_idx))].add(_dm)
-    for _c in DDG_STEPS:
-        _PKX[("d", _c)].add(_dm)
-    for _k, _m in zip(_WI_KEYS, _ms[2:]):
-        _PK[("d", _k)].add(_m + (_seq, _idx, _u))
+# PORTFOLIO D, RETIRED AGAIN (owner, 2026-12-03, v142: "Then remove portfolio D and do house cleanup"). D -
+# Nasdaq Equity Income strictly the largest of two to five funds, no cap and no cash floor (owner, 7 Nov; re-set
+# 12 Nov, v99) - had held the same mix as B since v139 lifted A and B's limits: 50% Nasdaq Equity Income, 20% Asian
+# Multi-Asset Income, 15% Global Health Care, 15% Global Infra Equity, 7.19% / -24.9% on the 1/3/5/10-year view.
+# Its own search pass (174,390 mixes), its picks at every budget step and what-if, its payload, checks and
+# held-out record went with it; A, B and C read nothing of it, so none moved. (The D of v66-v73 was retired on
+# 27 Oct; this is the second D retired.)
 
 # PORTFOLIO C RE-SET (owner, 2026-11-23, v125: "Update portfolio C to be a dividend income paying portfolio
 # from the 22 atram lists"; then, asked: the four income payers plus the money market, no main fund,
@@ -7698,14 +7644,6 @@ for _seq, (_idx, _u) in enumerate(c_mixes()):
 
 PA_W, PA_BAND, _ = _PK["a"].result()
 PB_W, PB_BAND, _ = _PK["b"].result()        # Portfolio B
-PD_W, PD_BAND, _ = _PK["d"].result()        # Portfolio D, Nasdaq-led, its number of funds chosen by the rule
-PD_N = sum(1 for x in PD_W if x)
-# Each count's best, for the table the page prints beside D: the rule run within that count alone.
-D_BY_COUNT = []
-for _n in range(D_MIN_FUNDS, D_MAX_FUNDS + 1):
-    _w, _b, _win = _PK[("dn", _n)].result()
-    D_BY_COUNT.append({"n": _n, "weights": [round(x * 100) for x in _w], "cagr": _win[0], "maxdd": _win[1],
-                       "n_feasible": _PK[("dn", _n)].n, "n_total": UNIV_N_D_BY[_n]})
 PC_W, PC_BAND, _ = _PK["c"].result()        # Portfolio C, the income portfolio (v125)
 PC_N = sum(1 for x in PC_W if x)
 # Each count's best, for the table the page prints beside C: the rule run within that count alone.
@@ -7717,13 +7655,12 @@ for _n in range(C_MIN_FUNDS, C_MAX_FUNDS + 1):
         _w, _b, _win = _pn.result()
         _row.update({"weights": [round(x * 100) for x in _w], "cagr": _win[0], "maxdd": _win[1]})
     C_BY_COUNT.append(_row)
-PA_BAND_N, PB_BAND_N, PC_BAND_N, PD_BAND_N = len(PA_BAND), len(PB_BAND), len(PC_BAND), len(PD_BAND)
-UNIV_N_FEAS = {x: _PK[x].n for x in "abcd"}
+PA_BAND_N, PB_BAND_N, PC_BAND_N = len(PA_BAND), len(PB_BAND), len(PC_BAND)
+UNIV_N_FEAS = {x: _PK[x].n for x in "abc"}
 PA, PA_BASE = summarise(PA_W, "net_macro", UNIV), summarise(PA_W, "net_base", UNIV)
 # Each on the 10-year view alone too: A's own column, and the second lens for B.
 PA_10, PB_10 = (summarise(w, "net_10y", UNIV) for w in (PA_W, PB_W))
 PB, PB_BASE = summarise(PB_W, "net_macro", UNIV), summarise(PB_W, "net_base", UNIV)
-PD, PD_BASE, PD_10 = (summarise(PD_W, c_, UNIV) for c_ in ("net_macro", "net_base", "net_10y"))
 PC, PC_BASE, PC_10 = (summarise(PC_W, c_, UNIV) for c_ in ("net_macro", "net_base", "net_10y"))
 
 def _hu0(x):
@@ -7787,20 +7724,19 @@ UNIV_BEST_RATIO = (_brw, summarise(_brw, "net_macro", UNIV))
 # column, A re-measured on it (A is chosen on the 10-year column, which reads none of the
 # near-horizon inputs these change). All six come out of the one search above.
 def _wi_entry(k):
-    b = _PK[("b", k)].result(); d = _PK[("d", k)].result(); c = _PK[("c", k)].result()
+    b = _PK[("b", k)].result(); c = _PK[("c", k)].result()
     a = summarise(PA_W, _WI_COL10[k], UNIV)   # A on its own (10-year) view, v80
     return {"b": {"weights": [round(x * 100) for x in b[0]], "cagr": b[2][0], "maxdd": b[2][1]},
             "c": {"weights": [round(x * 100) for x in c[0]], "cagr": c[2][0], "maxdd": c[2][1]},
-            "d": {"weights": [round(x * 100) for x in d[0]], "cagr": d[2][0], "maxdd": d[2][1]},
             "a": {"cagr": a["cagr"], "maxdd": a["maxdd"]}}
 WHAT_IF_UNIV = {k: _wi_entry(k) for k in _WI_KEYS if k != "live"}
 
 
 def _alt_entry(cap):
     out = {}
-    for x in "abcd":
+    for x in "abc":
         if cap == DD_CAP:
-            w_, n_, best = {"a": PA_W, "b": PB_W, "c": PC_W, "d": PD_W}[x], _PK[x].n, _PK[x].best
+            w_, n_, best = {"a": PA_W, "b": PB_W, "c": PC_W}[x], _PK[x].n, _PK[x].best
         else:
             w_, _band, _ = _PKX[(x, cap)].result(); n_, best = _PKX[(x, cap)].n, _PKX[(x, cap)].best
         col_ = "net_10y" if x == "a" else "net_macro"      # each on its own horizon (v80)
@@ -7811,7 +7747,7 @@ def _alt_entry(cap):
                                     if r["name"].startswith("Hormuz"))["maxdd"]}
     return out
 def ddg_alt():
-    """A, B and D at each step, measured when the payload is built (the stress grid comes later)."""
+    """A, B and C at each step, measured when the payload is built (the stress grid comes later)."""
     return {c: _alt_entry(c) for c in sorted(set(DDG_STEPS) | {DD_CAP})}
 # The stress size the page quotes. Until v62 only the four-fund what-ifs carried it,
 # so the page's sentence fell back to a typed "0.25pp" that nothing tied to this input.
@@ -10290,9 +10226,9 @@ def payload():
                      # from 1.618, which print as -42.3 and -42.4. The page shows it
                      # formatted; the payload should not throw the precision away.
                      "baseline_k": round(port_k(BASELINE_W), 5),
-                     # the portfolios the page shows (C retired v101)
+                     # the portfolios the page shows (D retired v142)
                      "a_k": round(port_k(PA_W, UNIV), 5), "b_k": round(port_k(PB_W, UNIV), 5),
-                     "c_k": round(port_k(PC_W, UNIV), 5), "d_k": round(port_k(PD_W, UNIV), 5),
+                     "c_k": round(port_k(PC_W, UNIV), 5),
                      "note": "1.65 is the calibration anchor, not the coefficient every sleeve "
                              "uses. Each fund carries a declared adjustment for the shape of its "
                              "own left tail; the portfolio coefficient is the weighted average "
@@ -10397,18 +10333,6 @@ def payload():
                         "dd_cap": round(DD_CAP, 2),
                         "in_budget": abs(PC["maxdd"]) <= DD_CAP + 1e-9
                                      and abs(port_dd(PC_W, "net_macro", UNIV)) <= DD_CAP + 1e-9},
-        # PORTFOLIO D (v96, owner 2026-11-07; re-set v99, 2026-11-12): Nasdaq Equity Income the largest
-        # of two to five funds, no cap and no cash floor, by the same rule on the 1/3/5/10-year view
-        # inside the budget. (This comment said "exactly two other funds" from v99 to v100.)
-        "portfolio_d": {"weights": [round(x * 100) for x in PD_W], "ids": UNIV_IDS, "income": port_income(PD_W),
-                        "macro": PD, "base": PD_BASE, "ten": PD_10, "column": "net_macro",
-                        "fund": "ATRQIAP", "n_funds": PD_N, "min_funds": D_MIN_FUNDS, "max_funds": D_MAX_FUNDS,
-                        "by_count": D_BY_COUNT, "rule_date": D_RULE_DATE,
-                        "band_n": PD_BAND_N, "n_feasible": UNIV_N_FEAS["d"], "n_total": UNIV_N_D,
-                        "scenarios": run_scenarios(PD_W, "net_macro", UNIV),
-                        "dd_cap": round(DD_CAP, 2),
-                        "in_budget": abs(PD["maxdd"]) <= DD_CAP + 1e-9
-                                     and abs(port_dd(PD_W, "net_macro", UNIV)) <= DD_CAP + 1e-9},
         # v126: what each of the eleven funds pays, for the income each portfolio shows
         "fund_payout": FUND_PAYOUT, "payout_ttm_date": PAYOUT_TTM_DATE,
         "payout_prior_label": PAYOUT_PRIOR_LABEL,                       # v129 (v127's fund_1y retired)
@@ -10477,8 +10401,7 @@ def report():
       f"rule: best CAGR in budget, then lowest DD within {p['universe']['tie_pp']:.2f}pp; "
       f"{p['universe']['n_total']} mixes under the limits")
     for lab, key, rule in (("PORTFOLIO A", "portfolio_a", "the 10-year view"), ("PORTFOLIO B", "portfolio_b", "the 1/3/5/10-year view"),
-                           ("PORTFOLIO C", "portfolio_c", "the 1/3/5/10-year view, two to five of the income-paying funds and the money market"),
-                           ("PORTFOLIO D", "portfolio_d", "the 1/3/5/10-year view, Nasdaq Equity Income the largest of two to five funds")):
+                           ("PORTFOLIO C", "portfolio_c", "the 1/3/5/10-year view, two to five of the income-paying funds and the money market")):
         pq = p[key]
         A(f"    {lab} weights {pq['weights']}   (the rule on {rule}; {pq['n_feasible']} feasible, {pq['band_n']} in band)")
         if "ten" in pq:
@@ -11560,7 +11483,7 @@ def report():
     _own = lambda q: q["ten"] if q["column"] == "net_10y" else q["macro"]
     for lab, port, scens in [("baseline", p["baseline"]["under_macro"], p["baseline"]["scenarios"])] + [
             (f"Portfolio {x.upper()}", _own(p[f"portfolio_{x}"]), p[f"portfolio_{x}"]["scenarios"])
-            for x in "abd"]:
+            for x in "abc"]:
         base_row = next((x for x in scens if x["name"].startswith("Grind")), None)
         checks.append((f"{lab} zero-shock scenario reproduces the headline row",
                        base_row is not None
@@ -11581,17 +11504,17 @@ def report():
     # The honest question is not "is the error inside a bound I derived" but "does a
     # reader reconstructing from the published row land on the printed number". That
     # is asserted directly, with no tolerance to get wrong. (Audit 2026-09-14.)
-    checks.append(("every scenario drawdown of A, B and D reproduces from its own printed row",
+    checks.append(("every scenario drawdown of A, B and C reproduces from its own printed row",
                    all(round(-max((p["dd_model"][f"{x_}_k"] * x["vol"] - DD_MU * x["cagr"])
                                   * DD_HORIZON_SCALAR, 0.0), 1) == x["maxdd"]
-                       for x_ in "abd" for x in p[f"portfolio_{x_}"]["scenarios"])))
+                       for x_ in "abc" for x in p[f"portfolio_{x_}"]["scenarios"])))
     # THE SAME QUESTION, asked of the four headline rows. It was only ever asked of
     # the scenarios, and the headline rows reached the reader's answer by luck: the
     # baseline under macro came out -29.0019 raw against -29.0080 by the reader's
     # route, 0.006pp from rounding to different tenths.  (Audit 2026-09-20.)
     _hd_rows = [(p["baseline"]["base"], p["dd_model"]["baseline_k"]),
                 (p["baseline"]["under_macro"], p["dd_model"]["baseline_k"])] + [
-               (p[f"portfolio_{x_}"][r_], p["dd_model"][f"{x_}_k"]) for x_ in "abd" for r_ in ("base", "macro")]
+               (p[f"portfolio_{x_}"][r_], p["dd_model"][f"{x_}_k"]) for x_ in "abc" for r_ in ("base", "macro")]
     checks.append(("every headline drawdown reproduces from its own printed row",
                    all(round(-max((_k * x["vol"] - DD_MU * x["cagr"])
                                   * DD_HORIZON_SCALAR, 0.0), 1) == x["maxdd"]
@@ -11718,7 +11641,7 @@ def report():
                    (dm["horizon_scalar"] > 1) == (dm["horizon_y"] > dm["calib_y"])))
     checks.append(("peso terminal value compounds over the mandate horizon",
                    all(abs(1_000_000 * (1 + p[f"portfolio_{x_}"]["macro"]["cagr"] / 100) ** HORIZON_Y
-                           - p[f"portfolio_{x_}"]["macro"]["terminal_1m"]) < 1.0 for x_ in "abd")))
+                           - p[f"portfolio_{x_}"]["macro"]["terminal_1m"]) < 1.0 for x_ in "abc")))
     # The drawdown card publishes a formula. These assert the formula, using the
     # coefficients the page prints, reproduces the drawdowns the page prints -
     # the audit that was missing when 1.65 was shown as if it applied to every
@@ -11742,7 +11665,7 @@ def report():
     checks.append(("every fund's drawdown coefficient carries a stated reason",
                    all(len(fd.get("dd_k_why", "")) > 30 for fd in p["funds"])))
     for lab, mm, kk in [("baseline", p["baseline"]["under_macro"], p["dd_model"]["baseline_k"])] + [
-            (f"Portfolio {x_.upper()}", p[f"portfolio_{x_}"]["macro"], p["dd_model"][f"{x_}_k"]) for x_ in "abd"]:
+            (f"Portfolio {x_.upper()}", p[f"portfolio_{x_}"]["macro"], p["dd_model"][f"{x_}_k"]) for x_ in "abc"]:
         pred = ((kk * mm["vol"] - p["dd_model"]["mu_coef"] * mm["cagr"])
                 * p["dd_model"]["horizon_scalar"])
         # portfolio k is published to 3dp, so it contributes vol * 0.0005
@@ -11751,7 +11674,7 @@ def report():
                        <= dd_tol(kk, p["dd_model"]["mu_coef"],
                                  k_dp=mm["vol"] * 0.0005)))
     for lab, w, kkey in [("baseline", BASELINE_W, "baseline_k")] + [
-            (f"Portfolio {x_.upper()}", [x / 100 for x in p[f"portfolio_{x_}"]["weights"]], f"{x_}_k") for x_ in "abd"]:
+            (f"Portfolio {x_.upper()}", [x / 100 for x in p[f"portfolio_{x_}"]["weights"]], f"{x_}_k") for x_ in "abc"]:
         eq = [(w[i], _five[i]["dd_k"]) for i in range(len(w))
               if not UNIV[1][i]["cash_like"]]
         avg = sum(x * kx for x, kx in eq) / sum(x for x, _ in eq)
@@ -11806,7 +11729,7 @@ def report():
                        and r["blend"] == round(0.1 * r["1Y"] + 0.2 * r["Y23"] + 0.2 * r["5Y"] + 0.5 * r[HZ_LABEL], 2)
                        for r in p["regions"].values())))
     _ab = p["analyses_by_year"]
-    checks.append(("the four analyses' year-by-year table: A reads years 6-10 alone, B and D the four spans at 10/20/20/50, each row its forecasts' blend",
+    checks.append(("the four analyses' year-by-year table: A reads years 6-10 alone, B and C the four spans at 10/20/20/50, each row its forecasts' blend",
                    _ab["w_bd"] == [0.1, 0.2, 0.2, 0.5] and _ab["w_a"] == [0.0, 0.0, 0.0, 1.0]
                    and [r["analysis"] for r in _ab["rows"]].count("Regional ranking") == len(p["regions"])
                    and {r["analysis"] for r in _ab["rows"]} == {"Regional ranking", "Macro sentiment", "Market trend", "Market valuation"}
@@ -11997,7 +11920,7 @@ def report():
                            for f2 in FUNDS)))
     checks.append(("peso figures reconcile with the displayed CAGR and drawdown",
                    _ties(p["baseline"]["under_macro"])
-                   and all(_ties(p[f"portfolio_{x_}"][r_]) for x_ in "abd" for r_ in ("macro", "base"))))
+                   and all(_ties(p[f"portfolio_{x_}"][r_]) for x_ in "abc" for r_ in ("macro", "base"))))
     # regression: no feasible portfolio may exceed the stated drawdown budget
     cap = p["portfolio_b"]["dd_cap"]
     # Each pick on the column it was CHOSEN on, by the raw route: A on the 10-year view
@@ -12006,7 +11929,7 @@ def report():
     checks.append(("no pick exceeds the drawdown budget on the column it was chosen on",
                    abs(port_dd(PA_W, "net_10y", UNIV)) <= DD_CAP + 1e-9
                    and abs(port_dd(PB_W, "net_macro", UNIV)) <= DD_CAP + 1e-9
-                   and abs(port_dd(PD_W, "net_macro", UNIV)) <= DD_CAP + 1e-9))
+                   and abs(port_dd(PC_W, "net_macro", UNIV)) <= DD_CAP + 1e-9))
     # FEASIBILITY MUST MEAN THE SAME THING ON BOTH ROUTES. The constraint is tested
     # on the true drawdown, deliberately; the page prints the reader-reproducible
     # one. Nothing had been asserting that a portfolio admitted by the first is not
@@ -12020,9 +11943,9 @@ def report():
     # The published cap must BE the enforced cap. Publishing a rounded, looser
     # figure made this very check unable to bite: it read the published 26.0
     # while the optimiser enforced 25.97. (Audit 2026-09-08.)
-    checks.append(("the published drawdown cap is the one actually enforced, the same for A, B and D",
+    checks.append(("the published drawdown cap is the one actually enforced, the same for A, B and C",
                    abs(cap - DD_CAP) < 5e-9
-                   and p["portfolio_a"]["dd_cap"] == p["portfolio_b"]["dd_cap"] == p["portfolio_c"]["dd_cap"] == p["portfolio_d"]["dd_cap"]))
+                   and p["portfolio_a"]["dd_cap"] == p["portfolio_b"]["dd_cap"] == p["portfolio_c"]["dd_cap"]))
     # THE OWNER'S BUDGET (v75): 25%, enforced on every pick; the derivation it replaced is
     # published beside it, and a reader can still rebuild that from the reference baseline.
     checks.append(("the budget is the band's recommended step from the owner's 25% base, the one enforced, dated",
@@ -12183,10 +12106,10 @@ def report():
                    and all(1.0 <= v_ <= 5.0 for _, v_ in DDG_REVIEWS)
                    and [list(r) for r in _dg["reviews"]] == [list(r) for r in DDG_REVIEWS]))
     _alt = _dg["alt"]
-    checks.append(("the gauge's step in force is the published A, B, C and D, and each step's picks sit inside their own cap",
-                   all(_alt[f"{DD_CAP:.0f}"][x]["weights"] == p[f"portfolio_{x}"]["weights"] for x in "abcd")
-                   and all(abs(_alt[c][x]["maxdd"]) <= float(c) + 1e-9 for c in _alt for x in "abcd")
-                   and all(set(_alt[c]) == {"a", "b", "c", "d"} for c in _alt)))
+    checks.append(("the gauge's step in force is the published A, B and C, and each step's picks sit inside their own cap",
+                   all(_alt[f"{DD_CAP:.0f}"][x]["weights"] == p[f"portfolio_{x}"]["weights"] for x in "abc")
+                   and all(abs(_alt[c][x]["maxdd"]) <= float(c) + 1e-9 for c in _alt for x in "abc")
+                   and all(set(_alt[c]) == {"a", "b", "c"} for c in _alt)))
     # EACH ON ITS OWN HORIZON (v80): the step in force reports A on its 10-year view and B
     # on the 1/3/5/10-year view, and so do A's what-ifs - and on the 10-year view the four
     # near-horizon what-ifs (volatility, drags, trend twice) cannot move A at all.
@@ -12195,12 +12118,12 @@ def report():
                    _alt[f"{DD_CAP:.0f}"]["a"]["cagr"] == p["portfolio_a"]["ten"]["cagr"]
                    and _alt[f"{DD_CAP:.0f}"]["a"]["maxdd"] == p["portfolio_a"]["ten"]["maxdd"]
                    and _alt[f"{DD_CAP:.0f}"]["b"]["cagr"] == p["portfolio_b"]["macro"]["cagr"]
-                   and _alt[f"{DD_CAP:.0f}"]["d"]["cagr"] == p["portfolio_d"]["macro"]["cagr"]
+                   and _alt[f"{DD_CAP:.0f}"]["c"]["cagr"] == p["portfolio_c"]["macro"]["cagr"]
                    and all(_wiu[k]["a"]["cagr"] == p["portfolio_a"]["ten"]["cagr"]
                            for k in ("valuation_off", "drags_neutral", "trend_off", "trend_alt"))))
     checks.append(("a looser step never lowers the best return the rule can reach",
                    all(_alt[a][x]["best"] <= _alt[b][x]["best"] + 1e-9
-                       for x in "abd" for a, b in zip(sorted(_alt, key=float), sorted(_alt, key=float)[1:]))))
+                       for x in "abc" for a, b in zip(sorted(_alt, key=float), sorted(_alt, key=float)[1:]))))
     checks.append(("the published horizon scalar reproduces the enforced one",
                    abs(p["dd_model"]["horizon_scalar"] - DD_HORIZON_SCALAR) < 5e-9))
     # PORTFOLIO B (chosen by the rule since v56). The checks are about measurement:
@@ -12249,14 +12172,13 @@ def report():
     # 2026-10-22); if a later roll put it in A or B, the note would go false
     # silently. (2026-10-23)
     # v98: the claim moved from Global Allocation's fee note to the target checks (it and Asia
-    # Equity Opportunity each say "none of A, B, C or D holds it" - "A, B or D" since C's retirement in
-    # v101), and D was never tested: the
-    # check now reads both texts and all four portfolios.
+    # Equity Opportunity each say "none of A, B, C or D holds it" - "A, B or D" from v101, "A, B or C"
+    # from v142, D's retirement); the check reads both texts and every portfolio.
     _held_none = [i for i, f in enumerate(UNIV[0])
-                  if re.search(r"(none|neither)(?: of A, B or D)? holds it",
+                  if re.search(r"(none|neither)(?: of A, B or C)? holds it",
                                f.get("fee_note", "") + " " + f["target_check"]["text"])]
     checks.append(("a fee note that says no portfolio holds its fund is still true",
-                   bool(_held_none) and all(PA_W[i] == 0 and PB_W[i] == 0 and PC_W[i] == 0 and PD_W[i] == 0
+                   bool(_held_none) and all(PA_W[i] == 0 and PB_W[i] == 0 and PC_W[i] == 0
                                             for i in _held_none)))
     checks.append(("Portfolios A and B obey the review's limits: 5% grid, at most "
                    f"{MACRO['pd_review_max_funds']} funds, {MACRO['pd_review_max_w']}% in any one, "
@@ -12267,7 +12189,7 @@ def report():
     # The pick re-measured by summarise() must land on the figures the search saw.
     def _rule_ok(x, w):
         best = _PK[x].best; mine = summarise([v / 100 for v in w],
-            "net_10y" if x == "a" else "net_macro", UNIV)   # D on B's column
+            "net_10y" if x == "a" else "net_macro", UNIV)   # C on B's column
         band = [m for m in _PK[x].band if m[0] >= best - PIN_TIE_PP - 1e-9]
         return (mine["cagr"] >= best - PIN_TIE_PP - 1e-9 and abs(mine["maxdd"]) <= DD_CAP + 1e-9
                 and not any(abs(m[1]) < abs(mine["maxdd"]) - 1e-9 for m in band)
@@ -12275,57 +12197,17 @@ def report():
                         and m[1] == mine["maxdd"] for m in band))
     checks.append(("A and B are each the rule's pick on their own column: A the 10-year view, B the 1/3/5/10-year blend",
                    _rule_ok("a", _aw) and _rule_ok("b", _bw)))
-    # PORTFOLIO D (owner, 2026-11-07; the D of v66-v73, retired on 27 Oct, is unrelated). Nasdaq
-    # Equity Income and exactly two other funds, each at least 5%, no cap and no cash floor (the
-    # owner's choice when asked); the same rule on the 1/3/5/10-year view inside the same budget,
-    # over its own set, which is every such mix and nothing else.
-    _pd = p["portfolio_d"]; _dw = _pd["weights"]; _iq = UNIV_IDS.index(_pd["fund"])
-    _dset = list(d_mixes())
-    _dlead = lambda w: (len(w) == _nu and sum(w) == 100 and all(x % 5 == 0 for x in w) and w[_iq] >= 5
-                        and D_MIN_FUNDS <= sum(1 for x in w if x) <= D_MAX_FUNDS
-                        and all(x < w[_iq] for j, x in enumerate(w) if j != _iq))
-    checks.append(("Portfolio D holds Nasdaq Equity Income as its largest holding among two to five funds, each at least 5%, on the 5% grid",
-                   _dlead(_dw) and sum(1 for x in _dw if x) == _pd["n_funds"]
-                   and (_pd["min_funds"], _pd["max_funds"]) == (D_MIN_FUNDS, D_MAX_FUNDS) == (2, 5)
-                   and _pd["fund"] == "ATRQIAP" and _pd["column"] == "net_macro" and p["dd_model"]["d_k"] == round(port_k(PD_W, UNIV), 5)))
-    # The set's size, counted a second way: for each number of funds, the ways to choose the
-    # others times the 5%-step splits with Nasdaq strictly the largest, found by brute force over
-    # every split rather than by the generator's own loop.
-    def _lead_splits(parts):
-        return sum(1 for c in product(range(1, 21), repeat=parts)
-                   if sum(c) == 20 and all(x < c[0] for x in c[1:]))
-    _d_expect = {n: math.comb(_nu - 1, n - 1) * _lead_splits(n) for n in range(D_MIN_FUNDS, D_MAX_FUNDS + 1)}
-    checks.append((f"D's set is every Nasdaq-led mix of two to five funds on the grid, each exactly once ({len(_dset)})",
-                   len(_dset) == _pd["n_total"] == len(set(_dset)) == sum(_d_expect.values())
-                   and all(b_["n_total"] == _d_expect[b_["n"]] for b_ in _pd["by_count"])
-                   and all(_iq in i_ and D_MIN_FUNDS <= len(i_) <= D_MAX_FUNDS and sum(u_) == 20 and min(u_) >= 1
-                           and all(x < u_[i_.index(_iq)] for a_, x in enumerate(u_) if i_[a_] != _iq) for i_, u_ in _dset)))
-    # THE BEST NUMBER OF FUNDS is the number in the rule's pick, and each count's own best stands
-    # beside it: the pick is the best of the counts' bests, by the same order (CAGR, then the
-    # shallower drawdown, then fewer funds), and no count beats it.
-    _bc = _pd["by_count"]
-    _bc_best = max(_bc, key=lambda b_: (b_["cagr"], -abs(b_["maxdd"]), -b_["n"]))
-    checks.append((f"D's number of funds, {_pd['n_funds']}, is the best count: each count's best is the rule within that count, "
-                   "and D is the best of them",
-                   [b_["n"] for b_ in _bc] == list(range(D_MIN_FUNDS, D_MAX_FUNDS + 1))
-                   and all(b_["cagr"] == _PK[("dn", b_["n"])].best and sum(1 for x in b_["weights"] if x) == b_["n"]
-                           and _dlead(b_["weights"]) and abs(b_["maxdd"]) <= DD_CAP + 1e-9 for b_ in _bc)
-                   and sum(b_["n_feasible"] for b_ in _bc) == _pd["n_feasible"]
-                   and _bc_best["n"] == _pd["n_funds"] and _bc_best["weights"] == _dw
-                   and _bc_best["cagr"] == _pd["macro"]["cagr"]))
-    checks.append(("Portfolio D is the highest 1/3/5/10-year net CAGR the budget allows over its set, inside it on both routes",
-                   _PK["d"].best == _pd["macro"]["cagr"] and _rule_ok("d", _dw)
-                   and _pd["in_budget"] and abs(_pd["macro"]["maxdd"]) <= DD_CAP + 1e-9
-                   and abs(port_dd(PD_W, "net_macro", UNIV)) <= DD_CAP + 1e-9))
-    _dmu = sum(w / 100 * f["net_macro"] for w, f in zip(_dw, p["funds"] + p["portfolio_b"]["funds"]))
-    checks.append((f"Portfolio D's CAGR re-derives from its funds ({_dmu:.2f} vs {_pd['macro']['cagr']})",
-                   abs(_dmu - _pd["macro"]["cagr"]) < 0.005))
+    # PORTFOLIO D, RETIRED (v142): nothing in the payload, the what-ifs, the budget steps or the drawdown
+    # coefficients may still carry it.
+    checks.append(("Portfolio D is retired: no portfolio_d, no D in any what-if or budget step, no d_k",
+                   "portfolio_d" not in p and "d_k" not in p["dd_model"]
+                   and all("d" not in v for v in p["universe"]["what_if"].values())
+                   and all("d" not in v for v in p["dd_gauge"]["alt"].values())))
     # PORTFOLIO C, THE INCOME PORTFOLIO (owner, 2026-11-23, v125; the C of v111-v124 and the 50%-pinned C
     # before it are history). It must be two to five of C's five funds - the four that pay income and the
     # money market - each at 5% or more, nothing else; no main fund and no cap; the rule's pick over every
     # such mix on the 1/3/5/10-year view, inside the budget on both routes - and so in every what-if and
     # step. Every fund it may hold carries a payout record, and only the money market pays nothing.
-    _ip = UNIV_IDS.index("ATRQIAP")
     _wiv = p["universe"]["what_if"].values()
     _pc = p["portfolio_c"]; _cw = _pc["weights"]
     _cin = [UNIV_IDS.index(f) for f in C_FUNDS]
@@ -12372,7 +12254,7 @@ def report():
                    and all(_fp[f]["ttm"] == 0 and not _fp[f]["ttm_sources"] and _fp[f]["sources"] for f in UNIV_IDS if f not in _payers)
                    and set(C_FUNDS) == set(_payers) | {"ATRPHMM"}))
     _incok = True
-    for _k in ("portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d"):
+    for _k in ("portfolio_a", "portfolio_b", "portfolio_c"):
         _q = p[_k]; _in = _q["income"]; _g = _n = _mo = _qu = 0.0; _rows = []
         for _f, _x in zip(UNIV_IDS, _q["weights"]):
             if not _x or not _fp[_f]["freq"]: continue
@@ -12393,7 +12275,7 @@ def report():
     _pr = all(("prior" in _fp[f]) and (_fp[f]["prior"] is None or 0 <= _fp[f]["prior"] < 20) for f in UNIV_IDS) \
         and all(_fp[f]["prior_sources"] for f in _payers) and all(_fp[f]["prior"] == 0 for f in UNIV_IDS if f not in _payers) \
         and p["payout_prior_label"] == PAYOUT_PRIOR_LABEL and "fund_1y" not in p
-    for _k in ("portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d"):
+    for _k in ("portfolio_a", "portfolio_b", "portfolio_c"):
         _in = p[_k]["income"]; _w = p[_k]["weights"]
         _ms = [f for f, x in zip(UNIV_IDS, _w) if x and _fp[f]["prior"] is None]
         _pg = None if _ms else sum(x * _fp[f]["prior"] for f, x in zip(UNIV_IDS, _w) if x)
@@ -12408,7 +12290,7 @@ def report():
     _fw = all("fwd" in _fp[f] and (_fp[f]["fwd"] is None or 0 <= _fp[f]["fwd"] < 25) for f in UNIV_IDS) \
         and all(_fp[f]["fwd_sources"] for f in _payers) and all(_fp[f]["fwd"] == 0 for f in UNIV_IDS if f not in _payers) \
         and p["payout_fwd_basis"] == PAYOUT_FWD_BASIS
-    for _k in ("portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d"):
+    for _k in ("portfolio_a", "portfolio_b", "portfolio_c"):
         _in = p[_k]["income"]; _w = p[_k]["weights"]
         _ms = [f for f, x in zip(UNIV_IDS, _w) if x and _fp[f]["fwd"] is None]
         _fg = None if _ms else sum(x * _fp[f]["fwd"] for f, x in zip(UNIV_IDS, _w) if x)
@@ -12431,12 +12313,10 @@ def report():
     _cmu = sum(w / 100 * f["net_macro"] for w, f in zip(_cw, p["funds"] + p["portfolio_b"]["funds"]))
     checks.append((f"Portfolio C's CAGR re-derives from its funds ({_cmu:.2f} vs {_pc['macro']['cagr']})",
                    abs(_cmu - _pc["macro"]["cagr"]) < 0.005))
-    checks.append(("every universe what-if re-chooses B, C and D and re-measures A",
-                   all({"a", "b", "c", "d"} <= set(v) and len(v["b"]["weights"]) == _nu and len(v["d"]["weights"]) == _nu
-                       and D_MIN_FUNDS <= sum(1 for x in v["d"]["weights"] if x) <= D_MAX_FUNDS
-                       and all(x < v["d"]["weights"][_ip] for j, x in enumerate(v["d"]["weights"]) if j != _ip)
+    checks.append(("every universe what-if re-chooses B and C and re-measures A",
+                   all({"a", "b", "c"} <= set(v) <= {"a", "b", "c", "stress_pp"} and len(v["b"]["weights"]) == _nu and len(v["c"]["weights"]) == _nu
                        for v in _wiv)
-                   and _wi_entry("live")["d"]["weights"] == p["portfolio_d"]["weights"]
+                   and _wi_entry("live")["b"]["weights"] == p["portfolio_b"]["weights"]
                    and _wi_entry("live")["c"]["weights"] == p["portfolio_c"]["weights"]))
     _amu = sum(w / 100 * f["net_macro"] for w, f in zip(_aw, p["funds"] + _pb["funds"]))
     checks.append((f"Portfolio A's CAGR re-derives from its funds ({_amu:.2f} vs {_pa['macro']['cagr']})",
@@ -12450,13 +12330,11 @@ def report():
                    and MACRO["useq_ocf_clean"] < MACRO["useq_ocf_retail"]
                    and MACRO["useq_w_a_listed"] >= MACRO["useq_w_a_peer"] >= 0
                    and MACRO["useq_w_b_listed"] >= MACRO["useq_w_b_peer"] >= 0
-                   and MACRO["useq_w_d_listed"] >= MACRO["useq_w_d_peer"] >= 0
                    and MACRO["gbi_target_low"] < MACRO["gbi_target_high"]
-                   and all(MACRO[f"gbi_w_{x}_low"] >= MACRO[f"gbi_w_{x}_high"] >= 0 for x in "abd")
-                   and all(MACRO[k] <= 90 for k in ("useq_w_d_listed", "gbi_w_d_low", "amip_w_d_alt"))
+                   and all(MACRO[f"gbi_w_{x}_low"] >= MACRO[f"gbi_w_{x}_high"] >= 0 for x in "ab")
                    and "ATRUSEQ" not in p["portfolio_b"]["ids"]))
     # TARGET FUNDS (v93): every feeder's target is checked at every review, a "confirmed" charge is
-    # the one the forecast uses, and a disputed charge on a fund that A, B or D holds has its
+    # the one the forecast uses, and a disputed charge on a fund that A, B or C holds has its
     # what-if on record, run in this review at the live budget, with weights inside the limits.
     _tc_all = F + F_ADD
     checks.append(("every fund carries a target-fund check dated this review, with a status and a finding",
@@ -12468,32 +12346,30 @@ def report():
                    all(f["fee_target"] == MACRO["qiap_target_confirmed"] for f in _tc_all
                        if f["target_check"]["status"] == "confirmed" and f["id"] == "ATRQIAP")
                    and sum(f["target_check"]["status"] == "confirmed" for f in _tc_all) == 1))
-    _held = {fid for k in ("portfolio_a", "portfolio_b", "portfolio_c", "portfolio_d")
+    _held = {fid for k in ("portfolio_a", "portfolio_b", "portfolio_c")
              for fid, w in zip(p[k]["ids"], p[k]["weights"]) if w}
-    checks.append(("a disputed target charge on a fund A, B or D holds has its what-if on record, in limits",
+    checks.append(("a disputed target charge on a fund A, B or C holds has its what-if on record, in limits",
                    all(f["id"] != "M_GINF" or (
                        len(MACRO["ginf_target_alt"]) == len(MACRO["ginf_w_a_alt"]) == len(MACRO["ginf_net_alt"]) == 2
                        and all(0 <= w <= MACRO["pd_review_max_w"] for k in ("ginf_w_a_alt", "ginf_w_b_alt") for w in MACRO[k])
-                       and len(MACRO["ginf_w_d_alt"]) == len(MACRO["ginf_cagr_d_alt"]) == 2
-                       and all(0 <= w <= 90 for w in MACRO["ginf_w_d_alt"])
                        and all(a > f["fee_target"] for a in MACRO["ginf_target_alt"])
                        and all(n < f["net_macro"] for n in MACRO["ginf_net_alt"]))
                        for f in _tc_all if f["target_check"]["status"] == "disputed" and f["id"] in _held)
                    and "M_GINF" in _held))
     checks.append(("the held-out funds' what-if weights were run at the live drawdown budget and rule, on or before today",
                    MACRO["heldout_run_cap"] == p["dd_budget"]["cap"] and MACRO["heldout_run_tie"] == PIN_TIE_PP
-                   # run in this review, or on the date of an owner's rule change after it (v99: D's)
-                   and AS_OF <= MACRO["heldout_run_date"] <= max(REVIEW_DATE, D_RULE_DATE, MACRO["pd_limits_removed_date"])
+                   # run in this review, or on the date of an owner's rule change after it (v139: A and B's limits)
+                   and AS_OF <= MACRO["heldout_run_date"] <= max(REVIEW_DATE, MACRO["pd_limits_removed_date"])
                    # the disputed-fee re-run (same run, same budget and rule): a lower fee than the
                    # one carried, weights inside the limits, and the note on the page quoting them
                    and MACRO["amip_trust_alt"] < next(f["fee_feeder"] for f in UNIV[1] if f["id"] == "ATRAMIP")
                    and all(0 <= MACRO[k] <= MACRO["pd_review_max_w"] for k in ("amip_w_a_alt", "amip_w_b_alt"))
                    and f"A would hold {MACRO['amip_w_a_alt']}% of this fund and B {MACRO['amip_w_b_alt']}%"
                        in next(f["fee_note"] for f in UNIV[1] if f["id"] == "ATRAMIP")))
-    checks.append(("portfolio vol < weighted-average vol for A, B and D (diversification works)",
+    checks.append(("portfolio vol < weighted-average vol for A, B and C (diversification works)",
                    all(p[f"portfolio_{x_}"]["macro"]["vol"]
                        < sum(w / 100 * f["vol"] for w, f in zip(p[f"portfolio_{x_}"]["weights"], _five))
-                       for x_ in "abd")))
+                       for x_ in "abc")))
     for name, ok in checks:
         A(f"    [{'PASS' if ok else 'FAIL'}] {name}")
     A(f"\n    {sum(1 for _, ok in checks if ok)}/{len(checks)} checks passed")

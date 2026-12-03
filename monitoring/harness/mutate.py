@@ -24,7 +24,7 @@ def m_cap(d):                                                                   
 def m_cash(d):                                                                                 # A's cash moved 5% (cash under 5% until v139)
     w = d["portfolio_a"]["weights"]; i = max(range(1, len(w)), key=lambda k: w[k]); s = -5 if w[0] >= 5 else 5; w[0] += s; w[i] -= s
 def m_cagr(d): d["portfolio_b"]["macro"]["cagr"] = round(d["portfolio_b"]["macro"]["cagr"] + 0.01, 2)   # a headline CAGR 0.01 off
-def m_vol(d): d["portfolio_d"]["macro"]["vol"] = round(d["portfolio_d"]["macro"]["vol"] + 0.02, 2)
+def m_vol(d): d["portfolio_c"]["macro"]["vol"] = round(d["portfolio_c"]["macro"]["vol"] + 0.02, 2)   # D until v142
 def m_dd(d): d["portfolio_a"]["ten"]["maxdd"] = round(d["portfolio_a"]["ten"]["maxdd"] + 0.1, 1)
 def m_swap(d):                                                                                 # A swapped for another mix in the budget
     w = d["portfolio_a"]["weights"]; i = next(k for k in range(1, len(w)) if w[k] >= 10); j = next(k for k in range(1, len(w)) if not w[k])
@@ -38,12 +38,12 @@ def m_cpick(d):                                                                 
     c["weights"] = list(r["weights"]); c["n_funds"] = r["n"]; c["macro"]["cagr"], c["macro"]["maxdd"] = r["cagr"], r["maxdd"]
 def m_ccount(d): r = d["portfolio_c"]["by_count"][-1]; r["shallowest"] = round(r["shallowest"] + 0.1, 1)   # a count's shallowest mix off its re-run (v125)
 def m_cpay(d): d["portfolio_c"]["payout"]["ATRGLDV"]["freq"] = None                            # an income fund's payout record lost (v125)
-def m_inc(d): d["portfolio_d"]["income"]["per_1m"] += 100                                     # a portfolio's yearly payout 100 pesos off its funds (v126)
+def m_inc(d): d["portfolio_b"]["income"]["per_1m"] += 100                                     # a portfolio's yearly payout 100 pesos off its funds (v126; D until v142)
 def m_incnet(d): i = d["portfolio_a"]["income"]; i["net_pct"] = round(i["net_pct"] + 0.01, 2)   # the net-of-fee yield off its trust fees (v126)
 def m_incnopay(d): d["fund_payout"]["ATRGTEC"]["ttm"] = 1.0                                  # a fund on no income list given a yield (v126)
 def m_prior(d): i = d["portfolio_c"]["income"]; i["prior_pct"] = round(i["prior_pct"] + 0.01, 2)   # a portfolio's payout a year earlier off its funds (v129)
 def m_priorfund(d): d["fund_payout"]["ATRAMIP"]["prior"] = 5.5                                # a fund's prior-year rate changed under the portfolios (v129)
-def m_fwd(d): i = d["portfolio_d"]["income"]; i["fwd_per_1m"] += 100                            # a portfolio's next-12-month payout off its funds (v130)
+def m_fwd(d): i = d["portfolio_a"]["income"]; i["fwd_per_1m"] += 100                            # a portfolio's next-12-month payout off its funds (v130; D until v142)
 def m_fwdfund(d): d["fund_payout"]["ATRQIAP"]["fwd"] = 12.9                                   # a fund's forward rate changed under the portfolios (v130)
 def m_cagecap(d): d["portfolio_c"]["equity_cap"] = 78                                          # C's stock cap off the owner's age (v131)
 def m_cstock(d):                                                                              # C moved past its stock cap, its headline matched (v131)
@@ -161,16 +161,10 @@ def m_verb(d):                                                                  
     x["note"] = {"HELD": "RAISED", "RAISED": "HELD", "CUT": "HELD"}[w[0]] + " " + w[1]
 def m_brace(d): x = _drv(d, "Monetary"); x["note"] = x["note"].replace(". ", ". The {_dday('x')} high. ", 1)   # an f lost (v95)
 def m_rycpi(d): d["real_yield"]["cpi"] = d["macro"]["ph_cpi_sep"]; d["real_yield"]["month"] = "September"   # the stale month (v95)
-def m_dshift(d):                                                                               # D moved 5% off its pick (v96)
-    w = d["portfolio_d"]["weights"]; i = w.index(max(w)); j = next(k for k in range(len(w)) if w[k] and k != i)
-    w[i] -= 5; w[j] += 5
-def m_dextra(d):                                                                               # D holding one fund more than its pick (v96; v99)
-    w = d["portfolio_d"]["weights"]; i = w.index(max(w)); j = next(k for k in range(len(w)) if not w[k])
-    w[i] -= 5; w[j] += 5
-def m_dlead(d):                                                                                # D's main fund no longer the largest (v99)
-    w = d["portfolio_d"]["weights"]; i = w.index(max(w)); j = max((k for k in range(len(w)) if k != i), key=lambda k: w[k])
-    g = (w[i] - w[j]) // 10 * 5 + (5 if (w[i] - w[j]) % 10 else 0); w[i] -= g; w[j] += g
-def m_dcount(d): b = d["portfolio_d"]["by_count"][0]; b["cagr"] = round(b["cagr"] + 0.01, 2)   # a count's best off its re-run (v99)
+# v142: Portfolio D retired (owner, 2026-12-03); its four mutants (m_dshift, m_dextra, m_dlead, m_dcount) went with it.
+# These plant it back, in the payload and in a what-if, where the engine and the audit must both refuse it.
+def m_dback(d): d["portfolio_d"] = json.loads(json.dumps(d["portfolio_b"]))                     # D planted back as a copy of B (v142)
+def m_dwhatif(d): v = next(iter(d["universe"]["what_if"].values())); v["d"] = json.loads(json.dumps(v["b"]))   # D back in a what-if (v142)
 def m_gap(d): d["macro"]["gtec_gap_1y_pp"] = round(d["macro"]["gtec_gap_1y_pp"] + 0.5, 2)      # a 1-year gap off its inputs (v98)
 def m_over(d): d["vol_channel"]["overtaken"] = not d["vol_channel"]["overtaken"]              # the overtaken flag flipped (v98)
 def m_catclock(d): c = d["catalysts"][0]; c["clock"] = "as_of" if c["clock"] == "us" else "us"   # a catalyst on the wrong market's clock (v122)
@@ -182,7 +176,7 @@ def m_holds(d):                                                                 
     # v139: A's largest holding, read from the payload - Global Technology, typed here until v138, left A and B when
     # their limits went, and the planted sentence became true.
     w, ids = d["portfolio_a"]["weights"], d["portfolio_a"]["ids"]; fid = ids[max(range(len(w)), key=lambda k: w[k])]
-    f = next(f for f in d["funds"] + d["portfolio_b"]["funds"] if f["id"] == fid); f["target_check"]["text"] += " And none of A, B or D holds it."
+    f = next(f for f in d["funds"] + d["portfolio_b"]["funds"] if f["id"] == fid); f["target_check"]["text"] += " And none of A, B or C holds it."
 def m_relclk(d):                                                                               # a monthly series left two releases behind (v140)
     for k in [k for k in d["macro"] if k.startswith("ea_hicp_") and not k.startswith("ea_hicp_sep")]:
         d["macro"].pop(k)

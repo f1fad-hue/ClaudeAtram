@@ -41,7 +41,7 @@ point on each fund's equity share; neutral at 10, where the long-run base prices
 **market trend**: each equity sleeve's market over the past year
 (momentum, for year 1 ahead) and the past 3 and 5 years annualised (reversal, for years
 2-5), each view taking them by the share of its years inside each window, z-scored against its own long-run drift and volatility, with the 10Y
-score held neutral. A reads them at 10 years alone; B and D at 1, 3, 5 and 10. Year 1 is
+score held neutral. A reads them at 10 years alone; B and C at 1, 3, 5 and 10. Year 1 is
 researched on its own for every analysis (the regions' `REGION_Y1` from v108, the drivers'
 `DRIVER_Y1` from v103); years 2-3 are implied by each three-year reading, so the blends do not
 change. Re-judge each region's year 1 with its three-year score: a check holds years 2-3 between
@@ -53,7 +53,7 @@ estimated"), and the VIX guards a raise of the budget. Refresh `TREND_INPUTS` (q
 month stale. Every
 quarter must reproduce from its months where months are given, and a "1-year"
 figure from a search is never used unless the months behind it reproduce it.
-Every portfolio — A, B, C, D and every what-if — is
+Every portfolio — A, B, C and every what-if — is
 chosen by the one selector, `_Pick`: maximum growth since v77 - the highest net CAGR
 inside the budget (as computed and as shown), a shallower drawdown deciding only between
 mixes that print the same CAGR (`PIN_TIE_PP = 0`; the lowest drawdown within 0.05pp of the
@@ -64,7 +64,7 @@ valuation tilt is the valuation path's blend at the regional rate; and there has
 volatility tilt since v107 (`VOL_SENS` retired) - the volatility curve sets each fund's
 volatility and so its expected drawdown. Never change a score without rewriting
 its rationale to cite the new evidence. Re-run the engine: it re-chooses A and B
-by the one rule over the whole universe (C and D by the same rule over their own sets) (eleven funds from the owner's 22-fund list
+by the one rule over the whole universe (C by the same rule over its own set) (eleven funds from the owner's 22-fund list
 since 2026-10-22) - A and B over every mix, with no single-fund cap, no cash floor and no fund limit since v139
 (owner, 2 Dec 2026; at most 5 funds, 35% in any one and 5% cash until v138) - on the 5% grid, each
 summing to 100. A fund may be held at 0%. Every pick, and every what-if, sits inside ONE
@@ -136,10 +136,11 @@ truth; the artifact is a rendering of it.
    on the 22-fund list is either searched or held out with its reason (v63).
    The 50%-pinned Portfolio C was retired at the owner's request on 2026-10-28 (v76) and
    again on 2026-11-12 (v101), the four-fund D on 2026-10-27 (v74); neither comes back
-   without the owner's instruction. The keys carry the owner's later portfolios - D from
-   v96 (Nasdaq Equity Income the largest of two to five funds) and C from v111 (exactly
-   Peso Money Market, Nasdaq Equity Income the largest, and Global Technology) - each
-   chosen by the same rule over its own set, never set by hand.
+   without the owner's instruction. The keys carry the owner's later portfolios - C from
+   v125 (the four income funds and the money market; the owner's three funds v111-v124) -
+   chosen by the same rule over its own set, never set by hand. The later D (v96, Nasdaq
+   Equity Income the largest of two to five funds) was retired on 2026-12-03 (v142);
+   the engine and the audit each check that nothing of it comes back.
 
 2. Every allocation weight ends in **5 or 0** and each portfolio sums to **100**.
 3. Every figure on the page comes from `model/engine.py`. If a model OUTPUT is
@@ -215,6 +216,13 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+204. A PORTFOLIO THAT COPIES ANOTHER IS A QUESTION FOR THE OWNER, NOT A COLUMN TO KEEP. From v139, when A and B lost
+   their limits, D's own rule no longer bound and D held B's mix to the point. The review command asked each run to say
+   so and keep the decision on the list; on 3 Dec the owner retired D. Removing it touched the engine's search, payload
+   and 270 checks, the page's donut, section, report card and every "A, B, C and D", the audit's own re-run of D, four
+   mutants, both held-out runs and nine figures of their record, and every document. Two things made it safe: a check
+   in the engine and the audit that D stays gone (planted back as `m_dback` and `m_dwhatif`, each caught), and the
+   page's error check, which found the one place - the drawdown table's `DM.d_k` - that would have broken the tab.
 203. A PRINT WITH NO CLOCK IS CURRENT UNTIL SOMEONE NOTICES. The euro area's September inflation, 3.8%, was quoted as
    "the euro area is at" from v120 to v139. October's 4.0% came and went uncarried, and v138 - whose cut-off was six hours
    after November's flash - missed that too. Every market close here has a five-day clock; the monthly releases had
