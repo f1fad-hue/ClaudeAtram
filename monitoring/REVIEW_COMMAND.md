@@ -43,6 +43,9 @@ against the rendered page and the v138-v140 runs found eight more gaps, now clos
 | 7 | The run times were stale: the mutation run takes about 5 minutes since v139, not 15 | v139-v140 runs | Step 9 and the run sheet |
 | 8 | The web-fetch agent cannot reach news hosts here (DNS), only search | v140 | Before-you-start note |
 
+**v141 (3 Dec, the same day):** run 47 minutes after v140's cut-off, with no session closed. The same-day procedure now
+says how a score that just moved is restated as HELD, and that the report opens by naming the next closes.
+
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
 ```text
@@ -550,7 +553,10 @@ drop the oldest; re-derive the z-scores and the reversal.
 **A second review on the same data date** (no session closed since the last): keep AS_OF; re-date REVIEW_DATE's note;
 set DRIVER_PREV to the scores just published, so a score that moved last time now reads HELD; carry the releases and news
 since the last cut-off (marked as after the close where they are); re-try anything held on one source; skip the periodic
-items already done that day; re-run every check, the held-out script and the mutants.
+items already done that day; re-run every check, the held-out script and the mutants. A score that moved last time has
+its note and summary rewritten to open with HELD ("where vN raised it"), and its history comment gains a HELD line.
+Open the report by saying no session has closed and naming the next ones (Seoul and Tokyo about 06:30 UTC, Manila about
+07:00, New York, the VIX and the oil settles about 21:00), so I can choose to wait for them (v141).
 
 **Stated trigger fires**: apply the step, write the next one, check it against the floor rule and the guards, and say in
 the summary which trigger fired. Anchor the next step to a level in the series (v140: "a close under 16.61, 4 Nov's"),

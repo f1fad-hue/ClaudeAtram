@@ -28,7 +28,7 @@ import numpy as _np
 # NO WEEKDAY IS TYPED HERE. The comment on REVIEW_DATE said "(Saturday)" on a
 # Sunday, because a weekday written beside a date is a second copy of the date
 # that nobody updates. Both weekdays are derived and checked below instead.
-AS_OF = "2026-12-02"        # newest completed session carried (v140): Wednesday 2 Dec's in New York, the Brent and WTI
+AS_OF = "2026-12-02"        # newest completed session carried (v140, kept in v141): Wednesday 2 Dec's in New York, the Brent and WTI
                             # settles, Seoul, Tokyo, Manila and the peso; the VIX at 1 Dec (2 Dec's close in one source at
                             # 18.39, another print 18.37); Treasuries at 1 Dec's par curve (2 Dec's not yet published);
                             # FedWatch at 2 Dec, after ADP. v137: Tuesday 1 Dec's in Seoul, Tokyo and Manila and the
@@ -49,8 +49,8 @@ AS_OF = "2026-12-02"        # newest completed session carried (v140): Wednesday
                             # Seoul, Tokyo and Manila, the VIX's, the peso's and the Treasury curve's; from v118
                             # the oil settles too (Brent's January, WTI's December on its last trading day). The
                             # VIX futures board, VIX3M and FedWatch's read are 19 Nov's; the 16 Nov T-bill auction
-REVIEW_DATE = "2026-12-03"  # when this review was worked through (v140: Thursday 3 Dec, 00:07 UTC, before Asia's 3 Dec
-                            # sessions closed; v138: Tuesday 1 Dec, 16:35 UTC; v137: 1 Dec, 12:00 UTC; v136: Sunday 29 Nov)
+REVIEW_DATE = "2026-12-03"  # when this review was worked through (v141: Thursday 3 Dec, 00:54 UTC, no session closed since
+                            # v140; v140: 3 Dec, 00:07 UTC, before Asia's 3 Dec sessions closed; v138: Tuesday 1 Dec, 16:35 UTC; v137: 1 Dec, 12:00 UTC; v136: Sunday 29 Nov)
 
 # ----------------------------------------------------------------------------
 # INVESTMENT HORIZON
@@ -3414,7 +3414,7 @@ MACRO = {
     "kospi_26nov": 4711.21, "kospi_26nov_chg_pct": 0.29,
     "vix_disputed_26nov": [26.80],   # Cboe's Thanksgiving overnight session (Investing.com; CNBC's -2.99 base), not a close
     "vix_disputed_30nov": [21.68, 21.72],   # v137: the Weekend Spread's and Vistap's prints against 21.96
-    "vix_disputed_2dec": [18.37, 18.39],    # v140: TheStreet's and AD HOC News' closes for 2 Dec; neither in a second source
+    "vix_disputed_2dec": [18.37, 18.38, 18.39],   # TheStreet's, StockMarketWatch's (v141) and AD HOC News' 2 Dec closes; no two agree
     "vix_futs_1dec_one_source": [19.60, 20.27],   # v140: thetrading.tools' 1 Dec settlements, December and January - one source
     "kospi_25nov": 4697.51, "kospi_25nov_chg_pct": -6.16,
     # v136: Tokyo's November CPI (27 Nov): core 2.9% from 2.6%, against 3.0% expected, the fastest since July 2025; core
@@ -5019,9 +5019,9 @@ _STRIP_OVER = abs(_STRIP_MOVE) > STRIP_OVERTAKEN_PCT
 # volatility note "CUT to 1.5" - v94's moves - in a review that held both.
 # The last review's scores, on 1-5: v120's, unchanged since v117's two moves (v119 carried v117's 1-10
 # scores across by the fixed map 1 -> 1, 5.5 -> 3, 10 -> 5 at 2dp, which is what the page published).
-DRIVER_PREV = ("v139", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
+DRIVER_PREV = ("v140", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
                        "Growth momentum": 2.44, "Corporate earnings": 3.67, "Valuation support": 4.33,
-                       "Volatility & risk appetite": 1.22, "Geopolitics & energy": 1.11})
+                       "Volatility & risk appetite": 1.44, "Geopolitics & energy": 1.11})
 # (Defined above DRIVERS from v117, whose notes quote the score they move from.)
 
 # v118: what the latest VIX close was, keyed by its session (see US_SUMMARY_BY_DATE), so the claim cannot
@@ -5333,8 +5333,9 @@ DRIVERS = [
     # close running under 5 Nov's 28.18, after 23.81 on 27 Nov.
     # RAISED 1.22 -> 1.44 (v140, 2026-12-03): the step the v137 note set - the VIX closed at 19.26 on 1 Dec, under its long-run
     # 19.5. Next step written in the note: a close under 4 Nov's 16.61 to 1.67; two closes back above 19.5 to 1.22.
+    # HELD (v141, 2026-12-03, the same data date): no session closed since v140.
     ("Volatility & risk appetite", 0.1, 1.44,
-     "RAISED to 1.44 from 1.22, the step v137 set for a close under the long run: the VIX "
+     "HELD at 1.44, where v140 (3 Dec) raised it from 1.22 on the step v137 set for a close under the long run: the VIX "
      f"{'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} "
      f"on {_dday('vix_latest_date')}, " + VIX_LATEST_REASON[MACRO["vix_latest_date"]] + f", "
      f"{abs(MACRO['vix_lr_gap']):.2f} points "
@@ -5373,8 +5374,8 @@ DRIVERS = [
      + (f"On 30 Nov it had closed at {_vh_close('2026-11-30'):.2f}, the second close running under the "
         f"{_vh_close('2026-11-05'):.2f} of 5 Nov, which took the score back to 1.22 from the floor; {_dday('vix_latest_date')}'s "
         f"close under {MACRO['vix_longrun']} is the step that note set. 2 Dec's close is "
-        f"{max(MACRO['vix_disputed_2dec']):.2f} in one report (AD HOC News) and {min(MACRO['vix_disputed_2dec']):.2f} in another "
-        "(TheStreet), not carried, and under the long run too. Next: a close under "
+        f"{min(MACRO['vix_disputed_2dec']):.2f} to {max(MACRO['vix_disputed_2dec']):.2f} in three reports that disagree "
+        "(TheStreet; StockMarketWatch's digest; AD HOC News), not carried, and under the long run in each. Next: a close under "
         f"{_vh_close('2026-11-04'):.2f}, 4 Nov's, the last before November's spike, would take it to 1.67; two closes running back "
         f"above {MACRO['vix_longrun']} would take it back to 1.22, and one above {_vh_close('2026-11-05'):.2f} to 1.0. "
         if MACRO["vix_latest"] < MACRO["vix_longrun"] else
@@ -5758,7 +5759,7 @@ SUMMARY = {
     "Growth momentum": f"Held at 2.44: US payrolls rose {MACRO['us_payrolls_oct'] // 1000}k in October against {MACRO['us_payrolls_oct_consensus'] // 1000}k expected, claims are {MACRO['us_claims_nov14'] // 1000}k and October's retail control group rose {MACRO['us_retail_oct_control']}%, but Philippine growth slowed to {MACRO['ph_gdp_q3']}% in the third quarter against {MACRO['ph_gdp_q3_poll']}% expected, and the consumer is still the weak point.",
     "Corporate earnings": f"Held, the strongest pillar: Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}% on a year to ${MACRO['nvda_q3_rev_bn']}bn, against about ${MACRO['nvda_q3_rev_consensus_bn']}bn expected, and it guided to ${MACRO['nvda_q4_guide_bn']:.1f}bn, yet the Nasdaq lost {abs(MACRO['nasdaq_wk_20nov_pct'])}% in the week to 20 Nov, on fears for the build-out rather than this quarter's profits, before rising {MACRO['nasdaq_chg_pct']:.2f}% on 23 Nov as Nvidia reinstated Jensen Huang; third-quarter growth is blended at {MACRO['factset_q3_growth']}% (FactSet, {_dday('factset_date')}).",
     "Valuation support": f"Held at 4.33, raised from 4.11 on 21 Nov: the S&P has fallen {abs(MACRO['spx_since_fwd_pe_pct'])}% since FactSet's {MACRO['spx_fwd_pe']}x reading on earnings estimates that have not, putting it near {MACRO['spx_fwd_pe_implied']}x against five- and ten-year averages of {MACRO['spx_fwd_pe_5y']}x and {MACRO['spx_fwd_pe_10y']}x; the KOSPI is {MACRO['kospi_off_2oct_pct']}% below its 2 Oct close.",
-    "Volatility & risk appetite": f"Raised to 1.44 from 1.22 on the step the note set: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, its lowest close since 12 Nov, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve carried, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in backwardation{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
+    "Volatility & risk appetite": f"Held at 1.44, raised from 1.22 on 3 Dec on the step the note set: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, its lowest close since 12 Nov, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve carried, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in backwardation{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
     "Geopolitics & energy": f"Held at 1.11: the IRGC claimed mine strikes on tankers on 1 and 2 Dec, unconfirmed, an LNG carrier was hit off Oman and Houthi missiles were fired at Riyadh, and the President ruled out a deal - none a terminal shut or a clash with the convoy; February Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')} after rising {MACRO['brent_1dec_chg_pct']:.2f}% on 1 Dec, having fallen {abs(MACRO['brent_nov_chg_pct'])}% in November.",
     "US": US_SUMMARY_BY_DATE[MACRO["equity_date"]],
     "EUROPE": f"Held: the ECB kept its deposit rate at {MACRO['ecb_depo']:.2f}% on {_dday('ecb_oct_decision_date')} with inflation at {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}%, the composite PMI held at {MACRO['ea_pmi_comp_nov_flash']} in November's flash, services slipping to {MACRO['ea_pmi_svc_nov_flash']}, while manufacturing was confirmed at a 54-month high of {MACRO['ea_pmi_mfg_nov']}.",
@@ -7893,6 +7894,9 @@ def run_scenarios(w, key, u=None):
 # 8. SOURCES
 # ----------------------------------------------------------------------------
 SOURCES = [
+    # v141: the same data date - a third print for the VIX's 2 Dec close
+    ('StockMarketWatch', "Market Digest, Wednesday 2 Dec 2026 - the VIX -4.57% to 18.38 (vix_disputed_2dec)",
+     'https://stockmarketwatch.com/digest/2026-12-02'),
     # v140: 1-2 Dec - New York, oil, the VIX, Treasuries, ADP and FedWatch, Seoul, Tokyo, Manila, the peso, the euro area's
     # flash inflation, the World Bank on the Philippines, and the Gulf
     ('Associated Press via WTOP', 'How major US stock indexes fared Wednesday 12/2/2026 - S&P 7,401.26, Nasdaq 24,689.01, Dow 51,257.32',

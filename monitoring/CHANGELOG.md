@@ -2,6 +2,36 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-03 — v141: the review run again on the same data date - nothing moved; the VIX's 2 Dec close still disputed
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Thursday 3 Dec, 00:54 UTC,
+47 minutes after v140's. **No session closed in between**: Seoul, Tokyo and Manila were trading their 3 Dec sessions,
+so the data date stays 2 Dec under the command's same-day procedure.
+
+**Done:**
+- `DRIVER_PREV` set to v140's published scores, so volatility, raised to 1.44 in v140, now reads **HELD at 1.44**
+  ("where v140 raised it"), in its note and summary.
+- **Re-tried what v140 held:** the VIX's 2 Dec close now has a third print - 18.38 (StockMarketWatch's digest), beside
+  18.39 (AD HOC News) and 18.37 (TheStreet) - and no two agree, so 1 Dec's 19.26 stays (`vix_disputed_2dec`); the
+  Treasury's 2 Dec par row is not yet readable (market closes only); no new VIX futures board in two sources.
+- **News since 00:07 UTC**: nothing that moves a score or an input - the Gulf reports found are the 1-2 Dec claims
+  already carried; China's Caixin services PMI and Asia's closes come later today.
+- Periodic items: none due (the weekly fund check and November's band review were done on 1 Dec).
+
+**What moved:** nothing. A, B, C and D, their payouts, the budget (2.93, hold at 25%) and the headline gauge (2.29) are
+v140's.
+
+**Errors found:** none in the page or the code. The review command's same-day procedure did not say how a score that
+moved last time is restated, or that the report should name the next closes; both added (its v141 note).
+
+**Checks:** engine 274/274; audit 328/328; validator 28/28; held-out 29/29; mutants 100/100 caught.
+
+**Due before the next review** (unchanged from v140): Asia's 3 Dec closes (about 06:30-07:00 UTC) and New York's (21:00);
+ISM services and the euro area's final composite PMI (3 Dec); the US jobs report, Philippine November inflation and
+FactSet (4 Dec); the VIX's 2 Dec close in a second source; the 2 Dec Treasury curve; a current VIX futures board.
+
+Not personal financial advice.
+
 ## 2026-12-03 — v140: the review to 2 Dec; volatility raised to 1.44 on its stated step; the Gulf's tanker claims priced in oil; the euro area's inflation two releases late, fixed, and a release clock added; the review command audited again
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md. Update above the command prompt that
