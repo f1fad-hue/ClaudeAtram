@@ -186,6 +186,18 @@ const file = process.argv[2], live = process.argv.includes("--live");
     ck("the Portfolios lede states A's 10-year, B's and C's 1/3/5/10-year CAGR",
       [pc(D.portfolio_a.ten.cagr), pc(D.portfolio_b.macro.cagr), pc(D.portfolio_c.macro.cagr)].every(x => info.lede.includes(x)),
       info.lede.slice(0, 160));
+    // v144 (owner, 4 Dec: "Update the ATRAM review ... that covers everything in the pages and tabs"): every element id
+    // the page renders is named in the review command's section map, so a new section or field cannot go unreviewed.
+    const fs = require("fs"), path = require("path");
+    const cmd = fs.readFileSync(path.join(__dirname, "..", "REVIEW_COMMAND.md"), "utf8");
+    const mapTxt = (cmd.split("## Every section, and the step that covers it")[1] || "").split("## Report template")[0];
+    const named = new Set([...mapTxt.matchAll(/`([A-Za-z][\w-]*)`/g)].map(m => m[1]));
+    const pageIds = await p.evaluate(() => [...document.querySelectorAll("body [id]")].map(e => e.id)
+      .filter(x => x !== "D" && x !== "app" && !/^(t|p)-/.test(x)));
+    const unmapped = pageIds.filter(x => !named.has(x)), stale = [...named].filter(x => /^[a-z][A-Za-z0-9]*$/.test(x)
+      && !pageIds.includes(x) && !["struct", "validate"].includes(x) && !/\.(js|py)$/.test(x));
+    ck(`every element id on the page is in the review command's section map (${pageIds.length} ids), and the map names none the page lacks`,
+      unmapped.length === 0 && stale.length === 0, `unmapped: ${unmapped.slice(0, 8)}; not on the page: ${stale.slice(0, 8)}`);
     await p.close();
   }
   await b.close();

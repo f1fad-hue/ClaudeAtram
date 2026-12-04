@@ -50,6 +50,22 @@ says how a score that just moved is restated as HELD, and that the report opens 
 A, B and C throughout: the text block, steps 2, 5, 6, 9 and 11, the section map (29 sections; Report's numbered
 sections now six) and the report template. D had held B's mix since v139.
 
+**v144 (4 Dec), at my request ("Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the
+pages and tabs", then "Include house cleanup and make the pages and tabs concise"):** an audit of this file against the
+rendered page (`monitoring/harness/struct.js`, now committed) found nine gaps, now closed:
+
+| # | Gap | Found how | Now |
+|---|---|---|---|
+| 1 | The section map named about half the page's element ids; the header, the footer, the fund slides' rail, the what-ifs and a dozen tables were missing, and nothing tied the map to the page | `struct.js --ids` | Map rewritten with every id; **the page check fails on an id the map does not name** |
+| 2 | The notes behind "Why" had become diaries: geopolitics 2,681 words, Asia 1,379, the US 1,053, the Philippines 1,028, monetary 940 | `struct.js` word counts | Rewritten to the case for each score (folded text 10,800 → 4,100 words); **a word budget** in step 10 |
+| 3 | The date-keyed note dicts kept 53 past entries, though step 9 said retire them | v144 read of the engine | Each keeps only its current entry |
+| 4 | 284 inputs nothing read sat in the payload; the audit flagged only inputs new since the last commit | v144 scan | Retired; **the audit now checks every input** (mutant `m_orphlist`) |
+| 5 | The earnings note and summary said the Nasdaq "rose -0.45% on 23 Nov, its best day since April 2025" - the latest move beside a typed date (6.51% was 23 Nov's) | v144 rewrite | Fixed; known trap |
+| 6 | The README and the register quoted the derived budget reference as −26.97%; the page has read −27.77% since v117 | v144 read | Fixed; audit check |
+| 7 | The fund slides say "Checked 16 Nov": the weekly checks of 23 Nov and 1 Dec ran but nothing said when to re-date `TARGET_CHECK_FIRST` | v144 read | Step 2 and the clocks table |
+| 8 | The Report's Hormuz what-if quotes Kpler's flow for the week to 18 Oct with no clock | v144 read | Clocks table; step 1 |
+| 9 | "Where the weight goes" called Asian Multi-Asset Income one of "B's four equity funds"; the Global Technology section opened with the case for a fund none of A, B or C holds | v144 read | Page fixed; step 7 reads the Report against the holdings |
+
 Earlier changes (v101-v136) are in `monitoring/CHANGELOG.md`.
 
 ```text
@@ -140,7 +156,9 @@ Evidence rules (apply to everything below)
 • Add the valuation and earnings inputs: FactSet's weekly forward P/E and earnings season
   (no edition on a US holiday week), and the Nasdaq-100 and Asia forward P/E.
 • Add a new IMF outlook when one is out (January, April, July, October).
-• Add the Gulf: Hormuz flows and transits (PortWatch, weekly), attacks, talks, OPEC+.
+• Add the Gulf: Hormuz flows and transits (PortWatch, weekly), attacks, talks, OPEC+. Kpler's weekly oil volume
+  (`hormuz_crude_kpler`, the geopolitics note and the Report's Hormuz what-if) is quoted with its week; seek a newer
+  week in two sources at each weekly check, and say how old the one carried is.
 • Refresh the VIX futures curve if any of these hold: it is 30 days old, its front
   contract is near settlement, or the VIX has moved past the 20% overtaken flag. If no
   board is found in two sources, keep it, flag it overtaken, and make the note's wording
@@ -183,7 +201,10 @@ Evidence rules (apply to everything below)
   ◦ Compare each feeder's 1-year peso return with its target's. A gap well beyond the fee
     stack means a fee or a target is wrong. If either return can't be found, record the
     test as not run.
-  ◦ Re-date each fund's target-check record and say what was found.
+  ◦ Re-date each fund's target-check record and say what was found. Two dates show on each slide: the notices search
+    (`TARGET_CHECK_DATE`, every review) and the last full check (`TARGET_CHECK_FIRST`, or `TARGET_CHECK_FIRST_BY` for
+    one fund). Move the full-check date to this review when every item above was covered, search results included;
+    if an item could not be done (a blocked page), keep the date and name the item in the fund's record.
 • Each fund's net 10-year total-return CAGR and drawdown must follow from its inputs:
   ◦ the long-run return assumption (the J.P. Morgan edition in use), matched to the target's
     asset class and region;
@@ -331,7 +352,15 @@ Evidence rules (apply to everything below)
   ◦ the holdings rule (60 days; stale lists hidden).
 
 7. Report tab
-• Read the rationale report, the conclusion and the what-ifs against the other tabs.
+• Read the rationale report, the conclusion and the what-ifs against the other tabs, and against what each portfolio
+  holds now:
+  ◦ "Where the weight goes": one line per B holding, its weight in A, its net forecast, volatility and drawdown, and its
+    rank among B's funds (funds, not "equity funds": Asian Multi-Asset Income is half bonds);
+  ◦ the Global Technology and cash sections say who holds them, if anyone, before the case;
+  ◦ the conclusion's one sentence names any fund at 40% or more;
+  ◦ each what-if re-chooses B and C on the changed input (`wiasia`, `wi1`-`wi3`), and the Hormuz line's flow is dated
+    (`hzflow`, `hzflowd`).
+• The header (`asof`, `hg`) and the footer (`asof2`, `revd`) carry the data date, the headline gauge and the review date.
 • Check the setup's live figures against the Macro tab: the Fed's range, the odds, the
   10-year, Brent, BSP, the ECB, the BoJ, the IMF, Asia's earnings and multiple, the gauge,
   geopolitics and volatility.
@@ -373,8 +402,10 @@ Evidence rules (apply to everything below)
     the text rules. Its own numpy grid takes about 90 s cold; the scan is cached in the temp
     directory, keyed by its inputs and the audit's source, so a re-run takes seconds.
   ◦ monitoring/harness/validate.js: renders the page at phone width with Playwright. It
-    checks that every section is filled, nothing overflows, and no paragraph over 90 words
-    shows; `--live` checks the published copy.
+    checks that every section is filled, nothing overflows, no paragraph over 90 words
+    shows, and every element id is named in this file's section map; `--live` (after the path) checks the published copy.
+  ◦ monitoring/harness/struct.js: the page as a reader meets it - each tab's sections, their ids (`--ids`) and the words
+    visible before any fold against all of them. Run it for the section map and the word budget.
   ◦ monitoring/harness/mutate.py: plants errors (mutants) in the published payload; the
     audit must catch every one (`-j 4`, about 5 minutes; longer when a mutant moves an input
     the audit's scan cache is keyed on). A mutant that tests a rule must read its target from
@@ -384,9 +415,10 @@ Evidence rules (apply to everything below)
   ◦ dashboard.html: the page. Its script renders the payload; the concise fold runs last.
 • Code-review checklist:
   ◦ Every input is read by name, and every number in a note traces to an input. No figure
-    or date is typed by hand where an input exists, and inputs nothing reads are retired.
-  ◦ Date-keyed notes gain an entry for each new date, and retired dates and keys are
-    removed: US_LATEST_REASON and US_SUMMARY_BY_DATE (equity date); ASIA_LATEST_REASON and
+    or date is typed by hand where an input exists, and inputs nothing reads are retired - the audit fails on one
+    (v144). Before deleting an input, grep for code that builds its name (the release clock's families; the VIX
+    shock-day check's `spx_<day><mon>_chg_pct`).
+  ◦ Date-keyed notes gain an entry for each new date and keep ONLY that entry (v144: 53 past entries had piled up): US_LATEST_REASON and US_SUMMARY_BY_DATE (equity date); ASIA_LATEST_REASON and
     ASIA_SUMMARY_BY_DATE (KOSPI date, Nikkei date); PH_PESO_REASON (peso date), PSEI_REASON
     (PSEi date), PH_SUMMARY_BY_DATE (PSEi date, peso date); VIX_LATEST_REASON (VIX date).
   ◦ A day's own prose reads that day's fixed keys (spx_27nov, ust_2y_27nov), never the
@@ -414,13 +446,22 @@ Evidence rules (apply to everything below)
   ◦ `NODE_PATH=/opt/node22/lib/node_modules node monitoring/harness/validate.js $PWD/dashboard.html`;
   ◦ `python3 model/heldout_sens.py` (none of its recorded figures may differ);
   ◦ `python3 monitoring/harness/mutate.py -j 4`, re-run after any later code change.
+  ◦ `NODE_PATH=/opt/node22/lib/node_modules node monitoring/harness/struct.js $PWD/dashboard.html`: the words visible
+    and in all on each tab, for the report.
 • Then open all five tabs and read them as a user would, looking for wording, dates and
   figures that contradict each other.
-• House cleanup: retire inputs nothing reads; remove dead code and temp files; make any
-  hand-typed figure or date read its input.
-• Keep it concise. Each section leads with its figures and a one-line takeaway, and the rest
-  folds under "More". The page folds any paragraph over 60 words, and the page check fails
-  one that shows more than 90. Write a new note so its first sentence is the point.
+• House cleanup, every review: retire inputs nothing reads (the audit names them); prune the date-keyed dicts to the
+  current entry; remove dead code, unused helpers and temp files; make any hand-typed figure or date read its input;
+  re-read the README's and the register's figures that the page recomputes (the derived budget reference).
+• Keep it concise (my instruction, 4 Dec 2026: "make the pages and tabs concise"):
+  ◦ Each section leads with its figures and a one-line takeaway, and the rest folds under "More". The page folds any
+    paragraph over 60 words, and the page check fails one that shows more than 90. Write a new note so its first
+    sentence is the point.
+  ◦ A driver's or region's note is the case for its score NOW: the latest sessions (the last week at most), the
+    evidence that holds the score, what moved it last, and its trigger. About 400 words at most; a region's three- and
+    five-year readings count. An older session, a superseded print or a dispute that no longer matters goes to the
+    changelog, not the note.
+  ◦ Run `struct.js` before and after: report the words visible and in all on each tab, and say which note grew.
 • Update, in this order: the claims register (each headline it checks, and a row for each
   target fund), the README (its data paragraph rewritten, not only its date), then the
   changelog, the runbook's lessons and this file.
@@ -473,7 +514,9 @@ of its limit.
 | IMF outlook | the newest edition whose release window has closed | the review date | Macro: growth; Budget: year 1 |
 | Michigan sentiment | the final, or a first read under two weeks old | the review date | Macro: growth |
 | Driver readings (6 months, year 1) | re-dated at every review | the review date | Budget: the research by span |
-| Target-fund checks | dated this review | the review date | Funds: target notes; Report |
+| Target-fund checks: notices searched | dated this review | the review date | Funds: each slide's record; Report |
+| Target-fund checks: the full check | moved by the weekly check when every item was covered; 7 days, or the slide says what was not re-done (v144) | the review date | Funds: each slide ("Checked ...") |
+| Kpler Hormuz oil volume (`hormuz_crude_kpler_week`) | no mechanical limit: quoted with its week, a newer week sought at each weekly check, its age stated in the report | the review date | Macro: geopolitics; Report: the Hormuz what-if |
 | Held-out re-run | on or after the data date | the data date | Portfolios: adding funds |
 | Payout record | re-dated only when re-read | — | Portfolios: C, payout card |
 | Monthly prints quoted as the latest (CPI, HICP, PCE, PMIs, payrolls, ADP, retail sales) | the newest release out by the review date, per the checklist; mechanically, each series' newest month carried ends within 45 days (engine and audit, v140) | the review date | Macro: inflation, growth, regions; Budget: year 1 |
@@ -522,6 +565,11 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A move read as a level | "February Brent rose $4.35 to $94.79" put a $4.35 Brent price in the prose checks (v140) | Write a move as a percentage, or "by $X" after the level |
 | A planted error that became true | m_holds planted "none holds it" on Global Technology, which A and B dropped in v139 | Mutants read their target from the payload |
 | A limit lifted | v139: "100% in any one", "at least 0% cash", "past the cap A and B keep" | The rule-change procedure; write limits through one helper with a no-limit branch |
+| A note that became a diary | The geopolitics note reached 2,681 words of day-by-day record (v144) | The word budget in step 10; history to the changelog |
+| Inputs orphaned by a prune | Trimming notes left 284 inputs nothing read, unseen by a check that looked only at new ones (v144) | The audit checks every input |
+| A name built in code | Deleting unread inputs by grep removed `spx_5nov_chg_pct`, which the VIX shock-day check reads by a constructed name (v144) | Grep for the name's pattern, then run the engine |
+| A role key beside a typed date, in prose | "rose -0.45% on 23 Nov, its best day since April 2025" read `nasdaq_chg_pct` (v144) | A dated day reads its day's key (`nasdaq_23nov_chg_pct`) |
+| A doc figure the page recomputes | The derived budget reference: −26.97% in the README and the register, −27.77% on the page from v117 (v144) | The audit checks both docs against the payload |
 
 ## Procedures
 
@@ -570,42 +618,50 @@ helper with both branches; the held-out record (re-run, then re-type every figur
 for the old rule; the claims register's rule rows, the README's rule text and table, this file's step 6; then read
 every tab. Report what each portfolio holds now, what the rule was binding, and any new concentration.
 
-## Every section, and the step that covers it (v137, from the rendered page; re-run v140)
+## Every section, and the step that covers it (v137; rewritten v144 from `struct.js --ids`)
 
-Five tabs, twenty-nine sections (thirty until D's retirement, v142), read from the page with `struct.js` on 1 Dec 2026. A review that skips a row has not covered
-the page; the page check confirms each renders.
+Five tabs, twenty-nine sections, and the header and footer around them. Every element id the page renders is named
+below: the page check (`validate.js`) fails on an id this map does not name, so a new section or field comes here with
+the step that covers it. A review that skips a row has not covered the page. Visible / all is the words a reader sees
+before opening any fold against the words in all of them (v144: 6,315 / 40,018, the folded Sources list 21,925).
 
 | Tab | Section (element ids) | What to check | Step |
 |---|---|---|---|
-| Macro | Overall driver gauge (`gauge`, `gverdict`) | The headline equals the weighted scores; the verdict's words fit the number | 4 |
-| Macro | Driver breakdown (`drivers`) | Seven scores; each note opens HELD/RAISED/CUT against the last published; summaries' figures appear in the notes; triggers stated | 1, 4 |
-| Macro | Drivers now / 3Y / 5Y / 10Y (`dptab`) | Paths, ten-year averages, the gauge at each horizon | 4 |
-| Macro | Regional ranking (`rtab`, `rwhy`) | Four regions' scores and notes; each latest session's reason keyed by its date | 1, 4 |
-| Macro | Market trend (`trendtab`, `trendmath`) | Quarters, z-scores, reversal; quarter-end roll | 4 |
-| Macro | Correlated sentiment (`corrtab`, `cmat`) | The matrix and how each driver lands | 4 |
-| Funds | Fund slides (`fundsh`) | Eleven funds' jobs; Global Dividend's country line dated by its own sheet | 2 |
+| All | Header (`asof`, `hg`) and footer (`asof2`, `revd`) | The data date, the headline gauge, the review date | 1, 10 |
+| Macro | Overall driver gauge (`ghead`, `gauge`, `gv`, `gverdict`, `gsub`) | The headline equals the weighted scores; the verdict's words fit the number | 4 |
+| Macro | Driver breakdown (`drivers`) | Seven scores; each summary and note opens HELD/RAISED/CUT against the last published; summaries' figures appear in the notes; triggers stated; each note inside the word budget | 1, 4, 10 |
+| Macro | Drivers now / 3Y / 5Y / 10Y (`dphead`, `dptab`, `dpnote`) | Paths, ten-year averages, the gauge at each horizon | 4 |
+| Macro | Regional ranking (`rhead`, `hzw1`, `tiltpp`, `rtab`, `rwhy`) | Four regions' scores, the horizon weights and the tilt per point; each latest session's reason keyed by its date; each note inside the word budget | 1, 4, 10 |
+| Macro | Market trend (`trendlede`, `trendtab`, `trendnote`, `trendmath`, `trendsrc`) | Quarters, z-scores, reversal; quarter-end roll; the sources | 4 |
+| Macro | Correlated sentiment (`corrtab`, `corrnote`, `cmat`) | The matrix and how each driver lands | 4 |
+| Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts and weight in A / B / C; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
 | Funds | Side by side (`ftab`) | Each fund's net CAGR, drawdown and volatility | 2 |
 | Funds | Fee transparency (`feetab`, `feenote`) | Feeder and target layers; estimates marked | 2 |
 | Funds | Look-through (`ltab`) | Regions and sectors underneath | 2 |
 | Funds | Stock level (`stocks`) | Top holdings dated within 60 days, or a declared gap with "not published" | 2 |
-| Portfolios | A vs B vs C (`donutA`-`donutC`, `abytab`, `addfunds`) | Weights, the four analyses year by year, adding funds (the held-out re-run) | 4, 6 |
-| Portfolios | Portfolio C (`clede`, `cpay`, `ccount`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
-| Portfolios | Headline forecast (`ptab`, `payvs`, `inctab`, `lenswin`) | The A-C table and payout rows; the payout card (next vs last 12 months; 2025 folded); who wins where | 3, 6 |
-| Portfolios | Feasible set (`frontier`, `nfeas`, `sixlim`, `capnote`, `extremes`) | Mixes searched and inside the budget; the frontier; the extremes; the limit wording matches the rule in force (no cap, floor or fund limit for A and B since v139) | 6 |
-| Portfolios | Stress test (`stab`) | Scenario oil levels against today's markets | 6 |
+| Portfolios | A vs B vs C (`vssec`, `pblede`, `listnote`, `donutA`, `donutB`, `donutC`, `donutAlr`, `donutBlr`, `donutClr`, `vswt`, `pbnote`, `abylede`, `abytab`, `abynote`, `addfunds`, `addfnote`) | The donuts and the weights table; the 22-fund list note; the four analyses year by year; adding funds (the held-out re-run) | 2, 4, 6 |
+| Portfolios | Portfolio C (`csec`, `chead`, `clede`, `cpay`, `cpaynote`, `ccount`, `ccountnote`, `cnote`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
+| Portfolios | Headline forecast (`hlsec`, `ptab`, `payvs`, `inctab`, `prtab`, `incnote`, `deltacard`, `pvs`, `ptab2`, `lenswin`) | The A-C table; the payout card (next vs last 12 months), fund by fund and 2025 (`prtab`); who wins where and the versus pairs; the three lenses | 3, 6 |
+| Portfolios | Feasible set (`ntotal`, `ntotal2`, `ntotal3`, `sixlim`, `nfeas`, `frontread`, `frontier`, `capnote`, `extremes`) | Mixes searched and inside the budget; the frontier; the extremes; the limit wording matches the rule in force (none for A and B since v139); the derived budget reference | 6 |
+| Portfolios | Stress test (`stab`, `sdesc`) | Scenario oil levels against today's markets; what each scenario assumes | 6 |
 | Portfolios | In pesos (`pesotab`) | ₱1,000,000 over ten years ties to each CAGR and drawdown | 6 |
-| Portfolios | How each drawdown is estimated (`fvoltab`, `ddktab`) | The volatility term structure, betas, k, the cash floor | 4, 6 |
-| Budget | The reading and the budget (`ddhead`, `ddbar`) | The reading, the band, the budget in force | 5 |
-| Budget | What each view says (`ddtab`) | 6M, 7-12M, 2-3Y, 4-5Y and the 10Y anchor | 5 |
-| Budget | The research by span (`ddy1`, `ddy1why`) | Driver, valuation and trend readings, re-dated | 4, 5 |
-| Budget | The bands and the guards (`ddbands`, `ddguards`) | Two month-end reviews in a band; geopolitics' floor; the VIX guard | 5 |
-| Budget | What each step buys (`ddsteps`) | A to C at 20% to 30%, and B in a closure | 5, 6 |
+| Portfolios | How each drawdown is estimated (`spv`, `fxv`, `fvoltab`, `ddform`, `ddk`, `ddcal`, `ddscal`, `ddktab`, `mmfloor`, `ddkport`) | The volatility term structure, the peso's volatility, betas, k and each portfolio's k, the money market's floor | 4, 6 |
+| Budget | The reading and the budget (`ddhead`, `ddlede`, `ddbar`, `ddbarnote`) | The reading, the band, the budget in force | 5 |
+| Budget | What each view says (`ddtab`, `ddtabnote`) | 6M, 7-12M, 2-3Y, 4-5Y and the 10Y anchor | 5 |
+| Budget | The research by span (`ddy1`, `ddy1note`, `ddy1why`, `ddval`, `ddvalnote`, `ddtr`, `ddtrnote`) | Driver, valuation and trend readings, re-dated, their words read against the data | 4, 5 |
+| Budget | The bands and the guards (`ddbands`, `ddguards`, `ddrule`) | Two month-end reviews in a band; geopolitics' floor; the VIX guard | 5 |
+| Budget | What each step buys (`ddstepsh`, `ddsteps`, `ddstepnote`) | A to C at 20% to 30%, and B in a closure | 5, 6 |
 | Budget | Why (`ddwhy`) | The rule and its history | 5 |
 | Report | Rationale report (`whyalloc`, `rlede`) | Why B, read against the Portfolios tab | 7 |
-| Report | The setup to the what-ifs (`fedrange`, `oddsdec`, `rweights`, `rcashwhy`, `rccard`, `concl`, `rone`, `wikey`, `wiasia`) | Six numbered sections - the setup's live figures, volatility, the weights, Global Technology, cash, C - then the conclusion, the one-sentence verdict and "What would change this view" | 1, 6, 7 |
+| Report | 1 · The setup (`fedrange`, `fedheld`, `fedvote`, `oddsdec`, `oddsdecd`, `ust10`, `ust10prov`, `ust10d`, `ust10pk`, `ust10pkd`, `ust10since`, `brentnow`, `brentyoy`, `brentyoyon`, `brenthighline`, `bspnow`, `ecbnow`, `imfea`, `bojnow`, `eps26`, `eps27`, `asiape`, `gaugenow`, `dvgeo`, `dvvol`) | Each live figure against the Macro tab: the Fed, the odds, the 10-year, Brent, BSP, the ECB, the BoJ, the IMF, Asia's earnings and multiple, the gauge, geopolitics, volatility | 1, 7 |
+| Report | 2 · Volatility (`volpara`, `rampmath`) | The curve's date and levels; overtaken or not | 4, 7 |
+| Report | 3 · Where the weight goes (`rweights`, `capwhy`) | One line per B holding with its weight in A; the rule's limits in force; B's moves against A | 6, 7 |
+| Report | 4 · Global Technology (`gthead`, `techgap`, `gtcorr`, `gtecrates`, `gtddline`) | Who holds it first, then the case | 7 |
+| Report | 5 · Cash (`rcashwhy`, `tblo`, `tbhi`, `tbd`, `rymonth`, `rycpi`, `rylo`, `ryhi`) | Who holds the money market; the T-bill range and auction date; the real yield against the latest CPI | 1, 7 |
+| Report | 6 · Portfolio C, the conclusion and the what-ifs (`rccard`, `concl`, `rone`, `wikey`, `wiasia`, `wi1`, `wi2`, `wi3`, `hormuzdd`, `hzflow`, `hzflowd`, `hzrem`) | C against B; the one sentence and any fund at 40% or more; each what-if re-chosen; the Hormuz line's flow dated | 6, 7 |
 | Report | Keeping this current (`catalysts`, `postponed`) | Past events retired; the next ones before each central bank; anything postponed | 1, 7 |
-| Report | Sources (`sources`) | Every cited source listed once with a working link; disputes name their sources | 7 |
-| Report | Method & limits (`feeest`, `nfunds`) | Fee estimates, correlations, the footer's dates | 7 |
+| Report | Sources (`srccount`, `sources`) | Every cited source listed once with a working link; disputes name their sources | 7 |
+| Report | Method & limits (`feeest`, `gtcorr2`, `nfunds`) | Fee estimates, correlations, the number of funds | 7 |
 
 ## Report template
 

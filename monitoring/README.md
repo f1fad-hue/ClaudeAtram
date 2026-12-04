@@ -216,6 +216,16 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+205. A FOLD HIDES LENGTH FROM THE READER AND FROM THE REVIEW. Every note sat behind "Why", so the page check (no
+   paragraph over 90 words visible) passed while the geopolitics note grew to 2,681 words of day-by-day record and the
+   seven driver and four region notes to 10,800 words between them. Each review added a session and none took one
+   away; the date-keyed dicts kept 53 past entries, and 284 inputs that only those passages read stayed in the payload,
+   unseen by an orphan check that looked only at inputs new since the last commit. Inside that length two errors hid:
+   the earnings note and summary read the latest Nasdaq move beside "23 Nov" ("rose -0.45% ... its best day since April
+   2025"), and the README and register kept a derived budget reference the page had recomputed eight versions earlier.
+   v144 rewrote the notes to the case for each score, pruned the dicts, retired the inputs, made the audit check every
+   input, and tied the review command's section map to the page's ids. Length is a defect a check can count:
+   `struct.js` counts it, and step 10 sets the budget.
 204. A PORTFOLIO THAT COPIES ANOTHER IS A QUESTION FOR THE OWNER, NOT A COLUMN TO KEEP. From v139, when A and B lost
    their limits, D's own rule no longer bound and D held B's mix to the point. The review command asked each run to say
    so and keep the decision on the list; on 3 Dec the owner retired D. Removing it touched the engine's search, payload

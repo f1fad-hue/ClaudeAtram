@@ -2,6 +2,54 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-04 — v144: the review command covers every section and id; house cleanup; the notes made concise
+
+The owner's instructions: **"Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the pages
+and tabs"**, then, while it ran, **"Include house cleanup and make the pages and tabs concise"**. No data was rolled: the
+data date stays 3 Dec and no score, pick, budget or payout moved.
+
+**The review command (audited against the rendered page with `struct.js --ids`):**
+- The section map names every element id the page renders (174), the header and footer included; it named about half.
+  The page check now fails on an id the map does not name (bite-tested by removing `hzrem`).
+- New rules: when the fund slides' full-check date moves (`TARGET_CHECK_FIRST`; the slides still say 16 Nov though the
+  weekly checks ran on 23 Nov and 1 Dec, both on search results - the next, from 7 Dec, re-dates it); Kpler's Hormuz
+  volume quoted with its week (18 Oct, 46 days old, the last week in two sources) and sought at each weekly check; the
+  Report read against current holdings; a word budget for the notes; house cleanup every review. Five known traps and
+  three clock rows added. The v144 note at the top lists the nine gaps.
+
+**Concise (folded "Why" text 10,800 → 4,100 words; visible text unchanged at about 6,300):**
+- Rewritten to the case for each score - the latest sessions, the evidence, what moved it last and its trigger:
+  geopolitics 2,681 → 395 words, Asia 1,379 → 521, the US 1,053 → 463, the Philippines 1,028 → 531, monetary 940 → 316,
+  growth 797 → 277, earnings 559 → 196, volatility 438 → 361. The day-by-day record they carried stays in this changelog
+  and in the engine's history comments.
+- The Report: "Where the weight goes" is one compact line per fund; the Global Technology section says first that none
+  of A, B or C holds it and folds the case.
+
+**House cleanup:**
+- The eight date-keyed note dicts keep only their current entry (53 past entries removed).
+- 284 inputs nothing read are retired (918 → 634); the payload is 466 KB from 509 KB. Kept: the release clock's monthly
+  families, read by pattern. Restored after the first pass: `spx_5nov_chg_pct`, which the VIX shock-day check reads by a
+  constructed name.
+- Retired with the prose they served: Lloyd's vessel count (week to 23 Aug), the US government's count, the 22 Sep
+  Petroline dates, and their three checks.
+- **The audit now checks every input is read by name** (engine, page, audit, validator, held-out script; not the
+  mutants, which name what they plant). New mutant `m_orphlist` plants a list input, which the baseline check skips.
+- `monitoring/harness/struct.js` committed (lost with the scratchpad in v142's reset).
+
+**Errors found:**
+- The earnings note and summary said the Nasdaq "rose -0.45% on 23 Nov, its best day since April 2025": the latest
+  session's move (`nasdaq_chg_pct`) beside a typed date. 23 Nov's was +6.51%. Fixed in both.
+- The README and the register quoted the derived budget reference as −26.97%; the payload has had −27.77% since v117.
+  Fixed; the audit now checks both.
+- "Where the weight goes" called Asian Multi-Asset Income one of "B's four equity funds"; it is half bonds.
+- The Philippines note said the bill rate "rose again"; 91-day bills fell 2bp at the 1 Dec auction.
+- The growth note still called the mid-November sell-off "the week's stock rout".
+- Found by the work: mutant `m_dayref` had become a no-op (its target passage was trimmed); retargeted to 23 Nov's
+  Nasdaq move in the earnings note.
+
+**Checks:** engine 267/267 (270: three retired with their inputs); audit 318/318 (two added: every input read, the
+derived reference); validator 28/28 (one added: the section map); held-out 20/20; mutants 99/99 (`m_orphlist` added).
+
 ## 2026-12-03 — v143: Asia, Manila and the peso to 3 Dec; the VIX's 2 Dec close carried; November's services PMIs
 
 The owner's instruction (given while v142 was in progress): "Run the ATRAM review in monitoring/REVIEW_COMMAND.md".

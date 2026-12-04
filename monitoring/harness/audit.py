@@ -1056,6 +1056,10 @@ for lab, v in REG:
        f"{head[:1]}")
 ck("the register's gauge row reads the payload's drawdown gauge", f"{G['value']:.2f} of 5" in CLAIMS)
 ck("the README dates the data the payload's way", f"Market data as of {AS_OF.day} {AS_OF:%b} {AS_OF.year}" in README)
+# v144: the derived budget reference moved from 26.97 to 27.77 with the baseline's inputs while the README and the
+# register went on quoting 26.97 (since v117); both now quote the payload's figure.
+_dr = f"−{D['dd_budget']['derived_ref']:.2f}%"
+ck(f"the README and the register quote the payload's derived budget reference ({_dr})", _dr in README and _dr in CLAIMS)
 
 # ---------------------------------------------------------------------------
 sec("I. SOURCES AND INPUTS")
@@ -1104,6 +1108,27 @@ try:
     ck(f"no input added since {ref} that nothing reads", not new, ", ".join(new))
 except Exception as e:
     print(f"  [WARN] orphan check skipped: no baseline ({type(e).__name__})")
+
+# v144: HOUSE CLEANUP, ENFORCED (owner, 2026-12-04: "Include house cleanup"). The orphan check above sees only inputs
+# added since the baseline, so 284 inputs that pruned notes stopped reading sat in the payload unnoticed. Every input
+# must be read by name by something: the engine beyond its own definition, the page's script, this audit, the
+# validator or the held-out script (not the mutants, which name the keys they plant). Exempt: the release clock's monthly families and the daily-move series
+# the coincidence check scans, which are read by pattern, not by name.
+_hx = os.path.dirname(os.path.abspath(__file__))
+_rd = "".join(open(f_).read() for f_ in (os.path.join(_hx, "validate.js"),     # not mutate.py: it names what it plants
+                                         os.path.join(os.path.dirname(os.path.dirname(_hx)), "model", "heldout_sens.py"))
+              if os.path.exists(f_)) + _page + open(os.path.abspath(__file__)).read()
+_MONR = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
+_pat_read = re.compile(r"^(?:(?:us_cpi|us_core_cpi|us_ppi|us_pce|us_core_pce|us_payrolls|us_adp|us_retail|us_ism_mfg|ph_cpi|ph_pmi|"
+                       r"ea_hicp|ea_pmi_comp|kr_cpi|china_pmi|china_cpi|china_ppi|jp_tokyo_core_cpi)_(?:%s)(?:_|$)"
+                       r"|(?:spx|nasdaq|dow|kospi|nikkei|psei)_\d{1,2}(?:%s)_chg_pct$)" % (_MONR, _MONR))
+def _read_by_name(k):
+    w_ = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")
+    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', ENGINE))
+    return len(w_.findall(ENGINE)) > defs_ or bool(w_.search(_rd))
+_orph = [k for k in M if not _pat_read.match(k) and not _read_by_name(k)]
+ck(f"every input is read by name by the engine, the page or a harness ({len(M)} inputs; house cleanup)", not _orph,
+   ", ".join(_orph[:12]))
 
 print(f"\nCHECKS: {N[0]}   FAILURES: {len(FAILS)}")
 for f in FAILS: print("  FAIL:", f)

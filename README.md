@@ -129,7 +129,8 @@ the same CAGR (since v77; until v76, the lowest drawdown within 0.05pp of the be
 budget is **the Budget tab's band**, from the owner's **−25% base** (27 Oct 2026, v75), for A,
 B and C alike: the band leaves the base only when two month-end reviews in a row read another
 band and, for a raise, both risk guards are clear. It is −25% today, in place of the derived
-−26.97% (the original 20 / 30 / 25 / 25 baseline's drawdown less 2.83pp). The engine re-chooses
+−27.77% (the no-view baseline's drawdown less 2.83pp; −26.97% when the base was set on 27 Oct, moving with
+the baseline's inputs since). The engine re-chooses
 each at every update:
 - **A, the 10-year view**: the rule on the four analyses read at 10 years alone (7.29% /
   −24.9% there; 6,934,300 of the 30,045,015 inside the budget): 50% Nasdaq Equity Income, 20% Global
