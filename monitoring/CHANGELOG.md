@@ -2,6 +2,66 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-04 — v145: the review to 4 Dec - Growth cut to 2.33 on November's payrolls; geopolitics held pending the owner
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Friday 4 Dec, 16:10 UTC.
+**Closed since v143:** New York's, the VIX's and the Brent and WTI settles of 3 Dec; Seoul's, Tokyo's and Manila's 4 Dec
+sessions and the peso's; Philippine November inflation (01:00 UTC) and the US payrolls (13:30 UTC). **Not yet:** New
+York's 4 Dec session (open), the oil settles of 4 Dec. No market holiday. Periodic items: none due (the weekly fund check
+falls on the first review from 7 Dec; no expiry; the 31 Oct holdings list reaches 60 days on 30 Dec; C's cap on 30 Dec).
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York, 3 Dec: S&P 7,405.98 (+0.06%), Nasdaq 24,773.02 (+0.34%), Dow 51,156.87 (-0.20%), ending a seven-session
+  streak, the chipmakers and cybersecurity names rallying while Nvidia's chief executive testified to the Senate.
+- VIX 18.46 on 3 Dec (+0.44%), a third close under 19.5; the Weekend Spread's 18.40 recorded.
+- Brent $92.94 (-$2.39, -2.5%) and WTI $84.36 (-$2.63, -3.02%) on 3 Dec, record US output and a 3.3m-barrel build
+  outweighing the Gulf attacks. Brent y/y 48.82% on the 2 Dec 2025 settle.
+- The 10-year to 2 Dec at 5.07% - FRED's DGS10 (the H.15) and StreetStats agree, settling v140's 2 Dec dispute; the 2-
+  and 30-year stay at 1 Dec (their 2 Dec figures are market closes; disputes recorded); 3 Dec's 10-year reads 5.06-5.10.
+- FedWatch, 4 Dec, after the payrolls: a hike by 9 Dec at 100.0% in two reads that split it 92.6/7.4 and 88/13.
+- Seoul and Tokyo, 4 Dec: KOSPI 5,241.55 (-5.01%, a sell-side sidecar) and Nikkei 59,944.73 (-2.70%) after the Wall
+  Street Journal reported OpenAI's November revenue about 20% under its own target; TradingKey's 5,241.52 recorded.
+- Manila, 4 Dec: PSEi 5,544.68 (-1.74%); the peso 64.055, 9.3 centavos stronger, ending five straight falls.
+- PortWatch: 3 transits on 29 Nov (its clock had two days left).
+- **Releases:** US November payrolls -6,000 (80,000-86,000 expected), September revised to 3,000 and October to
+  144,000, unemployment 4.0% from 4.1% on a shrinking labour force, earnings +3.0% y/y; ISM services 55.8, new orders
+  61.9, employment 48.9, prices 68.5; claims 181,000, the fewest since 1969; Philippine November inflation 7.4% from 7.8%
+  (BSP's range 7.2-8.2%, a poll's 7.6%), core 5.4%, transport 16.1%.
+
+**Scores:**
+- **Growth CUT 2.44 -> 2.33**: the reason for its 3 Oct cut (September's payrolls) back, stronger - November -6,000
+  and 78,000 revised away. The same step it was raised by on 6 Nov, not more: claims at a 1969 low and services orders
+  rising say hiring has stalled, not turned. Next written: December's payrolls beating, or November's revised into a
+  gain, restores 2.44; a second fall takes it to 2.22. Effect: the headline gauge 2.29 -> 2.28; growth tilts no forecast,
+  so no fund, portfolio or budget figure moves.
+- **Geopolitics HELD at 1.11, the owner's decision asked:** the New York Times (2 Dec, citing US officials) reports
+  Iranian drones and missiles hit at least 15 ships leaving the Strait under US escort in late November; the Pentagon
+  disputes it. Confirmed, that is the note's "clash with the convoy" trigger - but its step lands on 1.0, the floor, which
+  the floor rule keeps for a full closure while the stress test models one at $130. The trigger as written since v136
+  ("takes it to 1.0") collided with that rule; the note now says the step is the owner's.
+- Inflation HELD at 1.44 (oil's fall now reaches Manila's and the euro area's indexes, not yet the US core); a stated step
+  added: a US November core CPI (10 Dec) of 0.2% or less raises it to 1.56. Volatility, monetary, earnings and valuation
+  HELD (FactSet: nothing newer than 17.1x, one source; the 18.3x trigger not met).
+- The budget gauge's readings re-read and re-dated (4 Dec); none moved: 2.93, hold at 25%. A, B and C, their payouts and
+  the budget are v144's.
+
+**Errors found and fixed:**
+- The volatility summary said "its lowest close since 12 Nov" - 1 Dec's - beside 2 Dec's and 3 Dec's closes, false for
+  both. Removed; the day's reason is date-keyed.
+- Superseded prints in the readings: inflation's six-month reading on October's Philippine CPI and September's PCE;
+  growth's on the first Q3 estimate (3.4%; 4.3% since) and China's October PMI; growth's year-1 on 14 Nov's claims;
+  Europe's on the October composite; the Philippines' on October's CPI. All moved to the newest.
+- The inflation note said oil's fall "has not yet reached a price index"; Manila's transport inflation fell to 16.1%.
+- "the AP, via 111things" tripped the number-trace check; the wire is named in prose.
+- The new house-cleanup check first flagged the Treasury tenors' disputes, which the engine reads by a built name; the
+  audit's exemption now covers them. 26 inputs the replaced passages had read were retired (two kept by quoting them).
+
+**Checks:** engine 267/267; audit 318/318; validator 28/28; held-out 20/20; mutants 99/99 caught.
+
+**Due before the next review:** New York's 4 Dec close and the VIX, the oil settles; the Treasuries' 2-4 Dec par rows (the
+2- and 30-year are three days behind the 10-year); the weekly full fund check (first review from 7 Dec, re-dating the
+slides' full-check date); the Fed on 9 Dec, US November CPI on 10 Dec, BSP on 17 Dec; the owner's answer on geopolitics.
+
 ## 2026-12-04 — v144: the review command covers every section and id; house cleanup; the notes made concise
 
 The owner's instructions: **"Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the pages

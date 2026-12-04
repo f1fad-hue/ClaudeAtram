@@ -50,6 +50,9 @@ says how a score that just moved is restated as HELD, and that the report opens 
 A, B and C throughout: the text block, steps 2, 5, 6, 9 and 11, the section map (29 sections; Report's numbered
 sections now six) and the report template. D had held B's mix since v139.
 
+**v145 (4 Dec):** a full review. Three known traps added from it (a superlative in an unkeyed summary, a source named
+with digits, a trigger that lands on the floor).
+
 **v144 (4 Dec), at my request ("Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the
 pages and tabs", then "Include house cleanup and make the pages and tabs concise"):** an audit of this file against the
 rendered page (`monitoring/harness/struct.js`, now committed) found nine gaps, now closed:
@@ -570,6 +573,9 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A name built in code | Deleting unread inputs by grep removed `spx_5nov_chg_pct`, which the VIX shock-day check reads by a constructed name (v144) | Grep for the name's pattern, then run the engine |
 | A role key beside a typed date, in prose | "rose -0.45% on 23 Nov, its best day since April 2025" read `nasdaq_chg_pct` (v144) | A dated day reads its day's key (`nasdaq_23nov_chg_pct`) |
 | A doc figure the page recomputes | The derived budget reference: −26.97% in the README and the register, −27.77% on the page from v117 (v144) | The audit checks both docs against the payload |
+| A superlative in a summary not keyed by date | The volatility summary said "its lowest close since 12 Nov" - 1 Dec's reason - beside 2 Dec's 18.38 and 3 Dec's 18.46 (v145) | A day's superlative goes in its date-keyed reason, or is computed from the series |
+| A source named with digits | "the AP, via 111things" put "111" into the number-trace check (v145) | Name the wire in the prose; list the outlet in Sources |
+| A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |
 
 ## Procedures
 

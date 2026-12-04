@@ -1113,7 +1113,7 @@ except Exception as e:
 # added since the baseline, so 284 inputs that pruned notes stopped reading sat in the payload unnoticed. Every input
 # must be read by name by something: the engine beyond its own definition, the page's script, this audit, the
 # validator or the held-out script (not the mutants, which name the keys they plant). Exempt: the release clock's monthly families and the daily-move series
-# the coincidence check scans, which are read by pattern, not by name.
+# the coincidence check scans, and the Treasury tenors' disputes the tenor check builds, which are read by pattern.
 _hx = os.path.dirname(os.path.abspath(__file__))
 _rd = "".join(open(f_).read() for f_ in (os.path.join(_hx, "validate.js"),     # not mutate.py: it names what it plants
                                          os.path.join(os.path.dirname(os.path.dirname(_hx)), "model", "heldout_sens.py"))
@@ -1121,7 +1121,9 @@ _rd = "".join(open(f_).read() for f_ in (os.path.join(_hx, "validate.js"),     #
 _MONR = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
 _pat_read = re.compile(r"^(?:(?:us_cpi|us_core_cpi|us_ppi|us_pce|us_core_pce|us_payrolls|us_adp|us_retail|us_ism_mfg|ph_cpi|ph_pmi|"
                        r"ea_hicp|ea_pmi_comp|kr_cpi|china_pmi|china_cpi|china_ppi|jp_tokyo_core_cpi)_(?:%s)(?:_|$)"
-                       r"|(?:spx|nasdaq|dow|kospi|nikkei|psei)_\d{1,2}(?:%s)_chg_pct$)" % (_MONR, _MONR))
+                       r"|(?:spx|nasdaq|dow|kospi|nikkei|psei)_\d{1,2}(?:%s)_chg_pct$"
+                       # the engine's tenor check reads a tenor's dispute for the newest Treasury date by a built name (v145)
+                       r"|ust_(?:2y|10y|30y)_(?:disputed_\d{1,2}(?:%s)|withheld)$)" % (_MONR, _MONR, _MONR))
 def _read_by_name(k):
     w_ = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")
     defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', ENGINE))

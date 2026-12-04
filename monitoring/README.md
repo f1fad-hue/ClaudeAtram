@@ -216,6 +216,13 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+206. A REWRITE KEEPS WHAT IT DOES NOT RE-CHECK. v144 shortened the geopolitics note from 2,681 words to 395 and carried
+   its trigger forward unread: "a clash with the convoy takes it to 1.0", which the floor rule has forbidden since 11 Sep
+   while the stress test models a full closure at $130. Two days later the New York Times reported that very clash, and
+   the note's own instruction could not be carried out. The same review found a superlative in an unkeyed summary ("its
+   lowest close since 12 Nov") that had outlived its day by two sessions. A rewrite is a re-check: each trigger it keeps
+   is read against the rules it would meet, a step that meets the floor is written as the owner's decision, and a day's
+   superlative lives in that day's keyed reason.
 205. A FOLD HIDES LENGTH FROM THE READER AND FROM THE REVIEW. Every note sat behind "Why", so the page check (no
    paragraph over 90 words visible) passed while the geopolitics note grew to 2,681 words of day-by-day record and the
    seven driver and four region notes to 10,800 words between them. Each review added a session and none took one
