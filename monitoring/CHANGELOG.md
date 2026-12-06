@@ -61,6 +61,13 @@ the cut-offs; FactSet's 4 Dec edition was not found (the 20 Nov one, 17.1x, stay
   jobs report from the calendar (New York's 4 Dec session is carried), the earnings note's 20-23 Nov sessions (two weeks
   old; the history comment keeps them).
 
+4. The mutant `m_dayref` became a NO-OP when the earnings note's 23 Nov sentence was retired; retargeted to the Asia
+   note's 3 Dec KOSPI and Nikkei moves, and caught.
+
+**Checks:** engine 270/270; audit 320/320 before the first commit (319 after it: the last-review-scores check runs only
+while the notes differ from HEAD); page 31/31; the held-out re-run 20/20, none of its recorded figures differing,
+re-dated 6 Dec; mutants 102/102.
+
 **Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer. Over the ~400-word
 budget, untouched by this roll: Asia 425 words, the Philippines 441, inflation 424 - for the next roll of each.
 
