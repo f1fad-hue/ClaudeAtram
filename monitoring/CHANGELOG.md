@@ -2,6 +2,29 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-06 — v146: the Funds tab sets each fund's payout, last 12 months against the next 12
+
+The owner's instruction: "Update the funds with 12months ttm vs 12months forward", then "Funds tab". The Portfolios tab
+already set each portfolio's last 12 months against its next 12 (v130); the Funds tab showed no payout at all.
+
+**Added:**
+- A Payout section on the Funds tab, after Side by side (`fpay`, `fpaynote`, `fpaysrc`): each paying fund's last 12
+  months against its next 12 at the latest rate, on ₱1,000,000, with the change - Nasdaq Equity Income ~11.4% (₱114,000)
+  → ~12.4% (₱124,000), +1.0pp; Global Dividend ~2.3% → ~2.4%, +0.1pp; Asian Multi-Asset Income ~6.0% → ~6.0%; Asia
+  Equity ~2.7%, no forward rate found - and one row naming the seven that pay nothing out. The note says the rates are
+  the target funds', dated 23 Nov, not guaranteed, and inside each net CAGR; the sources fold under it.
+- Each fund slide: a line "Payout, last → next 12m" (e.g. "Monthly · ~11.4% → ~12.4%"; "None").
+- The engine carries each fund's pesos at both rates and the change (`per_1m`, `fwd_per_1m`, `fwd_change_pp`).
+
+**The rates, re-searched 6 Dec:** nothing newer with two sources, so the record keeps its 23 Nov date (re-dated only
+when re-read). Nasdaq Equity Income's November payout, USD 0.2751 a unit (ex 12 Nov, paid 27 Nov), is now in two
+sources (Dividend Registry, TipRanks), but no new annualised rate is; Asia Equity's target still shows no forward rate;
+no Fidelity factsheet newer than 30 Sep was found. No forecast, pick, budget or portfolio payout moved.
+
+**Checks:** engine 268 (each fund's versus re-derives); audit 318 (the same, independently); page 29 (the table, the
+non-payer row, every slide's line and the note's date against the payload); planted errors 101/101 (a fund's change and
+its forward pesos). The review command's step 3, payout clock and section map (30 sections) cover the new section.
+
 ## 2026-12-04 — v145: the review to 4 Dec - Growth cut to 2.33 on November's payrolls; geopolitics held pending the owner
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Friday 4 Dec, 16:10 UTC.

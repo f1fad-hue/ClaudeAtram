@@ -53,6 +53,10 @@ sections now six) and the report template. D had held B's mix since v139.
 **v145 (4 Dec):** a full review. Three known traps added from it (a superlative in an unkeyed summary, a source named
 with digits, a trigger that lands on the floor).
 
+**v146 (6 Dec):** at my request ("Update the funds with 12months ttm vs 12months forward"; "Funds tab"), the Funds tab
+sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
+payout clock and the section map (30 sections) cover it.
+
 **v144 (4 Dec), at my request ("Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the
 pages and tabs", then "Include house cleanup and make the pages and tabs concise"):** an audit of this file against the
 rendered page (`monitoring/harness/struct.js`, now committed) found nine gaps, now closed:
@@ -222,7 +226,7 @@ Evidence rules (apply to everything below)
   fund joins it only once admitted.
 
 3. Dividend payouts (Portfolios tab: C's "What each fund pays", the payout card, the
-   headline rows)
+   headline rows; Funds tab: the payout table and each slide's payout line, v146)
 • The payers are:
   ◦ monthly: Nasdaq Equity Income;
   ◦ quarterly: Asia Equity, Global Dividend and Asian Multi-Asset Income.
@@ -247,7 +251,9 @@ Evidence rules (apply to everything below)
   ◦ the pesos on ₱1,000,000, and the same net of ATRAM's trust fee;
   ◦ the monthly and quarterly payments;
   ◦ the share held in funds that pay nothing, and the share resting on an assumed rate;
-  ◦ the versus table (next 12 months against the last 12) and the 2025 row.
+  ◦ the versus table (next 12 months against the last 12) and the 2025 row;
+  ◦ on the Funds tab, each payer's last 12 months against its next 12, its pesos on ₱1,000,000
+    and the change, and every non-payer named in the "Pay nothing out" row.
 • A payout is inside each fund's net total-return CAGR, never added to it. Say so wherever
   a payout is shown.
 • Re-date the payout record only when its rates are re-read.
@@ -521,7 +527,7 @@ of its limit.
 | Target-fund checks: the full check | moved by the weekly check when every item was covered; 7 days, or the slide says what was not re-done (v144) | the review date | Funds: each slide ("Checked ...") |
 | Kpler Hormuz oil volume (`hormuz_crude_kpler_week`) | no mechanical limit: quoted with its week, a newer week sought at each weekly check, its age stated in the report | the review date | Macro: geopolitics; Report: the Hormuz what-if |
 | Held-out re-run | on or after the data date | the data date | Portfolios: adding funds |
-| Payout record | re-dated only when re-read | — | Portfolios: C, payout card |
+| Payout record | re-dated only when re-read | — | Portfolios: C, payout card; Funds: payout table, each slide |
 | Monthly prints quoted as the latest (CPI, HICP, PCE, PMIs, payrolls, ADP, retail sales) | the newest release out by the review date, per the checklist; mechanically, each series' newest month carried ends within 45 days (engine and audit, v140) | the review date | Macro: inflation, growth, regions; Budget: year 1 |
 
 ## Monthly release checklist
@@ -626,7 +632,7 @@ every tab. Report what each portfolio holds now, what the rule was binding, and 
 
 ## Every section, and the step that covers it (v137; rewritten v144 from `struct.js --ids`)
 
-Five tabs, twenty-nine sections, and the header and footer around them. Every element id the page renders is named
+Five tabs, thirty sections, and the header and footer around them. Every element id the page renders is named
 below: the page check (`validate.js`) fails on an id this map does not name, so a new section or field comes here with
 the step that covers it. A review that skips a row has not covered the page. Visible / all is the words a reader sees
 before opening any fold against the words in all of them (v144: 6,315 / 40,018, the folded Sources list 21,925).
@@ -640,8 +646,9 @@ before opening any fold against the words in all of them (v144: 6,315 / 40,018, 
 | Macro | Regional ranking (`rhead`, `hzw1`, `tiltpp`, `rtab`, `rwhy`) | Four regions' scores, the horizon weights and the tilt per point; each latest session's reason keyed by its date; each note inside the word budget | 1, 4, 10 |
 | Macro | Market trend (`trendlede`, `trendtab`, `trendnote`, `trendmath`, `trendsrc`) | Quarters, z-scores, reversal; quarter-end roll; the sources | 4 |
 | Macro | Correlated sentiment (`corrtab`, `corrnote`, `cmat`) | The matrix and how each driver lands | 4 |
-| Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts and weight in A / B / C; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
+| Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts, payout (last → next 12 months) and weight in A / B / C; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
 | Funds | Side by side (`ftab`) | Each fund's net CAGR, drawdown and volatility | 2 |
+| Funds | Payout (`fpay`, `fpaynote`, `fpaysrc`) | Each payer's last 12 months against its next 12, on ₱1,000,000, and the change; the non-payers named; the rates' date and sources (v146) | 3 |
 | Funds | Fee transparency (`feetab`, `feenote`) | Feeder and target layers; estimates marked | 2 |
 | Funds | Look-through (`ltab`) | Regions and sectors underneath | 2 |
 | Funds | Stock level (`stocks`) | Top holdings dated within 60 days, or a declared gap with "not published" | 2 |

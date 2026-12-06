@@ -88,6 +88,10 @@ holds (A and B 20%, C 5%). v127's 1-year return rows were retired: the owner ask
 **The next-12-month rows (v130)** are a forecast at each payer's latest payout rate, annualised: Nasdaq Equity Income ~12.4%
 (J.P. Morgan's 12.37% for September; DivvyDiary 12.88% after November's payout), Asian Multi-Asset Income its target's set
 6% a year. They hold only if the rates do; a covered-call fund's income moves with volatility.
+**The Funds tab (v146, owner, 6 Dec 2026: "Update the funds with 12months ttm vs 12months forward")** sets each paying
+fund's own last 12 months against its next 12, on ₱1,000,000: Nasdaq Equity Income ~11.4% → ~12.4% (+₱10,000), Global
+Dividend ~2.3% → ~2.4%, Asian Multi-Asset Income ~6.0% → ~6.0%, Asia Equity ~2.7% with no forward rate found; the other
+seven pay nothing out. Each slide carries the same line.
 From 17 Nov (v111) to v124 C was the owner's three funds, Nasdaq Equity Income-led with Peso Money Market and
 Global Technology (70 / 25 / 5 at 6.94% / −24.8% on 23 Nov); an earlier C, Nasdaq Equity Income pinned at
 50%, was retired on 12 Nov 2026 (v101). **A and B have had no single-fund cap, no cash floor and no fund limit since

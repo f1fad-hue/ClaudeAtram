@@ -45,6 +45,8 @@ def m_prior(d): i = d["portfolio_c"]["income"]; i["prior_pct"] = round(i["prior_
 def m_priorfund(d): d["fund_payout"]["ATRAMIP"]["prior"] = 5.5                                # a fund's prior-year rate changed under the portfolios (v129)
 def m_fwd(d): i = d["portfolio_a"]["income"]; i["fwd_per_1m"] += 100                            # a portfolio's next-12-month payout off its funds (v130; D until v142)
 def m_fwdfund(d): d["fund_payout"]["ATRQIAP"]["fwd"] = 12.9                                   # a fund's forward rate changed under the portfolios (v130)
+def m_fundvs(d): d["fund_payout"]["ATRGLDV"]["fwd_change_pp"] = 0.2                         # a fund's own next-vs-last change off its rates (v146)
+def m_fundvsp(d): d["fund_payout"]["ATRQIAP"]["fwd_per_1m"] = 123000                          # a fund's next-12-month pesos off its rate (v146)
 def m_cagecap(d): d["portfolio_c"]["equity_cap"] = 78                                          # C's stock cap off the owner's age (v131)
 def m_cstock(d):                                                                              # C moved past its stock cap, its headline matched (v131)
     c = d["portfolio_c"]; w = c["weights"]; i_mm = c["ids"].index("ATRPHMM"); i_q = c["ids"].index("ATRQIAP")

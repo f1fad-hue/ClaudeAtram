@@ -55,6 +55,9 @@ const file = process.argv[2], live = process.argv.includes("--live");
                    .filter(r => /^(Payout yield, next|Payout, next vs)/.test(r[0])),
         payvs: [...document.querySelectorAll("#payvs tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim())),
         pr: [...document.querySelectorAll("#prtab tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim())),
+        fpay: [...document.querySelectorAll("#fpay tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim())),
+        fpayd: [...document.querySelectorAll("#rail .fpayd")].map(e => e.textContent.trim()),
+        fpaynote: ((document.getElementById("fpaynote") || {}).textContent || "").replace(/\s+/g, " "),
         ddh: [...document.querySelectorAll("#ddtab thead th")].map(c => c.textContent.trim()),
         ddnote: (document.querySelector("#ddbarnote") || {}).textContent || "",
         ddw: [...document.querySelectorAll("#ddtab tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim()))
@@ -160,6 +163,26 @@ const file = process.argv[2], live = process.argv.includes("--live");
              && r[3].startsWith(f2(x.fwd_pct)) && r[3].includes(pz(x.fwd_per_1m)) && r[4].startsWith(sg(x.fwd_change_pp))
              && info.ptabFw[0][k + 1] === f2(x.fwd_pct) && info.ptabFw[1][k + 1] === sg(x.fwd_change_pp); }),
       JSON.stringify(info.payvs[0]) + " " + JSON.stringify(info.ptabFw));
+    // v146 (owner, 6 Dec: "Update the funds with 12months ttm vs 12months forward"; "Funds tab"): each paying fund's
+    // last 12 months against its next 12, in pesos and the change; the non-payers in one row; each slide's line
+    const FALLv = D.funds.concat(D.portfolio_b.funds), FPv = D.fund_payout, payv = FALLv.filter(f => FPv[f.id].freq);
+    const y1f = v => v == null ? "\u2013" : "~" + v.toFixed(1) + "%";
+    const sg1 = v => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "pp";
+    const slideW = f => { const p = FPv[f.id]; return p.freq ? p.freq[0].toUpperCase() + p.freq.slice(1) + " \u00b7 " + y1f(p.ttm)
+                                                               + " \u2192 " + y1f(p.fwd) : "None"; };
+    const lastR = info.fpay[info.fpay.length - 1] || [""];
+    const fpd = new Date(D.payout_ttm_date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    ck("the Funds tab sets each paying fund's last 12 months against its next 12, in pesos with the change, as the payload has them; each slide agrees",
+      info.fpay.length === payv.length + 1 && payv.length > 0
+      && payv.every((f, i) => { const r = info.fpay[i], p = FPv[f.id];
+           return r[0] === f.short + p.freq && r[1] === y1f(p.ttm) + pz(p.per_1m) && r[2] === "vs"
+             && (p.fwd == null ? r[3] === "\u2013" && r[4] === "\u2013"
+                 : r[3] === y1f(p.fwd) + pz(p.fwd_per_1m)
+                   && r[4] === sg1(p.fwd_change_pp) + (p.fwd_per_1m >= p.per_1m ? "+" : "\u2212") + pz(Math.abs(p.fwd_per_1m - p.per_1m))); })
+      && lastR[0].startsWith("Pay nothing out: ") && FALLv.filter(f => !FPv[f.id].freq).every(f => lastR[0].includes(f.short))
+      && info.fpayd.length === FALLv.length && FALLv.every((f, i) => info.fpayd[i] === slideW(f))
+      && info.fpaynote.includes(fpd) && payv.filter(f => FPv[f.id].fwd == null).every(f => info.fpaynote.includes(f.short)),
+      JSON.stringify(info.fpay[0]) + " " + JSON.stringify(info.fpayd.slice(0, 3)) + " " + info.fpaynote.slice(0, 80));
     // v112 (owner, 17 Nov): the gauge reads months 1-6 and 7-12, years 2-3 and 4-5 at 10/10/40/40, the 10-year anchor beside them
     const G = D.dd_gauge;
     ck("the Budget tab's gauge table shows months 1-6, 7-12, years 2-3, 4-5 at their weights and the 10-year anchor unweighted",

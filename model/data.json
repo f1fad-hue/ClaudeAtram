@@ -7405,7 +7405,10 @@
     "prior_assumed": false,
     "prior_sources": "",
     "fwd": 0.0,
-    "fwd_sources": ""
+    "fwd_sources": "",
+    "per_1m": 0,
+    "fwd_per_1m": 0,
+    "fwd_change_pp": 0.0
    },
    "ATRQIAP": {
     "freq": "monthly",
@@ -7417,7 +7420,10 @@
     "prior_assumed": false,
     "prior_sources": "the target ETF's 2025 distributions: Parqet, EUR 2.35 a unit, a 10.45% yield; justETF, EUR 2.37, 9.63% on its own price basis (disputed); DivvyDiary, USD 2.66 paid in 2025",
     "fwd": 12.4,
-    "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)"
+    "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)",
+    "per_1m": 114000,
+    "fwd_per_1m": 124000,
+    "fwd_change_pp": 1.0
    },
    "ATRASEQ": {
     "freq": "quarterly",
@@ -7429,7 +7435,10 @@
     "prior_assumed": false,
     "prior_sources": "no clean 2025 yield found (DBS lists 0.41 a unit for 2025 and for 2024, unlabelled)",
     "fwd": null,
-    "fwd_sources": "no forward rate found"
+    "fwd_sources": "no forward rate found",
+    "per_1m": 27000,
+    "fwd_per_1m": null,
+    "fwd_change_pp": null
    },
    "ATRGLDV": {
     "freq": "quarterly",
@@ -7441,7 +7450,10 @@
     "prior_assumed": false,
     "prior_sources": "the target's A-QINCOME class: Fidelity's factsheet, historic yield 2.37% (31 Dec 2025); POEMS, 12-month yield 2.34% on its 2025 payouts",
     "fwd": 2.4,
-    "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)"
+    "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)",
+    "per_1m": 23000,
+    "fwd_per_1m": 24000,
+    "fwd_change_pp": 0.1
    },
    "ATRAMIP": {
     "freq": "quarterly",
@@ -7453,7 +7465,10 @@
     "prior_assumed": true,
     "prior_sources": "ASSUMED: no 2025 payout record found; the target pays at a set annualised rate, 6% a year on the record dates found (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders, 30 Jun 2026)",
     "fwd": 6.0,
-    "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital"
+    "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital",
+    "per_1m": 60000,
+    "fwd_per_1m": 60000,
+    "fwd_change_pp": 0.0
    }
   },
   "held_out_income": [
@@ -7610,7 +7625,10 @@
    "prior_assumed": false,
    "prior_sources": "the target ETF's 2025 distributions: Parqet, EUR 2.35 a unit, a 10.45% yield; justETF, EUR 2.37, 9.63% on its own price basis (disputed); DivvyDiary, USD 2.66 paid in 2025",
    "fwd": 12.4,
-   "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)"
+   "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)",
+   "per_1m": 114000,
+   "fwd_per_1m": 124000,
+   "fwd_change_pp": 1.0
   },
   "ATRASEQ": {
    "freq": "quarterly",
@@ -7622,7 +7640,10 @@
    "prior_assumed": false,
    "prior_sources": "no clean 2025 yield found (DBS lists 0.41 a unit for 2025 and for 2024, unlabelled)",
    "fwd": null,
-   "fwd_sources": "no forward rate found"
+   "fwd_sources": "no forward rate found",
+   "per_1m": 27000,
+   "fwd_per_1m": null,
+   "fwd_change_pp": null
   },
   "ATRGLDV": {
    "freq": "quarterly",
@@ -7634,7 +7655,10 @@
    "prior_assumed": false,
    "prior_sources": "the target's A-QINCOME class: Fidelity's factsheet, historic yield 2.37% (31 Dec 2025); POEMS, 12-month yield 2.34% on its 2025 payouts",
    "fwd": 2.4,
-   "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)"
+   "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)",
+   "per_1m": 23000,
+   "fwd_per_1m": 24000,
+   "fwd_change_pp": 0.1
   },
   "ATRAMIP": {
    "freq": "quarterly",
@@ -7646,7 +7670,10 @@
    "prior_assumed": true,
    "prior_sources": "ASSUMED: no 2025 payout record found; the target pays at a set annualised rate, 6% a year on the record dates found (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders, 30 Jun 2026)",
    "fwd": 6.0,
-   "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital"
+   "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital",
+   "per_1m": 60000,
+   "fwd_per_1m": 60000,
+   "fwd_change_pp": 0.0
   },
   "ATRPHMM": {
    "freq": null,
@@ -7658,7 +7685,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "ATRGTEC": {
    "freq": null,
@@ -7670,7 +7700,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "ATRGHCP": {
    "freq": null,
@@ -7682,7 +7715,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GINF": {
    "freq": null,
@@ -7694,7 +7730,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GEO": {
    "freq": null,
@@ -7706,7 +7745,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GCT": {
    "freq": null,
@@ -7718,7 +7760,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GALL": {
    "freq": null,
@@ -7730,7 +7775,10 @@
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   }
  },
  "payout_ttm_date": "2026-11-23",

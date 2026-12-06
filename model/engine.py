@@ -7022,6 +7022,14 @@ def _fwd_income(wp, g):
     return {"fwd_pct": None if fg is None else rnd(fg / 100, 2), "fwd_per_1m": None if fg is None else _hu0(fg * 100),
             "fwd_change_pp": None if fg is None else rnd(rnd(fg / 100, 2) - rnd(g / 100, 2), 2), "fwd_missing": miss}
 
+# EACH FUND'S OWN VERSUS (v146, owner 2026-12-06: "Update the funds with 12months ttm vs 12months forward"; "Funds tab").
+# The Funds tab sets every paying fund's last 12 months against its next 12 at the latest rate, as the Portfolios tab
+# does for each portfolio: the pesos a year on P1,000,000 at each rate and the change between them, from the same
+# record; None where no forward rate was found. A non-payer carries zeros.
+for _r in FUND_PAYOUT.values():
+    _r.update({"per_1m": _hu0(_r["ttm"] * 10000), "fwd_per_1m": None if _r["fwd"] is None else _hu0(_r["fwd"] * 10000),
+               "fwd_change_pp": None if _r["fwd"] is None else rnd(_r["fwd"] - _r["ttm"], 2)})
+
 # The universe's macro frontier and the best pure ratio, for the Portfolios chart and
 # the "why not simply maximise return" note - the same set B is chosen from. The
 # frontier is every bucket's best mix (by the rule's order) that beats every shallower
@@ -11732,6 +11740,14 @@ def report():
             _in["fwd_pct"] == rnd(_fg / 100, 2) and _in["fwd_per_1m"] == _hu0(_fg * 100)
             and _in["fwd_change_pp"] == rnd(_in["fwd_pct"] - _in["ttm_pct"], 2))
     checks.append(("each portfolio's next-12-month payout at the latest rates re-derives from its funds, with the change from the last 12 months", _fw))
+    # v146: each fund's own versus on the Funds tab - its pesos on P1,000,000 at each rate and the change - re-derives
+    checks.append(("each fund's last 12 months against its next 12, in pesos on P1,000,000 and the change, re-derives from its payout record",
+                   all(_fp[f]["per_1m"] == _hu0(_fp[f]["ttm"] * 10000)
+                       and (_fp[f]["fwd"] is None and _fp[f]["fwd_per_1m"] is None and _fp[f]["fwd_change_pp"] is None
+                            or _fp[f]["fwd_per_1m"] == _hu0(_fp[f]["fwd"] * 10000)
+                            and _fp[f]["fwd_change_pp"] == rnd(_fp[f]["fwd"] - _fp[f]["ttm"], 2)) for f in UNIV_IDS)
+                   and all(_fp[f]["per_1m"] == 0 and _fp[f]["fwd_per_1m"] == 0 and _fp[f]["fwd_change_pp"] == 0
+                           for f in UNIV_IDS if f not in _payers)))
     # Each count's best is the rule run within that count alone: the rows cover every C mix once, each
     # row's best is one of its own mixes, and C is the best of the rows, at its own count.
     _bc = _pc["by_count"]; _bcf = [r for r in _bc if r["n_feasible"]]

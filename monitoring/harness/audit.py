@@ -466,6 +466,14 @@ for lab_, Q in (("A", PAA), ("B", PBB), ("C", PCC)):
 ck("each portfolio's next 12 months at the latest rates re-derives from its funds, with the change from the last 12 months",
    all("fwd" in FPAY[f] and (FPAY[f]["fwd"] == 0 if not FPAY[f]["freq"] else FPAY[f]["fwd_sources"]) for f in IDS)
    and D["payout_fwd_basis"] and not _fw_bad, f"{_fw_bad[:2]}")
+# v146 (owner 2026-12-06: "Update the funds with 12months ttm vs 12months forward"; "Funds tab"): each fund's own versus,
+# its pesos a year on P1,000,000 at each rate and the change, re-derived from its record; None where no forward rate
+_fv_bad = [f for f in IDS if FPAY[f].get("per_1m") != _h0(FPAY[f]["ttm"] * 10000)
+           or (FPAY[f].get("fwd_per_1m"), FPAY[f].get("fwd_change_pp"))
+              != ((None, None) if FPAY[f]["fwd"] is None
+                  else (_h0(FPAY[f]["fwd"] * 10000), _h2(FPAY[f]["fwd"] - FPAY[f]["ttm"])))]
+ck("each fund's last 12 months against its next 12 (the Funds tab) re-derives from its payout record: pesos on P1,000,000 and the change",
+   not _fv_bad, f"{_fv_bad}")
 ck("each portfolio's payout a year earlier re-derives from its funds' prior-year rates, with the change and the assumed share",
    all("prior" in FPAY[f] and (FPAY[f]["prior"] == 0 if not FPAY[f]["freq"] else FPAY[f]["prior_sources"]) for f in IDS)
    and "fund_1y" not in D and not _pr_bad, f"{_pr_bad[:2]}")

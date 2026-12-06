@@ -382,7 +382,7 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     <p class="eyebrow">Fund slides &middot; swipe</p>
     <h2 id="fundsh">—</h2>
     <p class="lede">Each fund against <strong>its own stated target</strong>: return
-      build-up, full fee stack, net 10-year total-return CAGR and expected drawdown.
+      build-up, full fee stack, net 10-year total-return CAGR, expected drawdown and payout.
       <span id="fundsheld">—</span></p>
   </section>
   <div class="rail" id="rail"></div>
@@ -394,6 +394,17 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
       <div class="tw"><table class="dt" id="ftab"></table></div>
       <p class="note">Net of every fee layer, including the target fund's own charge.
         Drawdown is the expected 10-year maximum, peak to trough.</p>
+    </div>
+  </section>
+
+  <!-- v146 (owner, 2026-12-06: "Update the funds with 12months ttm vs 12months forward"; "Funds tab") -->
+  <section>
+    <p class="eyebrow">Payout</p>
+    <div class="card">
+      <h3>Last 12 months vs next 12 months</h3>
+      <div class="tw"><table class="dt" id="fpay"></table></div>
+      <p class="note" id="fpaynote">—</p>
+      <details class="more"><summary>Sources</summary><p class="note" id="fpaysrc">—</p></details>
     </div>
   </section>
 
@@ -8253,7 +8264,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "prior_assumed": false,
     "prior_sources": "",
     "fwd": 0.0,
-    "fwd_sources": ""
+    "fwd_sources": "",
+    "per_1m": 0,
+    "fwd_per_1m": 0,
+    "fwd_change_pp": 0.0
    },
    "ATRQIAP": {
     "freq": "monthly",
@@ -8265,7 +8279,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "prior_assumed": false,
     "prior_sources": "the target ETF's 2025 distributions: Parqet, EUR 2.35 a unit, a 10.45% yield; justETF, EUR 2.37, 9.63% on its own price basis (disputed); DivvyDiary, USD 2.66 paid in 2025",
     "fwd": 12.4,
-    "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)"
+    "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)",
+    "per_1m": 114000,
+    "fwd_per_1m": 124000,
+    "fwd_change_pp": 1.0
    },
    "ATRASEQ": {
     "freq": "quarterly",
@@ -8277,7 +8294,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "prior_assumed": false,
     "prior_sources": "no clean 2025 yield found (DBS lists 0.41 a unit for 2025 and for 2024, unlabelled)",
     "fwd": null,
-    "fwd_sources": "no forward rate found"
+    "fwd_sources": "no forward rate found",
+    "per_1m": 27000,
+    "fwd_per_1m": null,
+    "fwd_change_pp": null
    },
    "ATRGLDV": {
     "freq": "quarterly",
@@ -8289,7 +8309,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "prior_assumed": false,
     "prior_sources": "the target's A-QINCOME class: Fidelity's factsheet, historic yield 2.37% (31 Dec 2025); POEMS, 12-month yield 2.34% on its 2025 payouts",
     "fwd": 2.4,
-    "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)"
+    "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)",
+    "per_1m": 23000,
+    "fwd_per_1m": 24000,
+    "fwd_change_pp": 0.1
    },
    "ATRAMIP": {
     "freq": "quarterly",
@@ -8301,7 +8324,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "prior_assumed": true,
     "prior_sources": "ASSUMED: no 2025 payout record found; the target pays at a set annualised rate, 6% a year on the record dates found (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders, 30 Jun 2026)",
     "fwd": 6.0,
-    "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital"
+    "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital",
+    "per_1m": 60000,
+    "fwd_per_1m": 60000,
+    "fwd_change_pp": 0.0
    }
   },
   "held_out_income": [
@@ -8458,7 +8484,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "the target ETF's 2025 distributions: Parqet, EUR 2.35 a unit, a 10.45% yield; justETF, EUR 2.37, 9.63% on its own price basis (disputed); DivvyDiary, USD 2.66 paid in 2025",
    "fwd": 12.4,
-   "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)"
+   "fwd_sources": "J.P. Morgan's distribution notice, latest monthly payout annualised 12.37% (10 Sep 2026); DivvyDiary, 12.88% after the 12 Nov payout of USD 0.2751 a unit (higher; one site)",
+   "per_1m": 114000,
+   "fwd_per_1m": 124000,
+   "fwd_change_pp": 1.0
   },
   "ATRASEQ": {
    "freq": "quarterly",
@@ -8470,7 +8499,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "no clean 2025 yield found (DBS lists 0.41 a unit for 2025 and for 2024, unlabelled)",
    "fwd": null,
-   "fwd_sources": "no forward rate found"
+   "fwd_sources": "no forward rate found",
+   "per_1m": 27000,
+   "fwd_per_1m": null,
+   "fwd_change_pp": null
   },
   "ATRGLDV": {
    "freq": "quarterly",
@@ -8482,7 +8514,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "the target's A-QINCOME class: Fidelity's factsheet, historic yield 2.37% (31 Dec 2025); POEMS, 12-month yield 2.34% on its 2025 payouts",
    "fwd": 2.4,
-   "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)"
+   "fwd_sources": "DivvyDiary's forward yield, 2.46% on the USD class and 2.33% on the EUR class (one site)",
+   "per_1m": 23000,
+   "fwd_per_1m": 24000,
+   "fwd_change_pp": 0.1
   },
   "ATRAMIP": {
    "freq": "quarterly",
@@ -8494,7 +8529,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": true,
    "prior_sources": "ASSUMED: no 2025 payout record found; the target pays at a set annualised rate, 6% a year on the record dates found (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders, 30 Jun 2026)",
    "fwd": 6.0,
-   "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital"
+   "fwd_sources": "the target's set payout rate, 6% a year, paid monthly (HSBC's copy of Schroders' factsheet, 31 Jul 2026; Schroders' Asian income range pays 6.0% a year at 31 Aug 2026); not guaranteed and may be paid from capital",
+   "per_1m": 60000,
+   "fwd_per_1m": 60000,
+   "fwd_change_pp": 0.0
   },
   "ATRPHMM": {
    "freq": null,
@@ -8506,7 +8544,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "ATRGTEC": {
    "freq": null,
@@ -8518,7 +8559,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "ATRGHCP": {
    "freq": null,
@@ -8530,7 +8574,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GINF": {
    "freq": null,
@@ -8542,7 +8589,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GEO": {
    "freq": null,
@@ -8554,7 +8604,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GCT": {
    "freq": null,
@@ -8566,7 +8619,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   },
   "M_GALL": {
    "freq": null,
@@ -8578,7 +8634,10 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "prior_assumed": false,
    "prior_sources": "",
    "fwd": 0.0,
-   "fwd_sources": ""
+   "fwd_sources": "",
+   "per_1m": 0,
+   "fwd_per_1m": 0,
+   "fwd_change_pp": 0.0
   }
  },
  "payout_ttm_date": "2026-11-23",
@@ -15421,7 +15480,7 @@ const noteFor = f => {
     build.push([`Net ${HYL} total-return CAGR — macro-adjusted`, f.net_macro, "final"]);
 
     const j = PB_.ids.indexOf(f.id), wA = D.portfolio_a.weights[j], wB = PB_.weights[j],
-          wC = D.portfolio_c.weights[j];
+          wC = D.portfolio_c.weights[j], pay = D.fund_payout[f.id];
     const s = el("article", { class:"slide" });
     s.innerHTML =
       `<div class="sh" style="background:${HEX[i]}">
@@ -15442,6 +15501,9 @@ const noteFor = f => {
            <div class="kv"><dt>Volatility σ</dt><dd>${f.vol.toFixed(2)}%</dd></div>
            <div class="kv"><dt>All-in fees</dt><dd>${f.fee_total.toFixed(2)}%</dd></div>
            <div class="kv"><dt>Regional score</dt><dd>${f.regional_score.toFixed(2)} / 5</dd></div>
+           <div class="kv"><dt>Payout, last &rarr; next 12m</dt><dd class="fpayd">${pay.freq
+             ? pay.freq[0].toUpperCase() + pay.freq.slice(1) + " &middot; ~" + pay.ttm.toFixed(1) + "% &rarr; "
+               + (pay.fwd == null ? "&ndash;" : "~" + pay.fwd.toFixed(1) + "%") : "None"}</dd></div>
            <div class="kv"><dt>Weight in A / B / C</dt><dd style="color:${HEX[i]};font-weight:700">${wA}% / ${wB}% / ${wC}%</dd></div>
          </dl>
          <!-- v79: the stated target folds behind its one-line figure, to keep each slide short -->
@@ -15480,6 +15542,36 @@ const noteFor = f => {
      <td style="font-weight:600;color:${HEX[i]}">${pc(f.net_macro)}</td>
      <td class="neg">${pc1(f.dd_macro)}</td><td>${f.vol.toFixed(1)}%</td>`)));
   t.appendChild(tb);
+
+  /* EACH FUND'S PAYOUT, LAST 12 MONTHS VS NEXT 12 (v146, owner 2026-12-06: "Update the funds with 12months ttm vs
+     12months forward"; "Funds tab"): every paying fund's last 12 months against its next 12 at the latest rate, on
+     P1,000,000, with the change - the Portfolios tab's versus, fund by fund - and the funds that pay nothing in one
+     row. Everything reads the payload. */
+  const FPY = D.fund_payout, pz = v => "&#8369;" + v.toLocaleString("en-US"),
+        y1 = v => "~" + v.toFixed(1) + "%", sm = t => `<br><span style="font-size:12px;color:var(--ink-2)">${t}</span>`,
+        c1 = (v, a) => v == null ? "&ndash;" : y1(v) + sm(pz(a)),
+        sg1 = v => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "pp";
+  const fpt = $("#fpay"), fpb = el("tbody"), payF = FALL.filter(f => FPY[f.id].freq);
+  fpt.appendChild(el("thead", null, `<tr><th>On &#8369;1M</th><th>Last 12m</th><th>vs</th><th>Next 12m</th><th>Change</th></tr>`));
+  payF.forEach(f => { const r = FPY[f.id], i = FALL.indexOf(f);
+    fpb.appendChild(el("tr", null,
+      `<td><span class="swatch" style="background:${FC[i]}"></span>${f.short}${sm(r.freq)}</td>` +
+      `<td class="num">${c1(r.ttm, r.per_1m)}</td><td style="color:var(--ink-2)">vs</td>` +
+      `<td class="num" style="font-weight:700">${c1(r.fwd, r.fwd_per_1m)}</td>` +
+      `<td class="num">${r.fwd_change_pp == null ? "&ndash;" : sg1(r.fwd_change_pp)
+        + sm((r.fwd_per_1m >= r.per_1m ? "+" : "\u2212") + pz(Math.abs(r.fwd_per_1m - r.per_1m)))}</td>`)); });
+  fpb.appendChild(el("tr", null, `<td colspan="5" style="white-space:normal;font-size:12px;color:var(--ink-2)">Pay nothing out: ${
+    and3(FALL.filter(f => !FPY[f.id].freq).map(f => f.short))}.</td>`));
+  fpt.appendChild(fpb);
+  const noF = payF.filter(f => FPY[f.id].fwd == null).map(f => f.short);
+  $("#fpaynote").innerHTML =
+    `Each fund at its target fund's distribution yield, as of ${new Date(D.payout_ttm_date + "T00:00:00")
+      .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}: the last 12 months, and the next 12
+     at ${D.payout_fwd_basis}, if it holds${noF.length ? ` (${and3(noF)}: no forward rate found)` : ``}. ATRAM publishes no
+     feeder's own rate, and none is guaranteed. A payout comes out of the unit price, so it is already inside each net CAGR
+     above, not on top of it; the money market's interest stays in its unit price.`;
+  $("#fpaysrc").innerHTML = payF.map(f => `<b>${f.short}</b>: last 12 months, ${FPY[f.id].ttm_sources}; next 12 months,
+     ${FPY[f.id].fwd_sources}.`).join(" ");
 
   const lt = $("#ltab");
   lt.appendChild(el("thead", null, `<tr><th>Sleeve</th><th style="text-align:left">Underlying exposure</th></tr>`));
