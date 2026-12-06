@@ -43,17 +43,19 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 4 Dec 2026 (reviewed 4 Dec, 16:10 UTC, after Asia's 4 Dec sessions, Philippine
-November inflation and the US payrolls, with New York's 4 Dec session open): Seoul, Tokyo, Manila and the peso at their
-4 Dec closes - the KOSPI 5,241.55 (-5.01%) and the Nikkei 59,944.73 (-2.70%) after the Wall Street Journal reported
-OpenAI's November revenue about 20% under its own target, the PSEi 5,544.68 (-1.74%), the peso 64.055, 9.3 centavos
-stronger as November's inflation slowed to 7.4% from 7.8%. New York, the VIX and oil at 3 Dec - the S&P 500 7,405.98
-(+0.06%), the Nasdaq 24,773.02 (+0.34%), the VIX 18.46, February Brent $92.94 (-2.5%) and January WTI $84.36 (-3.0%) on
-record US output. November's payrolls fell by 6,000 (80,000-86,000 expected), September and October revised down 78,000,
-unemployment 4.0%: **Growth is cut to 2.33 from 2.44**, the headline gauge to 2.28. FedWatch still has a December hike
-at 100.0% on 4 Dec. The 10-year at 2 Dec's 5.07% (the H.15 and a close agree); the 2- and 30-year at 1 Dec's 4.84% and
-5.41%. Geopolitics is held at 1.11 pending the owner: the New York Times reports, and the Pentagon disputes, at least 15
-ships hit under US escort in late November - the convoy trigger, if confirmed, which would step onto the floor.
+market assumptions. Market data as of 4 Dec 2026 (reviewed Sunday 6 Dec, 15:51 UTC, after New York's, the VIX's and the
+oil settles of 4 Dec, before Asia reopens on 7 Dec): every market at its 4 Dec close. New York fell - the S&P 500
+7,297.07 (-1.47%), the Nasdaq 24,186.78 (-2.37%), the Dow 50,760.79 (-0.77%) - as Nvidia fell 7.8% after it said it
+would delay its quarterly 10-Q while it reviews senior managers' unreported relationships, a day after the Wall Street
+Journal reported OpenAI's November revenue about 20% under its own target and as November's payrolls fell by 6,000. The
+VIX rose 17.39% to 21.67, its first close over the 19.5 long run since 30 Nov: volatility holds at 1.44 (a second close
+over it takes it to 1.22), and the budget's VIX guard is no longer clear. February Brent $91.63 (-1.41%), January WTI
+$83.15 (-1.43%). The 10-year 5.01% and the 2-year 4.79% on 4 Dec; the 30-year at 1 Dec's 5.41%, its 3 and 4 Dec rows in
+one source. The KOSPI 5,241.55 (-5.01%), the Nikkei 59,944.73 (-2.70%), the PSEi 5,544.68 (-1.74%) and the peso 64.055
+at their 4 Dec closes. FedWatch still has a December hike at 100.0%. Every score is held; the headline gauge is 2.28 and
+the budget reading 2.93, a hold at 25%. Geopolitics is held at 1.11 pending the owner: the New York Times reports, and the
+Pentagon disputes, at least 15 ships hit under US escort in late November - the convoy trigger, if confirmed, which would
+step onto the floor; after the close, on 5 Dec, UKMTO reported a tanker struck off Fujairah.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

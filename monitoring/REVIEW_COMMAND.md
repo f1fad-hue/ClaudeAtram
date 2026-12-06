@@ -57,6 +57,9 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v148 (6 Dec):** a full review. Two known traps added from it (a trigger that counts closes, a roll's word in a fixed
+line).
+
 **v147 (6 Dec), at my request ("Upadate ATRAM review in monitoring/REVIEW_COMMAND.md command prompt that covers and
 recheck everything in the pages/tabs"):** an audit of this file against the rendered page (`struct.js --ids`) and the
 page's own script found six gaps, and the first recheck pass, run at once, four errors; all now closed:
@@ -619,6 +622,8 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A superlative in a summary not keyed by date | The volatility summary said "its lowest close since 12 Nov" - 1 Dec's reason - beside 2 Dec's 18.38 and 3 Dec's 18.46 (v145) | A day's superlative goes in its date-keyed reason, or is computed from the series |
 | A source named with digits | "the AP, via 111things" put "111" into the number-trace check (v145) | Name the wire in the prose; list the outlet in Sources |
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
+| A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
+| A roll's word in a fixed line | The Report's Brent line said "before February took over as front month" of December's high, skipping January (v140-v147) | Say only what holds for any number of rolls |
 | A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |
 
 ## Procedures

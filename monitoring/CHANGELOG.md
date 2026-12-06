@@ -2,6 +2,74 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-06 — v148: the review to 6 Dec - New York, the VIX, oil and Treasuries to 4 Dec; every score held
+
+The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Sunday 6 Dec, 15:51 UTC.
+**Closed since v145 (4 Dec, 16:10 UTC):** New York's 4 Dec session, the VIX's and the Brent and WTI settles of 4 Dec,
+the Treasury curve's 3 and 4 Dec rows. **Not since:** Asia (weekend; Seoul and Tokyo reopen about 00:00-06:30 UTC on
+7 Dec, Manila about 01:30). No market holiday. Periodic items: none due (the weekly full fund check falls on the first
+review from 7 Dec; no expiry - the December VIX future settles on 16 Dec, WTI's January contract in mid-December; the
+31 Oct holdings list reaches 60 days and C's cap steps down on 30 Dec). No release in the families tracked fell between
+the cut-offs; FactSet's 4 Dec edition was not found (the 20 Nov one, 17.1x, stays in one source).
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York, 4 Dec: S&P 7,297.07 (-108.91, -1.47%), Nasdaq 24,186.78 (-586.24, -2.37%), Dow 50,760.79 (-396.08,
+  -0.77%), Nvidia -7.8% to $138.81 after it said it would delay its 10-Q while it reviews senior managers' unreported
+  relationships, Jensen Huang's among them, taking the five extra days the SEC allows (the AP's table, via STL.News;
+  Portfolio Terminal; the Eastern Herald; Forbes; Business Standard; Swingfolio). Over the week, on the 27 Nov keys,
+  -0.01%, +0.24% and -0.03% (Portfolio Terminal agrees).
+- VIX 21.67 (+3.21, +17.39%), the first close over the 19.5 long run since 30 Nov (Fidelity's and Yahoo Finance's quotes;
+  Globicus' 21.7); AD HOC News' 19.99 recorded (`vix_disputed_4dec`).
+- February Brent $91.63 (-$1.31, -1.41%), January WTI $83.15 (-$1.21, -1.43%) (EnergyNow; The Circuitry). Brent y/y
+  46.73% on the 2 Dec 2025 base, two days from the anniversary.
+- Treasuries on the par curve: the 10-year 5.08% on 3 Dec (24/7 Wall St.; treasurycalculator.com) - **v145's 3 Dec
+  dispute (5.06/5.08/5.10) SETTLED and its record retired** - and 5.01% on 4 Dec (ETF Trends; StockMarketWatch); the
+  2-year 4.79% on 4 Dec from 4.86%. The 30-year stays at 1 Dec's 5.41%: its 3 and 4 Dec rows (5.42, 5.37) are in the
+  Treasury's table only, by search (`ust_30y_disputed_3dec`, `ust_30y_disputed_4dec`).
+- FedWatch: a hike by 9 Dec still 100.0% on 4 Dec's close; the Motley Fool's half-point 4.4% (5 Dec) joins the 7.4-13%
+  range.
+- The Gulf, after the close: on 5 Dec UKMTO reported a tanker struck by a projectile 18 nautical miles east of Fujairah,
+  its fire out and its crew safe (Reuters, via gCaptain; Middle East Eye), as the IRGC claimed five tankers caught fire
+  (Al Jazeera; Gulf News); on 6 Dec Iran's navy claimed another mine strike, and Iran's foreign minister met Saudi
+  Arabia's (the Times of Israel). No terminal was reported shut. PortWatch has nothing after 29 Nov.
+- Fund notices: none from ATRAM or the target managers (searched 6 Dec).
+
+**Scores: all HELD.** DRIVER_PREV is v147's published scores (growth 2.33).
+- **Volatility HELD at 1.44:** 4 Dec's 21.67 is the first close back over 19.5 since 1 Dec's step - one of the two the
+  step back to 1.22 needs. The budget's VIX guard is no longer clear.
+- **Earnings HELD at 3.67:** Nvidia's delayed filing is about how the company is run, not its reported numbers. Written
+  as its next step: the 10-Q not filed inside the five extra days, or the quarter restated, cuts it to 3.44.
+- **Geopolitics HELD at 1.11, the owner's decision still pending:** the weekend's strike off Fujairah shut no terminal
+  and is in no price yet.
+- **Growth HELD at 2.33**, where v145 cut it; monetary, inflation and valuation held (no new FactSet reading; the S&P's
+  fall puts the multiple near 17.6x on FactSet's 12 Nov earnings).
+- The headline gauge 2.28; the budget reading 2.93, a hold at 25%, both raise guards failing. A, B and C unchanged:
+  nothing that moved feeds a forecast (the VIX's level sets no fund's volatility; the strip does).
+- The driver readings (six months, year 1) re-read and re-dated 6 Dec; none moved.
+
+**Errors found, each recorded before it was fixed:**
+1. **The volatility note had no wording for one close over the long run.** It branched on "every close under 19.5" and
+   "the score has stepped"; 4 Dec's close would have printed "a close under 19.5 would take it to 1.44" beside a score of
+   1.44. It now counts the closes over the long run since 1 Dec's step (`_VIX_ABOVE`) and words 0, 1 and 2+; an engine
+   check holds the score to the trigger (two closes take it to 1.22).
+2. **The Report's Brent line said "before February took over as front month"** of December's 30 Oct high, skipping
+   January, the front month from 31 Oct to 30 Nov - wrong since v140. It now says the high is another contract's, so no
+   distance from it is quoted.
+3. Caught by the audit in the draft: the US summary said payrolls fell by 6,000 and the note did not; the 4 Dec reason
+   now says it. The geopolitics note grew to 419 words and was trimmed to 378.
+- Retired with the roll: the 3 Dec US and VIX reasons and the US summary (date-keyed), `dow_win_streak_3dec`, the US
+  jobs report from the calendar (New York's 4 Dec session is carried), the earnings note's 20-23 Nov sessions (two weeks
+  old; the history comment keeps them).
+
+**Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer. Over the ~400-word
+budget, untouched by this roll: Asia 425 words, the Philippines 441, inflation 424 - for the next roll of each.
+
+**Near limits:** the 30-year's 1 Dec close reaches its 5-day limit at a data date of 6 Dec, so the next review must roll it
+or record why. **Due before the next review:** Seoul, Tokyo, Manila and the peso on 7 Dec; the weekly full fund check
+(first review from 7 Dec; it re-dates TARGET_CHECK_FIRST, still 16 Nov); Nvidia's 10-Q inside its five extra days (the
+earnings trigger); the Fed on 9 Dec; US November CPI on 10 Dec (inflation's trigger: core 0.2% or less raises it to
+1.56); BSP and the ECB on 17 Dec, the BoJ on 18 Dec; a FactSet edition in two sources; the owner's answer on geopolitics.
+
 ## 2026-12-06 — v147: the review command's recheck pass; the first pass finds four errors
 
 The owner's instruction: "Upadate ATRAM review in monitoring/REVIEW_COMMAND.md command prompt that covers and recheck

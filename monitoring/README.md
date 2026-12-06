@@ -216,6 +216,11 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+209. A TRIGGER THAT COUNTS NEEDS A SENTENCE FOR EVERY COUNT. The volatility note's next step was "two closes running back
+   above 19.5 would take it back to 1.22", but its wording had two branches: all closes under the long run, or the step
+   already taken. The first close over it (4 Dec, 21.67) fell between them and would have published "a close under 19.5
+   would take it to 1.44" beside a score of 1.44. A trigger written as a count is a small state machine: each count it
+   can reach gets its words, and a check holds the score to the count (v148).
 208. A CHECK THAT READS THE OUTPUT CANNOT SEE A SENTENCE THAT IS RIGHT TODAY. The earnings note printed "On 4 Dec ...
    Seoul fell 5.01%" from the KOSPI's latest move. On the data date it is true, so every check of the rendered text
    passed; at the next roll it would print 7 Dec's move beside "4 Dec". The fault is in the source - a typed day beside a
