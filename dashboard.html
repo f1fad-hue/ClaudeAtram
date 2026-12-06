@@ -2603,6 +2603,7 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
   ],
   "nikkei_3dec": 61609.9,
   "nikkei_3dec_chg_pct": 1.61,
+  "nikkei_4dec_chg_pct": -2.7,
   "nikkei_round_level_4dec": 60000,
   "nikkei_2dec_chg_pct": 0.46,
   "nikkei_disputed_2dec": [
@@ -2627,6 +2628,7 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
   "kospi_latest_prev": 5518.27,
   "kospi_3dec": 5518.27,
   "kospi_3dec_chg_pct": 3.17,
+  "kospi_4dec_chg_pct": -5.01,
   "kospi_disputed_4dec": [
    5241.52
   ],
@@ -3085,7 +3087,7 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
    "weight": 0.2,
    "score": 3.67,
    "note": "HELD at 3.67, still the strongest pillar; the market is pricing the financing and the politics, not the profits. FactSet's 30 Oct count has 82% of reporting companies beating estimates, with third-quarter growth blended at 30.2%. On 17 Nov Nvidia reported revenue of $115.8bn, up 103% on a year, against about $109bn expected, and guided to $130.0bn for the quarter ahead with nothing from China assumed (its release and SEC filing; StockTitan) - and its shares fell, and the Nasdaq lost 10.0% in the week to 20 Nov (AP; CNBC), on fears for the AI build-out's financing and Jensen Huang's removal; it rose 6.51% on 23 Nov, its best day since April 2025, when the board reinstated him (the Motley Fool; CappNotes). The suppliers' numbers are records: SK hynix's third-quarter operating profit was 83.3tn won, up 632% on a year; TSMC's net income rose 68.7%, above forecast; Samsung's quarter was a record 107.4tn won. Asia ex-Japan EPS of ~+52.5% (2026) and ~+27.5% (2027) stands. On 4 Dec the Wall Street Journal reported OpenAI's November revenue running about 20% under its own target, and Seoul fell 5.01% and Tokyo 2.70% (the Korea Times; Jiji). Held: the profits keep coming and the quarter's growth estimate rose; what is questioned - again on 4 Dec - is whether the spending that buys them goes on, which is the three-year reading's question, not this quarter's.",
-   "summary": "Held, the strongest pillar: Nvidia's revenue rose 103% on a year to $115.8bn, against about $109bn expected, and it guided to $130.0bn, yet the Nasdaq lost 10.0% in the week to 20 Nov, on fears for the build-out rather than this quarter's profits, before rising 6.51% on 23 Nov as Nvidia reinstated Jensen Huang; third-quarter growth is blended at 30.2% (FactSet, 30 Oct).",
+   "summary": "Held, the strongest pillar: third-quarter growth is blended at 30.2% (FactSet, 30 Oct) and Nvidia's revenue rose 103% on a year to $115.8bn, guiding to $130.0bn. What is questioned is the spending, not the profits: on 4 Dec a Wall Street Journal report of OpenAI's November revenue about 20% under its own target sent Seoul down 5.01% and Tokyo 2.70%.",
    "prev_score": 3.67,
    "prev_review": "v144",
    "path": {
@@ -7743,8 +7745,7 @@ details.tgt>summary{font-size:12px;font-weight:600;color:var(--ink-2)}
     "role": "Balanced \u2014 global stocks and bonds, managed",
     "exposure": [
      "BlackRock Global Funds \u2014 Global Allocation Fund (Luxembourg SICAV)",
-     "About 60% global equities, 40% bonds and cash, moved by the manager",
-     "The most diversified single fund on the list"
+     "About 60% global equities, 40% bonds and cash, moved by the manager"
     ],
     "tilt_rates_cal": -0.1,
     "tilt_energy_cal": -0.05,
@@ -15378,11 +15379,16 @@ function tipper(host) {
 })();
 
 /* ---------------- funds ---------------- */
+/* v147: a role's superlative is read from the payload, as each slide's note is. Global Technology's typed "at the
+   deepest drawdown" stood after Global Consumer Trends (-82.1% to its -58.2%) joined the sheet; Asia's "cheapest
+   earnings" is tested against the other forward multiples carried. The page check tests every role's superlative. */
+const _gtF = FALL.find(f => f.id === "ATRGTEC"), _mm = D.macro;
 const ROLE = {
   ATRPHMM: "Liquidity anchor &amp; rebalancing ammunition",
   ATRQIAP: "Income engine — tech exposure with the volatility sold",
-  ATRASEQ: "Asia growth — cheapest earnings on the sheet",
-  ATRGTEC: "Growth engine — the AI capex cycle, at the deepest drawdown",
+  ATRASEQ: "Asia growth" + ([_mm.spx_fwd_pe, _mm.ndx_fwd_pe, _mm.sxxp_fwd_pe].every(x => _mm.asia_fwd_pe < x)
+    ? " — cheapest earnings on the sheet" : ""),
+  ATRGTEC: "Growth engine — the AI capex cycle" + (FALL.every(f => f.dd_macro >= _gtF.dd_macro) ? ", at the deepest drawdown" : ""),
   ATRGLDV: "Dividend equity — global by mandate, European by weight"
 };
 /* ROLES for the first five funds, in the universe's order so each keeps its colour slot
@@ -16220,7 +16226,9 @@ function donut(host, w, title, cagr, dd) {
      being true when Global Consumer Trends joined the universe. */
   const deeper = D.funds.concat(D.portfolio_b.funds).filter(f => f.dd_macro < gt.dd_macro)
     .sort((a, b) => a.dd_macro - b.dd_macro);
-  set("gthead", "4 \u00b7 Global Technology: " + (deeper.length ? "the most rate-sensitive" : "the deepest drawdown"));
+  /* v147: the other claim is tested too - "the most rate-sensitive" only while its rates tilt is the sheet's most negative */
+  set("gthead", "4 \u00b7 Global Technology" + (!deeper.length ? ": the deepest drawdown"
+    : D.funds.concat(D.portfolio_b.funds).every(f => f.tilt_rates >= gt.tilt_rates) ? ": the most rate-sensitive" : ""));
   set("gtddline", (deeper.length
     ? "An expected drawdown of \u2212" + Math.abs(gt.dd_macro).toFixed(1) + "%, " +
       (deeper.length === 1 ? "second only to " + POSS(deeper[0].short) + " \u2212" + Math.abs(deeper[0].dd_macro).toFixed(1) + "%"

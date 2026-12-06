@@ -1117,6 +1117,31 @@ try:
 except Exception as e:
     print(f"  [WARN] orphan check skipped: no baseline ({type(e).__name__})")
 
+# v147: A ROLE KEY BESIDE A TYPED DAY, IN THE SOURCE (v135, v144 and v147: three reviews, three published or latent
+# errors). Outside the date-keyed note dicts, an engine line that reads a market's latest move (`<market>_chg_pct`,
+# `<market>_latest_chg_pct`) with a typed day ("4 Dec") on it, the two lines before or the line after must print that
+# market's own date key in the same window; otherwise the move is the next session's after the next roll, beside the old day.
+_DKD = ("US_LATEST_REASON", "US_SUMMARY_BY_DATE", "ASIA_LATEST_REASON", "ASIA_SUMMARY_BY_DATE", "PH_PESO_REASON",
+        "PSEI_REASON", "PH_SUMMARY_BY_DATE", "VIX_LATEST_REASON")
+_EL = ENGINE.split("\n"); _skip = set()
+for _nm in _DKD:
+    _i0 = next((i for i, l in enumerate(_EL) if l.startswith(_nm + " = {")), None)
+    if _i0 is not None:
+        _skip.update(range(_i0, next(i for i in range(_i0, len(_EL)) if _EL[i].startswith("}")) + 1))
+_MKD = {"spx": "equity_date", "nasdaq": "equity_date", "dow": "equity_date", "kospi": "kospi_latest_date",
+        "nikkei": "nikkei_latest_date", "psei": "psei_date", "vix": "vix_latest_date"}
+_rkey = re.compile(r"MACRO\[['\"](%s)_(?:latest_)?chg_pct['\"]\]" % "|".join(_MKD))
+_tday = re.compile(r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b")
+_rk_bad = []
+for _i, _l in enumerate(_EL):
+    if _i in _skip or _l.lstrip().startswith("#"): continue
+    for _m in _rkey.finditer(_l):
+        _win = "\n".join(x for x in _EL[max(0, _i - 2):_i + 2] if not x.lstrip().startswith("#"))
+        if _tday.search(_win) and _MKD[_m.group(1)] not in _win:
+            _rk_bad.append(f"line {_i + 1}: {_m.group(0)}")
+ck("no engine line prints a market's latest move beside a typed day without that market's own date (lesson 195; v147)",
+   not _rk_bad, "; ".join(_rk_bad[:4]))
+
 # v144: HOUSE CLEANUP, ENFORCED (owner, 2026-12-04: "Include house cleanup"). The orphan check above sees only inputs
 # added since the baseline, so 284 inputs that pruned notes stopped reading sat in the payload unnoticed. Every input
 # must be read by name by something: the engine beyond its own definition, the page's script, this audit, the

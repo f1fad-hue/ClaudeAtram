@@ -57,6 +57,23 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v147 (6 Dec), at my request ("Upadate ATRAM review in monitoring/REVIEW_COMMAND.md command prompt that covers and
+recheck everything in the pages/tabs"):** an audit of this file against the rendered page (`struct.js --ids`) and the
+page's own script found six gaps, and the first recheck pass, run at once, four errors; all now closed:
+
+| # | Gap | Found how | Now |
+|---|---|---|---|
+| 1 | No recheck pass: step 10 said "open all five tabs and read them as a user would", with nothing to tick and nothing reported | v147 read | **The recheck pass** (step 10): the section map walked row by row on the rendered page, light and dark, every fold open; the report gives the tally per tab |
+| 2 | The map was checked for ids only: an id filed under the wrong tab, a section with no mapped id, or a section added without the map's count changing all passed | v147 read of `validate.js` | The page check tests each id's tab, that every section is mapped, and the map's counts against the page's |
+| 3 | Words typed in the page's script were never re-read: Global Technology's slide said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% | v147 scan of the page script for superlatives | The role lines read the payload; the page check tests every role's superlative; step 9 makes typed words claims |
+| 4 | A superlative typed in the engine's fund text: Global Allocation's "the most diversified single fund on the list", which nothing measures | the same scan | Retired |
+| 5 | The weekly check re-read fees, targets and holdings, not the slides' role and look-through lines (target names, mandates, benchmarks, former targets) | v147 read of step 2 | Step 2 and the map's Look-through row |
+| 6 | The report gave the checks' counts, not what the reviewer read | v147 | The template's "Rechecked" line |
+| 7 | The Report's Global Technology heading said "the most rate-sensitive" whenever another fund was deeper, untested (true today: its rates tilt, −0.19, is the sheet's most negative) | the recheck pass | Read from the payload; page-checked |
+| 8 | The earnings note printed Seoul's and Tokyo's latest moves beside a typed "On 4 Dec": right until the next roll, then wrong. The engine's role-key check reads the rendered text, so it cannot see this until the roll | the recheck pass, then a scan of the source | Fixed-day keys (`kospi_4dec_chg_pct`, `nikkei_4dec_chg_pct`); **the audit now scans the engine source** for a latest move beside a typed day (mutant `m_rolekey`, the first to plant into the source) |
+| 9 | The earnings summary, the Macro tab's visible line, led with 20-23 Nov's sessions two weeks on | the recheck pass | Rewritten to the case now, from the note |
+| 10 | The Budget tab prints a driver's years 2-3 reading to three places (2.445) where the Portfolios tab rounds it (2.45): by design since v119, but unexplained to a reviewer | the recheck pass | Noted in the map's Budget row, so a recheck does not re-flag it |
+
 **v144 (4 Dec), at my request ("Update the ATRAM review in monitoring/REVIEW_COMMAND.md that covers everything in the
 pages and tabs", then "Include house cleanup and make the pages and tabs concise"):** an audit of this file against the
 rendered page (`monitoring/harness/struct.js`, now committed) found nine gaps, now closed:
@@ -88,11 +105,13 @@ The portfolios are A, B and C. C is my dividend-income portfolio. I hold Nasdaq 
   2. Research (steps 1-3): markets, releases, the Gulf, then the funds. Two sources each.
   3. Roll the engine (steps 1-6): inputs, date-keyed notes, scores by their stated
      triggers, calendar, band review, portfolios. Run the engine after each part.
-  4. Error hunt (step 8) with the known-traps list; read every tab (step 10).
-  5. Docs that the mutants copy FIRST: the claims register and the README.
-  6. Start the held-out re-run and the mutants; while they run, write the changelog,
+  4. Error hunt (step 8) with the known-traps list.
+  5. Rebuild, then the recheck pass (step 10): the section map walked on the rendered
+     page; fix what it finds before the mutants copy the page.
+  6. Docs that the mutants copy FIRST: the claims register and the README.
+  7. Start the held-out re-run and the mutants; while they run, write the changelog,
      the runbook's lessons and any change to this file.
-  7. Commit, push, publish, check the live copy, report (step 11).
+  8. Commit, push, publish, check the live copy, report (step 11).
 
 Before you start
 • Read the runbook (monitoring/README.md) and the newest changelog entry, and carry
@@ -208,6 +227,8 @@ Evidence rules (apply to everything below)
   ◦ Compare each feeder's 1-year peso return with its target's. A gap well beyond the fee
     stack means a fee or a target is wrong. If either return can't be found, record the
     test as not run.
+  ◦ The slide's role line and the look-through lines (target name, mandate, benchmark, any
+    former target, a dated leaders line) still match the target's documents (v147).
   ◦ Re-date each fund's target-check record and say what was found. Two dates show on each slide: the notices search
     (`TARGET_CHECK_DATE`, every review) and the last full check (`TARGET_CHECK_FIRST`, or `TARGET_CHECK_FIRST_BY` for
     one fund). Move the full-check date to this review when every item above was covered, search results included;
@@ -431,7 +452,8 @@ Evidence rules (apply to everything below)
     ASIA_SUMMARY_BY_DATE (KOSPI date, Nikkei date); PH_PESO_REASON (peso date), PSEI_REASON
     (PSEi date), PH_SUMMARY_BY_DATE (PSEi date, peso date); VIX_LATEST_REASON (VIX date).
   ◦ A day's own prose reads that day's fixed keys (spx_27nov, ust_2y_27nov), never the
-    latest or a role key (`*_prev`) beside a typed date.
+    latest or a role key (`*_prev`) beside a typed date. The audit scans the engine source
+    for a latest move beside a typed day (v147).
   ◦ Rolling series (Brent, the VIX, the 10-year) append; they never overwrite. Across a
     roll the reported move is off the new contract's own prior (brent_roll_priors).
   ◦ Shared rules are written once in the engine and again, independently, in the audit: the
@@ -441,6 +463,10 @@ Evidence rules (apply to everything below)
   ◦ Conditional wording follows its data, in both directions: "in correction" only at 10%
     or more below the record; "OVERTAKEN" with its flag, a floor above the strip's spot and
     a ceiling below it; rose/fell from the sign; the cap's next step on the next birthday.
+  ◦ Words typed in the page's script are claims like the notes: a role line, a look-through
+    line or a heading that ranks or compares ("deepest", "cheapest", "most volatile",
+    "first") is read from the payload, as each slide's note is, or removed. The page check
+    tests the role lines' superlatives (v147).
   ◦ A date pattern knows all twelve months.
   ◦ The page shows no "undefined", "NaN" or empty cell, and no duplicate id. The fold keeps
     the first sentence and leaves tables whole. Light and dark both read.
@@ -457,8 +483,18 @@ Evidence rules (apply to everything below)
   ◦ `python3 monitoring/harness/mutate.py -j 4`, re-run after any later code change.
   ◦ `NODE_PATH=/opt/node22/lib/node_modules node monitoring/harness/struct.js $PWD/dashboard.html`: the words visible
     and in all on each tab, for the report.
-• Then open all five tabs and read them as a user would, looking for wording, dates and
-  figures that contradict each other.
+• The recheck pass (v147), after the last rebuild and before the mutants: the section map
+  below is the recheck list. Walk it row by row on the rendered page at phone width, in
+  light and dark, with every fold open:
+  ◦ check each row's "What to check" against the payload and that step's sources;
+  ◦ read every sentence's figures, dates, moves and comparisons against the figures beside
+    them and the other tabs (a figure the Report quotes is the Macro tab's; a weight it
+    names is the Portfolios tab's);
+  ◦ look for wording a roll has made stale, and for anything typed rather than read from
+    the payload.
+  Tally the sections rechecked on each tab for the report, and name any row not rechecked
+  and why. Record a finding in the changelog, fix it, rebuild, and recheck the rows it
+  touched.
 • House cleanup, every review: retire inputs nothing reads (the audit names them); prune the date-keyed dicts to the
   current entry; remove dead code, unused helpers and temp files; make any hand-typed figure or date read its input;
   re-read the README's and the register's figures that the page recomputes (the derived budget reference).
@@ -495,6 +531,7 @@ Evidence rules (apply to everything below)
   ◦ disputes opened or settled;
   ◦ errors found and fixed;
   ◦ anything within two days of its limit;
+  ◦ the recheck tally: sections rechecked on each tab, and any row not rechecked;
   ◦ what's due before the next review;
   ◦ any decision that is mine.
 • Mark it "not personal financial advice."
@@ -577,10 +614,11 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A note that became a diary | The geopolitics note reached 2,681 words of day-by-day record (v144) | The word budget in step 10; history to the changelog |
 | Inputs orphaned by a prune | Trimming notes left 284 inputs nothing read, unseen by a check that looked only at new ones (v144) | The audit checks every input |
 | A name built in code | Deleting unread inputs by grep removed `spx_5nov_chg_pct`, which the VIX shock-day check reads by a constructed name (v144) | Grep for the name's pattern, then run the engine |
-| A role key beside a typed date, in prose | "rose -0.45% on 23 Nov, its best day since April 2025" read `nasdaq_chg_pct` (v144) | A dated day reads its day's key (`nasdaq_23nov_chg_pct`) |
+| A role key beside a typed date, in prose | "rose -0.45% on 23 Nov, its best day since April 2025" read `nasdaq_chg_pct` (v144); "On 4 Dec ... Seoul fell" read `kospi_latest_chg_pct`, right only until the roll (v147) | A dated day reads its day's key (`nasdaq_23nov_chg_pct`, `kospi_4dec_chg_pct`); the audit's source scan (v147) |
 | A doc figure the page recomputes | The derived budget reference: −26.97% in the README and the register, −27.77% on the page from v117 (v144) | The audit checks both docs against the payload |
 | A superlative in a summary not keyed by date | The volatility summary said "its lowest close since 12 Nov" - 1 Dec's reason - beside 2 Dec's 18.38 and 3 Dec's 18.46 (v145) | A day's superlative goes in its date-keyed reason, or is computed from the series |
 | A source named with digits | "the AP, via 111things" put "111" into the number-trace check (v145) | Name the wire in the prose; list the outlet in Sources |
+| A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |
 
 ## Procedures
@@ -627,14 +665,16 @@ score toward neutral.
 inputs and rule (a limit lifted is a constant changed, and any rule that borrowed it gets its own, as D's fund limit did in v139);
 the search's size, and whether the audit can still enumerate it; every sentence that names the rule, through one
 helper with both branches; the held-out record (re-run, then re-type every figure that moved); the mutants written
-for the old rule; the claims register's rule rows, the README's rule text and table, this file's step 6; then read
-every tab. Report what each portfolio holds now, what the rule was binding, and any new concentration.
+for the old rule; the claims register's rule rows, the README's rule text and table, this file's step 6; then the
+recheck pass (step 10). Report what each portfolio holds now, what the rule was binding, and any new concentration.
 
 ## Every section, and the step that covers it (v137; rewritten v144 from `struct.js --ids`)
 
-Five tabs, thirty sections, and the header and footer around them. Every element id the page renders is named
-below: the page check (`validate.js`) fails on an id this map does not name, so a new section or field comes here with
-the step that covers it. A review that skips a row has not covered the page. Visible / all is the words a reader sees
+Five tabs, thirty sections (Macro 6, Funds 6, Portfolios 7, Budget 6, Report 5), and the header and footer around
+them. This table is the recheck list (step 10). Every element id the page renders is named below: the page check
+(`validate.js`) fails on an id this map does not name, on one listed under another tab, on a section with no id named
+here, and on counts that differ from the page's (v147), so a new section or field comes here with the step that covers
+it. A review that skips a row has not covered the page. Visible / all is the words a reader sees
 before opening any fold against the words in all of them (v144: 6,315 / 40,018, the folded Sources list 21,925).
 
 | Tab | Section (element ids) | What to check | Step |
@@ -646,11 +686,11 @@ before opening any fold against the words in all of them (v144: 6,315 / 40,018, 
 | Macro | Regional ranking (`rhead`, `hzw1`, `tiltpp`, `rtab`, `rwhy`) | Four regions' scores, the horizon weights and the tilt per point; each latest session's reason keyed by its date; each note inside the word budget | 1, 4, 10 |
 | Macro | Market trend (`trendlede`, `trendtab`, `trendnote`, `trendmath`, `trendsrc`) | Quarters, z-scores, reversal; quarter-end roll; the sources | 4 |
 | Macro | Correlated sentiment (`corrtab`, `corrnote`, `cmat`) | The matrix and how each driver lands | 4 |
-| Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts, payout (last → next 12 months) and weight in A / B / C; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
+| Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts, payout (last → next 12 months) and weight in A / B / C; each role line's claim, a superlative read from the payload (v147); each slide's note against its figures; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
 | Funds | Side by side (`ftab`) | Each fund's net CAGR, drawdown and volatility | 2 |
 | Funds | Payout (`fpay`, `fpaynote`, `fpaysrc`) | Each payer's last 12 months against its next 12, on ₱1,000,000, and the change; the non-payers named; the rates' date and sources (v146) | 3 |
 | Funds | Fee transparency (`feetab`, `feenote`) | Feeder and target layers; estimates marked | 2 |
-| Funds | Look-through (`ltab`) | Regions and sectors underneath | 2 |
+| Funds | Look-through (`ltab`) | Regions and sectors underneath; each typed line (target, mandate, benchmark, former target) against the target's documents; a dated leaders line follows the 60-day rule | 2 |
 | Funds | Stock level (`stocks`) | Top holdings dated within 60 days, or a declared gap with "not published" | 2 |
 | Portfolios | A vs B vs C (`vssec`, `pblede`, `listnote`, `donutA`, `donutB`, `donutC`, `donutAlr`, `donutBlr`, `donutClr`, `vswt`, `pbnote`, `abylede`, `abytab`, `abynote`, `addfunds`, `addfnote`) | The donuts and the weights table; the 22-fund list note; the four analyses year by year; adding funds (the held-out re-run) | 2, 4, 6 |
 | Portfolios | Portfolio C (`csec`, `chead`, `clede`, `cpay`, `cpaynote`, `ccount`, `ccountnote`, `cnote`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
@@ -661,7 +701,7 @@ before opening any fold against the words in all of them (v144: 6,315 / 40,018, 
 | Portfolios | How each drawdown is estimated (`spv`, `fxv`, `fvoltab`, `ddform`, `ddk`, `ddcal`, `ddscal`, `ddktab`, `mmfloor`, `ddkport`) | The volatility term structure, the peso's volatility, betas, k and each portfolio's k, the money market's floor | 4, 6 |
 | Budget | The reading and the budget (`ddhead`, `ddlede`, `ddbar`, `ddbarnote`) | The reading, the band, the budget in force | 5 |
 | Budget | What each view says (`ddtab`, `ddtabnote`) | 6M, 7-12M, 2-3Y, 4-5Y and the 10Y anchor | 5 |
-| Budget | The research by span (`ddy1`, `ddy1note`, `ddy1why`, `ddval`, `ddvalnote`, `ddtr`, `ddtrnote`) | Driver, valuation and trend readings, re-dated, their words read against the data | 4, 5 |
+| Budget | The research by span (`ddy1`, `ddy1note`, `ddy1why`, `ddval`, `ddvalnote`, `ddtr`, `ddtrnote`) | Driver, valuation and trend readings, re-dated, their words read against the data; the years 2-3 column keeps a third decimal by design (v119), where the Portfolios tab rounds it | 4, 5 |
 | Budget | The bands and the guards (`ddbands`, `ddguards`, `ddrule`) | Two month-end reviews in a band; geopolitics' floor; the VIX guard | 5 |
 | Budget | What each step buys (`ddstepsh`, `ddsteps`, `ddstepnote`) | A to C at 20% to 30%, and B in a closure | 5, 6 |
 | Budget | Why (`ddwhy`) | The rule and its history | 5 |
@@ -694,6 +734,7 @@ What moved: <scores, with the trigger or evidence>. Markets: <one line each>.
 Funds: <notices, fees, holdings, payers>.
 Held: ... · Disputes: ... · Errors fixed: ... · Near limits: ... · Due next: ... · Your decision: ...
 Checks: engine n/n; audit n/n; page n/n; held-out n/n; mutants n/n.
+Rechecked: Macro n/6 · Funds n/6 · Portfolios n/7 · Budget n/6 · Report n/5 · header and footer. Not rechecked: ...
 Sources: <links>
 Not personal financial advice.
 ```

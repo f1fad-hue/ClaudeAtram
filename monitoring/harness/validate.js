@@ -57,6 +57,8 @@ const file = process.argv[2], live = process.argv.includes("--live");
         pr: [...document.querySelectorAll("#prtab tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim())),
         fpay: [...document.querySelectorAll("#fpay tbody tr")].map(r => [...r.cells].map(c => c.textContent.trim())),
         fpayd: [...document.querySelectorAll("#rail .fpayd")].map(e => e.textContent.trim()),
+        roles: [...document.querySelectorAll("#rail .slide .role")].map(e => e.textContent.trim()),
+        gthead: ((document.getElementById("gthead") || {}).textContent || "").trim(),
         fpaynote: ((document.getElementById("fpaynote") || {}).textContent || "").replace(/\s+/g, " "),
         ddh: [...document.querySelectorAll("#ddtab thead th")].map(c => c.textContent.trim()),
         ddnote: (document.querySelector("#ddbarnote") || {}).textContent || "",
@@ -183,6 +185,24 @@ const file = process.argv[2], live = process.argv.includes("--live");
       && info.fpayd.length === FALLv.length && FALLv.every((f, i) => info.fpayd[i] === slideW(f))
       && info.fpaynote.includes(fpd) && payv.filter(f => FPv[f.id].fwd == null).every(f => info.fpaynote.includes(f.short)),
       JSON.stringify(info.fpay[0]) + " " + JSON.stringify(info.fpayd.slice(0, 3)) + " " + info.fpaynote.slice(0, 80));
+    // v147: a slide's role line is a claim. A superlative in one must be borne out by the payload: Global Technology's
+    // typed "at the deepest drawdown" stood after Global Consumer Trends, deeper, joined the sheet. Any other superlative
+    // fails until a test for it is written here.
+    const mmv = D.macro;
+    const roleBad = FALLv.map((f, i) => [f, info.roles[i] || ""]).filter(([f, r]) =>
+      (r.match(/\b(deepest|most volatile|cheapest|highest|lowest|largest|smallest|least|most|best|worst)\b/gi) || []).some(w => {
+        const k = w.toLowerCase();
+        if (k === "deepest") return !(/deepest drawdown/.test(r) && FALLv.every(g => g.dd_macro >= f.dd_macro));
+        if (k === "most volatile") return !FALLv.every(g => g.vol <= f.vol);
+        if (k === "cheapest") return !(/cheapest earnings/.test(r) && f.id === "ATRASEQ"
+          && [mmv.spx_fwd_pe, mmv.ndx_fwd_pe, mmv.sxxp_fwd_pe].every(x => mmv.asia_fwd_pe < x));
+        return true; })).map(([f, r]) => `${f.short}: ${r}`);
+    const gtv = FALLv.find(f => f.id === "ATRGTEC");
+    const gtBad = (/deepest drawdown/.test(info.gthead) && !FALLv.every(g => g.dd_macro >= gtv.dd_macro))
+      || (/most rate-sensitive/.test(info.gthead) && !FALLv.every(g => g.tilt_rates >= gtv.tilt_rates));
+    ck("each fund slide's role line, and the Report's Global Technology heading, claim a superlative only where the payload bears it out",
+      info.roles.length === FALLv.length && roleBad.length === 0 && !gtBad && /Global Technology/.test(info.gthead),
+      roleBad.join(" | ") || `${info.roles.length} roles; ${info.gthead}`);
     // v112 (owner, 17 Nov): the gauge reads months 1-6 and 7-12, years 2-3 and 4-5 at 10/10/40/40, the 10-year anchor beside them
     const G = D.dd_gauge;
     ck("the Budget tab's gauge table shows months 1-6, 7-12, years 2-3, 4-5 at their weights and the 10-year anchor unweighted",
@@ -221,6 +241,37 @@ const file = process.argv[2], live = process.argv.includes("--live");
       && !pageIds.includes(x) && !["struct", "validate"].includes(x) && !/\.(js|py)$/.test(x));
     ck(`every element id on the page is in the review command's section map (${pageIds.length} ids), and the map names none the page lacks`,
       unmapped.length === 0 && stale.length === 0, `unmapped: ${unmapped.slice(0, 8)}; not on the page: ${stale.slice(0, 8)}`);
+    // v147 (owner, 6 Dec: "Upadate ATRAM review in monitoring/REVIEW_COMMAND.md command prompt that covers and recheck
+    // everything in the pages/tabs"): the map is the recheck list, so it must match the page's shape - each id listed
+    // under the tab it is on (the header and footer under All), every section holding an id the map names, and the
+    // map's section counts, in total and tab by tab, the page's.
+    const TABN = { macro: "Macro", funds: "Funds", port: "Portfolios", budget: "Budget", report: "Report" };
+    const mapTab = {};
+    mapTxt.split("\n").filter(l => /^\| (All|Macro|Funds|Portfolios|Budget|Report) \|/.test(l)).forEach(l => {
+      const c = l.split("|"), t = c[1].trim();
+      [...c[2].matchAll(/`([A-Za-z][\w-]*)`/g)].forEach(m => (mapTab[m[1]] = mapTab[m[1]] || new Set()).add(t)); });
+    const lay = await p.evaluate(TN => {
+      const o = { all: [], secs: [] };
+      [...document.querySelectorAll("body [id]")].forEach(e => {
+        if (e.id === "D" || e.id === "app" || /^(t|p)-/.test(e.id)) return;
+        if (!e.closest(".panel > section")) {
+          const pn = e.closest(".panel"); o.all.push([e.id, pn ? TN[pn.id.slice(2)] : "All"]); } });
+      Object.keys(TN).forEach(t => document.querySelectorAll(`#p-${t} > section`).forEach((s, i) =>
+        o.secs.push({ tab: TN[t], i: i + 1, ids: [...s.querySelectorAll("[id]")].map(e => e.id) })));
+      return o; }, TABN);
+    const wrongTab = lay.secs.flatMap(s => s.ids.filter(id => !(mapTab[id] && mapTab[id].has(s.tab))).map(id => `${s.tab}:${id}`))
+      .concat(lay.all.filter(([id, t]) => !(mapTab[id] && (mapTab[id].has("All") || mapTab[id].has(t)))).map(([id, t]) => t + ":" + id));
+    const noId = lay.secs.filter(s => !s.ids.some(id => mapTab[id])).map(s => `${s.tab} ${s.i}`);
+    const NUMW = w => { const u = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+      "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+      t = { twenty: 20, thirty: 30, forty: 40, fifty: 50 }, [a, b] = String(w).toLowerCase().split("-");
+      return u.includes(a) ? u.indexOf(a) : (t[a] || NaN) + (b ? u.indexOf(b) : 0); };
+    const cnt = mapTxt.match(/Five tabs, ([a-z-]+) sections \(Macro (\d+), Funds (\d+), Portfolios (\d+), Budget (\d+), Report (\d+)\)/);
+    const perTab = Object.values(TABN).map(t => lay.secs.filter(s => s.tab === t).length);
+    const cntOk = !!cnt && NUMW(cnt[1]) === lay.secs.length && perTab.every((n, k) => +cnt[k + 2] === n);
+    ck(`the section map is the recheck list: each id under the tab it is on, every section mapped, and its counts the page's (${lay.secs.length} sections: ${perTab.join("/")})`,
+      wrongTab.length === 0 && noId.length === 0 && cntOk,
+      `wrong tab: ${wrongTab.slice(0, 6)}; unmapped sections: ${noId}; map says ${cnt ? cnt.slice(1).join("/") : "no count"}`);
     await p.close();
   }
   await b.close();

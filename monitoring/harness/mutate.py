@@ -184,6 +184,8 @@ def m_holds(d):                                                                 
 def m_relclk(d):                                                                               # a monthly series left two releases behind (v140)
     for k in [k for k in d["macro"] if k.startswith("ea_hicp_") and not k.startswith("ea_hicp_sep")]:
         d["macro"].pop(k)
+def m_rolekey(d):                                                                              # a latest move typed beside "4 Dec" in the source (v147)
+    d["__engine_sub__"] = ("Seoul fell {abs(MACRO['kospi_4dec_chg_pct'])", "Seoul fell {abs(MACRO['kospi_latest_chg_pct'])")
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 
@@ -200,7 +202,13 @@ def run(name, fn):
         for f_ in ("model/engine.py", "monitoring/CLAIMS.md", "README.md", "dashboard.html"):
             shutil.copy(os.path.join(ROOT, f_), os.path.join(tmp, f_))
         d = copy.deepcopy(D0); fn(d)
-        if d == D0: return name, "NO-OP", ""
+        # v147: a mutant may also plant one edit in the copied engine source, for the audit's source-level checks
+        sub = d.pop("__engine_sub__", None)
+        if sub:
+            ep = os.path.join(tmp, "model/engine.py"); src = open(ep).read()
+            if sub[0] not in src: return name, "NO-OP", "engine edit target not found"
+            open(ep, "w").write(src.replace(sub[0], sub[1], 1))
+        if d == D0 and not sub: return name, "NO-OP", ""
         raw = json.dumps(d, indent=1)
         open(os.path.join(tmp, "model/data.json"), "w").write(raw + "\n")
         h = open(os.path.join(tmp, "dashboard.html")).read()

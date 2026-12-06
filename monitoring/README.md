@@ -216,6 +216,18 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+208. A CHECK THAT READS THE OUTPUT CANNOT SEE A SENTENCE THAT IS RIGHT TODAY. The earnings note printed "On 4 Dec ...
+   Seoul fell 5.01%" from the KOSPI's latest move. On the data date it is true, so every check of the rendered text
+   passed; at the next roll it would print 7 Dec's move beside "4 Dec". The fault is in the source - a typed day beside a
+   role key - so the guard reads the source (v147), and its mutant plants into the source, the first that does. The same
+   trap had cost v135 and v144; a third time is a reason for a mechanical guard, not a known-traps row.
+207. A CLAIM TYPED IN THE PAGE IS NEVER RE-READ BY A CHECK OF THE PAYLOAD. On 22 Oct the Report's Global Technology
+   heading was bound to the data because Global Consumer Trends had a deeper drawdown; the slide's role line, typed in
+   the page's script, kept "at the deepest drawdown" for six weeks. The checks re-derived every number and every note,
+   and none read the page's own words. A recheck pass that walks the rendered page, with every fold open, found it in its
+   first minutes (v147). Typed words are claims: a superlative or comparison is read from the payload or removed, and the
+   page check tests the role lines'. The map the pass walks is checked for its shape too - each id under its own tab,
+   every section mapped, its counts the page's - because a list of names cannot say where they are.
 206. A REWRITE KEEPS WHAT IT DOES NOT RE-CHECK. v144 shortened the geopolitics note from 2,681 words to 395 and carried
    its trigger forward unread: "a clash with the convoy takes it to 1.0", which the floor rule has forbidden since 11 Sep
    while the stress test models a full closure at $130. Two days later the New York Times reported that very clash, and

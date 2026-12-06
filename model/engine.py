@@ -3216,7 +3216,7 @@ MACRO = {
     # 1665.17 = 59944.73.
     "nikkei_latest": 59944.73, "nikkei_latest_chg_pct": -2.70, "nikkei_latest_chg_pts": -1665.17,
     "nikkei_latest_date": "2026-12-04", "nikkei_disputed_24nov": [58778.0],
-    "nikkei_3dec": 61609.90, "nikkei_3dec_chg_pct": 1.61, "nikkei_round_level_4dec": 60000,
+    "nikkei_3dec": 61609.90, "nikkei_3dec_chg_pct": 1.61, "nikkei_4dec_chg_pct": -2.70, "nikkei_round_level_4dec": 60000,
     "nikkei_2dec_chg_pct": 0.46,
     "nikkei_disputed_2dec": [60623.0], 
     "nikkei_1dec_chg_pct": 0.47,
@@ -3370,7 +3370,7 @@ MACRO = {
     # MLQ). 5518.27 - 276.72 = 5241.55. TradingKey's 5,241.52 (-5.02%) is another print (kospi_disputed_4dec).
     "kospi_latest": 5241.55, "kospi_latest_chg_pts": -276.72, "kospi_latest_chg_pct": -5.01,
     "kospi_latest_date": "2026-12-04", "kospi_latest_prev": 5518.27,
-    "kospi_3dec": 5518.27, "kospi_3dec_chg_pct": 3.17, "kospi_disputed_4dec": [5241.52], "kospi_4dec_high": 5682.55,
+    "kospi_3dec": 5518.27, "kospi_3dec_chg_pct": 3.17, "kospi_4dec_chg_pct": -5.01, "kospi_disputed_4dec": [5241.52], "kospi_4dec_high": 5682.55,
     # v145: the 4 Dec report (the Wall Street Journal, via the Korea Times and Startup Fortune): OpenAI ended November with
     # revenue running about 20% under its own target; Samsung Electronics and SK Hynix fell more than 6%, SoftBank Group
     # more than 7% (the Korea Herald; TradingKey).
@@ -4753,7 +4753,7 @@ DRIVERS = [
      f"{MACRO['tsmc_q3_ni_yoy']}%, above forecast; Samsung's quarter was a record {MACRO['samsung_q3_op_tn']}tn won. Asia "
      f"ex-Japan EPS of ~+{MACRO['asia_eps_2026']}% (2026) and ~+{MACRO['asia_eps_2027']}% (2027) stands. On 4 Dec the Wall "
      f"Street Journal reported OpenAI's November revenue running about {MACRO['openai_rev_below_target_pct']}% under its own "
-     f"target, and Seoul fell {abs(MACRO['kospi_latest_chg_pct']):.2f}% and Tokyo {abs(MACRO['nikkei_latest_chg_pct']):.2f}% "
+     f"target, and Seoul fell {abs(MACRO['kospi_4dec_chg_pct']):.2f}% and Tokyo {abs(MACRO['nikkei_4dec_chg_pct']):.2f}% "
      "(the Korea Times; Jiji). Held: the profits keep coming and the quarter's growth estimate rose; what is questioned - "
      "again on 4 Dec - is whether the spending that buys them goes on, which is the three-year reading's question, not "
      "this quarter's."),
@@ -5078,7 +5078,8 @@ SUMMARY = {
     "Monetary policy & liquidity": f"Held: the October minutes have almost all members expecting further hikes and FedWatch has a December hike at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}, {'as' if MACRO['fed_hike_odds_dec'] == MACRO['fed_hike_odds_dec_prev'] else 'from ' + str(MACRO['fed_hike_odds_dec_prev']) + '%'} on {_dday('fed_hike_odds_dec_prev_date')}; the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}, the 2-year at {MACRO['ust_2y']:.2f}%{' on ' + _dday('ust_2y_date') if MACRO['ust_2y_date'] != MACRO['ust_10y_date'] else ''}, and Manila's 91-day bill rate {_bp_move(MACRO['ph_tbill_chg_bp'][0]).split()[0]} to {MACRO['ph_tbill_91']}% on {_dday('ph_tbill_date')}.",
     "Inflation trajectory": f"Held: October's CPI rose {MACRO['us_cpi_oct_mom']}% on the month and core {MACRO['us_core_cpi_oct_mom']}%, each a tenth above forecast, while Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November; Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, +{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']}.",
     "Growth momentum": f"Cut to 2.33 from 2.44: US payrolls fell by {abs(MACRO['us_payrolls_nov']):,} in November against {MACRO['us_payrolls_nov_consensus_range'][0]:,} to {MACRO['us_payrolls_nov_consensus_range'][1]:,} expected, September and October revised down {abs(MACRO['us_payrolls_rev_2m']):,}, though claims are {MACRO['us_claims_nov28'] // 1000}k, the fewest since {MACRO['us_claims_low_since_year']}, and ISM services rose to {MACRO['us_ism_svc_nov']}; Philippine growth slowed to {MACRO['ph_gdp_q3']}% in the third quarter against {MACRO['ph_gdp_q3_poll']}% expected, and the consumer is still the weak point.",
-    "Corporate earnings": f"Held, the strongest pillar: Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}% on a year to ${MACRO['nvda_q3_rev_bn']}bn, against about ${MACRO['nvda_q3_rev_consensus_bn']}bn expected, and it guided to ${MACRO['nvda_q4_guide_bn']:.1f}bn, yet the Nasdaq lost {abs(MACRO['nasdaq_wk_20nov_pct'])}% in the week to 20 Nov, on fears for the build-out rather than this quarter's profits, before rising {MACRO['nasdaq_23nov_chg_pct']:.2f}% on 23 Nov as Nvidia reinstated Jensen Huang; third-quarter growth is blended at {MACRO['factset_q3_growth']}% (FactSet, {_dday('factset_date')}).",
+    # v147: led with 20-23 Nov's sessions two weeks on; the case now, from the note (a day's move reads its day's key)
+    "Corporate earnings": f"Held, the strongest pillar: third-quarter growth is blended at {MACRO['factset_q3_growth']}% (FactSet, {_dday('factset_date')}) and Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}% on a year to ${MACRO['nvda_q3_rev_bn']}bn, guiding to ${MACRO['nvda_q4_guide_bn']:.1f}bn. What is questioned is the spending, not the profits: on 4 Dec a Wall Street Journal report of OpenAI's November revenue about {MACRO['openai_rev_below_target_pct']}% under its own target sent Seoul down {abs(MACRO['kospi_4dec_chg_pct']):.2f}% and Tokyo {abs(MACRO['nikkei_4dec_chg_pct']):.2f}%.",
     "Valuation support": f"Held at 4.33, raised from 4.11 on 21 Nov: the S&P has fallen {abs(MACRO['spx_since_fwd_pe_pct'])}% since FactSet's {MACRO['spx_fwd_pe']}x reading on earnings estimates that have not, putting it near {MACRO['spx_fwd_pe_implied']}x against five- and ten-year averages of {MACRO['spx_fwd_pe_5y']}x and {MACRO['spx_fwd_pe_10y']}x; the KOSPI is {MACRO['kospi_off_2oct_pct']}% below its 2 Oct close.",
     "Volatility & risk appetite": f"Held at 1.44, raised from 1.22 on 3 Dec on the step the note set: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve carried, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in backwardation{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
     "Geopolitics & energy": f"Held at 1.11, the owner's decision pending: the New York Times reports, and the Pentagon disputes, that Iranian drones and missiles hit at least {MACRO['nyt_escorted_ships_hit_nov']} ships leaving the Strait under US escort in late November - the clash with the convoy the trigger names, if confirmed, and a step onto the floor the floor rule keeps for a full closure; the IRGC claimed more mine strikes, unconfirmed, and February Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, having fallen {abs(MACRO['brent_nov_chg_pct'])}% in November.",
@@ -5694,8 +5695,8 @@ ADD_FUNDS = [
         "equity_share": 0.6, "trend_market": "M_GEO",
         "role": "Balanced — global stocks and bonds, managed",
         "exposure": ["BlackRock Global Funds — Global Allocation Fund (Luxembourg SICAV)",
-                     "About 60% global equities, 40% bonds and cash, moved by the manager",
-                     "The most diversified single fund on the list"],
+                     "About 60% global equities, 40% bonds and cash, moved by the manager"],
+        # v147: "The most diversified single fund on the list" retired - a typed superlative nothing measures
     },
 ]
 F_ADD = [build_fund(f) for f in ADD_FUNDS]
@@ -10822,6 +10823,11 @@ def report():
             ("nikkei_20nov", "nikkei_latest", "nikkei_latest_date"),
             ("nikkei_20nov_chg_pct", "nikkei_latest_chg_pct", "nikkei_latest_date"),
             ("psei_20nov_chg_pct", "psei_chg_pct", "psei_date")]
+    # v147: the 4 Dec keys the earnings note and summary read (they read the latest until v147, beside a typed "4 Dec")
+    _k4d = [("kospi_4dec_chg_pct", "kospi_latest_chg_pct", "kospi_latest_date"),
+            ("nikkei_4dec_chg_pct", "nikkei_latest_chg_pct", "nikkei_latest_date")]
+    checks.append(("each 4 Dec day key equals the latest figure while its market's latest session is 4 Dec",
+                   all(MACRO[a] == MACRO[b] for a, b, dk in _k4d if MACRO[dk] == "2026-12-04")))
     checks.append(("each 20 Nov day key equals the latest figure while its market's latest session is 20 Nov",
                    all(MACRO[a] == MACRO[b] for a, b, dk in _k20 if MACRO[dk] == "2026-11-20")))
     checks.append(("the latest VIX move reproduces from its own prior close",

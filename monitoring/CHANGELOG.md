@@ -2,6 +2,52 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-06 — v147: the review command's recheck pass; the first pass finds four errors
+
+The owner's instruction: "Upadate ATRAM review in monitoring/REVIEW_COMMAND.md command prompt that covers and recheck
+everything in the pages/tabs". No data rolled: the data date stays 4 Dec, the review date 4 Dec.
+
+**The command (monitoring/REVIEW_COMMAND.md):**
+- A **recheck pass** in step 10, after the last rebuild and before the mutants: the section map walked row by row on the
+  rendered page at phone width, light and dark, every fold open; each row's check against the payload and sources, every
+  sentence's figures, dates and comparisons against the figures beside them and the other tabs, stale and typed words.
+  The run sheet gains it as item 5; a rule change ends with it; the report gives a "Rechecked" tally per tab.
+- Step 2's weekly check re-reads the slides' role and look-through lines against the targets' documents; step 9 makes
+  words typed in the page's script claims; the map's Fund slides, Look-through and Budget rows say so.
+- The map states its counts (30 sections: Macro 6, Funds 6, Portfolios 7, Budget 6, Report 5).
+
+**Checks added:**
+- Page (31): the map's shape - each id under the tab it is on, every section holding a mapped id, the counts the page's;
+  each fund slide's role line, and the Report's Global Technology heading, claim a superlative only where the payload
+  bears it out. Each planted by hand and seen to fail: a typed superlative, an id under the wrong tab, a count off, an
+  unmapped section.
+- Audit (319): no engine line prints a market's latest move beside a typed day without that market's own date - a scan
+  of the source. Planted (the old earnings line) and seen to fail; mutant `m_rolekey` plants it, through a new hook that
+  lets a mutant edit the copied engine source (`__engine_sub__`).
+- Engine (269): the 4 Dec day keys equal the latest while 4 Dec is the latest.
+
+**Errors found by the first recheck pass, each recorded before it was fixed:**
+1. **Global Technology's slide role said "at the deepest drawdown"** - false since Global Consumer Trends (−82.1% to its
+   −58.2%) joined on 22 Oct, the day the Report's heading was bound to the data and the slide's typed line was missed.
+   The role lines now read the payload (Asia Equity's "cheapest earnings on the sheet" too: 10.5x against 15.4x, 18.3x
+   and 22.4x, true).
+2. **The Report's Global Technology heading** said "the most rate-sensitive" whenever another fund was deeper, untested.
+   True (its rates tilt, −0.19, is the most negative); now tested.
+3. **The earnings note printed Seoul's and Tokyo's latest moves beside "On 4 Dec"** - right today, wrong after the next
+   roll. Now `kospi_4dec_chg_pct` (−5.01) and `nikkei_4dec_chg_pct` (−2.70).
+4. **The earnings summary** - the Macro tab's visible line - led with 20-23 Nov's sessions; rewritten to the case now
+   (growth blended at 30.2%, Nvidia's quarter, and 4 Dec's OpenAI report and the falls in Seoul and Tokyo). No score moved.
+- Retired: Global Allocation's look-through line "The most diversified single fund on the list", a superlative nothing
+  measures.
+- Noted, not an error: the Budget tab's years 2-3 driver column keeps a third decimal (2.445) by design (v119), where the
+  Portfolios tab rounds it (2.45); the map's Budget row now says so.
+
+**Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer. No forecast, pick,
+budget, payout or score moved. **Still due before the next review** (v145's list, unchanged): New York's 4 Dec close,
+the VIX and the oil settles; the 2- and 30-year Treasuries (at 1 Dec; their limit is 6 Dec); the weekly full fund check
+(first review from 7 Dec); the Fed on 9 Dec, US CPI on 10 Dec, BSP and the ECB on 17 Dec; the owner's answer on
+geopolitics.
+
 ## 2026-12-06 — v146: the Funds tab sets each fund's payout, last 12 months against the next 12
 
 The owner's instruction: "Update the funds with 12months ttm vs 12months forward", then "Funds tab". The Portfolios tab
