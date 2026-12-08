@@ -223,7 +223,9 @@ truth; the artifact is a rendering of it.
    for: an unsettled day counts when every read agrees on the side, a mixed day stops the count, and the note says both
    that the level is not carried and why the step is taken (v149). The same review found two words a roll had made
    false - ", ending the run" of a T-bill auction, "its weakest since the record" of a close that was the record - both
-   now read from the inputs they describe.
+   now read from the inputs they describe. And `m_dayref` was missed: the day-key check reads
+   only sentences that name an index, and the roll had written "they had fallen 5.01%" - a pronoun is a sentence the
+   check cannot see, so a quoted move names its index.
 209. A TRIGGER THAT COUNTS NEEDS A SENTENCE FOR EVERY COUNT. The volatility note's next step was "two closes running back
    above 19.5 would take it back to 1.22", but its wording had two branches: all closes under the long run, or the step
    already taken. The first close over it (4 Dec, 21.67) fell between them and would have published "a close under 19.5
