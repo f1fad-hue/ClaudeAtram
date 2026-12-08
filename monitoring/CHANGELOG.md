@@ -76,7 +76,8 @@ re-done (`TARGET_CHECK_WEEK_GAP`).
    it planted "On 3 Dec" beside 4 Dec's 5.01% and no check failed: the audit's day-key check reads only sentences that
    name the series, and the roll had written "On 4 Dec they had fallen 5.01% and 2.70%" (and "Seoul fell", "sent Seoul
    down" in the earnings note and summary). The three sentences now name the KOSPI and the Nikkei, so the check reads
-   them (11 quotes), and the mutant is caught on the re-run.
+   them (11 quotes), and the mutant is caught on the re-run. The rewording made `m_rolekey` a NO-OP (it planted into
+   "Seoul fell"); retargeted to "the KOSPI fell", and caught.
 - Trimmed to the word budget: the Philippines note to 396 words (the pandemic aside, BSP's intervention line and the 20 Nov
   PSEi clause to here), inflation to 387 (September's PCE, CPI and the PPI revision to here).
 - Retired with the roll (nothing reads them): `us_cpi_core`, `us_pce_mom_sep`, `us_core_pce_mom_sep`, `china_svc_pmi_oct`,

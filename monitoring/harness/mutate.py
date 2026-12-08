@@ -188,7 +188,8 @@ def m_relclk(d):                                                                
     for k in [k for k in d["macro"] if k.startswith("ea_hicp_") and not k.startswith("ea_hicp_sep")]:
         d["macro"].pop(k)
 def m_rolekey(d):                                                                              # a latest move typed beside "4 Dec" in the source (v147)
-    d["__engine_sub__"] = ("Seoul fell {abs(MACRO['kospi_4dec_chg_pct'])", "Seoul fell {abs(MACRO['kospi_latest_chg_pct'])")
+    # v149: the earnings note names the KOSPI now ("Seoul fell" was a sentence the day-key check could not read)
+    d["__engine_sub__"] = ("the KOSPI fell {abs(MACRO['kospi_4dec_chg_pct'])", "the KOSPI fell {abs(MACRO['kospi_latest_chg_pct'])")
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 
