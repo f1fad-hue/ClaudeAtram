@@ -88,7 +88,7 @@ re-done (`TARGET_CHECK_WEEK_GAP`).
 
 **Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
 
-**Near limits:** none within two days. **Due before the next review:** Seoul, Tokyo and Manila on 8 Dec; the VIX's 7 Dec close
+**Near limits:** the VIX's and the Treasuries' 4 Dec closes reach their 5-day limit at a data date of 9 Dec, so the next review must carry newer closes or record why. **Due before the next review:** Seoul, Tokyo and Manila on 8 Dec; the VIX's 7 Dec close
 settled or kept recorded; the Treasuries' 7 Dec par rows; Nvidia's 10-Q by 9 Dec (the earnings trigger); the Fed on 9 Dec;
 US November CPI on 10 Dec (inflation's trigger: core 0.2% or less raises it to 1.56); BSP and the ECB on 17 Dec, the BoJ on
 18 Dec; the weekly full fund check, still open; the VIX strip (19 Nov) reaches its 30-day limit on 19 Dec; the NEI holdings
