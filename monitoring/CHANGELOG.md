@@ -84,7 +84,7 @@ re-done (`TARGET_CHECK_WEEK_GAP`).
   `jp_svc_pmi_oct`, `psei_20nov`, `psei_low_since`, `nikkei_3dec`, `nikkei_round_level_4dec`, `kospi_3dec`,
   `kospi_4dec_high`, `kospi_round_level_3dec`, `softbank_4dec_drop_pct`; the date-keyed notes pruned to 7 Dec.
 
-**Checks:** engine 270/270; audit 320/320 (after the first commit, run against v148 as its baseline, `BASELINE_REF=1ea14be`); page 31/31, and the live copy 31/31 with its payload matching; the held-out re-run 20/20; mutants re-run at this commit (result in the next).
+**Checks:** engine 270/270; audit 320/320 (after the first commit, run against v148 as its baseline, `BASELINE_REF=1ea14be`); page 31/31, and the live copy 31/31 with its payload matching; the held-out re-run 20/20; mutants 102/102 on the last re-run (101/102 before the two fixes above).
 
 **Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
 
