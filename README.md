@@ -43,19 +43,20 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 4 Dec 2026 (reviewed Sunday 6 Dec, 15:51 UTC, after New York's, the VIX's and the
-oil settles of 4 Dec, before Asia reopens on 7 Dec): every market at its 4 Dec close. New York fell - the S&P 500
-7,297.07 (-1.47%), the Nasdaq 24,186.78 (-2.37%), the Dow 50,760.79 (-0.77%) - as Nvidia fell 7.8% after it said it
-would delay its quarterly 10-Q while it reviews senior managers' unreported relationships, a day after the Wall Street
-Journal reported OpenAI's November revenue about 20% under its own target and as November's payrolls fell by 6,000. The
-VIX rose 17.39% to 21.67, its first close over the 19.5 long run since 30 Nov: volatility holds at 1.44 (a second close
-over it takes it to 1.22), and the budget's VIX guard is no longer clear. February Brent $91.63 (-1.41%), January WTI
-$83.15 (-1.43%). The 10-year 5.01% and the 2-year 4.79% on 4 Dec; the 30-year at 1 Dec's 5.41%, its 3 and 4 Dec rows in
-one source. The KOSPI 5,241.55 (-5.01%), the Nikkei 59,944.73 (-2.70%), the PSEi 5,544.68 (-1.74%) and the peso 64.055
-at their 4 Dec closes. FedWatch still has a December hike at 100.0%. Every score is held; the headline gauge is 2.28 and
-the budget reading 2.93, a hold at 25%. Geopolitics is held at 1.11 pending the owner: the New York Times reports, and the
-Pentagon disputes, at least 15 ships hit under US escort in late November - the convoy trigger, if confirmed, which would
-step onto the floor; after the close, on 5 Dec, UKMTO reported a tanker struck off Fujairah.
+market assumptions. Market data as of 7 Dec 2026 (reviewed Tuesday 8 Dec, 02:20 UTC, Seoul and Tokyo open): every market at
+its 7 Dec close but the VIX and Treasuries. New York fell a second day - the S&P 500 7,222.54 (-1.02%), the Nasdaq
+23,826.04 (-1.49%), the Dow 50,420.61 (-0.67%) - Nvidia down again on a reported US probe and a shareholder suit after
+4 Dec's delayed 10-Q, Tesla after it ended merger talks with SpaceX. The VIX's 7 Dec close is 23.25-23.45 in three reads,
+none alike, so 4 Dec's 21.67 stays carried; but every read is over the 19.5 long run, the second such close, so
+**volatility is cut to 1.22 from 1.44** on the note's stated step, and the headline gauge to 2.25. Seoul and Tokyo fell
+again (the KOSPI 5,223.94, -0.34%; the Nikkei 59,623.36, -0.54%); the PSEi rose 1.15% to 5,608.30, and the peso closed at
+a record-low 64.195. February Brent $89.89 (-1.90%), +43.85% y/y on the re-anchored 8 Dec 2025 base; January WTI $81.59.
+Treasuries at 4 Dec (the 2-year 4.79%, the 10-year 5.01%, the 30-year 5.37%, now in two sources); 7 Dec's are market
+closes only. FedWatch has a 9 Dec hike at 100.0%. Manila's T-bills eased at the 7 Dec auction (91-day 6.548%), and Japan's
+third quarter was revised to a 0.8% annualised contraction. The budget reading is 2.93, a hold at 25%. Geopolitics is
+held at 1.11 pending the owner: tankers were struck off Fujairah on 5 Dec and inside the Strait on 7 Dec, a US F-16 was
+lost, and Tehran has not authorised talks. The weekly full fund check could not be completed (ATRAM's own pages, the
+target classes and the 1-year test not re-done), so the full check stays dated 16 Nov.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

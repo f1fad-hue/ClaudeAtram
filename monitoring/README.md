@@ -216,6 +216,14 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+210. A CLOSE NOT SETTLED CAN STILL BE KNOWN ON THE SIDE THAT MATTERS. 7 Dec's VIX close came in three reads - 23.25,
+   23.26, 23.45 - none alike, so the two-source rule kept 4 Dec's 21.67 as the latest. The volatility trigger asked a
+   coarser question: two closes over 19.5. Every read answered it the same way, so holding the score would have let a
+   dispute about the second decimal overrule an answer no source disputes. A trigger reads the question it was written
+   for: an unsettled day counts when every read agrees on the side, a mixed day stops the count, and the note says both
+   that the level is not carried and why the step is taken (v149). The same review found two words a roll had made
+   false - ", ending the run" of a T-bill auction, "its weakest since the record" of a close that was the record - both
+   now read from the inputs they describe.
 209. A TRIGGER THAT COUNTS NEEDS A SENTENCE FOR EVERY COUNT. The volatility note's next step was "two closes running back
    above 19.5 would take it back to 1.22", but its wording had two branches: all closes under the long run, or the step
    already taken. The first close over it (4 Dec, 21.67) fell between them and would have published "a close under 19.5

@@ -57,6 +57,9 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v149 (8 Dec):** a full review; volatility cut on its stated step with the VIX's level uncarried. One known trap added
+(a close not carried that a trigger counts); the weekly full fund check could not be completed and says so on each slide.
+
 **v148 (6 Dec):** a full review. Two known traps added from it (a trigger that counts closes, a roll's word in a fixed
 line).
 
@@ -623,6 +626,7 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A source named with digits | "the AP, via 111things" put "111" into the number-trace check (v145) | Name the wire in the prose; list the outlet in Sources |
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
+| A close not carried that a trigger counts | 7 Dec's VIX close was 23.25, 23.26 or 23.45 by source, so the series kept 4 Dec's 21.67; the trigger (two closes over 19.5) asked only the side, which every read agreed on (v149) | The engine counts an unsettled day only when every read is on one side and only after an unbroken run (`_VIX_UNSETTLED`); the note says the level is not carried and why the step is taken; mixed reads stop the count |
 | A roll's word in a fixed line | The Report's Brent line said "before February took over as front month" of December's high, skipping January (v140-v147) | Say only what holds for any number of rolls |
 | A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |
 

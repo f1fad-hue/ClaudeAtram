@@ -71,8 +71,9 @@ def m_guard(d):                                                                 
 def m_vixg(d): g = next(g for g in d["dd_gauge"]["guards"] if g["name"] == "vix"); g["ok"] = not g["ok"]   # the VIX guard flipped
 def m_dayref(d):                                                                               # a day-keyed move beside another day
     # v144: retargeted - the note's 3 Nov KOSPI passage went with the trim; v148: and 23 Nov's Nasdaq move went with the
-    # earnings note's trim - the Asia note's 3 Dec KOSPI and Nikkei moves (kospi_3dec_chg_pct) are the day-keyed figures now
-    r = d["regions"]["ASIA"]; r["why"] = r["why"].replace("On 3 Dec they had risen", "On 2 Dec they had risen", 1)
+    # earnings note's trim - the Asia note's 3 Dec KOSPI and Nikkei moves (kospi_3dec_chg_pct) are the day-keyed figures now;
+    # v149: and those went with the roll to 7 Dec - 4 Dec's falls (kospi_4dec_chg_pct) are the day-keyed figures now
+    r = d["regions"]["ASIA"]; r["why"] = r["why"].replace("On 4 Dec they had fallen", "On 3 Dec they had fallen", 1)
 def m_y1(d): r = d["dd_gauge"]["drivers"][1]; r["y1"] = round(r["y1"] + 0.5, 2)               # a year-1 score that no longer splits the 3-year path (v103)
 def m_tspan(d): t = d["dd_gauge"]["trend_spans"]["12M"]; k = next(iter(t)); t[k] = round(t[k] + 0.1, 2)   # a market's months 7-12 trend off year 1's (v103; v112)
 def m_t6(d): t = d["dd_gauge"]["trend_6m"]; k = next(iter(t)); t[k]["z"] = round(t[k]["z"] + 0.1, 2)   # a half-year momentum z off its two quarters (v112)
