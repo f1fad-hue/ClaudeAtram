@@ -102,7 +102,7 @@ to 70 and 71. Macro tab 1,560 words visible after the roll to 1,481; all tabs 6,
 folded). The harness's bytecode cache removed.
 
 **Checks:** engine 270/270; audit 322/322 (two new: comment-only reads, dispute-record age; one new: undated findings);
-page 31/31; the held-out re-run 20/20; mutants run at this commit (result in the next).
+page 31/31; the held-out re-run 20/20; mutants 104/104 (two new: `m_commentread`, `m_thisrev`; `m_orphlist` now caught by the dispute-record age check).
 
 **Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
 
