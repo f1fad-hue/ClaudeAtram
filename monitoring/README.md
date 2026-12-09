@@ -216,6 +216,15 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+211. A CHECK THAT COUNTS NAMES CAN BE SATISFIED BY THE EXPLANATION OF THE THING IT SHOULD FIND. The house-cleanup check
+   asked whether each input's name appeared in the engine more often than its definition - and every dispute record's
+   definition carried a comment naming it, so the comment was the read. 29 records back to 23 Sep and an expired
+   contract's last settle had sat in the payload since v144 made the check "every input", each excused by its own note.
+   The same review found six fund records saying "found at this review" for findings three to four weeks old: a word
+   that is true when written and false at every later review, which no check of the payload could see because the text
+   never changed. Both are the same fault - a check reading a proxy (a name, a phrase) rather than the property (a read in
+   code; a dated finding). The audit now strips comments before it counts, keeps dispute records by their pattern and
+   their age, and fails on "this review" in a record (v150).
 210. A CLOSE NOT SETTLED CAN STILL BE KNOWN ON THE SIDE THAT MATTERS. 7 Dec's VIX close came in three reads - 23.25,
    23.26, 23.45 - none alike, so the two-source rule kept 4 Dec's 21.67 as the latest. The volatility trigger asked a
    coarser question: two closes over 19.5. Every read answered it the same way, so holding the score would have let a

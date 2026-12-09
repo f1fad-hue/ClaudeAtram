@@ -190,6 +190,10 @@ def m_relclk(d):                                                                
 def m_rolekey(d):                                                                              # a latest move typed beside "4 Dec" in the source (v147)
     # v149: the earnings note names the KOSPI now ("Seoul fell" was a sentence the day-key check could not read)
     d["__engine_sub__"] = ("the KOSPI fell {abs(MACRO['kospi_4dec_chg_pct'])", "the KOSPI fell {abs(MACRO['kospi_latest_chg_pct'])")
+def m_commentread(d):                                                                          # an input named only in a comment (v150)
+    d["macro"]["zz_comment_only"] = 1.5
+    d["__engine_sub__"] = ('_u10 = dict(MACRO["ust_10y_history"])\n', '_u10 = dict(MACRO["ust_10y_history"])\n# zz_comment_only\n')
+def m_thisrev(d): d["funds"][1]["target_check"]["text"] += " A fee change was found at this review."   # an undated finding (v150)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 

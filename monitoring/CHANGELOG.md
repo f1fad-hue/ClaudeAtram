@@ -2,6 +2,116 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-09 — v150: full review - debugging, code review, sanity check and an error hunt; markets to 9 Dec (Asia, Manila) and 8 Dec (New York, the VIX, oil, Treasuries); every score held
+
+The owner's instruction (sent twice): "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any
+errors to record and rectify it. Do update and validate everything. Do house clean up and make the pages/tabs concise."
+Cut-off: Wednesday 9 Dec, 15:33 UTC. **Closed since v149 (8 Dec, 02:20 UTC):** Seoul and Tokyo on 8 and 9 Dec; Manila
+and the peso on 9 Dec (**shut on 8 Dec, the Immaculate Conception**); New York, the VIX, the Brent and WTI settles and the
+Treasury curve on 7 Dec (par rows) and 8 Dec. **Not since:** New York's 9 Dec session (open at the cut-off) and the Fed's
+decision (19:00 UTC). Periodic items: the weekly full fund check, opened at v149, re-tried and still incomplete; Brent's
+year-ago base is on its anniversary (8 Dec 2025); the VIX strip is overtaken and its December contract settles on 16 Dec -
+a board was sought (below). Primary sites (ATRAM, uitf.com.ph, Cboe, the Treasury, FRED) refuse connections here; read
+through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- Seoul: 8 Dec 5,328.41 (+104.47, +2.00%) after opening 2.11% lower (SBS; Seoul Economic Daily; MoneyToday); 9 Dec
+  5,260.88 (-67.53, -1.27%), chips down before the Fed, foreigners net sellers of 923.4bn won (Seoul Economic Daily; AD HOC
+  News; the Korea Times). Business Upturn's 5,263.25 recorded. 7 Dec's 5,223.94 confirmed by the chain; its dispute retired.
+- Tokyo: 8 Dec 60,012.33 (+388.97, +0.65%) (AD HOC News; FRED; BBN Times); 9 Dec **59,354.99 (-657.34, -1.10%) on
+  Nikkei's own report, the index's publisher, and Radiocor** - the AP's 59,313.58, Business Upturn's 59,321.67, Trading
+  Economics' 59,336 and Investing.com's 59,368 recorded (`nikkei_disputed_9dec`).
+- Manila, 9 Dec: the PSEi 5,662.43 (+54.13, +0.97%), its highest close since 11 Nov (BusinessWorld; GMA; the Manila
+  Bulletin; the Inquirer); the peso 64.14, 5.5 centavos stronger, off 7 Dec's record-low 64.195 (GMA; Globe Verge).
+- New York, 8 Dec: S&P 7,257.08 (+34.54, +0.48%), Nasdaq 24,026.10 (+200.06, +0.84%), Dow 50,738.80 (+318.19, +0.63%) (the
+  AP's table, via the Herald Review; CNBC; Portfolio Terminal; Swingfolio). Nvidia -0.8%, a fifth day, as the Justice
+  Department unsealed an indictment over Megaspeed's diversion of Nvidia servers to China; Nvidia is not charged and
+  received subpoenas as a witness (Yahoo Finance; NBC News; Al Jazeera). Its 10-Q was not reported filed by the cut-off.
+- **The VIX's 7 Dec close SETTLED at 23.26** (+7.34%) - Nacionale, Macrotrends' Cboe history, Saxo and StockMarketWatch
+  agree, and 8 Dec's reported -1.43 chains from it; TheStreet's 23.25 and AD HOC News' 23.45 stay as prints. 8 Dec 21.83
+  (-6.15%) (AD HOC News; CNBC's and Investing.com's quotes); Beinsure's 21.54 recorded.
+- The VIX futures board of 8 Dec in two reads, both in contango but not alike (December 20.90-21.70, January 22.00-22.02:
+  Beinsure; Saxo) - not re-quoted; the 19 Nov strip stays, flagged overtaken, its December contract settling 16 Dec.
+- February Brent $90.75 (+$0.86, +0.96%), January WTI $82.29 (+$0.70, +0.86%) (The Circuitry; SunSirs; Newsquawk). Brent
+  +45.22% y/y on the anniversary of its 8 Dec 2025 base.
+- Treasuries on the par curve: the 10-year 5.01% on 7 and 8 Dec, flat since 4 Dec (FRED's DGS10; the Fed Gazette; Forbes);
+  the 2-year 4.79% (7 Dec) and 4.83% (8 Dec) (FRED's DGS2; Forbes; FRED's 10-2 spread, 0.22 and 0.18); the 30-year 5.37% on
+  7 Dec (the par row via Kalshi; Forbes), its 8 Dec 5.38 in one par source (`ust_30y_disputed_8dec`). v149's 7 Dec
+  market-close records retired, the session now carried on the par basis.
+- Releases: China's November CPI +0.6% (as expected) and PPI +5.3% (from 5.7%, against 5.2%) (Xinhua; China Daily);
+  China's November exports +30.2% (30.5% expected), imports +41.8% (the AP; Global Times; MLQ); Philippine unemployment
+  5.7% in October, a three-month high, from 5.4% (PSA, via BusinessWorld, BusinessMirror and Rappler); the EIA's
+  December STEO: Brent about $85 in 2027, $77 by its fourth quarter, stocks building 3.4 mb/d in the first half (Oil & Gas
+  Journal; Engine) - the table figure was not readable, so the headline's precision is carried (`eia_brent_2027` 85).
+- The Gulf: on 7 Dec a projectile struck the Qatari LNG carrier Umm Slal in the Strait (Qatar blamed Iran; Iran said a
+  mine); on 8 Dec a Houthi drone hit a Saudi gas facility at Khamis Mushait, four hurt, the plant still running; CENTCOM
+  disabled a tanker leaving an Iranian port (166 vessels redirected since July); the US sanctioned an Iranian oil
+  shipping network. No export terminal shut. IMF PortWatch: 2 transits on 6 Dec against an 85 baseline (IBTimes;
+  straits.live), from 3 on 29 Nov.
+- Not carried: FactSet's landing page shows the forward P/E at 17.5x (five- and ten-year averages 19.7x and 19.1x) in an
+  undated edition, one source; FedWatch stays at 7 Dec's read (no 8 Dec read in two sources).
+- Fund notices: none from ATRAM or the managers (searched 9 Dec). The weekly full check stays incomplete (ATRAM's pages and
+  uitf.com.ph unreadable); its line on each slide now reads "This week's full check (8 Dec, re-tried 9 Dec)".
+
+**Scores: all HELD** (DRIVER_PREV is v149's, volatility 1.22). Volatility: 8 Dec's 21.83, the first close since the 7 Dec
+step, is over 19.5 and under 28.18 - neither trigger. Earnings: the indictment does not charge Nvidia and restates no
+number; the 10-Q trigger is due today. Geopolitics: the carrier and the gas plant shut no export terminal; the owner's
+decision still pending. The gauge 2.25; the budget reading 2.93, a hold at 25%; A, B and C unchanged. The driver readings
+(six months, year 1) re-read and re-dated 9 Dec; none moved. The held-out re-run re-dated 9 Dec, none of its 20 recorded
+figures differing.
+
+**Errors found, each recorded before it was fixed:**
+1. **The house-cleanup check counted a comment as a read.** It counted a key's name anywhere in the engine's text, so a key
+   named only in its own explanatory comment ("another print (nikkei_disputed_24nov)") passed: 29 dispute records back to
+   23 Sep and an expired contract's last settle (`wti_dec_final`) sat in the payload. The audit now reads the engine with its
+   comments stripped, exempts dispute records by their pattern, and a new check keeps an unread dispute record to two weeks
+   before the data date. **20 records and `wti_dec_final` retired.** Both checks planted by hand and seen to fail; mutant
+   `m_commentread`.
+2. **Six fund records said "this review" for findings of 10 Nov, 16 Nov and 1 Dec** - "TRUST FEE DISPUTED, found at this
+   review" (Asia Equity), "FOUND AT THIS REVIEW: a 22 Oct notice" (Global Technology), "refreshed to 31 Oct 2026 at this
+   review" (Nasdaq Equity Income), and three more - printed on every slide since as if new. Each now names its day; a new
+   audit check fails on "this review" in a fund record or fee note (mutant `m_thisrev`).
+3. **The peso sentence would have printed the record twice** - with the prior close the record itself ("after 64.195 on
+   7 Dec; the record close is 64.195 of 7 Dec"). Found by code review before it printed; a third branch names the record once.
+4. **The volatility year-1 reading printed "a November's sell-off"**: a conditional's shared article suited only the "in
+   correction" branch. Fixed in the branch.
+5. **The register's FedWatch row still read "100.0% on 2 Dec"** (v140) while the page carried the 4 and 7 Dec reads, and
+   the rolled rows' "Last verified" cells still read 21 Nov. Both corrected on every row this review rolls.
+6. **The unsettled-close counter typed its specifics into a general loop** (v149's `_VIX_UNSET_TXT`: three reads and three
+   source names, whatever the day). Retired with 7 Dec's settlement; the note now reads the closes since the step, and an
+   engine check holds the score to them (1.22 until a close under 19.5, 1.44; one above 28.18, 1.0).
+7. Found by the recheck pass: "5.08% on 3 Dec, the high since" (now "its December high", read from the series); "that day's
+   VIX3M", which pointed at 8 Dec once 8 Dec's board was quoted before it (now "19 Nov's"); the Asia note's "after the KOSPI
+   had fallen 5.01% on 4 Dec", which skipped 7 Dec; the peso sentence's order; the KOSPI's "7003.74" and the US note's index
+   levels without thousands separators; the EIA's December stock build credited to the November outlook's sources, and its
+   Hormuz path unlabelled (now "the EIA's November outlook").
+8. The 10-year sentence listed 1, 2 and 3 Dec and then the latest: on 8 Dec it would have skipped 4 and 7 Dec. A flat run
+   is now said once, read from the series ("as at every close since 4 Dec").
+9. Caught in the draft by the checks: an f-string splice (SyntaxError), a lost f-string prefix (the placeholder check), a
+   summary's bare "7" (the summary-figure check), three duplicate source URLs.
+
+**House cleanup and conciseness:** 21 dispute records and inputs retired as above, and 12 more the rewritten notes no longer
+read (`ph_gdp_9m`, `ph_gdp_target_lo/hi`, `centcom_turned_back`, `ukmto_fujairah_nm_5dec`, `irgc_tankers_claimed_5dec`,
+`vix_futs_1dec_one_source`, `us_conf_board_nov`, `china_gdp_q3`, `china_gdp_q3_consensus`, `bok_rate`, `bok_rate_prev`),
+and those the roll superseded (China's September prices and October consensus, 7 Dec's dispute records, the peso's 7 Dec
+range, `psei_4dec`): inputs 656 to 635, net of this roll's new ones. The AS_OF and REVIEW_DATE comments, a history of
+every review back to v123, cut to this review's (the changelog keeps them); the date-keyed notes pruned to 8-9 Dec. Notes
+trimmed to the ~400-word budget: Asia 448 to 402 (China's PMI and Q3 GDP, the BoK's hike), the US 418 to 393 (the consumer
+surveys), geopolitics 418 to 398 (the F-16, CENTCOM's count); the earnings and geopolitics summaries from 117 and 103 words
+to 70 and 71. Macro tab 1,560 words visible after the roll to 1,481; all tabs 6,360 visible of 42,892 (the Sources list +64 entries,
+folded). The harness's bytecode cache removed.
+
+**Checks:** engine 270/270; audit 322/322 (two new: comment-only reads, dispute-record age; one new: undated findings);
+page 31/31; the held-out re-run 20/20; mutants run at this commit (result in the next).
+
+**Rechecked:** Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
+
+**Near limits:** none within two days. **Due before the next review:** the Fed at 19:00 UTC today and Nvidia's 10-Q by
+today (the earnings trigger: not filed, or restated, cuts it to 3.44); US November CPI and Japan's November corporate goods
+prices on 10 Dec; the T-bill auction on 14 Dec and next week's full fund check; the VIX's December future settles on 16 Dec;
+BSP and the ECB on 17 Dec, the BoJ on 18 Dec; the VIX strip's 30-day limit on 19 Dec; the Nasdaq Equity Income holdings
+list's 60 days and C's cap step on 30 Dec; the owner's answer on geopolitics.
+
 ## 2026-12-08 — v149: the review to 8 Dec - every market at 7 Dec but the VIX and Treasuries; volatility CUT to 1.22
 
 The owner's instruction: "Run the ATRAM review in monitoring/REVIEW_COMMAND.md". Cut-off: Tuesday 8 Dec, 02:20 UTC

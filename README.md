@@ -43,20 +43,22 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 7 Dec 2026 (reviewed Tuesday 8 Dec, 02:20 UTC, Seoul and Tokyo open): every market at
-its 7 Dec close but the VIX and Treasuries. New York fell a second day - the S&P 500 7,222.54 (-1.02%), the Nasdaq
-23,826.04 (-1.49%), the Dow 50,420.61 (-0.67%) - Nvidia down again on a reported US probe and a shareholder suit after
-4 Dec's delayed 10-Q, Tesla after it ended merger talks with SpaceX. The VIX's 7 Dec close is 23.25-23.45 in three reads,
-none alike, so 4 Dec's 21.67 stays carried; but every read is over the 19.5 long run, the second such close, so
-**volatility is cut to 1.22 from 1.44** on the note's stated step, and the headline gauge to 2.25. Seoul and Tokyo fell
-again (the KOSPI 5,223.94, -0.34%; the Nikkei 59,623.36, -0.54%); the PSEi rose 1.15% to 5,608.30, and the peso closed at
-a record-low 64.195. February Brent $89.89 (-1.90%), +43.85% y/y on the re-anchored 8 Dec 2025 base; January WTI $81.59.
-Treasuries at 4 Dec (the 2-year 4.79%, the 10-year 5.01%, the 30-year 5.37%, now in two sources); 7 Dec's are market
-closes only. FedWatch has a 9 Dec hike at 100.0%. Manila's T-bills eased at the 7 Dec auction (91-day 6.548%), and Japan's
-third quarter was revised to a 0.8% annualised contraction. The budget reading is 2.93, a hold at 25%. Geopolitics is
-held at 1.11 pending the owner: tankers were struck off Fujairah on 5 Dec and inside the Strait on 7 Dec, a US F-16 was
-lost, and Tehran has not authorised talks. The weekly full fund check could not be completed (ATRAM's own pages, the
-target classes and the 1-year test not re-done), so the full check stays dated 16 Nov.
+market assumptions. Market data as of 9 Dec 2026 (reviewed Wednesday 9 Dec, 15:33 UTC, before New York's open and the
+Fed's 19:00 UTC decision): Seoul, Tokyo, Manila and the peso at 9 Dec; New York, the VIX, oil and the 2- and 10-year
+Treasuries at 8 Dec; the 30-year at 7 Dec. Seoul and Tokyo fell on 9 Dec before the Fed, chips leading down - the KOSPI
+5,260.88 (-1.27%), the Nikkei 59,354.99 (-1.10%) - after rebounding 2.00% and 0.65% on 8 Dec. Manila was shut on 8 Dec;
+on 9 Dec the PSEi rose 0.97% to 5,662.43, its highest close since 11 Nov, and the peso firmed to 64.14 off 7 Dec's
+record low. New York rebounded on 8 Dec - the S&P 500 7,257.08 (+0.48%), the Nasdaq 24,026.10 (+0.84%), the Dow
+50,738.80 (+0.63%) - while Nvidia fell a fifth day as an indictment over Megaspeed's server diversion was unsealed
+(Nvidia not charged); its 10-Q is due by 9 Dec. The VIX's 7 Dec close settled at 23.26 and 8 Dec's is 21.83, still over
+the 19.5 long run: **volatility held at 1.22**, the headline gauge 2.25, every score held. February Brent $90.75 (+45.22%
+y/y on the 8 Dec 2025 base), January WTI $82.29. Treasuries at 8 Dec: the 2-year 4.83%, the 10-year 5.01% (flat since
+4 Dec), the 30-year 5.37% (7 Dec). FedWatch has a 9 Dec hike at 100.0%. China's November factory prices rose 5.3% and its
+exports 30.2%; Philippine unemployment rose to 5.7% in October; the EIA's December outlook keeps 2027 Brent at about $85.
+The budget reading is 2.93, a hold at 25%. Geopolitics is held at 1.11 pending the owner: a Qatari LNG carrier was struck
+in the Strait on 7 Dec and a Houthi drone hit a Saudi gas plant on 8 Dec, neither shutting an export terminal. This week's
+full fund check could not be completed (ATRAM's own pages, the target classes and the 1-year test not re-done), so it
+stays dated 16 Nov.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

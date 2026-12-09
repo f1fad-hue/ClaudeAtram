@@ -57,6 +57,12 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v150 (9 Dec), at my request ("Do debugging. Do code review. Do sanity check. Do deep hunt ... Do update and validate
+everything. Do house clean up and make the pages/tabs concise."):** a full review. The audit's house cleanup now reads the
+engine without its comments and keeps an unread dispute record to two weeks; a fund record may not say "this review". Four
+known traps added (a comment counted as a read; "this review" in a record that outlives it; a shared word across a
+conditional's branches; a prior close that is also the record).
+
 **v149 (8 Dec):** a full review; volatility cut on its stated step with the VIX's level uncarried. Two known traps added
 (a close not carried that a trigger counts; a pronoun that hides a figure from its check); the weekly full fund check could not be completed and says so on each slide.
 
@@ -627,6 +633,10 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
 | A pronoun hides a figure from its check | The roll wrote "On 4 Dec they had fallen 5.01% and 2.70%" (and "Seoul fell"); the day-key check reads only sentences that name the series, so a wrong day there passed, and `m_dayref` was missed (v149) | A sentence quoting an index's move names the index (the KOSPI, the Nikkei, the PSEi, the S&P, the Nasdaq, the Dow), not "they" or a city |
+| A comment counted as a read | The house-cleanup check counted a key's name anywhere in the engine, so 29 dispute records back to 23 Sep and an expired contract's last settle passed on the strength of their own comments (v150) | The audit reads the engine with its comments stripped; dispute records are exempt by pattern but kept to two weeks; mutant `m_commentread` |
+| "This review" in a record that outlives it | Six fund records said "found at this review" for findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new (v150) | A finding names its day; the audit fails on "this review" in a fund record or fee note; mutant `m_thisrev` |
+| A shared word across a conditional's branches | "the hiking cycle, the Gulf and a " + ("sell-off ... into correction" or "November's sell-off") printed "a November's sell-off" (v150) | Put every word inside the branch that needs it; read both branches aloud |
+| A prior close that is also the record | The peso sentence's branches were "a record close" or "after X; the record close is Y": with the prior close the record, it would print 64.195 twice (v150, found before it printed) | Name the case where two roles share one figure, and give it its own words |
 | A close not carried that a trigger counts | 7 Dec's VIX close was 23.25, 23.26 or 23.45 by source, so the series kept 4 Dec's 21.67; the trigger (two closes over 19.5) asked only the side, which every read agreed on (v149) | The engine counts an unsettled day only when every read is on one side and only after an unbroken run (`_VIX_UNSETTLED`); the note says the level is not carried and why the step is taken; mixed reads stop the count |
 | A roll's word in a fixed line | The Report's Brent line said "before February took over as front month" of December's high, skipping January (v140-v147) | Say only what holds for any number of rolls |
 | A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |

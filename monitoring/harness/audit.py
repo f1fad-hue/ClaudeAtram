@@ -1027,6 +1027,12 @@ ck("the curve is flagged overtaken, on the page and in the volatility note, exac
    D["vol_channel"]["overtaken"] == _over and ("OVERTAKEN" in _vnote) == _over
    and ("no longer overtaken" in _vnote) == (not _over), f"{_over}")
 _pids = D["portfolio_a"]["ids"]
+# v150: A FINDING CARRIES ITS OWN DATE. Six records said "found at this review" or "refreshed ... at this review" for
+# findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new. A record that outlives its review
+# names the day; "this review" is for the date line the engine writes, not for the record's prose.
+_thisrev = [f_["id"] for f_ in _ALLF if re.search(r"\bthis review\b", f_["target_check"]["text"], re.I)
+            or re.search(r"\bthis review\b", f_.get("fee_note", "") or "", re.I)]
+ck("no fund record or fee note says 'this review': a finding names its own day", not _thisrev, f"{_thisrev}")
 _none = [f for f in _ALLF if "none of A, B or C holds it" in f["target_check"]["text"]]
 ck("a target check that says none of A, B or C holds its fund is true of all three",
    bool(_none) and all(D[k]["weights"][_pids.index(f["id"])] == 0
@@ -1157,13 +1163,34 @@ _pat_read = re.compile(r"^(?:(?:us_cpi|us_core_cpi|us_ppi|us_pce|us_core_pce|us_
                        r"|(?:spx|nasdaq|dow|kospi|nikkei|psei)_\d{1,2}(?:%s)_chg_pct$"
                        # the engine's tenor check reads a tenor's dispute for the newest Treasury date by a built name (v145)
                        r"|ust_(?:2y|10y|30y)_(?:disputed_\d{1,2}(?:%s)|withheld)$)" % (_MONR, _MONR, _MONR))
+# v150: A COMMENT IS NOT A READ. The count ran over the engine's whole text, so a key named only in a comment ("another
+# print (nikkei_disputed_24nov)") passed as read: 29 dispute records from as far back as 23 Sep, and an expired contract's
+# last settle, sat in the payload on the strength of their own explanations. The engine is read with its comments
+# stripped; a dispute record is exempt by its pattern - it is a record, not an input - and the check below keeps it to the
+# last two weeks.
+import io as _io, tokenize as _tk
+_ENGINE_CODE = _tk.untokenize([t_ for t_ in _tk.generate_tokens(_io.StringIO(ENGINE).readline) if t_.type != _tk.COMMENT])
+_pat_disp = re.compile(r"^[a-z0-9_]+?_(?:disputed|withheld)(?:_(\d{1,2})(%s)(?:_[a-z]+)?)?$" % _MONR)
 def _read_by_name(k):
     w_ = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")
-    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', ENGINE))
-    return len(w_.findall(ENGINE)) > defs_ or bool(w_.search(_rd))
-_orph = [k for k in M if not _pat_read.match(k) and not _read_by_name(k)]
+    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', _ENGINE_CODE))
+    return len(w_.findall(_ENGINE_CODE)) > defs_ or bool(w_.search(_rd))
+_orph = [k for k in M if not _pat_read.match(k) and not _pat_disp.match(k) and not _read_by_name(k)]
 ck(f"every input is read by name by the engine, the page or a harness ({len(M)} inputs; house cleanup)", not _orph,
    ", ".join(_orph[:12]))
+# v150: a dispute record is kept while its session can still be re-tried and settled - two weeks back from the data date
+# (the changelog keeps the record after that); a record nothing in the code reads is not exempt from this.
+_asof_d = dt.date.fromisoformat(D["as_of"])
+_old_disp = []
+for k in M:
+    m_ = _pat_disp.match(k)
+    if m_ and m_.group(1):
+        _sd = dt.date(_asof_d.year, _MONR.split("|").index(m_.group(2)) + 1, int(m_.group(1)))
+        if _sd > _asof_d: _sd = _sd.replace(year=_sd.year - 1)
+        if (_asof_d - _sd).days > 14 and not _read_by_name(k):
+            _old_disp.append(k)
+ck(f"no dispute record nothing reads is older than two weeks before the data date (house cleanup)", not _old_disp,
+   ", ".join(_old_disp[:12]))
 
 print(f"\nCHECKS: {N[0]}   FAILURES: {len(FAILS)}")
 for f in FAILS: print("  FAIL:", f)
