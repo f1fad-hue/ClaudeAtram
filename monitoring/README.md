@@ -216,6 +216,13 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+212. AN EVENT THE MODEL WAITS FOR CHANGES THE WORDS AROUND IT, NOT ONLY THE NUMBER. The Fed's 9 Dec hike moved one
+   input, the target range, and that was the easy part. The page's setup line typed "The Fed held at" and "FedWatch has a
+   hike by December at"; the stress test quoted the 2026 dots the hike delivered; a trigger waited for "a half-point to
+   become the base case" of a meeting already decided; the note said "the hike the score assumed" as if no other outcome
+   were possible. Each was true the day it was written and every check passed, because each read a figure that was right.
+   When a scheduled decision lands, list every sentence that names it, its meeting or its odds, and make each one say the
+   outcome from the inputs - or sit in a branch on the outcome - before the figure is rolled (v151).
 211. A CHECK THAT COUNTS NAMES CAN BE SATISFIED BY THE EXPLANATION OF THE THING IT SHOULD FIND. The house-cleanup check
    asked whether each input's name appeared in the engine more often than its definition - and every dispute record's
    definition carried a comment naming it, so the comment was the read. 29 records back to 23 Sep and an expired

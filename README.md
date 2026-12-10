@@ -43,22 +43,21 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 9 Dec 2026 (reviewed Wednesday 9 Dec, 15:33 UTC, before New York's open and the
-Fed's 19:00 UTC decision): Seoul, Tokyo, Manila and the peso at 9 Dec; New York, the VIX, oil and the 2- and 10-year
-Treasuries at 8 Dec; the 30-year at 7 Dec. Seoul and Tokyo fell on 9 Dec before the Fed, chips leading down - the KOSPI
-5,260.88 (-1.27%), the Nikkei 59,354.99 (-1.10%) - after rebounding 2.00% and 0.65% on 8 Dec. Manila was shut on 8 Dec;
-on 9 Dec the PSEi rose 0.97% to 5,662.43, its highest close since 11 Nov, and the peso firmed to 64.14 off 7 Dec's
-record low. New York rebounded on 8 Dec - the S&P 500 7,257.08 (+0.48%), the Nasdaq 24,026.10 (+0.84%), the Dow
-50,738.80 (+0.63%) - while Nvidia fell a fifth day as an indictment over Megaspeed's server diversion was unsealed
-(Nvidia not charged); its 10-Q is due by 9 Dec. The VIX's 7 Dec close settled at 23.26 and 8 Dec's is 21.83, still over
-the 19.5 long run: **volatility held at 1.22**, the headline gauge 2.25, every score held. February Brent $90.75 (+45.22%
-y/y on the 8 Dec 2025 base), January WTI $82.29. Treasuries at 8 Dec: the 2-year 4.83%, the 10-year 5.01% (flat since
-4 Dec), the 30-year 5.37% (7 Dec). FedWatch has a 9 Dec hike at 100.0%. China's November factory prices rose 5.3% and its
-exports 30.2%; Philippine unemployment rose to 5.7% in October; the EIA's December outlook keeps 2027 Brent at about $85.
-The budget reading is 2.93, a hold at 25%. Geopolitics is held at 1.11 pending the owner: a Qatari LNG carrier was struck
-in the Strait on 7 Dec and a Houthi drone hit a Saudi gas plant on 8 Dec, neither shutting an export terminal. This week's
-full fund check could not be completed (ATRAM's own pages, the target classes and the 1-year test not re-done), so it
-stays dated 16 Nov.
+market assumptions. Market data as of 9 Dec 2026 (reviewed Thursday 10 Dec, 02:21 UTC, after New York's 9 Dec session
+and the Fed's decision, before Asia's 10 Dec closes and US November CPI): New York, the VIX, Seoul, Tokyo, Manila and the
+peso at 9 Dec; Brent, WTI and the 2- and 10-year Treasuries at 8 Dec (9 Dec's in reads that disagree, or market closes
+only); the 30-year at 7 Dec. **The Fed raised its rate 25bp to 4.00-4.25% on 9 Dec, 12-0**, the hike the monetary score
+assumed; its projections put the median at 4.6% for the end of 2027 (4.1% in September), 4.1% in 2028 and 3.6% in 2029,
+the longer run 3.4% (3.2%). FedWatch put a January hike at 64.8-67% in two reads before the decision. New
+York ended flat - the S&P 500 7,258.07 (+0.01%), the Nasdaq 24,063.38 (+0.16%), the Dow 50,735.17 (-0.01%) - after the
+S&P fell as much as about 1.4% on the projections; the VIX closed at 20.73. **Nvidia filed its delayed 10-Q on 9 Dec with no
+restatement**, so earnings hold at 3.67 on the note's stated step; it discloses SEC, Justice Department and Commerce
+investigations into matters related to Megaspeed. Every score held, the headline gauge 2.25; the budget reading 2.93, a
+hold at 25%. February Brent $90.75 (8 Dec; 9 Dec's settle in four reads, $89.70-$90.62, none alike), January WTI $82.29.
+Treasuries at 8 Dec: the 2-year 4.83%, the 10-year 5.01%; the 30-year 5.37% (7 Dec). Seoul and Tokyo closed 9 Dec at
+5,260.88 and 59,354.99; the PSEi at 5,662.43, the peso at 64.14. Japan's November wholesale prices rose 7.7%. Geopolitics
+is held at 1.11 pending the owner. This week's full fund check could not be completed (ATRAM's own pages, the target
+classes and the 1-year test not re-done), so it stays dated 16 Nov.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

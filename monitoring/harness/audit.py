@@ -704,7 +704,7 @@ ck(f"the budget in force is the band's step only when every guard that applies i
 sec("E. FRESHNESS (every clock, with its days left)")
 for key, lim in (("equity_date", 5), ("brent_date", 5), ("wti_date", 5), ("usdphp_date", 5), ("psei_date", 5),
                  ("nikkei_latest_date", 5), ("kospi_latest_date", 5), ("ust_2y_date", 5), ("ust_30y_date", 5),
-                 ("ust_10y_date", 5), ("fed_hike_odds_dec_date", 5)):
+                 ("ust_10y_date", 5), ("fed_hike_odds_jan_reads_date", 5)):
     lag = (AS_OF - d(M[key])).days
     ck(f"{key} within {lim}d of the data date ({lag}d, {lim - lag}d left)", 0 <= lag <= lim)
 for lab, ser in (("VIX", M["vix_history"]), ("Brent", M["brent_history"]), ("10-year", M["ust_10y_history"])):
@@ -1027,6 +1027,18 @@ ck("the curve is flagged overtaken, on the page and in the volatility note, exac
    D["vol_channel"]["overtaken"] == _over and ("OVERTAKEN" in _vnote) == _over
    and ("no longer overtaken" in _vnote) == (not _over), f"{_over}")
 _pids = D["portfolio_a"]["ids"]
+# v151: THE LAST DECISION, AS THE INPUTS HAVE IT. The page's setup line read "The Fed held at" and "a hike by December",
+# typed when October held and December was next; after the 9 Dec hike it would have printed "held at 4.00-4.25%". The
+# verb now comes from fed_last_move_bp; the monetary note and summary must state the decision the same way, dated on or
+# before the US session carried, and the next meeting must lie ahead.
+_fbp = M["fed_last_move_bp"]
+_fverb = "held at" if _fbp == 0 else f"{'raised' if _fbp > 0 else 'cut'} its rate {abs(_fbp)}bp to"
+_fphr = f"The Fed {_fverb} {M['fed_funds_lower']:.2f}-{M['fed_funds_upper']:.2f}%"
+_monx = next(x for x in D["drivers"] if x["name"].startswith("Monetary"))
+ck("the monetary note and summary state the last Fed decision as its inputs have it, the next meeting ahead",
+   _fphr in _monx["note"] and _fphr.replace("The Fed", "the Fed") in _monx["summary"]
+   and M["fed_last_decision_date"] <= M["equity_date"] < M["fed_next_decision_date"],
+   f"{_fphr!r}")
 # v150: A FINDING CARRIES ITS OWN DATE. Six records said "found at this review" or "refreshed ... at this review" for
 # findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new. A record that outlives its review
 # names the day; "this review" is for the date line the engine writes, not for the record's prose.

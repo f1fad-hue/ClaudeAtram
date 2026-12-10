@@ -194,6 +194,7 @@ def m_commentread(d):                                                           
     d["macro"]["zz_comment_only"] = 1.5
     d["__engine_sub__"] = ('_u10 = dict(MACRO["ust_10y_history"])\n', '_u10 = dict(MACRO["ust_10y_history"])\n# zz_comment_only\n')
 def m_thisrev(d): d["funds"][1]["target_check"]["text"] += " A fee change was found at this review."   # an undated finding (v150)
+def m_fedverb(d): d["macro"]["fed_last_move_bp"] = 0                                         # the decision's move off the notes (v151)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 

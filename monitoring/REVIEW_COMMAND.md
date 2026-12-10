@@ -57,6 +57,11 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
+meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
+(`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
+decision as its inputs have it (mutant `m_fedverb`). One known trap added (a word typed for one meeting).
+
 **v150 (9 Dec), at my request ("Do debugging. Do code review. Do sanity check. Do deep hunt ... Do update and validate
 everything. Do house clean up and make the pages/tabs concise."):** a full review. The audit's house cleanup now reads the
 engine without its comments and keeps an unread dispute record to two weeks; a fund record may not say "this review". Four
@@ -633,6 +638,7 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
 | A pronoun hides a figure from its check | The roll wrote "On 4 Dec they had fallen 5.01% and 2.70%" (and "Seoul fell"); the day-key check reads only sentences that name the series, so a wrong day there passed, and `m_dayref` was missed (v149) | A sentence quoting an index's move names the index (the KOSPI, the Nikkei, the PSEi, the S&P, the Nasdaq, the Dow), not "they" or a city |
+| A word typed for one meeting | The page's setup line typed "The Fed held at" and "FedWatch has a hike by December at"; after the 9 Dec hike both would have misprinted, and the stress test quoted 2026 dots already delivered (v151) | Say a decision from its inputs (`_fed_move`, `fedverb`); a phrase true of one outcome ("the hike the score assumed", "as priced") sits in a branch on the move; mutant `m_fedverb` |
 | A comment counted as a read | The house-cleanup check counted a key's name anywhere in the engine, so 29 dispute records back to 23 Sep and an expired contract's last settle passed on the strength of their own comments (v150) | The audit reads the engine with its comments stripped; dispute records are exempt by pattern but kept to two weeks; mutant `m_commentread` |
 | "This review" in a record that outlives it | Six fund records said "found at this review" for findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new (v150) | A finding names its day; the audit fails on "this review" in a fund record or fee note; mutant `m_thisrev` |
 | A shared word across a conditional's branches | "the hiking cycle, the Gulf and a " + ("sell-off ... into correction" or "November's sell-off") printed "a November's sell-off" (v150) | Put every word inside the branch that needs it; read both branches aloud |
@@ -726,7 +732,7 @@ before opening any fold against the words in all of them (v144: 6,315 / 40,018, 
 | Budget | What each step buys (`ddstepsh`, `ddsteps`, `ddstepnote`) | A to C at 20% to 30%, and B in a closure | 5, 6 |
 | Budget | Why (`ddwhy`) | The rule and its history | 5 |
 | Report | Rationale report (`whyalloc`, `rlede`) | Why B, read against the Portfolios tab | 7 |
-| Report | 1 · The setup (`fedrange`, `fedheld`, `fedvote`, `oddsdec`, `oddsdecd`, `ust10`, `ust10prov`, `ust10d`, `ust10pk`, `ust10pkd`, `ust10since`, `brentnow`, `brentyoy`, `brentyoyon`, `brenthighline`, `bspnow`, `ecbnow`, `imfea`, `bojnow`, `eps26`, `eps27`, `asiape`, `gaugenow`, `dvgeo`, `dvvol`) | Each live figure against the Macro tab: the Fed, the odds, the 10-year, Brent, BSP, the ECB, the BoJ, the IMF, Asia's earnings and multiple, the gauge, geopolitics, volatility | 1, 7 |
+| Report | 1 · The setup (`fedverb`, `fedrange`, `fedheld`, `fedvote`, `fedmeet`, `oddsnext`, `oddsnextd`, `ust10`, `ust10prov`, `ust10d`, `ust10pk`, `ust10pkd`, `ust10since`, `brentnow`, `brentyoy`, `brentyoyon`, `brenthighline`, `bspnow`, `ecbnow`, `imfea`, `bojnow`, `eps26`, `eps27`, `asiape`, `gaugenow`, `dvgeo`, `dvvol`) | Each live figure against the Macro tab: the Fed, the odds, the 10-year, Brent, BSP, the ECB, the BoJ, the IMF, Asia's earnings and multiple, the gauge, geopolitics, volatility | 1, 7 |
 | Report | 2 · Volatility (`volpara`, `rampmath`) | The curve's date and levels; overtaken or not | 4, 7 |
 | Report | 3 · Where the weight goes (`rweights`, `capwhy`) | One line per B holding with its weight in A; the rule's limits in force; B's moves against A | 6, 7 |
 | Report | 4 · Global Technology (`gthead`, `techgap`, `gtcorr`, `gtecrates`, `gtddline`) | Who holds it first, then the case | 7 |

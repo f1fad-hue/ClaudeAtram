@@ -28,13 +28,12 @@ import numpy as _np
 # NO WEEKDAY IS TYPED HERE. The comment on REVIEW_DATE said "(Saturday)" on a
 # Sunday, because a weekday written beside a date is a second copy of the date
 # that nobody updates. Both weekdays are derived and checked below instead.
-AS_OF = "2026-12-09"        # newest completed session carried (v150: Wednesday 9 Dec's in Seoul, Tokyo and Manila and the
-                            # peso's - Manila shut on 8 Dec, the Immaculate Conception; Tuesday 8 Dec's in New York, the
-                            # VIX, the Brent and WTI settles and the 2- and 10-year Treasuries, the 30-year at 7 Dec (8 Dec's
-                            # par row in one source). Each review's sessions are in its changelog entry (v144: this
-                            # comment had grown to a history of every review; the changelog keeps it).
-REVIEW_DATE = "2026-12-09"  # when this review was worked through (v150: Wednesday 9 Dec, 15:33 UTC, after Asia's and Manila's
-                            # 9 Dec closes and before New York's; the Fed decides at 19:00 UTC)
+AS_OF = "2026-12-09"        # newest completed session carried (v151: Wednesday 9 Dec's in New York, the VIX and Seoul,
+                            # Tokyo, Manila and the peso; the Brent and WTI settles and the Treasury curve at 8 Dec, 9 Dec's
+                            # in reads that disagree or market closes only; the 30-year at 7 Dec). Each review's sessions are
+                            # in its changelog entry.
+REVIEW_DATE = "2026-12-10"  # when this review was worked through (v151: Thursday 10 Dec, 02:21 UTC, after New York's 9 Dec
+                            # session and the Fed's decision; Seoul, Tokyo and Manila open; US November CPI at 13:30 UTC)
 
 # ----------------------------------------------------------------------------
 # INVESTMENT HORIZON
@@ -54,18 +53,11 @@ DD_CALIB_Y = 5.0                        # the window the -20%/-33% medians descr
 # ----------------------------------------------------------------------------
 
 MACRO = {
-    # THE FED MOVED. 16 September 2026: +25bp to 3.75-4.00%, the first increase
-    # since 2023, and UNANIMOUS - the three July dissenters got the whole committee.
-    # The "Hawkish repricing" stress row was written when a second hike returning to
-    # the 2026 strip was the tail; the dot plot now has it as the median.
-    "fed_funds_lower": 3.75,
-    "fed_funds_upper": 4.00,
-    "fed_dot_2026": 4.1,          # median end-2026 policy rate, i.e. one more hike
-    "fed_dots_one_more": 12,      # of 18, at 4.125%
-    "fed_dots_two_more": 4,       # of 18, at 4.375%
-    "fed_dots_participants": 18,
-    "fed_dot_one_more_level": 4.125,   # midpoint the 12 project
-    "fed_dot_two_more_level": 4.375,   # midpoint the 4 project
+    # THE FED: +25bp on 16 Sep to 3.75-4.00%, the first increase since 2023; a hold on 28 Oct; +25bp on 9 Dec (v151).
+    # v151: 9 Dec, +25bp to 4.00-4.25%, the second hike of 2026 (see fed_last_decision_date). The September dots for
+    # end-2026 (median 4.1%, the hike now delivered) and their distribution check RETIRED with the year they described.
+    "fed_funds_lower": 4.00,
+    "fed_funds_upper": 4.25,
     # SEPTEMBER CPI (BLS, 14 Oct): headline +0.6% m/m, 3.7% y/y from 3.4%, against
     # a 3.6% Dow Jones consensus; core +0.3% m/m (0.2% expected), 2.6% y/y from 2.4%
     # (2.5% expected). Gasoline +9.1% m/m and +34.2% y/y - over half the monthly
@@ -513,6 +505,9 @@ MACRO = {
     # par read alone; CNBC's 5.385 and 5.391 are market closes - not carried (ust_30y_disputed_8dec).
     "ust_30y": 5.37, "ust_30y_date": "2026-12-07",
     "ust_30y_disputed_8dec": [5.38, 5.385, 5.391],
+    # v151: 9 Dec, after the decision, market closes only: the 2-year about 4.80 and the 10-year about 4.96 (TheStreet), the
+    # 10-year 4.98 (Trading Economics) - the par row not yet readable.
+    "ust_2y_disputed_9dec": [4.80], "ust_10y_disputed_9dec": [4.96, 4.98],
     "ust_10y_disputed_20nov": [4.92, 4.932, 4.942, 4.99],
     # v133: 23 Nov - the official curve not yet readable; market closes disagree: DealPlexus 4.92, Investing.com 4.927,
     # Reuters 4.94 (+2.4bp; the 2-year +7.4bp to 4.69). 20 Nov held.
@@ -523,164 +518,22 @@ MACRO = {
     "ust_30y_high": 5.733, "ust_30y_high_date": "2026-10-07",  # highest since 2002
     "ust_curve_basis": "Treasury par curve closes (from 20 Oct; mid-session readings before)",
 
-    # The September meeting is DECIDED, so these now describe the NEXT move rather
-    # than a meeting that has happened. Carrying a "September odds" field past the
-    # September decision would be an input describing the past as if it were pending.
-    # The prose quotes DELTAS, and a delta is only auditable if both ends are
-    # published inputs. Two deltas, two baselines: the ONE-DAY move is off the 22nd
-    # (55%, CNBC: "increased from 55% on Tuesday, an 18-percentage-point increase"),
-    # and the move since the decision is off the first post-meeting reading (50.9%,
-    # 17 Sep). The first pass published "jumped from 50.9% to 73% in a day" - the
-    # WEEK's move described as the day's, which is the 4.94%-dated-the-18th error
-    # in a different field.
-    # DATED. Its date lived only in this comment, the defect every other market
-    # series was cured of on 21 Sep; the Fed odds were missed. A secondary read on
-    # 24 Sep put October at 73.5% and a desk note at "70%" - consistent with no
-    # material change, and neither is FedWatch itself, so 73.0 stays, dated.
-    # 26 Sep: a secondary page citing FedWatch "as of 25 Sep" reads 75.8% - the
-    # same direction, a couple of points firmer, and still not the tool itself.
-    # Held at 73.0 on the same rule; the 5-day bound on its date still passes.
-    # 28 Sep: secondary reads disagree - 72.3% ("CME FedWatch as of 28 Sep", via a
-    # tracker) and 64.2% (a weekly note, "from 57.6% a week earlier"). Recorded as a
-    # range; neither is the tool, and 73.0 (23 Sep) is at its 5-day bound today.
-    # 2 OCT, AFTER THE PAYROLLS (CNBC citing FedWatch): "only a 17% chance that
-    # the Fed increases rates by a quarter percentage point" in October. The week-
-    # earlier column of the same tool had HOLD at 35.8%, i.e. a hike at 64.2% -
-    # which corroborates the 28 Sep weekly note's 64.2% and settles that disputed
-    # range at its low end. December: 66.2% for a hike by then (FedWatch, 2 Oct).
-    # 6 OCT (Benzinga citing CME FedWatch): October 21.6%, December 86.2% - the
-    # December meeting firmed back toward where it stood before the payrolls.
-    # 14 OCT, AFTER THE CPI: about 22% before the release, ~50% at 9:21am ET (CME's
-    # own FedWatch account: "jumped to 50% post-CPI, from 22% a day ago"), 41.5% at
-    # midday, then 31.6% October and 89.7% December at 7:23pm ET (FXStreet via
-    # FinanceFeeds). Forbes' 2:45pm read (66% hold) and a 33.8% late print agree
-    # within three points; Reuters' factbox has December at 89.5%. The latest
-    # dated pair is carried; the intraday peak is kept beside it.
-    # 15-16 OCT: the PPI (+1.3% m/m) did NOT lift the odds - energy did the work -
-    # and Chair Warsh gave no signal on the 16th. CME FedWatch: 85.1% hold for
-    # October, i.e. 14.9% for a hike, and 88.9% for a hike by December (Invezz,
-    # 16 Oct); Schwab had October at 17% "from around 45% Wednesday"; CNBC "more
-    # than 80%" hold. Goldman reads a pause in October and a final hike in December.
-    # 19-20 OCT: no reading of the tool itself was reachable. Secondary reads agree
-    # on the shape and not the decimals - October hold 82.8-85.1% (a hike at
-    # ~15-17%; Forbes "about 15%" on the 19th), December 82.8% to 94% by source
-    # and hour. None is carried; the 16 Oct pair stays, dated, inside its 5-day bound.
-    # 21 OCT: secondary reads again agree on the shape - October hold 82.8-83.9%,
-    # December 90-94% - and none is the tool.
-    # 22 OCT, 09:12 GMT (FXStreet citing CME FedWatch): "about an 84% chance" of a hold
-    # next week, i.e. 16% for a hike, and 90% for a hike in December. Other reads that
-    # day span 13-16% (October) and 86-91.5% (December, fattail.ai's cumulative); the
-    # dated, tool-cited pair is carried and the 16 Oct pair becomes its baseline.
-    # 23 OCT (FXStreet citing the CME FedWatch Tool): a 92.8% chance of a hold next week,
-    # i.e. 7.2% for a hike - Yahoo has the same 7.2% - and 80.5% for a hike by December.
-    # The 22 Oct pair (16% / 90%) is its baseline; that read was before the Treasury rally.
-    # 26 OCT (FXStreet citing the CME FedWatch Tool, 05:32 GMT): a 90.6% chance of a
-    # hold on the 28th, i.e. 9.4% for a hike, and 79.7% for a hike in December. A
-    # futures calculation on CME's method that morning had 90.0% / 10.0%, and CNBC's
-    # close report "a 90% likelihood" of a hold; the tool-cited pair is carried. The
-    # 23 Oct pair (7.2% / 80.5%) is its baseline. Polymarket and Kalshi (about 7% on the
-    # 25th) are not the tool and are not carried.
-    # 27 OCT, near the close (Kiplinger's live page citing the CME FedWatch Tool: a 92.8%
-    # chance of a hold, from 90.6% earlier in the day; Forbes about 93% at 4:30pm ET):
-    # 7.2% for an October hike. December reads that day run from 71% to above 80% across
-    # outlets that do not say when they read the tool, so the 26 Oct 79.7% stays, dated.
-    # 28 OCT, THE OCTOBER MEETING DECIDED: a hold at 3.75-4.00%, 10-2, Governor Cook and
-    # Cleveland's Hammack preferring a quarter-point hike (the Fed's statement; CNBC; Fox
-    # Business). The statement has inflation "elevated". It was priced: FedWatch had a
-    # 92.8% hold on the eve (7.2% for a hike). The October odds fields are RETIRED with
-    # the meeting, as September's were on 17 Sep - an "October odds" input surviving the
-    # October decision would describe the past as pending (runbook 20); the readings
-    # stay in CLAIMS. The next move is December's.
-    "fed_oct_decision_date": "2026-10-28",
-    "fed_oct_votes_hold": 10, "fed_oct_votes_hike": 2,
-    # December, after the decision (28 Oct): "CME's FedWatch tool is currently
-    # projecting an 85% likelihood" of a hike (ABC News); "85% probability" (Kiplinger);
-    # Finimize 86.0% and Yahoo 84% at 1:27pm ET are other reads of the same afternoon.
-    # The baseline is the tool-cited 79.7% of 26 Oct; the 27 Oct reads were untimed.
-    # Carried at the sources' own precision (v81): "85%", not "85.0%" - a decimal no source
-    # gave (CNBC's 85.7% is a different read of the same afternoon).
-    # 29 Oct, after GDP and September PCE: 79.6% (Fox Business and IBTimes, citing the tool,
-    # "down from 84.2%" the day before - another read of the 28th's afternoon than the 85%
-    # carried). FXStreet's 74.9% and FXEmpire's ~83% are other hours of the same day.
-    # 2 Nov, after oil's fall, reads differ by source and hour - Reuters 76.6% (via Kitco), CNBC
-    # about 75%, Tradingpedia about 73% on the 3rd against 80% a week earlier - and none is
-    # in two sources, so the 29 Oct read is carried. All agree the odds fell.
-    # v91: Reuters' 2 Nov gold story has 77% "down from 80% a week earlier" (MarketScreener,
-    # mining.com, Business Recorder - one story, syndicated); on 3 Nov Schwab's open has 77% and
-    # FXStreet's afternoon item 79%. Still no two independent reads of one day: held, at its bound.
-    # v92 ROLLED, on the day the 29 Oct read would have passed its bound: on 4 Nov, before the
-    # ADP and ISM releases, ActionForex ("approximately 79.2%, compared with 77.4% at Tuesday's
-    # settlement") and Benzinga ("a 79.2% likelihood") read the tool alike. TechFlow's 81.2% (pre-ADP)
-    # and Futunn's 78.9% are other hours of the same day. The baseline is the 29 Oct read.
-    # v94 HELD: after the 5 Nov sell-off the reads fall but disagree - "about 66%" at Thursday's
-    # close (Pomegra) and 68.7% on the 6th before payrolls (Jinshi via TechFlow) - one source
-    # each, so the 4 Nov read is carried inside its five-day bound (to 9 Nov).
-    # v95: the reads after the 6 Nov payrolls - Daily Economics, Fox Business, BlockBeats, Real
-    # Estate News - are four numbers in four sources; none is carried.
-    "fed_hike_odds_dec_disputed_6nov_post": [75.1, 76.8, 77.7, 79.1],
-    # v98 RE-QUOTED AT 9 NOV, on the day the 4 Nov read passed its five-day limit: 84%, "up from
-    # 76% a day prior" (FXStreet, two pieces citing the tool), 84.2% on Monday (Forexuro), with
-    # Investing.com's "nearly 85%" and TheStreet Pro's 85% beside them; Friday's 76.8% chains to
-    # the "76%". Carried at the whole number the two agree on. The Weekend Spread's "near 80%",
-    # Leaf Ye's 78% and CappNotes' "near 77%" are earlier in the day or stale
-    # (fed_hike_odds_dec_disputed_9nov). 10 NOV IS NOT CARRIED: Governor Waller's London speech
-    # moved it, and the reads after it are 84.4% (TechFlow), 96.3% (Cointelegraph) and about 99%
-    # (investingLive).
-    "fed_hike_odds_dec_disputed_9nov": [77.0, 78.0, 80.0, 85.0],
-    "fed_hike_odds_dec_disputed_10nov": [84.4, 96.3, 99.0],
-    # After the CPI (13:30 UTC, 10 Nov) the tool "fully priced" at least a quarter-point (Reuters),
-    # the quarter-point itself at 84.7% to 88.3% and a HALF-POINT at 11%, 11.7%, 13.6%, 14% and
-    # 15.3% by read (Bloomingbit; InvestmentNews; BigGo; Axios; TradingKey) - no two alike, so the
-    # 9 Nov read stays the one carried.
-    # v100 RE-QUOTED AT 10 NOV, AFTER THE CPI, two days before the 9 Nov read's five-day limit: the
-    # tool no longer prices a hold. Investing.com: "no longer pricing in the possibility of a December
-    # hold", 88.8% for a quarter-point and 11.2% for a half; Bloomingbit: "unchanged 0%"; Reuters: a
-    # quarter-point "fully priced"; and the Manila Times on 11 Nov, a "112-percent chance" of a
-    # quarter-point. A hike by the meeting is carried at 100; the quarter/half split is not (the
-    # half-point reads below, Investing.com's 11.2% added). The 84.4%, 96.3% and 99% reads of 10 Nov
-    # were taken after Waller spoke and before the CPI.
-    "fed_50bp_odds_dec_10nov": [11.0, 11.2, 11.7, 13.6, 14.0, 15.3],
+    # THE FED'S MEETINGS (v151). Every FedWatch read from 17 Sep to 7 Dec - the September, October and December meetings'
+    # odds, their baselines, disputed reads and half-point splits - is in the changelog (v59-v150); a DECIDED meeting
+    # leaves its final read here, registered in RESOLVED_ODDS so prose quoting it must name the meeting, and no input
+    # names a decided meeting's live odds (runbook 20).
+    # 9 DEC, THE DECEMBER MEETING DECIDED: +25bp to 4.00-4.25%, 12-0, the second hike of 2026 (the Fed's statement and
+    # implementation note; Advisor Perspectives; Business Upturn); interest on reserves 4.15% from 10 Dec. FedWatch had a
+    # hike by the meeting at 100 from 10 Nov to 7 Dec. The October meeting (28 Oct, a hold, 10-2) is in the changelog.
+    "fed_last_decision_date": "2026-12-09", "fed_last_move_bp": 25,
+    "fed_last_votes_for": 12, "fed_last_votes_against": 0,
+    "fed_hike_odds_dec_final": 100.0, "fed_hike_odds_dec_meeting": "2026-12-09",
+    # THE NEXT MEETING, 26-27 Jan 2027 (the Fed's revised 2027 calendar of 12 Nov; ICBA; Bloomberg Government). FedWatch's
+    # January hike in two reads before the decision, not alike - 64.8% (8 Dec, Saxo) and 67% (9 Dec, CBS News) - and none
+    # after it in two sources, so none is carried; the reads are dated by the later one.
+    "fed_next_decision_date": "2027-01-27",
+    "fed_hike_odds_jan_reads": [64.8, 67.0], "fed_hike_odds_jan_reads_date": "2026-12-09",
     "fed_waller_core_trigger": 0.3,   # the monthly core CPI at which Waller would consider a half-point
-    # v104 RE-QUOTED AT 13 NOV, the 10 Nov read's limit being 15 Nov: still no hold priced. Stocktwits
-    # (Benzinga's weekend read, after Friday's close): 88.5% for a quarter-point and 11.5% for a half
-    # at the 8-9 Dec meeting; KuCoin's 12 Nov read: "100% implied probability of a rate hike"; a
-    # 16 Nov read has 95% and 5%. A hike by the meeting is carried at 100; the split is not.
-    # v113 RE-QUOTED AT 16 NOV: the Motley Fool's 16 Nov read of the tool, "a 100% chance of a Fed rate hike
-    # in December"; Jin10's 17 Nov read (via TechFlow), 95.7% for a quarter-point and 4.3% for a half - a hike
-    # by the meeting at 100 again. TheStreet's "roughly 93%" is the quarter-point share alone.
-    # v117 RE-QUOTED AT 19 NOV, after the FOMC minutes and Governor Waller's 19 Nov remarks: Seoul Economic
-    # Daily's 19 Nov read, 95.7% for a quarter-point and 4.3% for a half; its 20 Nov read, after Waller, 90.0%
-    # and 10.0%; another Thursday read, 90.7% and 9.3% (Trading and Investment News) - a hike by the meeting at
-    # 100 in every read; the half-point between 4.3% and 10% by read and hour, the split not carried.
-    "fed_50bp_odds_dec_19nov": [4.3, 9.3, 10.0],
-    # v135 RE-QUOTED AT 25 NOV, 19 Nov's read having reached its five-day limit: MarketSpeaker's 25 Nov snapshot, "December
-    # Fed Hike Odds Near 98%", 97.8% for a quarter-point and 2.2% for a hold; PANews, 97.8% with October's PCE. The first
-    # read since the minutes to put weight on a hold.
-    # v136 RE-QUOTED AT 27 NOV: 98.9% for a quarter-point (Longbridge; MarketIntelLabs' explainer, 98.9% on 27 Nov against
-    # 97.0% in its 25 Nov column).
-    # v137 RE-QUOTED AT 30 NOV, the 27 Nov read two days from its limit: a hike by the meeting at 100, a hold at 0, in two
-    # reads that split it differently - Jin10's (via Binance Square and FX Broker Trust's 1 Dec breakfast), 94.1% a
-    # quarter-point and 5.9% a half; MarketIntelLabs' 30 Nov snapshot, 95.8% and 4.2%. The split is not carried.
-    # v140 RE-QUOTED AT 2 DEC, after November's ADP count: a hike by the meeting at 100 again, in two reads - CNBC's, 91.5% a
-    # quarter-point and 8.5% a half; Squawk News', 100% with about 8% on a half. Jin10's pre-ADP read (via Binance Square),
-    # 91.2% a quarter-point, gives no half. The split is not carried.
-    # v145 RE-QUOTED AT 4 DEC, after November's payrolls: a hike by the meeting at 100, a hold at 0, in two reads that split
-    # it differently - Bloomingbit's and Trading and Investment News', 92.6% a quarter-point and 7.4% a half; AOL's, 88% and
-    # 13%, "essentially unchanged" from before the release. The split is a range.
-    "fed_hike_odds_dec": 100.0,   # v149: 7 Dec - CNBC (over 94% a quarter-point, over 5% a half); Wisevoter (93.6/6.4, 8 Dec)   # a hike by the 9 Dec meeting (FedWatch); printed "100.0%", as the tool shows it, so it cannot be mistaken for 19 Nov's "100%"
-    "fed_hike_odds_dec_date": "2026-12-07",
-    "fed_50bp_odds_dec_4dec": [4.4, 7.4, 13.0],
-    "fed_50bp_odds_dec_7dec": [6.4],   # v148: the Motley Fool's 4.4 (5 Dec, on Friday's close) added
-    # v133: 23 Nov reads disagree - Gate (CME FedWatch) 91.4% a quarter-point, 8.6% a hold; CNBC "roughly 98%". 19 Nov held.
-    "fed_hike_odds_dec_disputed_23nov": [91.4, 98.0],
-    # v135: other 25 Nov reads, not carried: 96.4% (Stocktwits) and 99.8% (Longbridge; Lookonchain, before the release).
-    "fed_hike_odds_dec_prev": 100.0, "fed_hike_odds_dec_prev_date": "2026-12-04",
-    # The 22 Oct evening reads (TheStreet 76%, Reuters about 80%) were recorded as a range
-    # in v65 and are superseded by the 23 Oct tool read.
-    # A settled reading of a DECIDED meeting. Kept for the record, and registered
-    # in RESOLVED_ODDS below so prose quoting it has to say which meeting and when:
-    # the US regional note said "the hike is 92.0% priced" in the present tense for
-    # five days after the hike had been delivered.
     "fed_hike_odds_sep_final": 92.0,
     "fed_hike_odds_sep_date": "2026-09-16",
     # SEPTEMBER PAYROLLS (BLS, 2 Oct): +29k against an 84k consensus; unemployment
@@ -900,7 +753,9 @@ MACRO = {
     # Japan's corporate goods prices, October (BoJ, 12 Nov 08:50 JST - 11 Nov 23:50 UTC; Reuters, via
     # Yahoo Finance; investingLive; News On Japan): 7.1% on the year from 6.8%, against 6.5% expected,
     # +0.7% on the month; import prices in yen +24.8%.
-    "jp_cgpi_oct": 7.1, "jp_cgpi_sep": 6.8, "jp_cgpi_oct_consensus": 6.5,
+    # v151: November (the BoJ, 10 Dec 08:50 JST): +7.7% on the year, matching the year's high, against 7.2% expected;
+    # October revised to 7.4% from 7.1%; +0.6% on the month (the BoJ; investingLive; PIQ Markets).
+    "jp_cgpi_nov": 7.7, "jp_cgpi_oct": 7.4, "jp_cgpi_nov_consensus": 7.2,
     # CHINA'S OCTOBER TRADE (customs, 10 Nov, 03:00 UTC, inside this review's cut-off): exports
     # +35.2% on the year against 33.5% expected, imports +41.6% from 31.0%, the surplus down to
     # $105.3bn from $133.53bn (CNBC; SCMP; investingLive).
@@ -1494,7 +1349,7 @@ MACRO = {
     # Nasdaq Equity Income's target charge as confirmed in v93 (justETF; Fidelity UK): the
     # forecast's fee_target must equal it while the check reads "confirmed".
     "qiap_target_confirmed": 0.35,
-    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-09",
+    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-10",
     # ASIAN MULTI-ASSET INCOME'S DISPUTED TRUST FEE (v75 CLAIMS; on the page from v77): ATRAM's
     # page has 1.50%, carried; the October 2025 KIID and uitf.com.ph 1.20%. Re-run 2026-10-28
     # (heldout_sens.run_refee) under the maximum-growth rule at 25%: the fund's net rises
@@ -1755,6 +1610,9 @@ MACRO = {
         ("2026-12-08", 90.75),
     ],
     "brent_disputed_1dec": [94.68],
+    # v151: 9 Dec in four reads, none alike - $89.70 (-1.16%, the Nation), $90.10 (-0.7%, PrimeXBT), $90.41 (Trading
+    # Economics) and $90.62 (Investing.com); 8 Dec's settle stays. WTI's $82.35 (+0.1%) is in one source (PrimeXBT).
+    "brent_disputed_9dec": [89.70, 90.10, 90.41, 90.62], "wti_disputed_9dec": [82.35],
     # ACROSS A ROLL the reported move is off the NEW contract's prior settle, which
     # is not in the front-month series. Carried here, dated by the session it is the
     # prior FOR, so the chain check uses the right base instead of failing or being
@@ -2414,6 +2272,10 @@ MACRO = {
         # print (vix_disputed_8dec).
         ("2026-12-07", 23.26),
         ("2026-12-08", 21.83),
+        # v151: 9 Dec 20.73, -1.10 (-5.04%), as stocks recovered from their fall on the Fed's projections (MSN's quote;
+        # Investing.com's quote; StockMarketWatch's digest; Swingfolio). 21.83 - 1.10 = 20.73. InsiderFinance's 20.79 at
+        # 3:59pm ET is another print (vix_disputed_9dec).
+        ("2026-12-09", 20.73),
     ],
     # EACH SESSION'S REPORTED MOVE, at the precision it was reported. The series
     # above was self-checking only in a comment ("each day's percentage move must
@@ -2440,7 +2302,7 @@ MACRO = {
         "2026-11-06": -9.01, "2026-11-09": -22.31, "2026-11-10": -2.31,
         "2026-11-11": -10.12, "2026-11-12": 6.92, "2026-11-13": 3.21,
         "2026-11-16": 18.70, "2026-11-17": 11.13, "2026-11-18": -3.53, "2026-11-19": 15.80,
-        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3, "2026-12-02": -4.57, "2026-12-03": 0.44, "2026-12-04": 17.39, "2026-12-07": 7.34, "2026-12-08": -6.15,
+        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3, "2026-12-02": -4.57, "2026-12-03": 0.44, "2026-12-04": 17.39, "2026-12-07": 7.34, "2026-12-08": -6.15, "2026-12-09": -5.04,
     },
     # 28 Sep WITHHELD: two reports, 16.07 ("+1.20, +8.07%") and 16.30 ("+1.43,
     # +9.62%), and BOTH reproduce from 14.87 - the chain cannot choose, and one
@@ -2739,10 +2601,15 @@ MACRO = {
     # unsealed an indictment over Megaspeed's diversion of Nvidia servers to China, Nvidia not charged (the AP's table, via
     # the Herald Review; CNBC; Portfolio Terminal; Swingfolio; Yahoo Finance; NBC News). 7222.54 + 34.54 = 7257.08;
     # 23826.04 + 200.06 = 24026.10; 50420.61 + 318.19 = 50738.80.
-    "equity_date": "2026-12-08",
-    "spx_close": 7257.08, "spx_chg_pct": 0.48, "spx_chg_pts": 34.54,
-    "nasdaq_close": 24026.10, "nasdaq_chg_pct": 0.84, "nasdaq_chg_pts": 200.06,
-    "dow_close": 50738.80, "dow_chg_pct": 0.63, "dow_chg_pts": 318.19,
+    # v151: 9 Dec: S&P +0.99 (+0.01%) to 7258.07; Nasdaq +37.28 (+0.16%) to 24063.38; Dow -3.63 (-0.01%) to 50735.17, after
+    # falling as much as about 1.4% when the Fed raised its rate and projected two more hikes in 2027, chip stocks leading the
+    # recovery (the AP, via the Toledo Blade; CNBC; Yahoo Finance; The Library). 7257.08 + 0.99 = 7258.07; 24026.10 + 37.28 =
+    # 24063.38; 50738.80 - 3.63 = 50735.17.
+    "equity_date": "2026-12-09",
+    "spx_close": 7258.07, "spx_chg_pct": 0.01, "spx_chg_pts": 0.99,
+    "nasdaq_close": 24063.38, "nasdaq_chg_pct": 0.16, "nasdaq_chg_pts": 37.28,
+    "dow_close": 50735.17, "dow_chg_pct": -0.01, "dow_chg_pts": -3.63,
+    "spx_8dec_chg_pct": 0.48, "nasdaq_8dec_chg_pct": 0.84, "nvda_10q_filed": "2026-12-09",
     "nvda_8dec_chg_pct": -0.8, "nvda_fall_streak_8dec": 5, "spx_7dec_chg_pct": -1.02, "nasdaq_7dec_chg_pct": -1.49,
     # v148: Nvidia fell 7.8% to $138.81 on 4 Dec (Forbes; Swingfolio's 7.81%; Business Standard), saying in an SEC filing it
     # would delay its 10-Q, taking the five extra days the rule allows, while it reviews senior managers' relationships not
@@ -2773,7 +2640,7 @@ MACRO = {
     # asserted in a sentence. This is the discipline that caught the 10-year's
     # dating error today and the VIX's on 17 Sep: a print that will not reproduce
     # the next session's published move is not a print.
-    "spx_prev": 7222.54, "nasdaq_prev": 23826.04, "dow_prev": 50420.61,   # v150: 7 Dec's closes
+    "spx_prev": 7257.08, "nasdaq_prev": 24026.10, "dow_prev": 50738.80,   # v151: 8 Dec's closes
     # WTI rolled on 22 Sep: October's final settle was 94.59, and from the 23rd the
     # front month is NOVEMBER. Its +1.81% is a move off November's own 22 Sep settle,
     # which no source found reports - so that prior is IMPLIED from the move, not
@@ -3059,7 +2926,10 @@ MACRO = {
     # until then the 75 in the fund's note traced only by landing within rounding of an
     # unrelated number (Brent's 75.5% y/y).
     "atrqiap_bench_ndx_pct": 75,
-    "fed_sep_2027": 4.1, "fed_sep_2028": 3.9, "fed_sep_2029": 3.6, "fed_sep_longrun": 3.2,
+    # v151: the DECEMBER projections (9 Dec): end-2027 4.6% from 4.1%, end-2028 4.1% from 3.9%, end-2029 3.6% as in
+    # September, the longer run 3.4% from 3.2% (Chair Warsh's statement; stockanalysis.com; EconoTimes; Advisor Perspectives).
+    "fed_sep_2027": 4.6, "fed_sep_2028": 4.1, "fed_sep_2029": 3.6, "fed_sep_longrun": 3.4,
+    "fed_sep_2027_prev": 4.1, "fed_sep_2028_prev": 3.9, "fed_sep_longrun_prev": 3.2, "fed_sep_date": "2026-12-09",
     "be_5y_6oct": 2.37, "be_5y": 2.48, "be_5y5y": 2.20,
     "imf_world_2026": 3.1, "imf_world_2027": 3.4, "imf_ph_2026": 3.4, "imf_ph_2027": 5.1,
     # THE YEAR-1 EVIDENCE (v103, 15 Nov 2026), for the budget gauge's 1-year view (owner, 15 Nov:
@@ -3459,7 +3329,7 @@ MACRO = {
     "vix_disputed_4dec": [19.99],   # v148: AD HOC News' 4 Dec print, against the 21.67 carried
     # v149: 7 Dec - TheStreet's 23.25, StockMarketWatch's 23.26, AD HOC News' 23.45: no two alike at v149. v150: 23.26 settled
     # (see vix_history); the other two stay as prints.
-    "vix_disputed_7dec": [23.25, 23.45], "vix_disputed_8dec": [21.54],
+    "vix_disputed_7dec": [23.25, 23.45], "vix_disputed_8dec": [21.54], "vix_disputed_9dec": [20.79],
     # v150: two reads of 8 Dec's futures board, not alike - December 21.70 and January 22.02 (Beinsure), December about 20.90
     # and January 22.00 (Saxo's options brief of 9 Dec) - both in contango; neither carried, the 19 Nov strip kept.
     "vix_futs_8dec_reads": [[21.70, 22.02], [20.90, 22.00]],
@@ -3854,11 +3724,10 @@ CATALYSTS = [
     # jobs report stays until New York's 4 Dec session is carried: it is out, and in no US price yet.
     # v148: RETIRED the US November jobs report (4 Dec) - New York's 4 Dec session is carried: payrolls -6,000, in the
     # growth and US notes.
-    ("2026-12-09", "Fed decision",
-     f"FedWatch has a hike at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}, "
-     f"the meeting the {_nword(MACRO['fed_oct_votes_hike'])} dissents of {_dday('fed_oct_decision_date')} pointed at; "
-     f"October's core CPI, {MACRO['us_core_cpi_oct_mom']}% on the month, met Governor Waller's test for considering a "
-     "half-point."),
+    # v151: RETIRED the Fed decision (9 Dec) - New York's 9 Dec session is carried: +25bp to 4.00-4.25%, 12-0, the projections
+    # at 4.6% for 2027, in the monetary and US notes. ADDED the next Fed decision, 27 Jan 2027 (the Fed's revised 2027
+    # calendar; ICBA; Bloomberg Government). Not added: the US December jobs report (8 Jan) and CPI (13 Jan), dated by the
+    # BLS's 2027 schedule alone so far.
     ("2026-12-10", "US November CPI",
      f"At 8:30 ET (the BLS's schedule), a day after the Fed: October's core rose {MACRO['us_core_cpi_oct_mom']}% on the "
      "month."),
@@ -3869,6 +3738,9 @@ CATALYSTS = [
      "No commitment was made in October; Lagarde's last months, with energy inflation still high."),
     ("2026-12-18", "BoJ decision",
      f"The BoJ held at {MACRO['boj_rate']:.2f}% on {_dday('boj_oct_decision_date')} with a hike flagged for December."),
+    (MACRO["fed_next_decision_date"], "Fed decision",
+     f"FedWatch put a January hike at {min(MACRO['fed_hike_odds_jan_reads'])}-{max(MACRO['fed_hike_odds_jan_reads']):g}% before "
+     f"the {_dday('fed_last_decision_date')} decision; the projections have {MACRO['fed_sep_2027']}% for the end of 2027."),
 ]
 # WHICH CLOCK DECIDES THAT A CATALYST HAS HAPPENED (2026-10-28). AS_OF is the newest
 # session carried, often Asia's, a day ahead of New York's. A US event is past once a US
@@ -4387,10 +4259,13 @@ def _a_an(x):
     w = str(x).split(".")[0].lstrip("-")
     return "an" if w.startswith("8") or w in ("11", "18") else "a"
 
-def _fed_26_27():
-    """The Fed's end-2026 and end-2027 medians in one phrase, joined only while they agree."""
-    a, b = MACRO["fed_dot_2026"], MACRO["fed_sep_2027"]
-    return f"{a}% at the end of 2026 and 2027" if a == b else f"{a}% at the end of 2026 and {b}% at the end of 2027"
+def _fed_move():
+    """v151: the last decision in words - 'raised its rate 25bp to', 'held at' or 'cut its rate 25bp to'."""
+    bp = MACRO["fed_last_move_bp"]
+    return "held at" if bp == 0 else f"{'raised' if bp > 0 else 'cut'} its rate {abs(bp)}bp to"
+def _fed_vote():
+    f_, a_ = MACRO["fed_last_votes_for"], MACRO["fed_last_votes_against"]
+    return f"{f_}-{a_}" + ("" if a_ == 0 else f", {_nword(a_)} dissenting")
 
 _u10 = dict(MACRO["ust_10y_history"])
 # v150: the first close of the latest flat run, so a run of equal closes is said once ("as at every close since 4 Dec")
@@ -4427,13 +4302,11 @@ def _bp_move(bp):
 
 # v110: each latest session's sources and reason, by date (see the US note).
 US_LATEST_REASON = {
-    "2026-12-08": (" (the AP's table, via the Herald Review; CNBC; Portfolio Terminal), tech rebounding a day before the Fed's "
-                   f"decision, while Nvidia fell a {_ordw(MACRO['nvda_fall_streak_8dec'])} day, {abs(MACRO['nvda_8dec_chg_pct'])}%, as the "
-                   "Justice Department unsealed an indictment over Megaspeed's diversion of Nvidia servers to China - Nvidia, not "
-                   "charged, received subpoenas as a witness (Yahoo Finance; NBC News). On 7 Dec the S&P had fallen "
-                   f"{abs(MACRO['spx_7dec_chg_pct']):.2f}% and the Nasdaq {abs(MACRO['nasdaq_7dec_chg_pct']):.2f}% on Nvidia's "
-                   "governance and Tesla's ended merger talks with SpaceX (Forbes; Swingfolio); the S&P is "
-                   f"{MACRO['spx_off_record_pct']}% under its record"),
+    "2026-12-09": (" (the AP, via the Toledo Blade; CNBC; Yahoo Finance), the S&P having fallen as much as about 1.4% when the Fed "
+                   "raised its rate and projected two more hikes in 2027, chip stocks leading the recovery (The Library); "
+                   "Nvidia filed its delayed 10-Q that day. On 8 Dec the S&P had risen "
+                   f"{MACRO['spx_8dec_chg_pct']:.2f}% and the Nasdaq {MACRO['nasdaq_8dec_chg_pct']:.2f}% as tech rebounded (the AP; "
+                   f"CNBC); the S&P is {MACRO['spx_off_record_pct']}% under its record"),
 }
 ASIA_LATEST_REASON = {
     ("2026-12-09", "2026-12-09"): (
@@ -4486,21 +4359,23 @@ REGIONS = {
                 f"{MACRO['us_unemployment_oct']}% only as the labour force shrank (the BLS; Morningstar). "
                 f"Inflation is the problem: October's core PCE rose {MACRO['us_core_pce_oct']}% on the year, and its consumer prices "
                 f"{MACRO['us_cpi_oct_mom']}%, core {MACRO['us_core_cpi_oct_mom']}%, each a tenth above forecast; "
-                f"{_nword(MACRO['fed_oct_votes_hike'])} Fed voters wanted a hike on {_dday('fed_oct_decision_date')}, FedWatch has one by "
-                f"December at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}, and the 10-year closed at "
+                f"the Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on "
+                f"{_dday('fed_last_decision_date')}, {_fed_vote()}, and projects {MACRO['fed_sep_2027']}% for the end of 2027, and "
+                "the 10-year closed at "
                 f"{MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}. The index was on {MACRO['spx_fwd_pe']}x forward earnings on "
                 f"{_dday('spx_fwd_pe_date')}, below its five- and ten-year averages. The anchor holds at 3.44 on two structural "
                 "points: the US is a net energy EXPORTER, a relative tailwind with "
                 f"Brent +{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']}, and NDX at {MACRO['ndx_fwd_pe']}x forward on its "
                 f"last verified reading sat below its 10y and 5y averages; J.P. Morgan's {MACRO['ltcma_edition']} lift to US large "
                 f"caps ({MACRO['ltcma_us_eq']}% from {MACRO['ltcma_us_eq_prev']}%) is already in every US fund's base return. "
-                "THREE YEARS: 3.0, 0.44 below the 3.44 anchor. The Fed's own path keeps "
+                "THREE YEARS: 3.0, 0.44 below the 3.44 anchor. The Fed's December path keeps "
                 f"policy above its {MACRO['fed_sep_longrun']}% long-run rate through all three - "
-                f"{_fed_26_27()}, {MACRO['fed_sep_2028']}% at end-2028 - "
+                f"{MACRO['fed_sep_2027']}% at the end of 2027, {MACRO['fed_sep_2028']}% at end-2028, {MACRO['fed_sep_2029']}% at "
+                "end-2029 - "
                 f"and the cyclically adjusted P/E is {MACRO['cape']}, against a {MACRO['cape_high']} record "
                 f"and a {MACRO['cape_median']} long-run median: a valuation that has historically cost "
                 "the next years' returns. FIVE YEARS (years 4-5): "
-                f"3.33, as policy reaches neutral ({MACRO['fed_sep_2029']}% at end-2029) and the "
+                f"3.33, as policy nears neutral ({MACRO['fed_sep_2029']}% at end-2029) and the "
                 "AI spending has either paid or been digested."),
     },
     "EUROPE": {
@@ -4606,8 +4481,9 @@ REGIONS = {
 REGION_Y1 = {
     "US": (2.78,
         f"The year ahead is the hiking end of the cycle: the futures price the Fed to about "
-        f"{MACRO['fed_mkt_2027_lo']}-{MACRO['fed_mkt_2027_hi']}% by late 2027, above its own {MACRO['fed_sep_2027']}% "
-        f"median (RateProbability; SOFR futures), with the 10-year at {MACRO['ust_10y']:.2f}%. Against it, analysts "
+        f"{MACRO['fed_mkt_2027_lo']}-{MACRO['fed_mkt_2027_hi']}% by late 2027, "
+        f"{'a little above' if MACRO['fed_mkt_2027_lo'] > MACRO['fed_sep_2027'] else 'about at'} its new {MACRO['fed_sep_2027']}% "
+        f"median (RateProbability; SOFR futures; the Fed), with the 10-year at {MACRO['ust_10y']:.2f}%. Against it, analysts "
         f"expect S&P 500 earnings to grow about {MACRO['spx_eps_2027_lo']:.0f}-{MACRO['spx_eps_2027_hi']}% in 2027 "
         f"(LSEG I/B/E/S; FactSet), the S&P is on {MACRO['spx_fwd_pe']}x forward, below its {MACRO['spx_fwd_pe_5y']}x "
         f"and {MACRO['spx_fwd_pe_10y']}x averages, and the IMF has growth "
@@ -4692,7 +4568,7 @@ _STRIP_OVER = abs(_STRIP_MOVE) > STRIP_OVERTAKEN_PCT
 # volatility note "CUT to 1.5" - v94's moves - in a review that held both.
 # The last review's scores, on 1-5: v120's, unchanged since v117's two moves (v119 carried v117's 1-10
 # scores across by the fixed map 1 -> 1, 5.5 -> 3, 10 -> 5 at 2dp, which is what the page published).
-DRIVER_PREV = ("v149", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
+DRIVER_PREV = ("v150", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.44,
                        "Growth momentum": 2.33, "Corporate earnings": 3.67, "Valuation support": 4.33,
                        "Volatility & risk appetite": 1.22, "Geopolitics & energy": 1.11})
 # (Defined above DRIVERS from v117, whose notes quote the score they move from.)
@@ -4700,8 +4576,8 @@ DRIVER_PREV = ("v149", {"Monetary policy & liquidity": 1.44, "Inflation trajecto
 # v118: what the latest VIX close was, keyed by its session (see US_SUMMARY_BY_DATE), so the claim cannot
 # outlive the close it describes; the "highest close" is also read from the series.
 VIX_LATEST_REASON = {
-    "2026-12-08": ("as stocks rebounded a day before the Fed's decision (AD HOC News; CNBC's quote; Investing.com's quote; "
-                   f"Beinsure's {MACRO['vix_disputed_8dec'][0]} is another print)"),
+    "2026-12-09": ("as stocks recovered from their fall on the Fed's projections (MSN's quote; Investing.com's quote; "
+                   f"StockMarketWatch's digest; InsiderFinance's {MACRO['vix_disputed_9dec'][0]} at 3:59pm ET is another print)"),
 }
 # v150: THE TRIGGER SINCE THE STEP. v149 cut the score to 1.22 on 7 Dec's close, the second running over the long run, while
 # that close was still unsettled (three reads, none alike, every one over 19.5); v150 settles it at 23.26 into the series, so
@@ -4720,18 +4596,19 @@ DRIVERS = [
     # v144 (owner, 2026-12-04: "make the pages and tabs concise"): the run of FedWatch reads since 6 Nov, the disputed
     # prints and the 10-year's closes from 2 to 24 Nov went to the changelog; the note keeps the case and the latest.
     ("Monetary policy & liquidity", 0.2, 1.44,
-     f"HELD at 1.44. The Fed held at {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on {_dday('fed_oct_decision_date')}, "
-     f"{MACRO['fed_oct_votes_hold']}-{MACRO['fed_oct_votes_hike']}, Governor Cook and Cleveland's Hammack for a hike, and the "
-     "minutes, out on 18 Nov, have almost all members judging further hikes likely appropriate, a couple open to more than "
-     "a quarter-point in December if inflation disappoints (CNBC; FXStreet). Inflation has not helped: October's core CPI "
+     f"HELD at 1.44. The Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on "
+     f"{_dday('fed_last_decision_date')}, {_fed_vote()}, "
+     # v151: said only of a hike - a word typed for one meeting misprints at the next (trap 'A word typed for one meeting')
+     f"{'the hike the score assumed and FedWatch had priced, and its projections have more: the median' if MACRO['fed_last_move_bp'] > 0 else 'and its projections put the median'} "
+     f"at {MACRO['fed_sep_2027']}% at the end of 2027 ({MACRO['fed_sep_2027_prev']}% in September), "
+     f"{MACRO['fed_sep_2028']}% in 2028 and {MACRO['fed_sep_2029']}% in 2029, the longer-run rate raised to "
+     f"{MACRO['fed_sep_longrun']}% from {MACRO['fed_sep_longrun_prev']}% (the Fed; Advisor Perspectives; stockanalysis.com; "
+     "EconoTimes). Inflation has not helped: October's core CPI "
      f"rose {MACRO['us_core_cpi_oct_mom']}% on the month against {MACRO['us_core_cpi_oct_mom_consensus']}% expected, the "
      f"{MACRO['fed_waller_core_trigger']}% Governor Waller set for considering a half-point (BLS; CNBC), and October's core "
-     f"PCE rose {MACRO['us_core_pce_oct']}% on the year. FedWatch has a hike by the 9 Dec meeting at "
-     f"{MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}, a half-point at {MACRO['fed_50bp_odds_dec_7dec'][0]}% "
-     "(CNBC; Wisevoter), as on "
-     f"{_dday('fed_hike_odds_dec_prev_date')} after November's payrolls fell by {abs(MACRO['us_payrolls_nov']):,} (a half-point "
-     f"at {min(MACRO['fed_50bp_odds_dec_4dec'])}% to {max(MACRO['fed_50bp_odds_dec_4dec']):.0f}% in that day's reads: Bloomingbit; "
-     "AOL; the Motley Fool): one weak month did not move it. On official closes the 10-year was "
+     f"PCE rose {MACRO['us_core_pce_oct']}% on the year. FedWatch put a hike at the {_dday('fed_next_decision_date')} meeting "
+     f"at {min(MACRO['fed_hike_odds_jan_reads'])}% and {max(MACRO['fed_hike_odds_jan_reads']):g}% in two reads before the "
+     "decision (Saxo; CBS News), not alike, so neither is carried. On official closes the 10-year was "
      f"{_u10['2026-12-01']:.2f}% on 1 Dec, back above 5% for the first time since 20 Nov as October's job openings reached "
      f"{MACRO['us_jolts_oct_m']}m, {_u10['2026-12-03']:.2f}% on 3 Dec"
      + (", its December high, and " if _u10['2026-12-03'] == max(v for d, v in MACRO['ust_10y_history'] if d >= '2026-12-01') else " and ")
@@ -4742,7 +4619,9 @@ DRIVERS = [
      f"{MACRO['ust_2y']:.2f}% ({_dday('ust_2y_date')}), from {MACRO['ust_2y_prev']:.2f}% a session earlier, and the 30-year "
      f"at {MACRO['ust_30y']:.2f}% ({_dday('ust_30y_date')}) (the Treasury's par row, via Kalshi; Forbes); its "
      f"{_dday('ust_10y_date')} row is in one par source ({min(MACRO['ust_30y_disputed_8dec']):.2f}%, Forbes) beside CNBC's "
-     "market closes, not carried. "
+     f"market closes, not carried; {_dday('equity_date')}'s are market closes too, the 10-year "
+     f"{min(MACRO['ust_10y_disputed_9dec']):.2f}-{max(MACRO['ust_10y_disputed_9dec']):.2f}% after the decision (TheStreet; "
+     "Trading Economics). "
      f"The 10-year's {_dday('ust_10y_peak_date')} intraday high of "
      f"{MACRO['ust_10y_peak']}%, above the {_dday('ust_10y_peak_prev_date')} peak of {MACRO['ust_10y_peak_prev']}%, was the "
      f"highest since {MACRO['ust_10y_peak_since']}. The ECB held at {MACRO['ecb_depo']:.2f}% on "
@@ -4755,8 +4634,10 @@ DRIVERS = [
      f"{_bp_move(MACRO['ph_tbill_chg_bp'][2])} to {MACRO['ph_tbill_364']}% (BusinessWorld; BusinessMirror; Context.ph)"
      # v149: ", ending the run" was 1 Dec's - true once; every tenor lower is this auction's own description
      + (", every tenor lower" if max(MACRO['ph_tbill_chg_bp']) < 0 else "") + ". "
-     f"Held: a December hike is the path the score assumed, priced at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}; a half-point is a minority "
-     "price, not the expectation. It would be cut if the half-point became the base case."),
+     f"Held: the hike was the path the score assumed, and the projections' {MACRO['fed_sep_2027']}% for 2027 comes up to what the "
+     f"futures already priced ({MACRO['fed_mkt_2027_lo']}-{MACRO['fed_mkt_2027_hi']}%). Next: a half-point at any meeting, or "
+     f"the median for 2027 raised above {MACRO['fed_sep_2027']}%, cuts it to 1.22; the futures pricing no 2027 hike raises it "
+     "to 1.67."),
     ("Inflation trajectory", 0.15, 1.44,
      f"HELD at 1.44. October's CPI rose {MACRO['us_cpi_oct_mom']}% on the month against {MACRO['us_cpi_oct_mom_consensus']}% "
      f"expected, after September's {MACRO['us_cpi_sep_mom']}%, and core {MACRO['us_core_cpi_oct_mom']}% against "
@@ -4775,7 +4656,11 @@ DRIVERS = [
      + (f"{_dval(MACRO['brent_yr_ago_date'])} {MACRO['brent_yr_ago_date'][:4]}, {_nword(MACRO['brent_yr_ago_gap_d'])} days short of a year "
         "(no nearer settle was found in two sources)" if MACRO["brent_yr_ago_stale"] else "a year earlier")
      + f"; {_wti_month} WTI settled at "
-     f"${MACRO['wti_settle']:.2f} on {_dday('wti_date')}. The euro area's November flash is {MACRO['ea_hicp_nov_flash']}%, from "
+     f"${MACRO['wti_settle']:.2f} on {_dday('wti_date')}"
+     # v151: the next session's settle in reads that disagree is said, not carried
+     + (f"; 9 Dec's Brent settle is in four reads from ${min(MACRO['brent_disputed_9dec']):.2f} to "
+        f"${max(MACRO['brent_disputed_9dec']):.2f}, none alike, not carried" if MACRO['brent_date'] == '2026-12-08' else "")
+     + f". The euro area's November flash is {MACRO['ea_hicp_nov_flash']}%, from "
      f"{MACRO['ea_hicp_oct']}% in October and under the {MACRO['ea_hicp_nov_consensus']}% expected, energy "
      f"{MACRO['ea_energy_nov_flash']}% from {MACRO['ea_energy_oct']}% and core {MACRO['ea_core_nov_flash']}% (Eurostat; "
      f"FourWeekMBA; MLQ), and Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November from "
@@ -4788,8 +4673,8 @@ DRIVERS = [
      f"{MACRO['china_cpi_nov']}%, from {MACRO['china_cpi_oct']}%, "
      + ("as expected" if MACRO['china_cpi_nov'] == MACRO['china_cpi_nov_consensus'] else f"against {MACRO['china_cpi_nov_consensus']}% expected")
      + " (Xinhua; China Daily). Japan's corporate goods prices rose "
-     f"{MACRO['jp_cgpi_oct']}% on the year in October from {MACRO['jp_cgpi_sep']}%, against {MACRO['jp_cgpi_oct_consensus']}% "
-     "expected (the BoJ; Reuters, via Yahoo Finance). Held: oil's fall has begun to reach the price indexes abroad - "
+     f"{MACRO['jp_cgpi_nov']}% on the year in November, from a revised {MACRO['jp_cgpi_oct']}%, against "
+     f"{MACRO['jp_cgpi_nov_consensus']}% expected (the BoJ; investingLive; PIQ Markets). Held: oil's fall has begun to reach the price indexes abroad - "
      "Manila's transport and the euro area's energy - but not the US core the Fed is hiking on; October's, a tenth above "
      "forecast and led by shelter, is more than energy passing through, and 1.44 already scores an inflation problem. "
      "Next: a US November core CPI (10 Dec) of 0.2% or less on the month raises it to 1.56; another above forecast keeps it."),
@@ -4857,10 +4742,14 @@ DRIVERS = [
      f"{_ordw(MACRO['nvda_fall_streak_8dec'])} day, {abs(MACRO['nvda_8dec_chg_pct'])}%, as the Justice Department unsealed an "
      "indictment over Megaspeed's diversion of Nvidia servers to China - Nvidia, not charged, received subpoenas as a witness "
      "(Yahoo Finance; NBC News; Al Jazeera). "
-     "Held: the profits keep coming and the quarter's growth estimate rose; what is questioned - twice on 4 Dec - is "
-     "whether the spending that buys them goes on and how the largest supplier is run, not its reported numbers. Next: the "
-     f"10-Q not filed by {_dday('nvda_10q_due_extended')}, the end of the extra days, or a restatement of the quarter, cuts it to "
-     "3.44; filed with the numbers unchanged, it holds."),
+     f"Nvidia filed the 10-Q on {_dday('nvda_10q_filed')}"
+     + (", the last of the extra days," if MACRO['nvda_10q_filed'] == MACRO['nvda_10q_due_extended'] else
+        ", inside the extra days," if MACRO['nvda_10q_filed'] < MACRO['nvda_10q_due_extended'] else ", after the extra days,")
+     + " with no restatement: it reports the "
+     "material weaknesses as not having misstated past results, and that the SEC, the Justice Department and Commerce are "
+     "investigating matters related to Megaspeed (CNBC; its SEC filing). Held on the step the note set - filed with the numbers "
+     "unchanged, it holds: what is questioned is whether the spending goes on and how the largest supplier is run, not its "
+     "reported numbers. Next: a restatement of any quarter, or a finding that changes its reported numbers, cuts it to 3.44."),
     # RAISED 8.0 -> 8.5 (v117, 2026-11-21): the S&P fell 8.6% in the week to 20 Nov on earnings estimates still
     # rising, the condition the v94-v116 hold ("the S&P has risen since") said was missing. HELD (v118).
     ("Valuation support", 0.1, 4.33,
@@ -5007,10 +4896,18 @@ DRIVER_NEUTRAL = NEUTRAL_5
 _VOL3Y = next(v["implied"] for v in VOL_TS if v["label"] == "3Y")   # the curve's 3-year implied vol, for the path note
 DRIVER_PATH = {
     "Monetary policy & liquidity": {"3Y": 2.11, "5Y": 2.78,
-        "why": f"The Fed's own September path keeps its rate above the {MACRO['fed_sep_longrun']}% it "
-               f"calls neutral for three years - {_fed_26_27()}, "
-               f"{MACRO['fed_sep_2028']}% in 2028 - and BSP, hiking now, only hints at easing in 2027: 2.11 "
-               f"for years 1-3. Then {MACRO['fed_sep_2029']}% in 2029, close to neutral: 2.78 for years 4-5."},
+        # v151: HELD on the December projections. The path is higher (2027 {fed_sep_2027} from 4.1, 2028 4.1 from 3.9), but so is
+        # the neutral it is measured against (3.4 from 3.2): 1.2, 0.7 and 0.2 points over it in 2027-2029, against 0.9, 0.7
+        # and 0.4 over 3.2 in September - on average about as far above neutral (0.70 points against 0.67).
+        "why": f"The Fed's December path has its rate at {MACRO['fed_sep_2027']}% at the end of 2027, {MACRO['fed_sep_2028']}% "
+               f"in 2028 and {MACRO['fed_sep_2029']}% in 2029, against a neutral it now puts at {MACRO['fed_sep_longrun']}%, from "
+               f"{MACRO['fed_sep_longrun_prev']}%: {MACRO['fed_sep_2027'] - MACRO['fed_sep_longrun']:.1f}, "
+               f"{MACRO['fed_sep_2028'] - MACRO['fed_sep_longrun']:.1f} and {MACRO['fed_sep_2029'] - MACRO['fed_sep_longrun']:.1f} "
+               f"points over it, against {MACRO['fed_sep_2027_prev'] - MACRO['fed_sep_longrun_prev']:.1f}, "
+               f"{MACRO['fed_sep_2028_prev'] - MACRO['fed_sep_longrun_prev']:.1f} and "
+               f"{MACRO['fed_sep_2029'] - MACRO['fed_sep_longrun_prev']:.1f} over {MACRO['fed_sep_longrun_prev']}% in September - on "
+               "average about as far above neutral - and BSP, hiking now, only hints at "
+               f"easing in 2027: 2.11 for years 1-3. Then {MACRO['fed_sep_2029']}% in 2029, close to neutral: 2.78 for years 4-5."},
     "Inflation trajectory": {"3Y": 2.22, "5Y": 2.89,
         "why": f"BSP sees {MACRO['bsp_cpi_2026']}% this year and {MACRO['bsp_cpi_2027']}% in 2027 before "
                f"{MACRO['bsp_cpi_2028']}% in 2028, and the US prices {MACRO['be_5y_6oct']}-{MACRO['be_5y']}% a year "
@@ -5059,7 +4956,8 @@ VOL_FWD_Y23 = round(math.sqrt((3 * horizon_vol(3.0) ** 2 - VOL_1Y ** 2) / 2), 2)
 DRIVER_Y1 = {
     "Monetary policy & liquidity": (1.44,
         f"The futures price the Fed to about {MACRO['fed_mkt_2027_lo']}-{MACRO['fed_mkt_2027_hi']}% by late 2027, "
-        f"above its own {MACRO['fed_sep_2027']}% median for the end of 2027 (RateProbability; SOFR futures), BSP "
+        f"{'a little above' if MACRO['fed_mkt_2027_lo'] > MACRO['fed_sep_2027'] else 'about at'} its new {MACRO['fed_sep_2027']}% "
+        "median for the end of 2027 (RateProbability; SOFR futures; the Fed), BSP "
         f"is at {MACRO['bsp_rrp']:.2f}% after its {MACRO['bsp_hike_bp']}bp hike and the BoJ has a December hike flagged: "
         "the next twelve months are the hiking end of the cycle, as hostile as now - 1.44."),
     "Inflation trajectory": (1.78,
@@ -5112,15 +5010,16 @@ RELEASE_CLOCK_FAMILIES = ["us_cpi", "us_core_cpi", "us_ppi", "us_pce", "us_core_
                           "us_ism_mfg", "ph_cpi", "ph_pmi", "ea_hicp", "ea_pmi_comp", "kr_cpi", "china_pmi", "china_cpi",
                           "china_ppi", "jp_tokyo_core_cpi"]
 RELEASE_CLOCK_D = 45
-DRIVER_M6_DATE = "2026-12-09"   # v150: re-read on 9 Dec (New York +0.48% on 8 Dec, the VIX 21.83 and still over its long run, Brent $90.75, the EIA's December outlook about $85 for 2027, China's November factory prices +5.3%, a December hike still 100.0% priced); none moved. Earlier re-reads: the changelog.
+DRIVER_M6_DATE = "2026-12-10"   # v151: re-read on 10 Dec (the Fed's hike and its projection of 4.6% for 2027, FedWatch's January reads 64.8-67%, the VIX 20.73, New York flat on 9 Dec, Japan's November wholesale prices +7.7%); none moved. Earlier re-reads: the changelog.
 VOL_6M = round(horizon_vol(0.5), 2)
 VOL_FWD_M712 = round(math.sqrt(2 * VOL_1Y ** 2 - VOL_6M ** 2), 2)   # the forward vol of months 7-12
 DRIVER_M6 = {
     "Monetary policy & liquidity": (1.44,
-        "The futures price the Fed's December hike and more into early 2027, a majority chance of another by "
-        "March (TheStreet, citing FedWatch; RateProbability), and most banks expect BSP to hike again on "
-        f"{_dday('bsp_next_meeting')} (BusinessMirror; the Tribune, citing BPI): the half-year ahead is the hiking end "
-        "of the cycle, as hostile as now - 1.44, as for the year."),
+        f"The Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on {_dday('fed_last_decision_date')} and "
+        f"projects {MACRO['fed_sep_2027']}% for the end of 2027; FedWatch put a January hike at "
+        f"{min(MACRO['fed_hike_odds_jan_reads'])}-{max(MACRO['fed_hike_odds_jan_reads']):g}% before the decision (Saxo; CBS News), "
+        f"and most banks expect BSP to hike again on {_dday('bsp_next_meeting')} (BusinessMirror; the Tribune, citing BPI): the "
+        "half-year ahead is the hiking end of the cycle, as hostile as now - 1.44, as for the year."),
     "Inflation trajectory": (1.56,
         f"Prices rise fastest in the months just ahead: US PCE inflation was {MACRO['us_pce_oct']}% in October, and "
         f"Philippine inflation, though it slowed to {MACRO['ph_cpi_nov']}% in November, transport {MACRO['ph_cpi_nov_transport']}%, "
@@ -5167,7 +5066,7 @@ GAUGE_PATH = {h: wavg2((w, DRIVER_PATH[n][h]) for n, w, _, _ in DRIVERS) for h i
 # story of one session ("the S&P's seventh straight fall", "its lowest close since April 2020"), so a roll that
 # does not write the new session's stops the build instead of printing the old story beside new numbers.
 US_SUMMARY_BY_DATE = {
-    "2026-12-08": f"Held: the Nasdaq {'rose' if MACRO['nasdaq_chg_pct'] > 0 else 'fell'} {abs(MACRO['nasdaq_chg_pct']):.2f}% and the S&P {'rose' if MACRO['spx_chg_pct'] > 0 else 'fell'} {abs(MACRO['spx_chg_pct']):.2f}% on {_dday('equity_date')}, tech rebounding a day before the Fed's decision while Nvidia fell a {_ordw(MACRO['nvda_fall_streak_8dec'])} day, the S&P {MACRO['spx_off_record_pct']}% under its record; the 10-year was {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')} and FedWatch has a December hike at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}.",
+    "2026-12-09": f"Held: the S&P ended {_dday('equity_date')} {'up' if MACRO['spx_chg_pct'] > 0 else 'down'} {abs(MACRO['spx_chg_pct']):.2f}% and the Nasdaq {'up' if MACRO['nasdaq_chg_pct'] > 0 else 'down'} {abs(MACRO['nasdaq_chg_pct']):.2f}%, the S&P having fallen as much as about 1.4% when the Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% and projected {MACRO['fed_sep_2027']}% for 2027, the S&P {MACRO['spx_off_record_pct']}% under its record; the 10-year was {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}.",
 }
 ASIA_SUMMARY_BY_DATE = {
     ("2026-12-09", "2026-12-09"): f"Held: the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} and the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} on {_dday('kospi_latest_date')}, chip names leading down before the Fed's decision, after rising {MACRO['kospi_8dec_chg_pct']:.2f}% and {MACRO['nikkei_8dec_chg_pct']:.2f}% on 8 Dec; China's November exports rose {MACRO['china_exports_nov_yoy']}% and imports {MACRO['china_imports_nov_yoy']}%, and Japan's third-quarter contraction was revised to {abs(MACRO['jp_gdp_q3_saar'])}% annualised.",
@@ -5176,11 +5075,11 @@ PH_SUMMARY_BY_DATE = {
     ("2026-12-09", "2026-12-09"): f"Held: the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on {_dday('psei_date')}, its highest close since {_dday('psei_high_since_9dec')}, and the peso firmed {abs(MACRO['usdphp_chg_ctvo']):g} centavos to {f"{MACRO['usdphp']:.3f}".rstrip("0")} off {_dday('usdphp_record_date')}'s record low, before the Fed's decision; October's unemployment rose to {MACRO['ph_unemp_oct']}%, November inflation slowed to {MACRO['ph_cpi_nov']}%, and BSP meets on {_dday('bsp_next_meeting')}.",
 }
 SUMMARY = {
-    "Monetary policy & liquidity": f"Held: the October minutes have almost all members expecting further hikes and FedWatch has a December hike at {MACRO['fed_hike_odds_dec']}% on {_dday('fed_hike_odds_dec_date')}, {'as' if MACRO['fed_hike_odds_dec'] == MACRO['fed_hike_odds_dec_prev'] else 'from ' + str(MACRO['fed_hike_odds_dec_prev']) + '%'} on {_dday('fed_hike_odds_dec_prev_date')}; the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}, the 2-year at {MACRO['ust_2y']:.2f}%{' on ' + _dday('ust_2y_date') if MACRO['ust_2y_date'] != MACRO['ust_10y_date'] else ''}, and Manila's 91-day bill rate {_bp_move(MACRO['ph_tbill_chg_bp'][0]).split()[0]} to {MACRO['ph_tbill_91']}% on {_dday('ph_tbill_date')}.",
+    "Monetary policy & liquidity": f"Held: the Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on {_dday('fed_last_decision_date')}, {_fed_vote()}{', as priced,' if MACRO['fed_last_move_bp'] > 0 and MACRO['fed_hike_odds_dec_final'] >= 90 else ','} and its projections put the median at {MACRO['fed_sep_2027']}% at the end of 2027, from {MACRO['fed_sep_2027_prev']}%; the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}, the 2-year at {MACRO['ust_2y']:.2f}%{' on ' + _dday('ust_2y_date') if MACRO['ust_2y_date'] != MACRO['ust_10y_date'] else ''}, and Manila's 91-day bill rate {_bp_move(MACRO['ph_tbill_chg_bp'][0]).split()[0]} to {MACRO['ph_tbill_91']}% on {_dday('ph_tbill_date')}.",
     "Inflation trajectory": f"Held: October's CPI rose {MACRO['us_cpi_oct_mom']}% on the month and core {MACRO['us_core_cpi_oct_mom']}%, each a tenth above forecast, while Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November; Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, +{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']}.",
     "Growth momentum": f"Held at 2.33, where v145 cut it from 2.44: US payrolls fell by {abs(MACRO['us_payrolls_nov']):,} in November against {MACRO['us_payrolls_nov_consensus_range'][0]:,} to {MACRO['us_payrolls_nov_consensus_range'][1]:,} expected, September and October revised down {abs(MACRO['us_payrolls_rev_2m']):,}, though claims are {MACRO['us_claims_nov28'] // 1000}k, the fewest since {MACRO['us_claims_low_since_year']}, and ISM services rose to {MACRO['us_ism_svc_nov']}; Philippine growth slowed to {MACRO['ph_gdp_q3']}% in the third quarter against {MACRO['ph_gdp_q3_poll']}% expected, and the consumer is still the weak point.",
     # v147: led with 20-23 Nov's sessions two weeks on; the case now, from the note (a day's move reads its day's key)
-    "Corporate earnings": f"Held, the strongest pillar: third-quarter growth is blended at {MACRO['factset_q3_growth']}% (FactSet, {_dday('factset_date')}) and Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}% to ${MACRO['nvda_q3_rev_bn']}bn. What is questioned is the spending and the governance, not the profits: Nvidia fell {MACRO['nvda_4dec_drop_pct']}% on 4 Dec on its delayed 10-Q, due by {_dday('nvda_10q_due_extended')}, and again on 7 Dec and 8 Dec on a reported US probe and an indictment over Megaspeed, in which it is not charged.",
+    "Corporate earnings": f"Held, the strongest pillar: third-quarter growth is blended at {MACRO['factset_q3_growth']}% (FactSet, {_dday('factset_date')}) and Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}% to ${MACRO['nvda_q3_rev_bn']}bn. What is questioned is the spending and the governance, not the profits: Nvidia fell {MACRO['nvda_4dec_drop_pct']}% on 4 Dec on its delayed 10-Q, and again on 7 Dec and 8 Dec on a reported US probe and an indictment over Megaspeed, in which it is not charged; it filed the 10-Q on {_dday('nvda_10q_filed')} with no restatement.",
     "Valuation support": f"Held at 4.33, raised from 4.11 on 21 Nov: the S&P has fallen {abs(MACRO['spx_since_fwd_pe_pct'])}% since FactSet's {MACRO['spx_fwd_pe']}x reading on earnings estimates that have not, putting it near {MACRO['spx_fwd_pe_implied']}x against five- and ten-year averages of {MACRO['spx_fwd_pe_5y']}x and {MACRO['spx_fwd_pe_10y']}x; the KOSPI is {MACRO['kospi_off_2oct_pct']}% below its 2 Oct close.",
     "Volatility & risk appetite": f"Held at 1.22, cut from 1.44 at the 8 Dec review on two closes back over the long run: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve carried, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in backwardation{' and now overtaken' if _STRIP_OVER else ''}, and two reads put 8 Dec's board in contango. It moves the headline gauge only.",
     "Geopolitics & energy": f"Held at 1.11, the owner's decision pending: confirmed, the New York Times' report of at least {MACRO['nyt_escorted_ships_hit_nov']} escorted ships hit in late November, which the Pentagon disputes, is the convoy clash the trigger names, a step onto the floor; a Qatari LNG carrier was struck on 7 Dec and a Saudi gas plant hit on 8 Dec, neither shutting an export terminal, and February Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}.",
@@ -6284,7 +6183,7 @@ TARGET_CHECK_FIRST_BY = {}
 # (1.50%, one source each), the holdings lists (no list newer than the carried ones in two sources), the payers' rates (re-read
 # 6 Dec), the long-run assumptions' edition (J.P. Morgan's 2027, unchanged) and the held-out re-run. Not re-done: ATRAM's own
 # fund pages (not readable), the target share classes and charges, and the 1-year test (uitf.com.ph blocked).
-TARGET_CHECK_WEEK_GAP = ("This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target "
+TARGET_CHECK_WEEK_GAP = ("This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target "
                          "share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov.")
 for _f in F + F_ADD:
     _st, _tx = TARGET_CHECKS[_f["id"]]
@@ -6431,7 +6330,7 @@ DDG_REVIEWS = [("2026-10-31", 2.93), ("2026-11-30", 2.93)]
 DDG_RULE_DATE = "2026-11-15"
 # v110: the date the year-1 readings were last researched - not the owner's rule date above, which the
 # v103 check compared with the data date by mistake and which would have failed at the first roll.
-DRIVER_Y1_DATE = "2026-12-09"   # v150: re-read on 9 Dec with the six-month readings; none moved. Earlier re-reads: the changelog.
+DRIVER_Y1_DATE = "2026-12-10"   # v151: re-read on 10 Dec with the six-month readings; none moved. Earlier re-reads: the changelog.
 _VOL_FWD = {v["label"]: v["forward"] for v in VOL_TS}   # context beside the readings, not in them
 
 def _ddg_trend(h):
@@ -7206,11 +7105,9 @@ SCENARIOS = [
      "multiples compress hardest at the long end.",
      {"ATRPHMM": +0.5, "ATRQIAP": -4.5, "ATRASEQ": -6.5, "ATRGTEC": -7.5, "ATRGLDV": -3.0,
      "ATRGHCP": -2.0, "M_GINF": -2.0, "M_GEO": -5.0, "M_GCT": -6.5, "ATRAMIP": -3.0, "M_GALL": -2.5}, 1.60),
-    ("Hawkish repricing", "A second hike on top of the one the dot plot already has "
-     f"(median {MACRO['fed_dot_2026']}% for end-2026) - {MACRO['fed_dots_two_more']} of "
-     # Bound to the input 2026-10-03: "a 4.1% unemployment rate" was typed, and
-     # went stale the day September's report moved it to 4.2%.
-     f"{MACRO['fed_dots_participants']} participants see it. The Fed hikes into a "
+    # v151: the 2026 dots this row quoted were delivered on 9 Dec; it now models a hike beyond the December median for 2027.
+    ("Hawkish repricing", "A hike beyond the ones the December projections already have "
+     f"(median {MACRO['fed_sep_2027']}% for the end of 2027). The Fed hikes into a "
      f"{MACRO['us_unemployment']}% unemployment rate; duration-heavy growth de-rates.",
      {"ATRPHMM": +0.8, "ATRQIAP": -2.5, "ATRASEQ": -2.0, "ATRGTEC": -5.0, "ATRGLDV": -1.5,
      "ATRGHCP": -1.0, "M_GINF": -2.5, "M_GEO": -3.5, "M_GCT": -4.5, "ATRAMIP": -1.5, "M_GALL": -2.0}, 1.30),
@@ -7269,6 +7166,58 @@ def run_scenarios(w, key, u=None):
 # 8. SOURCES
 # ----------------------------------------------------------------------------
 SOURCES = [
+    # v151: 9-10 Dec - the Fed's 9 Dec hike and December projections; the January meeting's reads; New York and the VIX
+    # to 9 Dec; Nvidia's 10-Q; Brent's and Treasuries' 9 Dec reads (not carried); Japan's November wholesale prices
+    ('the Fed', 'Implementation note: the target range raised to 4.00-4.25%, 9 Dec 2026',
+     'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm'),
+    ('the Fed', 'Summary of Economic Projections, accessible version, 9 Dec 2026',
+     'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm'),
+    ('Advisor Perspectives', "Fed's interest rate decision: December 9, 2026",
+     'https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026?topic=real-estate'),
+    ('Business Upturn', 'Fed raises rates by 25bp to 4.00-4.25% in a unanimous 12-0 vote, 9 Dec 2026',
+     'https://businessupturn.com/finance/economy/fed-raises-rates-by-25-basis-points-to-4-00-to-4-25-in-unanimous-12-0-vote-saying-inflation-remains-elevated/'),
+    ('stockanalysis.com', 'Fed raises rates by 0.25% to 4-4.25%, projects two more hikes in 2027',
+     'https://stockanalysis.com/news/fed-raises-rates-december-2026/'),
+    ('EconoTimes', 'FOMC participants lift median 2027 rate projection to 4.6%, 9 Dec 2026',
+     'https://econotimes.com/FOMC-Participants-Lift-Median-2027-Rate-Projection-to-4-6-1784943'),
+    ('ICBA', 'Federal Reserve announces schedule of 2027 FOMC meetings',
+     'https://www.icba.org/w/federal-reserve-announces-schedule-of-2027-fomc-meetings'),
+    ('Bloomberg Government', 'Fed updates 2027 FOMC calendar, drops October policy meeting',
+     'https://news.bgov.com/banking-law/fed-updates-2027-fomc-calendar-drops-october-policy-meeting-2'),
+    ('Saxo', 'Options brief: the Fed moves to the front of the curve - January hike 64.8%, 9 Dec 2026',
+     'https://www.home.saxo/en-sg/content/articles/options/the-fed-moves-to-the-front-of-the-curve---options-brief---9-december-2026-09122026'),
+    ('CBS News', 'The Fed is expected to raise rates today; how many more hikes in 2027? (January 67%), 9 Dec 2026',
+     'https://www.cbsnews.com/news/fed-rate-hike-december-2026-economists-2027/'),
+    ('the AP, via the Toledo Blade', 'Wall Street swings sharply on worries about interest rates but ends nearly where it began, 9 Dec 2026',
+     'https://www.toledoblade.com/business/stock-market/2026/12/09/wall-street-swings-sharply-worries-interest-rates/stories/20261209106'),
+    ('Yahoo Finance', 'Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as the Fed signals more hikes in 2027, 9 Dec 2026',
+     'https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html'),
+    ('CNBC', 'Fed interest rate decision December 2026: live updates',
+     'https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html'),
+    ('The Library', "United States markets closing report: stocks end flat as chips offset the Fed's hawkish hike, 9 Dec 2026",
+     'https://thelibraryestate.com/united-states-markets-closing-report-stocks-end-flat-as-chips-offset-the-feds-hawkish-hike-dec-9-2026/'),
+    ('CNBC', 'Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed, 9 Dec 2026',
+     'https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html'),
+    ('SEC EDGAR', 'Nvidia Form 10-Q for the quarter to 25 Oct 2026, filed 9 Dec 2026',
+     'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm'),
+    ('MSN', 'VIX quote (20.73, 9 Dec 2026)',
+     'https://www.msn.com/en-us/money/indexdetails/vix-us-index-earnings/fi-a33pk2?ocid=ansmonyrel1&id=a33pk2'),
+    ('StockMarketWatch', 'Market digest, Wednesday 9 Dec 2026 (the VIX)',
+     'https://stockmarketwatch.com/digest/2026-12-09'),
+    ('Swingfolio', 'US close 9 Dec 2026: S&P 500 flat',
+     'https://swingfolio.com/daily/us/2026-12-09/afternoon'),
+    ('the Nation', 'Brent falls 1.16% on 9 Dec as US crude stocks rise (brent_disputed_9dec)',
+     'https://www.nationthailand.com/news/world/40074465'),
+    ('PrimeXBT', 'Brent settles 0.7% lower at $90.10 as the US crude build outweighs Hormuz tanker attacks (brent_disputed_9dec, wti_disputed_9dec)',
+     'https://primexbt.com/news/brent-settles-0-7-lower-at-90-10-as-u-s-crude-build-outweighs-hormuz-tanker-atta/'),
+    ('TheStreet', 'Fed rate cuts in 2027 look increasingly unlikely (9 Dec Treasury closes, ust_2y/10y_disputed_9dec)',
+     'https://www.thestreet.com/fed/fed-rate-cuts-2027-inflation-rate-hikes'),
+    ('the BoJ', 'Corporate Goods Price Index, November 2026',
+     'https://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf'),
+    ('investingLive', "Japan wholesale prices jump 7.7%, matching the year's high, 10 Dec 2026",
+     'https://investinglive.com/central-banks/japan-wholesale-prices-jump-7-7-matching-the-year-s-high-as-power-and-fuel-costs-surge/'),
+    ('PIQ Markets', 'Japan wholesale inflation accelerates to 7.7%, BoJ hike case builds',
+     'https://piqmarkets.com/story/japan-wholesale-inflation-accelerates-to-7-7-boj-hike-case-builds'),
     # v150: 8-9 Dec - Seoul, Tokyo, Manila and the peso to 9 Dec; New York, the VIX, oil and Treasuries to 8 Dec; China's
     # prices and trade; the EIA's December outlook; Philippine jobs; the Gulf; PortWatch
     ('SBS', 'KOSPI rebounds to close up 2% at 5,328, 8 Dec 2026',
@@ -10299,11 +10248,11 @@ def report():
     # renamed on 2026-09-17 when the September meeting decided: an input called
     # "September odds" surviving past the September meeting would describe the past
     # as though it were still pending.
-    _odds = MACRO["fed_hike_odds_dec"]   # the next meeting since 28 Oct (October decided)
+    # v151: after the December decision no next-meeting read is carried (two reads, not alike); the note must quote both.
     _mon = next(d[3] for d in DRIVERS if d[0].startswith("Monetary"))
-    _m = re.search(r"FedWatch[^.]*?(\d+(?:\.\d+)?)%", _mon)
-    checks.append(("the live hike odds asserted in the monetary note match the input",
-                   _m is not None and abs(float(_m.group(1)) - _odds) < 0.05))
+    _m = re.search(r"FedWatch[^.]*?(\d+(?:\.\d+)?)% and (\d+(?:\.\d+)?)%", _mon)
+    checks.append(("the next meeting's hike reads asserted in the monetary note are the inputs",
+                   _m is not None and sorted(float(x) for x in _m.groups()) == sorted(MACRO["fed_hike_odds_jan_reads"])))
 
     # GENERAL prose-vs-input guard, replacing what used to be one-off string
     # checks. A handful of inputs get quoted by name all over the notes; when one
@@ -10510,7 +10459,8 @@ def report():
     # This is a narrow guard, and says so: it fires only where the VALUE is quoted.
     # It cannot police tense in general, and pretending otherwise would be the
     # "right words are present" check this project has been caught writing before.
-    RESOLVED_ODDS = [("fed_hike_odds_sep_final", "fed_hike_odds_sep_date")]
+    RESOLVED_ODDS = [("fed_hike_odds_sep_final", "fed_hike_odds_sep_date"),
+                     ("fed_hike_odds_dec_final", "fed_hike_odds_dec_meeting")]   # v151
     for _vk, _dk in RESOLVED_ODDS:
         _d = _dt.date.fromisoformat(MACRO[_dk])
         checks.append((f"{_vk} describes a meeting that has actually happened",
@@ -10853,16 +10803,18 @@ def report():
     checks.append(("the 30-year's session high is dated, not after the as-of date, and at or above the reading",
                    MACRO["ust_30y_high_date"] <= AS_OF
                    and MACRO["ust_30y_high"] >= MACRO["ust_30y"]))
-    checks.append(("the next-meeting (December) FedWatch reading is dated, after its baseline, within 5 days",
-                   MACRO["fed_hike_odds_dec_prev_date"] < MACRO["fed_hike_odds_dec_date"] <= AS_OF
-                   and (_asof - _dt.date.fromisoformat(MACRO["fed_hike_odds_dec_date"])).days <= 5))
+    checks.append(("the next meeting's FedWatch reads are dated, not after the data date, within 5 days, before the meeting",
+                   MACRO["fed_hike_odds_jan_reads_date"] <= AS_OF < MACRO["fed_next_decision_date"]
+                   and (_asof - _dt.date.fromisoformat(MACRO["fed_hike_odds_jan_reads_date"])).days <= 5))
     # A DECIDED MEETING LEAVES NO LIVE ODDS BEHIND (v79): no input still names the
     # October odds, and the decision is dated on or before the as-of and the US session
     # carried, with its vote adding up to the twelve voters.
-    checks.append(("the October meeting is recorded as decided: no October odds input left, the vote adds to 12, dated by the US session",
-                   not any(k.startswith("fed_hike_odds_oct") for k in MACRO)
-                   and MACRO["fed_oct_votes_hold"] + MACRO["fed_oct_votes_hike"] == 12
-                   and MACRO["fed_oct_decision_date"] <= MACRO["equity_date"] <= AS_OF))
+    # v151: the December meeting decided - no live December odds input left (fed_hike_odds_dec_final is its record).
+    checks.append(("the last meeting is recorded as decided: no live odds input names it, the vote adds to 12, dated by the US session",
+                   not any(re.match(r"fed_(hike|50bp)_odds_(oct|dec)(_|$)", k) and not k.startswith("fed_hike_odds_dec_final")
+                           and k != "fed_hike_odds_dec_meeting" for k in MACRO)
+                   and MACRO["fed_last_votes_for"] + MACRO["fed_last_votes_against"] == 12
+                   and MACRO["fed_last_decision_date"] <= MACRO["equity_date"] <= AS_OF))
     checks.append(("the PSEi's point and percent moves reproduce from its prior close",
                    abs(MACRO["psei_prev"] + MACRO["psei_chg_pts"] - MACRO["psei"]) < 0.005
                    and abs(MACRO["psei_chg_pts"] / MACRO["psei_prev"] * 100
@@ -10915,22 +10867,10 @@ def report():
                    not _dupkeys))
     # FEDWATCH HAS TWO BASELINES and each delta must use its own. The first pass
     # printed "jumped from 50.9% to 73% in a day": the week's move as the day's.
-    checks.append(("the FedWatch readings are dated in order, none after the as-of date",
-                   MACRO["fed_hike_odds_dec_prev_date"] < MACRO["fed_hike_odds_dec_date"] <= AS_OF))
-    _oneday = [m for t in _notes_all
-               for m in re.finditer(r"from (\d+(?:\.\d+)?)% to (\d+(?:\.\d+)?)% in a day", t)]
-    checks.append(("every 'in a day' FedWatch move is quoted off the previous session",
-                   all(abs(float(m.group(1)) - MACRO["fed_hike_odds_dec_prev"]) < 0.05
-                       and abs(float(m.group(2)) - MACRO["fed_hike_odds_dec"]) < 0.05
-                       for m in _oneday)))
-    # A reading not re-found on the review date may be quoted, but only with its date.
-    _decq = f"{MACRO['fed_hike_odds_dec']}%"
-    # A whole-number figure is matched as a whole token (v81): "85%" is inside "18.85%".
-    _decre = re.compile(r"(?<![\d.])" + re.escape(_decq))
-    checks.append(("the December odds are quoted only beside the date they were verified",
-                   all(any(f in sent for f in _dayforms(MACRO["fed_hike_odds_dec_date"]))
-                       for t in _notes_all for sent in re.split(r"(?<=[.;])\s", t)
-                       if _decre.search(sent))))
+    # v151: the 'in a day' and dated-December-odds checks RETIRED with the December odds; the January reads are quoted
+    # with "before the decision" and their date is held by the check above.
+    checks.append(("every 'in a day' FedWatch move is gone with the December odds it was quoted off",
+                   not any(re.search(r"from (\d+(?:\.\d+)?)% to (\d+(?:\.\d+)?)% in a day", t) for t in _notes_all)))
     # A DAILY CLOSE QUOTED WITH A DATE CARRIES ITS OWN DATE (v83). The valuation note said
     # "The S&P closed at 7743.98 on the 27th" from v79 to v82: the level rolled to the 28th
     # and the typed ordinal did not. In every note and summary, a sentence that quotes one of
@@ -10980,15 +10920,7 @@ def report():
     _rolekey = re.findall(r"MACRO\['[a-z0-9_]+_prev'\][^}]*\}[%x]? on \d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b",
                           open(__file__, encoding="utf-8").read())
     checks.append((f"no role key (*_prev) is quoted beside a typed date ({len(_rolekey)} found)", not _rolekey))
-    # THE DOT PLOT'S OWN INPUTS MUST REPRODUCE ITS MEDIAN: participants not in the
-    # one- or two-more groups sit at today's midpoint, and each group is a whole
-    # number of 25bp steps above it.
-    _fmid = (MACRO["fed_funds_lower"] + MACRO["fed_funds_upper"]) / 2
-    _dots = sorted([_fmid] * (MACRO["fed_dots_participants"] - MACRO["fed_dots_one_more"]
-                              - MACRO["fed_dots_two_more"])
-                   + [MACRO["fed_dot_one_more_level"]] * MACRO["fed_dots_one_more"]
-                   + [MACRO["fed_dot_two_more_level"]] * MACRO["fed_dots_two_more"])
-    _dmed = (_dots[len(_dots) // 2 - 1] + _dots[len(_dots) // 2]) / 2
+    # v151: the dot-plot distribution check RETIRED with the September dots for end-2026 (the hike was delivered on 9 Dec).
     # THE DRAWDOWN CALIBRATION REPRODUCES ITS OWN ANCHORS. Stated on the page for a
     # month and never asserted: k*sigma - mu_coef*mu must land within half a point of
     # each published median, or k is not calibrated to what the page says it is.
@@ -11008,10 +10940,9 @@ def report():
     checks.append(("every itemised fee sums to the fee it itemises",
                    all(abs(sum(v for _, v in f_["fee_parts"]) - f_["fee_feeder"]) < 1e-9
                        for f_ in FUNDS if "fee_parts" in f_)))
-    checks.append(("the dot-plot distribution reproduces its published median",
-                   abs(MACRO["fed_dot_one_more_level"] - _fmid - 0.25) < 1e-9
-                   and abs(MACRO["fed_dot_two_more_level"] - _fmid - 0.50) < 1e-9
-                   and round(_dmed, 1) == MACRO["fed_dot_2026"]))
+    checks.append(("the December projections step down to the longer run from 2027, each year at or above the next",
+                   MACRO["fed_sep_2027"] >= MACRO["fed_sep_2028"] >= MACRO["fed_sep_2029"] >= MACRO["fed_sep_longrun"]
+                   and MACRO["fed_sep_date"] == MACRO["fed_last_decision_date"]))
     # v144: the Petroline-restart and Lloyd's-date checks RETIRED with the prose and inputs they bound (the note keeps the
     # score's case; its September and August narrative went). A dated count it quotes is held by the checks below.
     _mon_note = next(d[3] for d in DRIVERS if d[0].startswith("Monetary"))

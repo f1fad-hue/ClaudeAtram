@@ -2,6 +2,100 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-10 — v151: full review after the Fed's 9 Dec hike - New York and the VIX to 9 Dec, Nvidia's 10-Q; every score held
+
+The owner's instruction: "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any errors to record
+and rectify it. Do update and validate everything. Do house clean up. Do make the pages/tabs concise." Cut-off: Thursday
+10 Dec, 02:21 UTC. **Closed since v150 (9 Dec, 15:33 UTC):** New York's and the VIX's 9 Dec sessions; **the Fed's
+decision (9 Dec, 19:00 UTC)**; the Brent and WTI settles and the Treasury curve of 9 Dec (below: not carried); Nvidia's
+10-Q; Japan's November corporate goods prices (10 Dec, 08:50 JST). **Not since:** Seoul, Tokyo and Manila on 10 Dec (open
+at the cut-off); US November CPI (10 Dec, 13:30 UTC). Primary sites (ATRAM, uitf.com.ph, Cboe, the Treasury, FRED) refuse
+connections here; read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- **The Fed, 9 Dec: +25bp to 4.00-4.25%, 12-0**, the second hike of 2026 and the one the monetary score assumed (the Fed's
+  statement and implementation note; Advisor Perspectives; Business Upturn); interest on reserves 4.15% from 10 Dec. The
+  December projections: the median 4.6% for the end of 2027 (4.1% in September), 4.1% for 2028 (3.9%), 3.6% for 2029
+  (unchanged), the longer run 3.4% (3.2%) (the Fed's projections; stockanalysis.com; EconoTimes). FedWatch's December
+  hike, at 100 from 10 Nov to 7 Dec, is resolved (`fed_hike_odds_dec_final`, in RESOLVED_ODDS). The next meeting is
+  26-27 Jan (the Fed's revised 2027 calendar; ICBA; Bloomberg Government); FedWatch put a hike there at 64.8% (8 Dec, Saxo)
+  and 67% (9 Dec, CBS News) before the decision - not alike, so neither is carried and the note quotes both.
+- New York, 9 Dec: S&P 7,258.07 (+0.99, +0.01%), Nasdaq 24,063.38 (+37.28, +0.16%), Dow 50,735.17 (-3.63, -0.01%) (the AP,
+  via the Toledo Blade; CNBC; Yahoo Finance; The Library), the S&P having fallen as much as about 1.4% on the projections
+  before chip stocks led it back.
+- The VIX, 9 Dec: 20.73 (-1.10, -5.04%) (MSN's and Investing.com's quotes; StockMarketWatch; Swingfolio). InsiderFinance's
+  20.79 at 3:59pm ET recorded (`vix_disputed_9dec`).
+- **Nvidia filed its delayed 10-Q on 9 Dec with no restatement**; it discloses SEC, Justice Department and Commerce
+  investigations into matters related to Megaspeed (CNBC; the filing on EDGAR).
+- Japan's November corporate goods prices +7.7% on the year, matching the year's high, against 7.2% expected; October
+  revised to 7.4% from 7.1% (the BoJ; investingLive; PIQ Markets).
+- **Not carried, recorded:** Brent's 9 Dec settle in four reads, none alike - $89.70 (the Nation), $90.10 (PrimeXBT),
+  $90.41 (Trading Economics), $90.62 (Investing.com) (`brent_disputed_9dec`); WTI's $82.35 in one source
+  (`wti_disputed_9dec`); Treasuries' 9 Dec in market closes only - the 2-year about 4.80, the 10-year 4.96 (TheStreet) and
+  4.98 (Trading Economics) - the par rows not yet readable. Brent, WTI and the 2- and 10-year stay at 8 Dec.
+- Calendar: the Fed's 9 Dec decision retired, its 27 Jan decision added. The BLS's 8 Jan jobs and 13 Jan CPI dates not
+  added: one source (the BLS's 2027 schedule).
+- Fund notices: none from ATRAM or the managers (searched 10 Dec). The weekly full check re-tried 10 Dec and still
+  incomplete; each slide's line now reads "re-tried 9 and 10 Dec".
+
+**Scores: all HELD** (DRIVER_PREV is v150's). Monetary 1.44: the hike was the score's assumption; its stated steps are
+now a half-point, or the 2027 median raised above 4.6%, to 1.22, and the futures pricing no 2027 hike to 1.67. **A
+judgement for the owner to see: the monetary three-year path holds at 2.11** (five-year 2.78) - the December path is
+higher, but so is the longer-run rate it is measured against: the path sits over the new 3.4% by 1.2, 0.7 and 0.2 points,
+against 0.9, 0.7 and 0.4 over 3.2% in September, about the same on average. Earnings 3.67 on the note's stated step (the
+10-Q filed, no restatement); its next step: a restatement or a finding that changes reported numbers cuts it to 3.44.
+Volatility 1.22: 9 Dec's 20.73 is the second close since the 7 Dec step, over 19.5 and under 28.18 - neither trigger.
+Geopolitics held at 1.11, the owner's decision still pending. The gauge 2.25; the budget reading 2.93, a hold at 25%; A,
+B and C unchanged. The driver readings (six months, year 1) re-read and re-dated 10 Dec; none moved. The held-out re-run
+re-dated 10 Dec, none of its 20 recorded figures differing.
+
+**Errors found, each recorded before it was fixed:**
+1. **The page's setup line typed one meeting's words**: "The Fed held at" and "FedWatch has a hike by December at" - after
+   the 9 Dec hike both would have misprinted. Found by the roll. The line now reads the decision's inputs
+   (`fedverb`, `fedrange`, `fedheld`, `fedvote`, `fedmeet`, `oddsnext`, `oddsnextd`), and a new audit check holds the
+   monetary note and summary to the decision as its inputs have it (planted by hand and seen to fail; mutant `m_fedverb`).
+2. **The stress test's "Hawkish repricing" quoted the September dots for 2026**, a hike delivered on 9 Dec. It now models a
+   hike beyond the December median for 2027 (4.6%).
+3. **The monetary trigger "if a half-point became the base case"** was moot once the meeting was decided; restated against
+   the next meeting and the 2027 median (above).
+4. **The monetary note's "the hike the score assumed and FedWatch had priced" and the summary's "as priced"** were true of
+   a hike only. Found by code review; each now sits in a branch on the move, and a hold was rendered from a copy of the
+   engine to read both branches ("held at 4.00-4.25% on 9 Dec, 12-0, and its projections put the median at 4.6%...").
+5. Found by the recheck pass: "4.6% at the end of 2027, from 4.1% in September, 4.1% in 2028" read as two Septembers (now
+   "(4.1% in September)"); "after falling as much as about 1.4%" followed three indexes (now "the S&P having fallen").
+6. **The register's rolled rows kept earlier reviews' sources in their source column** - the Fed funds row named the
+   28 Oct statement, the projections row September's, the odds row ActionForex and IBTimes, the VIX row nine sources back
+   to November - while each headline cell named this review's. Found by the deep hunt after v150 corrected only the
+   "Last verified" cells; each source column now names the sources its headline uses.
+7. Caught in the draft by the checks: two new inputs unread (`fed_sep_2028_prev`, `nvda_10q_due_extended`; now read in
+   the path note and the filing-deadline branch); a script's pattern that missed the US year-1 line, which starts
+   mid-line (nothing written until it matched).
+
+**House cleanup and conciseness:** 23 inputs retired with the December meeting - every live December odds key, its
+baselines and disputed reads (`fed_hike_odds_dec*`, `fed_50bp_odds_dec_*`), the September dots for 2026 and their
+distribution (`fed_dot_2026`, `fed_dots_*`, `fed_dot_*_level`), the October decision's record (`fed_oct_*`) and Japan's
+September prices and October consensus - against 23 added: inputs 635 to 635. The FedWatch history comment, about 150
+lines of every read from 17 Sep, cut to a paragraph (this changelog, v59-v150, keeps it); the dot-plot distribution check
+replaced by one on the December projections, the "in a day" check made an absence check, the next meeting's checks rewritten. Engine 292 lines
+out, 223 in. Notes in words: monetary 386, inflation 392, growth 374, earnings 362, valuation 276, volatility 331,
+geopolitics 398; US 381, Europe 321, Asia 402, the Philippines 380. Macro tab 1,489 visible of 7,067; all tabs 6,356
+visible of 43,358 (the Sources list +25 entries, folded).
+
+**Checks:** engine 270/270 (five rewritten or replaced for a decided meeting); audit 323/323 (one new: the decision as its inputs have
+it); page 31/31; the held-out re-run 20/20; mutants 105/105 (one new: `m_fedverb`).
+
+**Rechecked:** every tab scanned for the decision's stale words (the 2026 dots, "held at 3.75", "by December", "in a
+day", "before the Fed"): only source titles and Asia's and Manila's 9 Dec closes, which did come before the decision. The
+setup line, the monetary, earnings and US notes and the budget's span readings read through. Macro 6/6 · Funds 6/6 ·
+Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
+
+**Near limits:** none within two days; FedWatch's January reads (9 Dec) reach their five days on 14 Dec. **Due before the
+next review:** US November CPI at 13:30 UTC today (the inflation step: core at 0.2% or less raises it to 1.56); Asia and
+Manila on 10 Dec; Brent's 9 Dec settle and the Treasuries' 9 Dec par rows; the T-bill auction on 14 Dec and next week's
+full fund check; the VIX's December future settles on 16 Dec; BSP and the ECB on 17 Dec, the BoJ on 18 Dec; the VIX
+strip's 30-day limit on 19 Dec; the Nasdaq Equity Income holdings list's 60 days and C's cap step on 30 Dec; the Fed on
+27 Jan; the owner's answer on geopolitics.
+
 ## 2026-12-09 — v150: full review - debugging, code review, sanity check and an error hunt; markets to 9 Dec (Asia, Manila) and 8 Dec (New York, the VIX, oil, Treasuries); every score held
 
 The owner's instruction (sent twice): "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any

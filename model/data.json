@@ -1,14 +1,8 @@
 {
  "as_of": "2026-12-09",
  "macro": {
-  "fed_funds_lower": 3.75,
-  "fed_funds_upper": 4.0,
-  "fed_dot_2026": 4.1,
-  "fed_dots_one_more": 12,
-  "fed_dots_two_more": 4,
-  "fed_dots_participants": 18,
-  "fed_dot_one_more_level": 4.125,
-  "fed_dot_two_more_level": 4.375,
+  "fed_funds_lower": 4.0,
+  "fed_funds_upper": 4.25,
   "us_cpi_headline": 3.7,
   "us_cpi_oct_mom": 0.4,
   "us_cpi_oct_mom_consensus": 0.3,
@@ -299,6 +293,13 @@
    5.385,
    5.391
   ],
+  "ust_2y_disputed_9dec": [
+   4.8
+  ],
+  "ust_10y_disputed_9dec": [
+   4.96,
+   4.98
+  ],
   "ust_10y_disputed_20nov": [
    4.92,
    4.932,
@@ -317,56 +318,19 @@
   "ust_30y_high": 5.733,
   "ust_30y_high_date": "2026-10-07",
   "ust_curve_basis": "Treasury par curve closes (from 20 Oct; mid-session readings before)",
-  "fed_oct_decision_date": "2026-10-28",
-  "fed_oct_votes_hold": 10,
-  "fed_oct_votes_hike": 2,
-  "fed_hike_odds_dec_disputed_6nov_post": [
-   75.1,
-   76.8,
-   77.7,
-   79.1
+  "fed_last_decision_date": "2026-12-09",
+  "fed_last_move_bp": 25,
+  "fed_last_votes_for": 12,
+  "fed_last_votes_against": 0,
+  "fed_hike_odds_dec_final": 100.0,
+  "fed_hike_odds_dec_meeting": "2026-12-09",
+  "fed_next_decision_date": "2027-01-27",
+  "fed_hike_odds_jan_reads": [
+   64.8,
+   67.0
   ],
-  "fed_hike_odds_dec_disputed_9nov": [
-   77.0,
-   78.0,
-   80.0,
-   85.0
-  ],
-  "fed_hike_odds_dec_disputed_10nov": [
-   84.4,
-   96.3,
-   99.0
-  ],
-  "fed_50bp_odds_dec_10nov": [
-   11.0,
-   11.2,
-   11.7,
-   13.6,
-   14.0,
-   15.3
-  ],
+  "fed_hike_odds_jan_reads_date": "2026-12-09",
   "fed_waller_core_trigger": 0.3,
-  "fed_50bp_odds_dec_19nov": [
-   4.3,
-   9.3,
-   10.0
-  ],
-  "fed_hike_odds_dec": 100.0,
-  "fed_hike_odds_dec_date": "2026-12-07",
-  "fed_50bp_odds_dec_4dec": [
-   4.4,
-   7.4,
-   13.0
-  ],
-  "fed_50bp_odds_dec_7dec": [
-   6.4
-  ],
-  "fed_hike_odds_dec_disputed_23nov": [
-   91.4,
-   98.0
-  ],
-  "fed_hike_odds_dec_prev": 100.0,
-  "fed_hike_odds_dec_prev_date": "2026-12-04",
   "fed_hike_odds_sep_final": 92.0,
   "fed_hike_odds_sep_date": "2026-09-16",
   "us_ism_mfg_sep": 54.5,
@@ -477,9 +441,9 @@
   "china_exports_nov_yoy": 30.2,
   "china_exports_nov_consensus": 30.5,
   "china_imports_nov_yoy": 41.8,
-  "jp_cgpi_oct": 7.1,
-  "jp_cgpi_sep": 6.8,
-  "jp_cgpi_oct_consensus": 6.5,
+  "jp_cgpi_nov": 7.7,
+  "jp_cgpi_oct": 7.4,
+  "jp_cgpi_nov_consensus": 7.2,
   "kr_cpi_oct": 2.8,
   "kr_cpi_sep": 2.9,
   "bsp_rrp": 5.5,
@@ -684,7 +648,7 @@
   "qiap_target_confirmed": 0.35,
   "heldout_run_cap": 25.0,
   "heldout_run_tie": 0.0,
-  "heldout_run_date": "2026-12-09",
+  "heldout_run_date": "2026-12-10",
   "amip_trust_alt": 1.2,
   "amip_w_a_alt": 35,
   "amip_w_b_alt": 25,
@@ -920,6 +884,15 @@
   ],
   "brent_disputed_1dec": [
    94.68
+  ],
+  "brent_disputed_9dec": [
+   89.7,
+   90.1,
+   90.41,
+   90.62
+  ],
+  "wti_disputed_9dec": [
+   82.35
   ],
   "brent_roll_priors": {
    "2026-10-01": 98.03,
@@ -1385,6 +1358,10 @@
    [
     "2026-12-08",
     21.83
+   ],
+   [
+    "2026-12-09",
+    20.73
    ]
   ],
   "vix_reported_moves": {
@@ -1447,7 +1424,8 @@
    "2026-12-03": 0.44,
    "2026-12-04": 17.39,
    "2026-12-07": 7.34,
-   "2026-12-08": -6.15
+   "2026-12-08": -6.15,
+   "2026-12-09": -5.04
   },
   "vix_withheld": [],
   "vix_10nov_reports": {
@@ -1492,16 +1470,19 @@
   "spx_5nov_chg_pct": -4.36,
   "vix_latest_high": 35.89,
   "vix_latest_high_date": "2026-11-20",
-  "equity_date": "2026-12-08",
-  "spx_close": 7257.08,
-  "spx_chg_pct": 0.48,
-  "spx_chg_pts": 34.54,
-  "nasdaq_close": 24026.1,
-  "nasdaq_chg_pct": 0.84,
-  "nasdaq_chg_pts": 200.06,
-  "dow_close": 50738.8,
-  "dow_chg_pct": 0.63,
-  "dow_chg_pts": 318.19,
+  "equity_date": "2026-12-09",
+  "spx_close": 7258.07,
+  "spx_chg_pct": 0.01,
+  "spx_chg_pts": 0.99,
+  "nasdaq_close": 24063.38,
+  "nasdaq_chg_pct": 0.16,
+  "nasdaq_chg_pts": 37.28,
+  "dow_close": 50735.17,
+  "dow_chg_pct": -0.01,
+  "dow_chg_pts": -3.63,
+  "spx_8dec_chg_pct": 0.48,
+  "nasdaq_8dec_chg_pct": 0.84,
+  "nvda_10q_filed": "2026-12-09",
   "nvda_8dec_chg_pct": -0.8,
   "nvda_fall_streak_8dec": 5,
   "spx_7dec_chg_pct": -1.02,
@@ -1553,9 +1534,9 @@
   "nasdaq_5nov_chg_pct": -5.52,
   "spx_record_close": 7818.93,
   "spx_record_date": "2026-10-06",
-  "spx_prev": 7222.54,
-  "nasdaq_prev": 23826.04,
-  "dow_prev": 50420.61,
+  "spx_prev": 7257.08,
+  "nasdaq_prev": 24026.1,
+  "dow_prev": 50738.8,
   "wti_settle": 82.29,
   "wti_chg_pct": 0.86,
   "wti_date": "2026-12-08",
@@ -1633,10 +1614,14 @@
   "factset_beat_pct": 82,
   "factset_q3_growth": 30.2,
   "atrqiap_bench_ndx_pct": 75,
-  "fed_sep_2027": 4.1,
-  "fed_sep_2028": 3.9,
+  "fed_sep_2027": 4.6,
+  "fed_sep_2028": 4.1,
   "fed_sep_2029": 3.6,
-  "fed_sep_longrun": 3.2,
+  "fed_sep_longrun": 3.4,
+  "fed_sep_2027_prev": 4.1,
+  "fed_sep_2028_prev": 3.9,
+  "fed_sep_longrun_prev": 3.2,
+  "fed_sep_date": "2026-12-09",
   "be_5y_6oct": 2.37,
   "be_5y": 2.48,
   "be_5y5y": 2.2,
@@ -1777,6 +1762,9 @@
   "vix_disputed_8dec": [
    21.54
   ],
+  "vix_disputed_9dec": [
+   20.79
+  ],
   "vix_futs_8dec_reads": [
    [
     21.7,
@@ -1819,10 +1807,10 @@
   "tech_derating": 1.2,
   "ltcma_em_eq": 7.1,
   "ltcma_em_eq_prev": 7.8,
-  "vix_latest_date": "2026-12-08",
-  "vix_latest": 21.83,
-  "vix_prev_close": 23.26,
-  "vix_latest_chg_pct": -6.15,
+  "vix_latest_date": "2026-12-09",
+  "vix_latest": 20.73,
+  "vix_prev_close": 21.83,
+  "vix_latest_chg_pct": -5.04,
   "ust_10y_date": "2026-12-08",
   "ust_10y": 5.01,
   "brent_date": "2026-12-08",
@@ -1867,7 +1855,7 @@
   "brent_chg_pts": 0.86,
   "usdphp_chg_ctvo": -5.5,
   "hormuz_vessel_drop_pct": 98.0,
-  "hormuz_transits_age_d": 3,
+  "hormuz_transits_age_d": 4,
   "vix_futs": [
    [
     "Dec",
@@ -1880,7 +1868,7 @@
     23.99
    ]
   ],
-  "vix_lr_gap": 2.33,
+  "vix_lr_gap": 1.23,
   "ph_cpi_latest_key": "ph_cpi_nov",
   "ph_cpi_latest": 7.4,
   "ph_cpi_latest_month": "November",
@@ -1941,13 +1929,13 @@
    "3Y": 3.0,
    "5Y": 3.33,
    "10Y": 3.44,
-   "why": "Held. On 8 Dec the Nasdaq rose 0.84% to 24,026.10, the S&P rose 0.48% to 7,257.08 and the Dow rose 0.63% to 50,738.80 (the AP's table, via the Herald Review; CNBC; Portfolio Terminal), tech rebounding a day before the Fed's decision, while Nvidia fell a fifth day, 0.8%, as the Justice Department unsealed an indictment over Megaspeed's diversion of Nvidia servers to China - Nvidia, not charged, received subpoenas as a witness (Yahoo Finance; NBC News). On 7 Dec the S&P had fallen 1.02% and the Nasdaq 1.49% on Nvidia's governance and Tesla's ended merger talks with SpaceX (Forbes; Swingfolio); the S&P is 7.2% under its record. The economy is mixed: GDP grew at a 4.3% annual rate in the third quarter on the second estimate, against 3.5% expected (Benzinga; Reuters), and initial claims fell to 181k in the week to 28 Nov, the fewest since 1969 (the Labor Department; FXStreet), but hiring stalled: September and October were revised down 78,000 between them, to 3,000 and 144,000, and unemployment eased to 4.0% from 4.1% only as the labour force shrank (the BLS; Morningstar). Inflation is the problem: October's core PCE rose 3.3% on the year, and its consumer prices 0.4%, core 0.3%, each a tenth above forecast; two Fed voters wanted a hike on 28 Oct, FedWatch has one by December at 100.0% on 7 Dec, and the 10-year closed at 5.01% on 8 Dec. The index was on 18.3x forward earnings on 12 Nov, below its five- and ten-year averages. The anchor holds at 3.44 on two structural points: the US is a net energy EXPORTER, a relative tailwind with Brent +45.2% y/y, and NDX at 22.4x forward on its last verified reading sat below its 10y and 5y averages; J.P. Morgan's 2027 lift to US large caps (7.5% from 6.7%) is already in every US fund's base return. THREE YEARS: 3.0, 0.44 below the 3.44 anchor. The Fed's own path keeps policy above its 3.2% long-run rate through all three - 4.1% at the end of 2026 and 2027, 3.9% at end-2028 - and the cyclically adjusted P/E is 38.9, against a 44.2 record and a 16.6 long-run median: a valuation that has historically cost the next years' returns. FIVE YEARS (years 4-5): 3.33, as policy reaches neutral (3.6% at end-2029) and the AI spending has either paid or been digested.",
+   "why": "Held. On 9 Dec the Nasdaq rose 0.16% to 24,063.38, the S&P rose 0.01% to 7,258.07 and the Dow fell 0.01% to 50,735.17 (the AP, via the Toledo Blade; CNBC; Yahoo Finance), the S&P having fallen as much as about 1.4% when the Fed raised its rate and projected two more hikes in 2027, chip stocks leading the recovery (The Library); Nvidia filed its delayed 10-Q that day. On 8 Dec the S&P had risen 0.48% and the Nasdaq 0.84% as tech rebounded (the AP; CNBC); the S&P is 7.2% under its record. The economy is mixed: GDP grew at a 4.3% annual rate in the third quarter on the second estimate, against 3.5% expected (Benzinga; Reuters), and initial claims fell to 181k in the week to 28 Nov, the fewest since 1969 (the Labor Department; FXStreet), but hiring stalled: September and October were revised down 78,000 between them, to 3,000 and 144,000, and unemployment eased to 4.0% from 4.1% only as the labour force shrank (the BLS; Morningstar). Inflation is the problem: October's core PCE rose 3.3% on the year, and its consumer prices 0.4%, core 0.3%, each a tenth above forecast; the Fed raised its rate 25bp to 4.00-4.25% on 9 Dec, 12-0, and projects 4.6% for the end of 2027, and the 10-year closed at 5.01% on 8 Dec. The index was on 18.3x forward earnings on 12 Nov, below its five- and ten-year averages. The anchor holds at 3.44 on two structural points: the US is a net energy EXPORTER, a relative tailwind with Brent +45.2% y/y, and NDX at 22.4x forward on its last verified reading sat below its 10y and 5y averages; J.P. Morgan's 2027 lift to US large caps (7.5% from 6.7%) is already in every US fund's base return. THREE YEARS: 3.0, 0.44 below the 3.44 anchor. The Fed's December path keeps policy above its 3.4% long-run rate through all three - 4.6% at the end of 2027, 4.1% at end-2028, 3.6% at end-2029 - and the cyclically adjusted P/E is 38.9, against a 44.2 record and a 16.6 long-run median: a valuation that has historically cost the next years' returns. FIVE YEARS (years 4-5): 3.33, as policy nears neutral (3.6% at end-2029) and the AI spending has either paid or been digested.",
    "blend": 3.29,
    "1Y": 2.78,
-   "y1_why": "The year ahead is the hiking end of the cycle: the futures price the Fed to about 4.73-4.78% by late 2027, above its own 4.1% median (RateProbability; SOFR futures), with the 10-year at 5.01%. Against it, analysts expect S&P 500 earnings to grow about 15-16.1% in 2027 (LSEG I/B/E/S; FactSet), the S&P is on 18.3x forward, below its 19.8x and 19.1x averages, and the IMF has growth holding at 2.3% in 2026 and 2027 (IMF; IANS): 2.78, 0.22 under the three-year 3.0; years 2-3 read 3.11 as policy eases.",
+   "y1_why": "The year ahead is the hiking end of the cycle: the futures price the Fed to about 4.73-4.78% by late 2027, a little above its new 4.6% median (RateProbability; SOFR futures; the Fed), with the 10-year at 5.01%. Against it, analysts expect S&P 500 earnings to grow about 15-16.1% in 2027 (LSEG I/B/E/S; FactSet), the S&P is on 18.3x forward, below its 19.8x and 19.1x averages, and the IMF has growth holding at 2.3% in 2026 and 2027 (IMF; IANS): 2.78, 0.22 under the three-year 3.0; years 2-3 read 3.11 as policy eases.",
    "Y23": 3.11,
    "blend_split": 3.29,
-   "summary": "Held: the Nasdaq rose 0.84% and the S&P rose 0.48% on 8 Dec, tech rebounding a day before the Fed's decision while Nvidia fell a fifth day, the S&P 7.2% under its record; the 10-year was 5.01% on 8 Dec and FedWatch has a December hike at 100.0% on 7 Dec."
+   "summary": "Held: the S&P ended 9 Dec up 0.01% and the Nasdaq up 0.16%, the S&P having fallen as much as about 1.4% when the Fed raised its rate 25bp to 4.00-4.25% and projected 4.6% for 2027, the S&P 7.2% under its record; the 10-year was 5.01% on 8 Dec."
   },
   "EUROPE": {
    "3Y": 2.22,
@@ -2139,14 +2127,14 @@
   "longrun": 19.5,
   "ramp_ref": "long-run",
   "quote_date": "2026-11-19",
-  "latest": 21.83,
-  "latest_date": "2026-12-08",
-  "latest_gap": -6.61,
+  "latest": 20.73,
+  "latest_date": "2026-12-09",
+  "latest_gap": -7.71,
   "ramp": 0.45,
   "basis": "forward",
   "kappa": 1.5,
   "vrp": 3.5,
-  "spot_move_pct": -23.2,
+  "spot_move_pct": -27.1,
   "overtaken": true,
   "overtaken_pct": 20.0,
   "vix3m_bound_pct": 10.0,
@@ -2156,33 +2144,33 @@
   "vix3m_resid": -6.53,
   "vix3m_prev_strip_resid": -27.68,
   "prev_strip_date": "2026-10-20",
-  "strip_age_d": 20
+  "strip_age_d": 21
  },
  "drivers": [
   {
    "name": "Monetary policy & liquidity",
    "weight": 0.2,
    "score": 1.44,
-   "note": "HELD at 1.44. The Fed held at 3.75-4.00% on 28 Oct, 10-2, Governor Cook and Cleveland's Hammack for a hike, and the minutes, out on 18 Nov, have almost all members judging further hikes likely appropriate, a couple open to more than a quarter-point in December if inflation disappoints (CNBC; FXStreet). Inflation has not helped: October's core CPI rose 0.3% on the month against 0.2% expected, the 0.3% Governor Waller set for considering a half-point (BLS; CNBC), and October's core PCE rose 3.3% on the year. FedWatch has a hike by the 9 Dec meeting at 100.0% on 7 Dec, a half-point at 6.4% (CNBC; Wisevoter), as on 4 Dec after November's payrolls fell by 6,000 (a half-point at 4.4% to 13% in that day's reads: Bloomingbit; AOL; the Motley Fool): one weak month did not move it. On official closes the 10-year was 5.06% on 1 Dec, back above 5% for the first time since 20 Nov as October's job openings reached 7.74m, 5.08% on 3 Dec, its December high, and 5.01% on 8 Dec, as at every close since 4 Dec (the Treasury's par curve, via FRED, 24/7 Wall St., ETF Trends and Forbes), with the 2-year at 4.83% (8 Dec), from 4.79% a session earlier, and the 30-year at 5.37% (7 Dec) (the Treasury's par row, via Kalshi; Forbes); its 8 Dec row is in one par source (5.38%, Forbes) beside CNBC's market closes, not carried. The 10-year's 7 Oct intraday high of 5.365%, above the 5 Oct peak of 5.349%, was the highest since April 2002. The ECB held at 2.50% on 29 Oct and the BoJ on 30 Oct at 1.25%, 8-1, with a hike flagged for December. Manila's short-term bill rates rose for 14 straight weeks to 23 Nov, through BSP's 50bp hike to 5.50%: at the 7 Dec auction 91-day bills fell 1.6bp to 6.548%, 182-day bills fell 2.2bp to 6.73% and 364-day bills fell 1.0bp to 6.958% (BusinessWorld; BusinessMirror; Context.ph), every tenor lower. Held: a December hike is the path the score assumed, priced at 100.0% on 7 Dec; a half-point is a minority price, not the expectation. It would be cut if the half-point became the base case.",
-   "summary": "Held: the October minutes have almost all members expecting further hikes and FedWatch has a December hike at 100.0% on 7 Dec, as on 4 Dec; the 10-year closed at 5.01% on 8 Dec, the 2-year at 4.83%, and Manila's 91-day bill rate fell to 6.548% on 7 Dec.",
+   "note": "HELD at 1.44. The Fed raised its rate 25bp to 4.00-4.25% on 9 Dec, 12-0, the hike the score assumed and FedWatch had priced, and its projections have more: the median at 4.6% at the end of 2027 (4.1% in September), 4.1% in 2028 and 3.6% in 2029, the longer-run rate raised to 3.4% from 3.2% (the Fed; Advisor Perspectives; stockanalysis.com; EconoTimes). Inflation has not helped: October's core CPI rose 0.3% on the month against 0.2% expected, the 0.3% Governor Waller set for considering a half-point (BLS; CNBC), and October's core PCE rose 3.3% on the year. FedWatch put a hike at the 27 Jan meeting at 64.8% and 67% in two reads before the decision (Saxo; CBS News), not alike, so neither is carried. On official closes the 10-year was 5.06% on 1 Dec, back above 5% for the first time since 20 Nov as October's job openings reached 7.74m, 5.08% on 3 Dec, its December high, and 5.01% on 8 Dec, as at every close since 4 Dec (the Treasury's par curve, via FRED, 24/7 Wall St., ETF Trends and Forbes), with the 2-year at 4.83% (8 Dec), from 4.79% a session earlier, and the 30-year at 5.37% (7 Dec) (the Treasury's par row, via Kalshi; Forbes); its 8 Dec row is in one par source (5.38%, Forbes) beside CNBC's market closes, not carried; 9 Dec's are market closes too, the 10-year 4.96-4.98% after the decision (TheStreet; Trading Economics). The 10-year's 7 Oct intraday high of 5.365%, above the 5 Oct peak of 5.349%, was the highest since April 2002. The ECB held at 2.50% on 29 Oct and the BoJ on 30 Oct at 1.25%, 8-1, with a hike flagged for December. Manila's short-term bill rates rose for 14 straight weeks to 23 Nov, through BSP's 50bp hike to 5.50%: at the 7 Dec auction 91-day bills fell 1.6bp to 6.548%, 182-day bills fell 2.2bp to 6.73% and 364-day bills fell 1.0bp to 6.958% (BusinessWorld; BusinessMirror; Context.ph), every tenor lower. Held: the hike was the path the score assumed, and the projections' 4.6% for 2027 comes up to what the futures already priced (4.73-4.78%). Next: a half-point at any meeting, or the median for 2027 raised above 4.6%, cuts it to 1.22; the futures pricing no 2027 hike raises it to 1.67.",
+   "summary": "Held: the Fed raised its rate 25bp to 4.00-4.25% on 9 Dec, 12-0, as priced, and its projections put the median at 4.6% at the end of 2027, from 4.1%; the 10-year closed at 5.01% on 8 Dec, the 2-year at 4.83%, and Manila's 91-day bill rate fell to 6.548% on 7 Dec.",
    "prev_score": 1.44,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 2.11,
     "5Y": 2.78,
     "10Y": 3.0
    },
    "blend": 2.69,
-   "path_why": "The Fed's own September path keeps its rate above the 3.2% it calls neutral for three years - 4.1% at the end of 2026 and 2027, 3.9% in 2028 - and BSP, hiking now, only hints at easing in 2027: 2.11 for years 1-3. Then 3.6% in 2029, close to neutral: 2.78 for years 4-5."
+   "path_why": "The Fed's December path has its rate at 4.6% at the end of 2027, 4.1% in 2028 and 3.6% in 2029, against a neutral it now puts at 3.4%, from 3.2%: 1.2, 0.7 and 0.2 points over it, against 0.9, 0.7 and 0.4 over 3.2% in September - on average about as far above neutral - and BSP, hiking now, only hints at easing in 2027: 2.11 for years 1-3. Then 3.6% in 2029, close to neutral: 2.78 for years 4-5."
   },
   {
    "name": "Inflation trajectory",
    "weight": 0.15,
    "score": 1.44,
-   "note": "HELD at 1.44. October's CPI rose 0.4% on the month against 0.3% expected, after September's 0.6%, and core 0.3% against 0.2%, shelter the largest part of the rise and gasoline up 1.0% after September's 9.1%; the BLS printed no 12-month rate, having collected no October 2025 prices in last year's shutdown, so September's are the last annual figures (BLS; CNBC). October's PCE prices, out on 25 Nov, rose 0.3% on the month and 3.8% on the year, core 0.3% and 3.3%, the most since November 2023, as expected (Benzinga; Reuters). October's producer prices rose 0.3% on the month against 0.4% expected and 6.5% on the year, from 6.3% and the most since November 2022, core 0.5% (BLS; Babypips; Economy.com). Brent settled at $90.75 on 8 Dec, up $0.86, below the $117.64 the December contract settled at on 30 Oct, the front month's highest close since the end of April, 4.3% lower on the week and 45.2% above the $62.49 of a year earlier; January WTI settled at $82.29 on 8 Dec. The euro area's November flash is 3.7%, from 4.0% in October and under the 3.9% expected, energy 18.1% from 21.0% and core 2.4% (Eurostat; FourWeekMBA; MLQ), and Philippine inflation slowed to 7.4% in November from 7.8%, inside BSP's 7.2-8.2% range, core 5.4% and transport 16.1% from 20.1% (PSA; Philstar; the Tribune); ISM's services prices index fell to 68.5 in November, its first reading under 70 in five months (ISM's release; TD Economics). China's factory-gate prices rose 5.3% on the year in November, easing from October's 5.7%, the fastest since June 2022, against 5.2% expected, and its consumer prices 0.6%, from 0.7%, as expected (Xinhua; China Daily). Japan's corporate goods prices rose 7.1% on the year in October from 6.8%, against 6.5% expected (the BoJ; Reuters, via Yahoo Finance). Held: oil's fall has begun to reach the price indexes abroad - Manila's transport and the euro area's energy - but not the US core the Fed is hiking on; October's, a tenth above forecast and led by shelter, is more than energy passing through, and 1.44 already scores an inflation problem. Next: a US November core CPI (10 Dec) of 0.2% or less on the month raises it to 1.56; another above forecast keeps it.",
+   "note": "HELD at 1.44. October's CPI rose 0.4% on the month against 0.3% expected, after September's 0.6%, and core 0.3% against 0.2%, shelter the largest part of the rise and gasoline up 1.0% after September's 9.1%; the BLS printed no 12-month rate, having collected no October 2025 prices in last year's shutdown, so September's are the last annual figures (BLS; CNBC). October's PCE prices, out on 25 Nov, rose 0.3% on the month and 3.8% on the year, core 0.3% and 3.3%, the most since November 2023, as expected (Benzinga; Reuters). October's producer prices rose 0.3% on the month against 0.4% expected and 6.5% on the year, from 6.3% and the most since November 2022, core 0.5% (BLS; Babypips; Economy.com). Brent settled at $90.75 on 8 Dec, up $0.86, below the $117.64 the December contract settled at on 30 Oct, the front month's highest close since the end of April, 4.3% lower on the week and 45.2% above the $62.49 of a year earlier; January WTI settled at $82.29 on 8 Dec; 9 Dec's Brent settle is in four reads from $89.70 to $90.62, none alike, not carried. The euro area's November flash is 3.7%, from 4.0% in October and under the 3.9% expected, energy 18.1% from 21.0% and core 2.4% (Eurostat; FourWeekMBA; MLQ), and Philippine inflation slowed to 7.4% in November from 7.8%, inside BSP's 7.2-8.2% range, core 5.4% and transport 16.1% from 20.1% (PSA; Philstar; the Tribune); ISM's services prices index fell to 68.5 in November, its first reading under 70 in five months (ISM's release; TD Economics). China's factory-gate prices rose 5.3% on the year in November, easing from October's 5.7%, the fastest since June 2022, against 5.2% expected, and its consumer prices 0.6%, from 0.7%, as expected (Xinhua; China Daily). Japan's corporate goods prices rose 7.7% on the year in November, from a revised 7.4%, against 7.2% expected (the BoJ; investingLive; PIQ Markets). Held: oil's fall has begun to reach the price indexes abroad - Manila's transport and the euro area's energy - but not the US core the Fed is hiking on; October's, a tenth above forecast and led by shelter, is more than energy passing through, and 1.44 already scores an inflation problem. Next: a US November core CPI (10 Dec) of 0.2% or less on the month raises it to 1.56; another above forecast keeps it.",
    "summary": "Held: October's CPI rose 0.4% on the month and core 0.3%, each a tenth above forecast, while Philippine inflation slowed to 7.4% in November; Brent settled at $90.75 on 8 Dec, +45.2% y/y.",
    "prev_score": 1.44,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 2.22,
     "5Y": 2.89,
@@ -2198,7 +2186,7 @@
    "note": "HELD at 2.33, where v145 (4 Dec) cut it from 2.44, back where the 3 Oct review put it on September's payrolls, on the reason that cut rested on: November's payrolls fell by 6,000 against 80,000 to 86,000 expected, and September and October were revised down 78,000 between them, to 3,000 and 144,000 (the BLS; CNBC; Babypips; Morningstar); unemployment eased to 4.0% from 4.1% only as the labour force shrank, and hourly earnings rose 3.0% on the year, under inflation. The rest of the US is not weakening: GDP grew at a 4.3% annual rate in the third quarter on the second estimate (Benzinga; Reuters), initial claims fell to 181k in the week to 28 Nov, against 195k expected, the fewest since 1969 (the Labor Department; FXStreet), ISM manufacturing was 55.4 in November and services 55.8, against 54.5 expected, new orders 61.9, the highest since December 2021, though services employment fell to 48.9 (ISM's releases; TD Economics), and October's job openings were 7.74m, the most since May 2024 (Reuters, via Investing.com). The consumer is the weak point: October's retail sales rose 0.2%, the control group 0.6% (Census; TheStreet), the saving rate is 3.8%, and Michigan sentiment ended November at 51.5, 9% below February (the university; Bloomberg). Abroad, China's official factory PMI was 49.4 in November, its private services PMI 51.4 (PIQ Markets; Reuters, via WHTC); Korea's November exports doubled to a record $121.64bn, chips up 264.9% (CNBC; Seoul Economic Daily); the euro area's November composite was confirmed at 51.9 and manufacturing at 53.0, a 54-month high, though services firms cut staff (Reuters, via KFGO; FX.co); Japan's economy shrank at a 0.8% annual rate in the third quarter, revised on 8 Dec from 0.1%, and its services PMI eased to 50.9 in November (Xinhua; AP; Reuters, via Investing.com); and Philippine growth slowed to 2.1% in the third quarter, against 2.7% expected, its factory PMI to 48.4 in November (PSA; BusinessWorld; GMA). Cut by the step it was raised by, not more, and held since: layoffs are at a 1969 low and services orders are rising, so hiring has stalled rather than turned. Next: December's payrolls beating forecasts, or November's revised into a gain, put it back to 2.44; a second fall takes it to 2.22.",
    "summary": "Held at 2.33, where v145 cut it from 2.44: US payrolls fell by 6,000 in November against 80,000 to 86,000 expected, September and October revised down 78,000, though claims are 181k, the fewest since 1969, and ISM services rose to 55.8; Philippine growth slowed to 2.1% in the third quarter against 2.7% expected, and the consumer is still the weak point.",
    "prev_score": 2.33,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 2.56,
     "5Y": 2.89,
@@ -2211,10 +2199,10 @@
    "name": "Corporate earnings",
    "weight": 0.2,
    "score": 3.67,
-   "note": "HELD at 3.67, still the strongest pillar; the market is pricing the financing and the politics, not the profits. FactSet's 30 Oct count has 82% of reporting companies beating estimates, with third-quarter growth blended at 30.2%. On 17 Nov Nvidia reported revenue of $115.8bn, up 103% on a year, against about $109bn expected, and guided to $130.0bn for the quarter ahead with nothing from China assumed (its release and SEC filing; StockTitan). The suppliers' numbers are records: SK hynix's third-quarter operating profit was 83.3tn won, up 632% on a year; TSMC's net income rose 68.7%, above forecast; Samsung's quarter was a record 107.4tn won. Asia ex-Japan EPS of ~+52.5% (2026) and ~+27.5% (2027) stands. On 4 Dec the Wall Street Journal reported OpenAI's November revenue running about 20% under its own target, and the KOSPI fell 5.01% and the Nikkei 2.70% (the Korea Times; Jiji); in New York that day Nvidia fell 7.8% and the Nasdaq 2.37% after Nvidia said it would delay its quarterly 10-Q, taking the five extra days the SEC allows, while it reviews senior managers' relationships not reported under its conflict-of-interest policy, Jensen Huang's among them (Forbes; Business Standard; Yahoo Finance). On 7 Dec it fell again as US authorities reportedly opened a probe into a former Megaspeed executive and a shareholder sued the board over Huang's reinstatement (Forbes; Decrypt; finviz), and on 8 Dec a fifth day, 0.8%, as the Justice Department unsealed an indictment over Megaspeed's diversion of Nvidia servers to China - Nvidia, not charged, received subpoenas as a witness (Yahoo Finance; NBC News; Al Jazeera). Held: the profits keep coming and the quarter's growth estimate rose; what is questioned - twice on 4 Dec - is whether the spending that buys them goes on and how the largest supplier is run, not its reported numbers. Next: the 10-Q not filed by 9 Dec, the end of the extra days, or a restatement of the quarter, cuts it to 3.44; filed with the numbers unchanged, it holds.",
-   "summary": "Held, the strongest pillar: third-quarter growth is blended at 30.2% (FactSet, 30 Oct) and Nvidia's revenue rose 103% to $115.8bn. What is questioned is the spending and the governance, not the profits: Nvidia fell 7.8% on 4 Dec on its delayed 10-Q, due by 9 Dec, and again on 7 Dec and 8 Dec on a reported US probe and an indictment over Megaspeed, in which it is not charged.",
+   "note": "HELD at 3.67, still the strongest pillar; the market is pricing the financing and the politics, not the profits. FactSet's 30 Oct count has 82% of reporting companies beating estimates, with third-quarter growth blended at 30.2%. On 17 Nov Nvidia reported revenue of $115.8bn, up 103% on a year, against about $109bn expected, and guided to $130.0bn for the quarter ahead with nothing from China assumed (its release and SEC filing; StockTitan). The suppliers' numbers are records: SK hynix's third-quarter operating profit was 83.3tn won, up 632% on a year; TSMC's net income rose 68.7%, above forecast; Samsung's quarter was a record 107.4tn won. Asia ex-Japan EPS of ~+52.5% (2026) and ~+27.5% (2027) stands. On 4 Dec the Wall Street Journal reported OpenAI's November revenue running about 20% under its own target, and the KOSPI fell 5.01% and the Nikkei 2.70% (the Korea Times; Jiji); in New York that day Nvidia fell 7.8% and the Nasdaq 2.37% after Nvidia said it would delay its quarterly 10-Q, taking the five extra days the SEC allows, while it reviews senior managers' relationships not reported under its conflict-of-interest policy, Jensen Huang's among them (Forbes; Business Standard; Yahoo Finance). On 7 Dec it fell again as US authorities reportedly opened a probe into a former Megaspeed executive and a shareholder sued the board over Huang's reinstatement (Forbes; Decrypt; finviz), and on 8 Dec a fifth day, 0.8%, as the Justice Department unsealed an indictment over Megaspeed's diversion of Nvidia servers to China - Nvidia, not charged, received subpoenas as a witness (Yahoo Finance; NBC News; Al Jazeera). Nvidia filed the 10-Q on 9 Dec, the last of the extra days, with no restatement: it reports the material weaknesses as not having misstated past results, and that the SEC, the Justice Department and Commerce are investigating matters related to Megaspeed (CNBC; its SEC filing). Held on the step the note set - filed with the numbers unchanged, it holds: what is questioned is whether the spending goes on and how the largest supplier is run, not its reported numbers. Next: a restatement of any quarter, or a finding that changes its reported numbers, cuts it to 3.44.",
+   "summary": "Held, the strongest pillar: third-quarter growth is blended at 30.2% (FactSet, 30 Oct) and Nvidia's revenue rose 103% to $115.8bn. What is questioned is the spending and the governance, not the profits: Nvidia fell 7.8% on 4 Dec on its delayed 10-Q, and again on 7 Dec and 8 Dec on a reported US probe and an indictment over Megaspeed, in which it is not charged; it filed the 10-Q on 9 Dec with no restatement.",
    "prev_score": 3.67,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 3.44,
     "5Y": 3.0,
@@ -2227,10 +2215,10 @@
    "name": "Valuation support",
    "weight": 0.1,
    "score": 4.33,
-   "note": "HELD at 4.33, where the 21 Nov morning review (v117) raised it from 4.11: the S&P has fallen 4.4% since FactSet's 18.3x forward reading of 12 Nov (struck at 7,592.40), on earnings estimates that have not fallen - the largest supplier beat and raised its guidance on 17 Nov - so on that reading's earnings the 7,257.08 close of 8 Dec prices it near 17.5x, this review's arithmetic rather than a published figure, against its five-year (19.8x) and ten-year (19.1x) averages. FactSet's 20 Nov edition puts it at 17.1x, in no second source yet, so it is not carried. FactSet had it at 17.7x on 5 Nov, the lowest since November 2023, and 19.0x on 30 Sep; it began the year at 22.0x, forward earnings rising far faster than the price since (FactSet; FourWeekMBA; FX News Group). The close is 7.2% below the 7,818.93 record of 6 Oct. Asia was on 10.5x forward before its October fall and is cheaper on the same earnings: the KOSPI closed at 5,260.88 on 9 Dec, 24.9% below its 2 Oct close. NDX at 22.4x forward on its last verified reading sat below its 10y (22.9x) and 5y (24.7x) averages; newer readings - 20.5x and 23.3x earlier in November, 17.86x, 18.75x and 19.1x by 19 Nov (Dollar Liquidity; ETFdb; Bustudy) - disagree and are not carried; Europe is at 15.4x. Raised 0.22, not more: the 17.5x is arithmetic on a week-old estimate, and on ten-year earnings the S&P is still on 38.9 (6 Nov), near its record - the three-year reading's question. It goes back to 4.11 if FactSet's next reading puts the forward multiple back at 18.3x or above.",
+   "note": "HELD at 4.33, where the 21 Nov morning review (v117) raised it from 4.11: the S&P has fallen 4.4% since FactSet's 18.3x forward reading of 12 Nov (struck at 7,592.40), on earnings estimates that have not fallen - the largest supplier beat and raised its guidance on 17 Nov - so on that reading's earnings the 7,258.07 close of 9 Dec prices it near 17.5x, this review's arithmetic rather than a published figure, against its five-year (19.8x) and ten-year (19.1x) averages. FactSet's 20 Nov edition puts it at 17.1x, in no second source yet, so it is not carried. FactSet had it at 17.7x on 5 Nov, the lowest since November 2023, and 19.0x on 30 Sep; it began the year at 22.0x, forward earnings rising far faster than the price since (FactSet; FourWeekMBA; FX News Group). The close is 7.2% below the 7,818.93 record of 6 Oct. Asia was on 10.5x forward before its October fall and is cheaper on the same earnings: the KOSPI closed at 5,260.88 on 9 Dec, 24.9% below its 2 Oct close. NDX at 22.4x forward on its last verified reading sat below its 10y (22.9x) and 5y (24.7x) averages; newer readings - 20.5x and 23.3x earlier in November, 17.86x, 18.75x and 19.1x by 19 Nov (Dollar Liquidity; ETFdb; Bustudy) - disagree and are not carried; Europe is at 15.4x. Raised 0.22, not more: the 17.5x is arithmetic on a week-old estimate, and on ten-year earnings the S&P is still on 38.9 (6 Nov), near its record - the three-year reading's question. It goes back to 4.11 if FactSet's next reading puts the forward multiple back at 18.3x or above.",
    "summary": "Held at 4.33, raised from 4.11 on 21 Nov: the S&P has fallen 4.4% since FactSet's 18.3x reading on earnings estimates that have not, putting it near 17.5x against five- and ten-year averages of 19.8x and 19.1x; the KOSPI is 24.9% below its 2 Oct close.",
    "prev_score": 4.33,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 3.44,
     "5Y": 3.0,
@@ -2243,10 +2231,10 @@
    "name": "Volatility & risk appetite",
    "weight": 0.1,
    "score": 1.22,
-   "note": "HELD at 1.22, where the 8 Dec review cut it from 1.44 on two closes running back over the long run - 4 Dec's 21.67 and 7 Dec's 23.26, now settled: the VIX fell 6.15% to 21.83 on 8 Dec, as stocks rebounded a day before the Fed's decision (AD HOC News; CNBC's quote; Investing.com's quote; Beinsure's 21.54 is another print), 2.33 points over its long-run 19.5, the first close since the step, neither trigger below. On 20 Nov it had closed at 35.89, its first close above 30 since March and the highest in this series, which starts on 2 Sep (AD HOC News; Yahoo Finance's quote; CNBC), as the S&P fell into correction; passing the 28.18 close of 5 Nov, it took the score to 1.0, the floor, and 30 Nov's 21.96 took it back to 1.22 and 1 Dec's 19.26, under the long run, to 1.44. The futures curve is RE-QUOTED to Cboe's 19 Nov settlements (VIXChart's copy): December 24.54 and January 23.99 under a 28.44 spot, in backwardation - the market prices the spike fading - and Saxo's parity read (24.38 and 23.83) agrees on the shape; VIX3M was 27.03 and VIX6M 26.85 that day. The curve carried is OVERTAKEN: the latest close is 23.2% below its spot, past the 20% flag, so it prices more near-term volatility than the market now does - a ceiling, not a floor. Two reads of 8 Dec's board put it in contango, December 20.90-21.70 and January 22.00-22.02 (Beinsure; Saxo), not alike, so it is not re-quoted. Tested against 19 Nov's VIX3M it gives 25.27 at three months, 6.53% below, inside the 10% bound; on forward vol it sits at 19.95, 0.45 above the long run. Next: a close back under 19.5 takes it back to 1.44, and one above 28.18 to 1.0. It moves the headline gauge only: the drawdown budget gauge reads the six-month and later readings, and the tilts and the forecasts read their own inputs.",
-   "summary": "Held at 1.22, cut from 1.44 at the 8 Dec review on two closes back over the long run: the VIX fell 6.15% to 21.83 on 8 Dec, 2.33 points over its long-run 19.5; the futures curve carried, re-quoted to 19 Nov, is in backwardation and now overtaken, and two reads put 8 Dec's board in contango. It moves the headline gauge only.",
+   "note": "HELD at 1.22, where the 8 Dec review cut it from 1.44 on two closes running back over the long run - 4 Dec's 21.67 and 7 Dec's 23.26, now settled: the VIX fell 5.04% to 20.73 on 9 Dec, as stocks recovered from their fall on the Fed's projections (MSN's quote; Investing.com's quote; StockMarketWatch's digest; InsiderFinance's 20.79 at 3:59pm ET is another print), 1.23 points over its long-run 19.5, two closes since the step, neither trigger below. On 20 Nov it had closed at 35.89, its first close above 30 since March and the highest in this series, which starts on 2 Sep (AD HOC News; Yahoo Finance's quote; CNBC), as the S&P fell into correction; passing the 28.18 close of 5 Nov, it took the score to 1.0, the floor, and 30 Nov's 21.96 took it back to 1.22 and 1 Dec's 19.26, under the long run, to 1.44. The futures curve is RE-QUOTED to Cboe's 19 Nov settlements (VIXChart's copy): December 24.54 and January 23.99 under a 28.44 spot, in backwardation - the market prices the spike fading - and Saxo's parity read (24.38 and 23.83) agrees on the shape; VIX3M was 27.03 and VIX6M 26.85 that day. The curve carried is OVERTAKEN: the latest close is 27.1% below its spot, past the 20% flag, so it prices more near-term volatility than the market now does - a ceiling, not a floor. Two reads of 8 Dec's board put it in contango, December 20.90-21.70 and January 22.00-22.02 (Beinsure; Saxo), not alike, so it is not re-quoted. Tested against 19 Nov's VIX3M it gives 25.27 at three months, 6.53% below, inside the 10% bound; on forward vol it sits at 19.95, 0.45 above the long run. Next: a close back under 19.5 takes it back to 1.44, and one above 28.18 to 1.0. It moves the headline gauge only: the drawdown budget gauge reads the six-month and later readings, and the tilts and the forecasts read their own inputs.",
+   "summary": "Held at 1.22, cut from 1.44 at the 8 Dec review on two closes back over the long run: the VIX fell 5.04% to 20.73 on 9 Dec, 1.23 points over its long-run 19.5; the futures curve carried, re-quoted to 19 Nov, is in backwardation and now overtaken, and two reads put 8 Dec's board in contango. It moves the headline gauge only.",
    "prev_score": 1.22,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 2.55,
     "5Y": 3.0,
@@ -2262,7 +2250,7 @@
    "note": "HELD at 1.11, where the 29 Nov review cut it and the owner kept it; the owner's decision is pending on the trigger below. On 7 Dec a projectile struck the Qatari LNG carrier Umm Slal in the Strait, no crew hurt - Qatar blamed Iran, which said a mine (Al-Monitor; Seatrade Maritime; Marine Insight) - and Iran's nuclear chief said the supreme leader has not authorised talks with the US (Gulf News; RFE/RL; The New Arab). On 8 Dec a Houthi drone hit a Saudi gas facility at Khamis Mushait, four workers hurt and the plant still running (Reuters, via Yahoo News; The National), and the US sanctioned an Iranian oil shipping network (The Circuitry). No export terminal was reported shut. On 2 Dec the New York Times, citing US officials, reported that Iranian drones and missiles hit at least 15 ships leaving the Strait under US escort in late November; the Pentagon disputes it (Gulf News; Business Standard; SBS). Confirmed, it is the clash with the convoy the trigger names - and that step lands on 1.0, the floor, which the floor rule keeps for a full closure. Brent settled at $90.75 on 8 Dec, up $0.86, after an 18.7% fall over November (The Circuitry; SunSirs). Read on volume, the measure this note goes by: Kpler had oil through Hormuz at about 14 mb/d in the week to 18 Oct, 82% of pre-war, the last week in two sources, and the Gulf's exports by every route above 24 mb/d against 23.3 pre-war; vessel counts are not supply - IMF PortWatch counted 2 transits on 6 Dec against an 85 baseline, a 98% drop. The 29 Nov review cut it from 1.22 when a projectile hit Saudi Aramco's Jazan refinery and oil ended the week 3.10% higher (Saudi Arabia's energy ministry, via Al Jazeera; Reuters) - half a step, because 1.0, the floor, is kept for a full closure with Brent at $130, which the stress test models. Held: a carrier hit in the Strait and a drone on a gas plant that kept running are the strikes November saw most weeks; neither shut an export terminal. Next: a strike that shuts a Gulf export terminal, or a confirmed clash with the convoy, would put it on the floor - the owner's decision; the talks resuming or the Strait reopening raise it; a quiet week does neither.",
    "summary": "Held at 1.11, the owner's decision pending: confirmed, the New York Times' report of at least 15 escorted ships hit in late November, which the Pentagon disputes, is the convoy clash the trigger names, a step onto the floor; a Qatari LNG carrier was struck on 7 Dec and a Saudi gas plant hit on 8 Dec, neither shutting an export terminal, and February Brent settled at $90.75 on 8 Dec.",
    "prev_score": 1.11,
-   "prev_review": "v149",
+   "prev_review": "v150",
    "path": {
     "3Y": 1.89,
     "5Y": 2.78,
@@ -2349,10 +2337,10 @@
    "target_net_macro": null,
    "target_dd_macro": null,
    "target_check": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first": "2026-11-16",
     "status": "no target",
-    "text": "No target fund: it holds Philippine deposits and bills directly. Its 0.58% all-in charge is from its KIIDS; ATRAM's page was not re-read (blocked). This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "No target fund: it holds Philippine deposits and bills directly. Its 0.58% all-in charge is from its KIIDS; ATRAM's page was not re-read (blocked). This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
    },
    "net_noval": 4.39,
    "net_neutral": 4.26,
@@ -2421,10 +2409,10 @@
    "target_net_macro": 9.18,
    "target_dd_macro": -32.0,
    "target_check": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first": "2026-11-16",
     "status": "confirmed",
-    "text": "Target confirmed: JPMorgan Nasdaq Equity Premium Income Active UCITS ETF, USD (dist), IE000U9J8HX9 (ATRAM's launch notices; justETF). Its 0.35% charge is confirmed (justETF; Fidelity UK). Its benchmark is given as the Nasdaq-100 (justETF); the \"75% Nasdaq-100\" in this record is not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, refreshed to 31 Oct 2026 on 1 Dec (J.P. Morgan's factsheet; Fidelity's table). The feeder launched in 2026, so it has no 1-year return to compare. No merger, closure or manager change found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "Target confirmed: JPMorgan Nasdaq Equity Premium Income Active UCITS ETF, USD (dist), IE000U9J8HX9 (ATRAM's launch notices; justETF). Its 0.35% charge is confirmed (justETF; Fidelity UK). Its benchmark is given as the Nasdaq-100 (justETF); the \"75% Nasdaq-100\" in this record is not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, refreshed to 31 Oct 2026 on 1 Dec (J.P. Morgan's factsheet; Fidelity's table). The feeder launched in 2026, so it has no 1-year return to compare. No merger, closure or manager change found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
    },
    "net_noval": 7.59,
    "net_neutral": 7.76,
@@ -2502,10 +2490,10 @@
    "target_net_macro": 8.46,
    "target_dd_macro": -39.7,
    "target_check": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first": "2026-11-16",
     "status": "disputed",
-    "text": "TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page now shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still has 1.20%. It is one source, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or C holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). Only a top five was found, past the 60-day limit. The feeder returned 18.23% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page now shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still has 1.20%. It is one source, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or C holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). Only a top five was found, past the 60-day limit. The feeder returned 18.23% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
    },
    "net_noval": 7.19,
    "net_neutral": 7.36,
@@ -2578,10 +2566,10 @@
    "target_net_macro": 10.74,
    "target_dd_macro": -57.2,
    "target_check": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first": "2026-11-16",
     "status": "partly confirmed",
-    "text": "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). Its 30 Sep holdings list, Fidelity's own, passed the 60-day limit on 30 Nov and no 31 Oct list is in two sources, so its weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is re-found for its Y-Acc-USD class (Citywire) and its W-Acc-GBP class (Hargreaves Lansdown); the class the feeder holds is not published. 1-YEAR TEST RUN: the feeder returned 19.89% in pesos in the year to 5 Nov (uitf.com.ph) and the target's Y-Acc-USD class 13.37% in dollars to 3 Nov (Endowus); with the dollar's 6.79% gain on the peso, as Global Dividend's two unit classes imply it, that is 21.07% in pesos, a gap of 1.18 points - about the trust fee, 1.15% until 14 Sep and 1.50% since. FOUND ON 16 NOV: a 22 Oct notice from Fidelity International lists this fund's share classes among those affected by proposed amendments to Articles 23 and 27 of Fidelity Funds' Articles of Incorporation and a new Article 24; the 1 Oct meeting lacked a quorum and a reconvened meeting is being prepared (Endowus' copy of the notice, one source). It changes the umbrella's articles, not this fund's fees or mandate as reported, so its net total-return CAGR does not move; no other events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). Its 30 Sep holdings list, Fidelity's own, passed the 60-day limit on 30 Nov and no 31 Oct list is in two sources, so its weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is re-found for its Y-Acc-USD class (Citywire) and its W-Acc-GBP class (Hargreaves Lansdown); the class the feeder holds is not published. 1-YEAR TEST RUN: the feeder returned 19.89% in pesos in the year to 5 Nov (uitf.com.ph) and the target's Y-Acc-USD class 13.37% in dollars to 3 Nov (Endowus); with the dollar's 6.79% gain on the peso, as Global Dividend's two unit classes imply it, that is 21.07% in pesos, a gap of 1.18 points - about the trust fee, 1.15% until 14 Sep and 1.50% since. FOUND ON 16 NOV: a 22 Oct notice from Fidelity International lists this fund's share classes among those affected by proposed amendments to Articles 23 and 27 of Fidelity Funds' Articles of Incorporation and a new Article 24; the 1 Oct meeting lacked a quorum and a reconvened meeting is being prepared (Endowus' copy of the notice, one source). It changes the umbrella's articles, not this fund's fees or mandate as reported, so its net total-return CAGR does not move; no other events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
    },
    "net_noval": 9.15,
    "net_neutral": 9.47,
@@ -2808,7 +2796,7 @@
   "ppp_now": 3.5
  },
  "vix_quote_date": "2026-11-19",
- "review_date": "2026-12-09",
+ "review_date": "2026-12-10",
  "regional_tilt_per_pt": 0.675,
  "trend": {
   "end": "2026-09-30",
@@ -3284,12 +3272,6 @@
  },
  "catalysts": [
   {
-   "date": "2026-12-09",
-   "what": "Fed decision",
-   "why": "FedWatch has a hike at 100.0% on 7 Dec, the meeting the two dissents of 28 Oct pointed at; October's core CPI, 0.3% on the month, met Governor Waller's test for considering a half-point.",
-   "clock": "us"
-  },
-  {
    "date": "2026-12-10",
    "what": "US November CPI",
    "why": "At 8:30 ET (the BLS's schedule), a day after the Fed: October's core rose 0.3% on the month.",
@@ -3312,6 +3294,12 @@
    "what": "BoJ decision",
    "why": "The BoJ held at 1.25% on 30 Oct with a hike flagged for December.",
    "clock": "as_of"
+  },
+  {
+   "date": "2027-01-27",
+   "what": "Fed decision",
+   "why": "FedWatch put a January hike at 64.8-67% before the 9 Dec decision; the projections have 4.6% for the end of 2027.",
+   "clock": "us"
   }
  ],
  "postponed": [],
@@ -3388,7 +3376,7 @@
    },
    {
     "name": "Hawkish repricing",
-    "desc": "A second hike on top of the one the dot plot already has (median 4.1% for end-2026) - 4 of 18 participants see it. The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
+    "desc": "A hike beyond the ones the December projections already have (median 4.6% for the end of 2027). The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
     "cagr": 4.97,
     "vol": 19.22,
     "maxdd": -43.0
@@ -3558,7 +3546,7 @@
    },
    {
     "name": "Hawkish repricing",
-    "desc": "A second hike on top of the one the dot plot already has (median 4.1% for end-2026) - 4 of 18 participants see it. The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
+    "desc": "A hike beyond the ones the December projections already have (median 4.6% for the end of 2027). The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
     "cagr": 5.14,
     "vol": 16.74,
     "maxdd": -35.4
@@ -3631,8 +3619,8 @@
    ]
   },
   "rule_date": "2026-11-15",
-  "y1_date": "2026-12-09",
-  "m6_date": "2026-12-09",
+  "y1_date": "2026-12-10",
+  "m6_date": "2026-12-10",
   "split_date": "2026-11-17",
   "anchor": "10Y",
   "value_v111": 2.93,
@@ -3642,10 +3630,10 @@
     "weight": 0.2,
     "now": 1.44,
     "m6": 1.44,
-    "why_m6": "The futures price the Fed's December hike and more into early 2027, a majority chance of another by March (TheStreet, citing FedWatch; RateProbability), and most banks expect BSP to hike again on 17 Dec (BusinessMirror; the Tribune, citing BPI): the half-year ahead is the hiking end of the cycle, as hostile as now - 1.44, as for the year.",
+    "why_m6": "The Fed raised its rate 25bp to 4.00-4.25% on 9 Dec and projects 4.6% for the end of 2027; FedWatch put a January hike at 64.8-67% before the decision (Saxo; CBS News), and most banks expect BSP to hike again on 17 Dec (BusinessMirror; the Tribune, citing BPI): the half-year ahead is the hiking end of the cycle, as hostile as now - 1.44, as for the year.",
     "m712": 1.44,
     "y1": 1.44,
-    "why": "The futures price the Fed to about 4.73-4.78% by late 2027, above its own 4.1% median for the end of 2027 (RateProbability; SOFR futures), BSP is at 5.50% after its 50bp hike and the BoJ has a December hike flagged: the next twelve months are the hiking end of the cycle, as hostile as now - 1.44.",
+    "why": "The futures price the Fed to about 4.73-4.78% by late 2027, a little above its new 4.6% median for the end of 2027 (RateProbability; SOFR futures; the Fed), BSP is at 5.50% after its 50bp hike and the BoJ has a December hike flagged: the next twelve months are the hiking end of the cycle, as hostile as now - 1.44.",
     "y23": 2.445,
     "y3_avg": 2.11,
     "y45": 2.78
@@ -3658,7 +3646,7 @@
     "why_m6": "Prices rise fastest in the months just ahead: US PCE inflation was 3.8% in October, and Philippine inflation, though it slowed to 7.4% in November, transport 16.1%, is still far above BSP's target; the EIA sees stocks rebuilding 3.4 mb/d in the first half of 2027 but Brent below $90 only in the second quarter (Oil & Gas Journal; Engine) - 1.56, a little better than now, the easing landing in months 7-12.",
     "m712": 2.0,
     "y1": 1.78,
-    "why": "US PCE inflation is forecast at 2.3% in 2027, core 2.4% (the Philadelphia Fed's forecasters; the FOMC's June median), and the EIA has Brent averaging about $85 in 2027 in its December outlook, $77 by the fourth quarter ($85.78 for the year a month earlier), below this year's; but BSP sees 6.0% in the Philippines in 2027 and Japan's producer prices rose 7.1% in October - 1.78, easing from 1.44 now.",
+    "why": "US PCE inflation is forecast at 2.3% in 2027, core 2.4% (the Philadelphia Fed's forecasters; the FOMC's June median), and the EIA has Brent averaging about $85 in 2027 in its December outlook, $77 by the fourth quarter ($85.78 for the year a month earlier), below this year's; but BSP sees 6.0% in the Philippines in 2027 and Japan's producer prices rose 7.4% in October - 1.78, easing from 1.44 now.",
     "y23": 2.44,
     "y3_avg": 2.22,
     "y45": 2.89
@@ -3707,10 +3695,10 @@
     "weight": 0.1,
     "now": 1.22,
     "m6": 1.44,
-    "why_m6": "The VIX closed at 21.83 on 8 Dec, over its 19.5 long run, the curve's own six-month implied volatility is 24.18 and VIX6M was 26.85 on 19 Nov; with the Fed and BSP still hiking, the Gulf fighting widening and the S&P still 7.2% below its record, the half-year ahead stays well below neutral - 1.44, between now and the year's 1.67.",
+    "why_m6": "The VIX closed at 20.73 on 9 Dec, over its 19.5 long run, the curve's own six-month implied volatility is 24.18 and VIX6M was 26.85 on 19 Nov; with the Fed and BSP still hiking, the Gulf fighting widening and the S&P still 7.2% below its record, the half-year ahead stays well below neutral - 1.44, between now and the year's 1.67.",
     "m712": 1.9,
     "y1": 1.67,
-    "why": "The VIX closed at 21.83 on 8 Dec, 2.33 points over its 19.5 long run, and the curve's own one-year implied volatility is 22.90; the hiking cycle, the Gulf and November's sell-off, the S&P still 7.2% below its record, keep risk appetite below neutral for the year ahead - 1.67, from 1.89 on 17 Nov: the futures price the spike fading, not the year back to calm.",
+    "why": "The VIX closed at 20.73 on 9 Dec, 1.23 points over its 19.5 long run, and the curve's own one-year implied volatility is 22.90; the hiking cycle, the Gulf and November's sell-off, the S&P still 7.2% below its record, keep risk appetite below neutral for the year ahead - 1.67, from 1.89 on 17 Nov: the futures price the spike fading, not the year back to calm.",
     "y23": 2.99,
     "y3_avg": 2.55,
     "y45": 3.0
@@ -4101,7 +4089,7 @@
    {
     "name": "vix",
     "ok": false,
-    "reading": 21.83,
+    "reading": 20.73,
     "longrun": 19.5,
     "applies_to": "raise"
    }
@@ -6412,10 +6400,10 @@
     "target_net_macro": 8.1,
     "target_dd_macro": -31.4,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "partly confirmed",
-     "text": "Target: Fidelity Funds - Global Dividend Fund. Its 30 Sep holdings list passed the 60-day limit on 30 Nov; the only 31 Oct list found is the UK sister fund's (Trustnet), so its stock weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is its Y-Acc-USD figure (Fidelity; Investing.com); the class the feeder holds is not published. The feeder returned 22.80% in pesos and its USD class 14.99% in the year to 5 Nov (uitf.com.ph); the target's figures found are for 30 Sep and 17 Oct and disagree, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Fidelity Funds - Global Dividend Fund. Its 30 Sep holdings list passed the 60-day limit on 30 Nov; the only 31 Oct list found is the UK sister fund's (Trustnet), so its stock weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is its Y-Acc-USD figure (Fidelity; Investing.com); the class the feeder holds is not published. The feeder returned 22.80% in pesos and its USD class 14.99% in the year to 5 Nov (uitf.com.ph); the target's figures found are for 30 Sep and 17 Oct and disagree, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 6.51,
     "net_neutral": 6.64,
@@ -6492,10 +6480,10 @@
     "target_net_macro": 8.62,
     "target_dd_macro": -33.2,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "partly confirmed",
-     "text": "Target: Fidelity Funds - Global Healthcare Fund. The 1.05% charge on the feeder's fact sheet is the ongoing charge Citywire lists for the Y-Acc-USD class, found on 10 Nov; Fidelity's I-Acc class is 0.89% and the class held is not published. Only partial holdings lists were found, so none is shown. The feeder returned 20.55% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Fidelity Funds - Global Healthcare Fund. The 1.05% charge on the feeder's fact sheet is the ongoing charge Citywire lists for the Y-Acc-USD class, found on 10 Nov; Fidelity's I-Acc class is 0.89% and the class held is not published. Only partial holdings lists were found, so none is shown. The feeder returned 20.55% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.03,
     "net_neutral": 7.14,
@@ -6572,10 +6560,10 @@
     "target_net_macro": 8.76,
     "target_dd_macro": -33.1,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15% - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10% (7.24%) and B 15% (7.14%). The newest full holdings list found is a year old. The feeder returned 19.35% in pesos in the year to 5 Nov (uitf.com.ph); the one target figure found is undated, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15% - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10% (7.24%) and B 15% (7.14%). The newest full holdings list found is a year old. The feeder returned 19.35% in pesos in the year to 5 Nov (uitf.com.ph); the one target figure found is undated, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.17,
     "net_neutral": 7.34,
@@ -6652,10 +6640,10 @@
     "target_net_macro": 8.59,
     "target_dd_macro": -48.1,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "unconfirmed",
-     "text": "Target: Allianz Global Investors Fund - Allianz Thematica; benchmark MSCI AC World, net (Allianz's page). The 1.00% charge is from the feeder's KIID (31 Mar 2026); Allianz's retail AT class lists 1.95% (Citywire; HSBC's copy of Allianz's 31 Aug factsheet), and the class held is not published. A top six was found on 10 Nov, at 31 Aug (the same factsheet: Microsoft, Apple, Nvidia, TSMC, Amazon, Alphabet) - one source and past the 60-day limit, so none is shown. A UK fund of the same name was converted into Allianz Best Styles Global AC Equity on 6 Mar 2026 (Fidelity's adviser notices, one source); it is not the Luxembourg fund the feeder holds, which Allianz still prices. No 1-year return was found for the feeder, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Allianz Global Investors Fund - Allianz Thematica; benchmark MSCI AC World, net (Allianz's page). The 1.00% charge is from the feeder's KIID (31 Mar 2026); Allianz's retail AT class lists 1.95% (Citywire; HSBC's copy of Allianz's 31 Aug factsheet), and the class held is not published. A top six was found on 10 Nov, at 31 Aug (the same factsheet: Microsoft, Apple, Nvidia, TSMC, Amazon, Alphabet) - one source and past the 60-day limit, so none is shown. A UK fund of the same name was converted into Allianz Best Styles Global AC Equity on 6 Mar 2026 (Fidelity's adviser notices, one source); it is not the Luxembourg fund the feeder holds, which Allianz still prices. No 1-year return was found for the feeder, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.0,
     "net_neutral": 7.21,
@@ -6732,10 +6720,10 @@
     "target_net_macro": 8.64,
     "target_dd_macro": -81.0,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "mandate change",
-     "text": "Target: Invesco Global Consumer Trends Fund. MANDATE CHANGE, missed at the 4 Nov check: from 28 Sep it may hold up to 10% of its assets in China A-shares through Stock Connect, and Invesco says how it is managed and its risk profile are unchanged (its 28 Aug notice, Manulife's copy; its key facts, Hang Seng's copy). The fees are not touched and it stays a global consumer fund, so its base return, tilt and net total-return CAGR do not move. The 0.97% charge is from the feeder's later KIID; Invesco's Z class shows 1.14% ongoing costs (31 Aug) and its A USD class 1.87%, and the class held is not published. The 31 Aug top 10, now in two sources, is past the 60-day limit. The 1-year test was not run: the feeder lost 16.87% in pesos in the year to 5 Nov (uitf.com.ph), and the target's figures found are a month older and disagree. No other events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Invesco Global Consumer Trends Fund. MANDATE CHANGE, missed at the 4 Nov check: from 28 Sep it may hold up to 10% of its assets in China A-shares through Stock Connect, and Invesco says how it is managed and its risk profile are unchanged (its 28 Aug notice, Manulife's copy; its key facts, Hang Seng's copy). The fees are not touched and it stays a global consumer fund, so its base return, tilt and net total-return CAGR do not move. The 0.97% charge is from the feeder's later KIID; Invesco's Z class shows 1.14% ongoing costs (31 Aug) and its A USD class 1.87%, and the class held is not published. The 31 Aug top 10, now in two sources, is past the 60-day limit. The 1-year test was not run: the feeder lost 16.87% in pesos in the year to 5 Nov (uitf.com.ph), and the target's figures found are a month older and disagree. No other events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.05,
     "net_neutral": 7.3,
@@ -6808,10 +6796,10 @@
     "target_net_macro": 7.45,
     "target_dd_macro": -18.6,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "manager change",
-     "text": "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. MANAGER CHANGE: a 14 Oct 2026 notice appoints Schroder Investment Management Limited as an additional sub-manager; the structure, risk profile and fees are unchanged (the notice, as copied by Taishin and HSBC), so its net total-return CAGR does not move. The 1.54% charge is an estimate; the A class's management fee is 1.25% (HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned 14.53% in pesos in the year to 5 Nov (uitf.com.ph); the target's figures found are for August and disagree, so the gap test was not run. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. MANAGER CHANGE: a 14 Oct 2026 notice appoints Schroder Investment Management Limited as an additional sub-manager; the structure, risk profile and fees are unchanged (the notice, as copied by Taishin and HSBC), so its net total-return CAGR does not move. The 1.54% charge is an estimate; the A class's management fee is 1.25% (HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned 14.53% in pesos in the year to 5 Nov (uitf.com.ph); the target's figures found are for August and disagree, so the gap test was not run. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 5.91,
     "net_neutral": 6.04,
@@ -6887,10 +6875,10 @@
     "target_net_macro": 7.54,
     "target_dd_macro": -21.3,
     "target_check": {
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "TRUST FEE CORRECTED on 10 Nov: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or C holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock lists at 1.77% (30 Oct 2026; 1.78% in August), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder returned 13.55% in pesos in the year to 4 Nov (ATRAM's page); the target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "TRUST FEE CORRECTED on 10 Nov: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or C holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock lists at 1.77% (30 Oct 2026; 1.78% in August), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder returned 13.55% in pesos in the year to 4 Nov (ATRAM's page); the target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9 and 10 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
     },
     "net_noval": 5.99,
     "net_neutral": 6.1,
@@ -6982,7 +6970,7 @@
    },
    {
     "name": "Hawkish repricing",
-    "desc": "A second hike on top of the one the dot plot already has (median 4.1% for end-2026) - 4 of 18 participants see it. The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
+    "desc": "A hike beyond the ones the December projections already have (median 4.6% for the end of 2027). The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
     "cagr": 5.11,
     "vol": 16.71,
     "maxdd": -35.4
@@ -7563,7 +7551,7 @@
    },
    {
     "name": "Hawkish repricing",
-    "desc": "A second hike on top of the one the dot plot already has (median 4.1% for end-2026) - 4 of 18 participants see it. The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
+    "desc": "A hike beyond the ones the December projections already have (median 4.6% for the end of 2027). The Fed hikes into a 4.0% unemployment rate; duration-heavy growth de-rates.",
     "cagr": 5.15,
     "vol": 14.26,
     "maxdd": -29.6
@@ -7764,6 +7752,131 @@
  "payout_prior_label": "2025",
  "payout_fwd_basis": "the latest payout rate, annualised",
  "sources": [
+  {
+   "org": "the Fed",
+   "what": "Implementation note: the target range raised to 4.00-4.25%, 9 Dec 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+  },
+  {
+   "org": "the Fed",
+   "what": "Summary of Economic Projections, accessible version, 9 Dec 2026",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+  },
+  {
+   "org": "Advisor Perspectives",
+   "what": "Fed's interest rate decision: December 9, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026?topic=real-estate"
+  },
+  {
+   "org": "Business Upturn",
+   "what": "Fed raises rates by 25bp to 4.00-4.25% in a unanimous 12-0 vote, 9 Dec 2026",
+   "url": "https://businessupturn.com/finance/economy/fed-raises-rates-by-25-basis-points-to-4-00-to-4-25-in-unanimous-12-0-vote-saying-inflation-remains-elevated/"
+  },
+  {
+   "org": "stockanalysis.com",
+   "what": "Fed raises rates by 0.25% to 4-4.25%, projects two more hikes in 2027",
+   "url": "https://stockanalysis.com/news/fed-raises-rates-december-2026/"
+  },
+  {
+   "org": "EconoTimes",
+   "what": "FOMC participants lift median 2027 rate projection to 4.6%, 9 Dec 2026",
+   "url": "https://econotimes.com/FOMC-Participants-Lift-Median-2027-Rate-Projection-to-4-6-1784943"
+  },
+  {
+   "org": "ICBA",
+   "what": "Federal Reserve announces schedule of 2027 FOMC meetings",
+   "url": "https://www.icba.org/w/federal-reserve-announces-schedule-of-2027-fomc-meetings"
+  },
+  {
+   "org": "Bloomberg Government",
+   "what": "Fed updates 2027 FOMC calendar, drops October policy meeting",
+   "url": "https://news.bgov.com/banking-law/fed-updates-2027-fomc-calendar-drops-october-policy-meeting-2"
+  },
+  {
+   "org": "Saxo",
+   "what": "Options brief: the Fed moves to the front of the curve - January hike 64.8%, 9 Dec 2026",
+   "url": "https://www.home.saxo/en-sg/content/articles/options/the-fed-moves-to-the-front-of-the-curve---options-brief---9-december-2026-09122026"
+  },
+  {
+   "org": "CBS News",
+   "what": "The Fed is expected to raise rates today; how many more hikes in 2027? (January 67%), 9 Dec 2026",
+   "url": "https://www.cbsnews.com/news/fed-rate-hike-december-2026-economists-2027/"
+  },
+  {
+   "org": "the AP, via the Toledo Blade",
+   "what": "Wall Street swings sharply on worries about interest rates but ends nearly where it began, 9 Dec 2026",
+   "url": "https://www.toledoblade.com/business/stock-market/2026/12/09/wall-street-swings-sharply-worries-interest-rates/stories/20261209106"
+  },
+  {
+   "org": "Yahoo Finance",
+   "what": "Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as the Fed signals more hikes in 2027, 9 Dec 2026",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+  },
+  {
+   "org": "CNBC",
+   "what": "Fed interest rate decision December 2026: live updates",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+  },
+  {
+   "org": "The Library",
+   "what": "United States markets closing report: stocks end flat as chips offset the Fed's hawkish hike, 9 Dec 2026",
+   "url": "https://thelibraryestate.com/united-states-markets-closing-report-stocks-end-flat-as-chips-offset-the-feds-hawkish-hike-dec-9-2026/"
+  },
+  {
+   "org": "CNBC",
+   "what": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed, 9 Dec 2026",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+  },
+  {
+   "org": "SEC EDGAR",
+   "what": "Nvidia Form 10-Q for the quarter to 25 Oct 2026, filed 9 Dec 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  },
+  {
+   "org": "MSN",
+   "what": "VIX quote (20.73, 9 Dec 2026)",
+   "url": "https://www.msn.com/en-us/money/indexdetails/vix-us-index-earnings/fi-a33pk2?ocid=ansmonyrel1&id=a33pk2"
+  },
+  {
+   "org": "StockMarketWatch",
+   "what": "Market digest, Wednesday 9 Dec 2026 (the VIX)",
+   "url": "https://stockmarketwatch.com/digest/2026-12-09"
+  },
+  {
+   "org": "Swingfolio",
+   "what": "US close 9 Dec 2026: S&P 500 flat",
+   "url": "https://swingfolio.com/daily/us/2026-12-09/afternoon"
+  },
+  {
+   "org": "the Nation",
+   "what": "Brent falls 1.16% on 9 Dec as US crude stocks rise (brent_disputed_9dec)",
+   "url": "https://www.nationthailand.com/news/world/40074465"
+  },
+  {
+   "org": "PrimeXBT",
+   "what": "Brent settles 0.7% lower at $90.10 as the US crude build outweighs Hormuz tanker attacks (brent_disputed_9dec, wti_disputed_9dec)",
+   "url": "https://primexbt.com/news/brent-settles-0-7-lower-at-90-10-as-u-s-crude-build-outweighs-hormuz-tanker-atta/"
+  },
+  {
+   "org": "TheStreet",
+   "what": "Fed rate cuts in 2027 look increasingly unlikely (9 Dec Treasury closes, ust_2y/10y_disputed_9dec)",
+   "url": "https://www.thestreet.com/fed/fed-rate-cuts-2027-inflation-rate-hikes"
+  },
+  {
+   "org": "the BoJ",
+   "what": "Corporate Goods Price Index, November 2026",
+   "url": "https://www.boj.or.jp/en/statistics/pi/cgpi_release/cgpi2611.pdf"
+  },
+  {
+   "org": "investingLive",
+   "what": "Japan wholesale prices jump 7.7%, matching the year's high, 10 Dec 2026",
+   "url": "https://investinglive.com/central-banks/japan-wholesale-prices-jump-7-7-matching-the-year-s-high-as-power-and-fuel-costs-surge/"
+  },
+  {
+   "org": "PIQ Markets",
+   "what": "Japan wholesale inflation accelerates to 7.7%, BoJ hike case builds",
+   "url": "https://piqmarkets.com/story/japan-wholesale-inflation-accelerates-to-7-7-boj-hike-case-builds"
+  },
   {
    "org": "SBS",
    "what": "KOSPI rebounds to close up 2% at 5,328, 8 Dec 2026",
