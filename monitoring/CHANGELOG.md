@@ -2,6 +2,121 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-12 — v152: full review - November's CPI raises inflation to 1.56; every market to 11 Dec; nine errors, two in the checker
+
+The owner's instruction: "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any errors to record
+and rectify it. Do update and validate everything. Do house clean up. Do make the pages/tabs concise." Cut-off: 12 Dec,
+10:52 UTC, every market shut for the weekend. **Closed since v151 (10 Dec, 02:21 UTC):** Seoul, Tokyo, Manila and the peso
+on 10 and 11 Dec; New York and the VIX on 10 and 11 Dec; the Brent and WTI settles of 9 (by the chain), 10 and 11 Dec; the
+Treasury par curve of 9, 10 and 11 Dec; **US November CPI (10 Dec)**; US jobless claims (10 Dec); Broadcom's results (9 Dec,
+after the close). Periodic items: the weekly full fund check (opened 8 Dec) re-tried and still incomplete; Brent's year-ago
+base is three days from its anniversary (inside the clock); no expiry this week (January WTI's last trade is 21 Dec).
+Primary sites (ATRAM, uitf.com.ph, Cboe, CME, the Treasury, FRED) refuse connections here; read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- **US November CPI: all items -0.1% on the month, gasoline -8.6%; core +0.2%** after three months at 0.3%; 3.7% and 2.9%
+  on the year (core 2.6% in September); shelter +0.4% (the BLS; Babypips; HousingWire; Benzinga; Yahoo Finance). Claims
+  193,000 in the week to 5 Dec, +12,000, against 191,000 expected (the Labor Department, via stockanalysis.com and US News
+  America).
+- New York: **10 Dec S&P -2.91% to 7,046.57**, its deepest fall since 20 Nov, Nasdaq -3.03% to 23,334.34, Dow -3.13% to
+  49,148.59, every sector down, on the sticky core, the Fed and AI financing - Nscale paused a data centre while it seeks
+  funding, Nvidia about -5.5% (Portfolio Terminal; CEO Economy; GuruFocus; MarketScreener). 11 Dec S&P +0.28% to 7,066.17,
+  Nasdaq +1.09% to 23,587.96, Dow -0.31% to 48,993.88, Broadcom up nearly 9% on results that beat (revenue $35.44bn, AI chips
+  +245%, guidance $38.7bn) (the Motley Fool; CNBC; Quartz; Zacks). The week: S&P -3.2%, Nasdaq -2.5%, Dow -3.5%.
+- The VIX: 10 Dec 26.23 (+26.53%) (AD HOC News; Portfolio Terminal; DeanFi), 11 Dec 23.25 (-11.36%) (Yahoo Finance's
+  history; Portfolio Terminal; Macrotrends); AD HOC News' 23.29 recorded (`vix_disputed_11dec`).
+- Seoul: 10 Dec 5,351.09 (+1.71%) (the Korea Times; PIQ Markets; Bloomingbit); **11 Dec 5,064.32 (-5.36%)**, a sell-side
+  sidecar, foreigners net sellers of about 2.5tn won (Seoul Economic Daily; AD HOC News; JKN). Tokyo: 10 Dec 59,814.04
+  (+0.77%) (AD HOC News; Business Recorder; BigGo); 11 Dec 57,564.61 (-3.76%) (Investingcube; COINOTAG; Yahoo Finance).
+- Manila: the PSEi 5,646.63 (-0.28%) on 10 Dec, 5,574.54 (-1.28%) on 11 Dec on fears of a BSP hike (BusinessWorld; GMA;
+  Malaya Business Insight; the Inquirer); the peso 64.065 on 10 Dec, 64.075 on 11 Dec after **touching 64.25 intraday, the
+  weakest on record** (GMA; the Manila Times; the Manila Standard); 7 Dec's 64.195 is still the record close.
+- **February Brent: 9 Dec $89.70 SETTLED** - the Nation's read, chained by The Circuitry's 10 Dec "up 48 cents"; 10 Dec
+  $90.18; **11 Dec $84.77, -6.0%, the lowest since August**, 7.5% lower on the week (The Circuitry; FinanceFeeds; Newswire).
+  January WTI $81.91 (10 Dec) and $77.20 (11 Dec, -5.75%).
+- Treasuries on the par curve: the 10-year 4.92 / 4.93 / 4.88 (9-11 Dec), 13bp lower on the week; the 2-year 4.78 / 4.78 /
+  4.74; the 30-year 5.31 / 5.30 / 5.26 (FRED; StockMarketWatch; Forbes; Portfolio Terminal; The Private Banker;
+  InsiderFinance; FRED's T10Y2Y, 0.14). v151's 9 Dec market-close records retired.
+- FedWatch, the 27 Jan meeting: three reads after the CPI, none alike - 80% (Tilt), 74% (roic.ai), 71.2% (Jin10, via
+  Gate) - none carried; the note and the page quote the range and the count.
+- Michigan's December first read (4 Dec, missed - error 3): 55.7, the best since February, against 53 expected; year-ahead
+  expectations 3.5% from 3.7% (Advisor Perspectives; the Rio Times; FXBrokerTrust).
+- The Gulf: on 10 Dec the US House passed a fourth Iran war-powers resolution, 213-208, which the White House says lacks
+  the force of law (The Defense Post; ABC News; ANI); Israel's Knesset installed Gadi Eisenkot's government, 58-50 (US News,
+  on Reuters; The National); Iran awaits a US reply, talking through intermediaries, its navy saying Hormuz stays shut
+  (Samaa; Telangana Today). Goldman Sachs: the Gulf's exports 25.2 mb/d in the first week of December, from 20.4 in November
+  (OilPrice; TipInsights). No export terminal shut.
+- Calendar: US November CPI retired; ADDED US PPI (15 Dec), retail sales (16 Dec), PCE (23 Dec), the December jobs report
+  (8 Jan) and CPI (13 Jan), each in two schedules (the BLS's or the Census Bureau's, and a second calendar).
+- Fund notices: none from ATRAM or the managers (searched 12 Dec). One source has the target ETF's next distribution
+  ($0.2249, ex 10 Dec, paid 30 Dec) - not carried. The weekly full check stays incomplete; each slide now reads "re-tried 9,
+  10 and 12 Dec".
+
+**Scores: Inflation RAISED 1.44 -> 1.56** on the step the 10 Dec review stated (November's core CPI at 0.2% or less); its
+next steps: November's core PCE (23 Dec) at 0.2% or less raises it to 1.67, December's core CPI (13 Jan) at 0.3% or more
+cuts it back to 1.44. **Every other score HELD**: monetary 1.44 (the hike assumed; the January reads not carried);
+earnings 3.67 (Broadcom's beat; Nvidia's numbers unchanged - the question is the financing); volatility 1.22 (26.23 and
+23.25, over 19.5 and under 28.18); geopolitics 1.11, the owner's decision still pending (the House vote is symbolic, no
+talks resumed, the Strait still shut). **The gauge 2.27**, from 2.25; the budget reading 2.93, a hold at 25%; A, B and C
+unchanged. The driver readings (six months, year 1) re-read and re-dated 12 Dec. The held-out re-run re-dated 12 Dec,
+none of its 20 recorded figures differing.
+
+**Errors found, each recorded before it was fixed:**
+1. **Dispute records kept by a Sources title.** v150's age check counted a key's name anywhere in the code that was not a
+   comment, so 15 records from 5 to 23 Nov survived because the title of the source that reported them named the key
+   ("... (nikkei_disputed_12nov)"). The check now reads the code without SOURCES; **20 records retired** (the 15 and five
+   the check already flagged).
+2. **The audit read its own comments.** Its v150 comment named a real dispute key as an example, and this review's draft
+   another: a record planted under that name (in both payload copies, by hand) passed as read. The audit now strips the
+   comments from its own file and from the held-out script before it counts; planted again and seen to fail; mutant
+   `m_srcdisp`.
+3. **Michigan's December first read (4 Dec, 55.7) was missed by v148-v151.** The edition check allowed 21 days after
+   November's final (20 Nov), so it failed only now, at 22 days. Carried. The window stays - January's first read comes three
+   weeks or more after December's final - so the release checklist now lists Michigan's first read (the first or second
+   Friday) for a review to look for, rather than wait for the check.
+4. **WTI's last-trade rule counted weekends only.** With 25 Dec a Friday holiday, CME's rule ends January (CLF27) on Monday
+   21 Dec; the engine had 22 Dec, which would have named the front contract a day late at the next roll (crudeoilprice.org's
+   expiry calendar; FuturesSpecs; Barchart). Fixed with the exchange's holidays; a check pins 21 Dec.
+5. **The page's setup line still typed ", before the decision"** beside the January reads (v151's fix for the same trap kept
+   one phrase); the reads after the CPI would have printed as before the decision. Dropped: the reads' date says when.
+6. **The check on the January reads took exactly two** ("X% and Y%"); three reads would have failed the build or, worse, been
+   quoted as two. It now holds the range and the count to the inputs.
+7. **Two readings typed the score they eased from**: the inflation year-1 reading's "easing from 1.44 now" outlived the raise,
+   and the six-month reading's "a little better than now" became false at 1.56 ("as now"). The first now reads the score.
+8. **Phrases typed for one session, in this review's draft** - "the lowest since August", "on the week" from a typed 4 Dec
+   base, "as the stock sell-off sent buyers to bonds" - found by code review; each now reads its session (`brent_low_since`,
+   `wti_low_since`, the engine's weekly move, the 10-year a week back from its own row).
+9. Caught in the draft by the checks: a slice cut at an f-string's `}` (two SyntaxErrors); a comment squeeze that dropped the
+   code line above it (KeyError, `ust_10y_peak_prev`); a lost f-string prefix, twice (the placeholder checks); a Japanese
+   wholesale-price figure in the Asia summary that its note does not state; weekly moves at 2dp that the audit re-derives at
+   1dp from day-keyed closes; new keys read only through built names. Two source titles named retired dispute keys.
+
+**House cleanup and conciseness:** the engine's daily diaries cut to a header and the sessions carried - the peso (145
+lines), the PSEi, the Nikkei, the KOSPI, New York, the VIX and Brent series, WTI, the 10-, 2- and 30-year, the T-bills,
+the Gulf's supply from September, October's attacks, the VIX futures history and the calendar's - every day of them is in
+this changelog (v1-v151): **12,149 lines to about 10,700**. 20 dispute records and 15 unread inputs retired
+(`usdphp_disputed_13nov`, `houthi_khamis_injured_8dec`, `nvda_4dec_drop_pct`, `nvda_8dec_chg_pct`, `nvda_fall_streak_8dec`,
+`nvda_10q_extra_days`, `us_umich_nov_below_feb_pct`, `psei_high_since_9dec`, `kospi_foreign_net_sell_9dec_bn`,
+`us_claims_nov28_consensus`, `us_ppi_core_oct_mom`, `us_ppi_oct_mom_consensus`, `us_ppi_sep_yoy`,
+`openai_rev_below_target_pct`, `kr_chip_majors_4dec_drop_pct`): inputs 635 to 645 net of this roll's. Notes in words:
+monetary 356, inflation 393, growth 401, earnings 291 (from 362), valuation 276, volatility 334, geopolitics 411; US 408,
+Europe 321, Asia 382, the Philippines 396. Macro tab 1,470 visible of 7,015; all tabs 6,472 visible of 44,458 (the Report
++135 visible: the five new calendar events; the Sources list +73, folded).
+
+**Checks:** engine 271/271 (one rewritten: the January reads' range and count; one new: WTI's last trade on CME's
+calendar); audit 323/323 (two tightened: the dispute-record age reads code without SOURCES; the read text drops comments);
+page 31/31; the held-out re-run 20/20; mutants 106/106 - 104 in the full run, and the two it reported as no-ops (`m_dayref`, `m_rolekey`), whose target sentences went with the trims, retargeted (the Asia note's 10 Dec rise; the stress test's 5 Nov row) and run alone, both caught (one new: `m_srcdisp`).
+
+**Rechecked:** every tab read on the rendered page - the setup line, the calendar, the what-ifs, the span readings, the
+stress-test text, the fund slides' check line; Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header
+and footer.
+
+**Near limits:** none within two days. **Due before the next review:** the T-bill auction on 14 Dec and the new week's full
+fund check; US PPI on 15 Dec; retail sales and the VIX's December future on 16 Dec; BSP and the ECB on 17 Dec, the BoJ on
+18 Dec; the VIX strip's 30-day limit on 19 Dec; January WTI's last trade on 21 Dec; US PCE on 23 Dec (the inflation step
+to 1.67); the Nasdaq Equity Income holdings list's 60 days and C's cap step on 30 Dec; February Brent's last trade on 31
+Dec; the December jobs report on 8 Jan and CPI on 13 Jan; the Fed on 27 Jan; the owner's answer on geopolitics.
+
 ## 2026-12-10 — v151: full review after the Fed's 9 Dec hike - New York and the VIX to 9 Dec, Nvidia's 10-Q; every score held
 
 The owner's instruction: "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any errors to record

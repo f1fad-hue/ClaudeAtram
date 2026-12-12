@@ -216,6 +216,12 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+213. A CHECKER IS CODE TOO, AND ITS COMMENTS ARE NOT READS. v150 taught the audit that a comment naming a key is not a
+   read of it - in the engine. The audit's own file was still counted whole, and its comment explaining the fix named a real
+   dispute key as the example, so that key could never be found unread; the Sources list did the same for 15 more, each
+   title naming the record it supported. A rule about what counts as evidence has to be applied to the checker's own text
+   and to every list that merely mentions things, and the only proof is to plant the case and watch it fail - which is how
+   this one was found: the planted record passed (v152).
 212. AN EVENT THE MODEL WAITS FOR CHANGES THE WORDS AROUND IT, NOT ONLY THE NUMBER. The Fed's 9 Dec hike moved one
    input, the target range, and that was the easy part. The page's setup line typed "The Fed held at" and "FedWatch has a
    hike by December at"; the stress test quoted the 2026 dots the hike delivered; a trigger waited for "a half-point to

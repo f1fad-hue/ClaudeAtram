@@ -1166,9 +1166,15 @@ ck("no engine line prints a market's latest move beside a typed day without that
 # validator or the held-out script (not the mutants, which name the keys they plant). Exempt: the release clock's monthly families and the daily-move series
 # the coincidence check scans, and the Treasury tenors' disputes the tenor check builds, which are read by pattern.
 _hx = os.path.dirname(os.path.abspath(__file__))
-_rd = "".join(open(f_).read() for f_ in (os.path.join(_hx, "validate.js"),     # not mutate.py: it names what it plants
-                                         os.path.join(os.path.dirname(os.path.dirname(_hx)), "model", "heldout_sens.py"))
-              if os.path.exists(f_)) + _page + open(os.path.abspath(__file__)).read()
+# v152: the Python files are read WITHOUT their comments, this one included - its own v150 and v152 comments named real
+# dispute keys as examples, so a record planted under either name passed as read (v150's fault, in the checker's file).
+import io as _io0, tokenize as _tk0
+def _nocomment_py(path_):
+    return _tk0.untokenize([t_ for t_ in _tk0.generate_tokens(_io0.StringIO(open(path_).read()).readline)
+                            if t_.type != _tk0.COMMENT])
+_hs = os.path.join(os.path.dirname(os.path.dirname(_hx)), "model", "heldout_sens.py")
+_rd = (open(os.path.join(_hx, "validate.js")).read()      # not mutate.py: it names what it plants
+       + (_nocomment_py(_hs) if os.path.exists(_hs) else "") + _page + _nocomment_py(os.path.abspath(__file__)))
 _MONR = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
 _pat_read = re.compile(r"^(?:(?:us_cpi|us_core_cpi|us_ppi|us_pce|us_core_pce|us_payrolls|us_adp|us_retail|us_ism_mfg|ph_cpi|ph_pmi|"
                        r"ea_hicp|ea_pmi_comp|kr_cpi|china_pmi|china_cpi|china_ppi|jp_tokyo_core_cpi)_(?:%s)(?:_|$)"
@@ -1192,14 +1198,22 @@ ck(f"every input is read by name by the engine, the page or a harness ({len(M)} 
    ", ".join(_orph[:12]))
 # v150: a dispute record is kept while its session can still be re-tried and settled - two weeks back from the data date
 # (the changelog keeps the record after that); a record nothing in the code reads is not exempt from this.
+# v152: and a Sources title is not a read either - 15 records from 5 to 23 Nov were kept only because the title of the
+# source that reported them named the key in parentheses; the age check reads the code without SOURCES.
 _asof_d = dt.date.fromisoformat(D["as_of"])
+_si = _ENGINE_CODE.index("SOURCES = [")
+_CODE_NOSRC = _ENGINE_CODE[:_si] + _ENGINE_CODE[_ENGINE_CODE.index("\n]\n", _si):]
+def _read_in_code(k):
+    w_ = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")
+    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', _CODE_NOSRC))
+    return len(w_.findall(_CODE_NOSRC)) > defs_ or bool(w_.search(_rd))
 _old_disp = []
 for k in M:
     m_ = _pat_disp.match(k)
     if m_ and m_.group(1):
         _sd = dt.date(_asof_d.year, _MONR.split("|").index(m_.group(2)) + 1, int(m_.group(1)))
         if _sd > _asof_d: _sd = _sd.replace(year=_sd.year - 1)
-        if (_asof_d - _sd).days > 14 and not _read_by_name(k):
+        if (_asof_d - _sd).days > 14 and not _read_in_code(k):
             _old_disp.append(k)
 ck(f"no dispute record nothing reads is older than two weeks before the data date (house cleanup)", not _old_disp,
    ", ".join(_old_disp[:12]))

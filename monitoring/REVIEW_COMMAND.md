@@ -57,6 +57,8 @@ with digits, a trigger that lands on the floor).
 sets each paying fund's last 12 months against its next 12: a table (`fpay`) and a line on each slide. Step 3, the
 payout clock and the section map (30 sections) cover it.
 
+**v152 (12 Dec), at my request (the same words):** a full review; inflation raised on its stated step. The house-cleanup checks no longer count a Sources title or a comment in the checker's own file as a read (mutant `m_srcdisp`); WTI's last-trade rule now knows the exchange's holidays; the engine's daily diaries moved to the changelog (about 1,450 lines). Two known traps added (a check that reads its own comments; a phrase typed for one session in a general note).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -592,7 +594,7 @@ spans.
 | When | Releases |
 |---|---|
 | Last day to 3rd | China's official PMIs (last day); ISM manufacturing (1st business day), US JOLTS; the Philippines', the euro area's and Japan's final manufacturing PMIs; **the euro area's flash HICP (the last business day or the 1st)**; Korea's exports (1st) and **CPI (around the 2nd)**; **ADP (the Wednesday before the jobs report)**; FactSet resumes after a US holiday week |
-| 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th); the US jobs report (first Friday) |
+| 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th); the US jobs report (first Friday); **Michigan's first read (the first or second Friday; v148-v151 missed December's)** |
 | Irregular | The World Bank's and the ADB's country updates (the Philippines; East Asia), the IMF's Article IV and WEO updates, BSP's month-ahead inflation range (late month) |
 | 8th to 15th | US CPI and PPI; China's CPI, PPI and trade; Japan's corporate goods prices; the Fed (eight meetings a year) |
 | 15th to 20th | US retail sales; China's activity data; euro area final HICP; Japan's GDP (quarterly) |
@@ -638,6 +640,8 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
 | A pronoun hides a figure from its check | The roll wrote "On 4 Dec they had fallen 5.01% and 2.70%" (and "Seoul fell"); the day-key check reads only sentences that name the series, so a wrong day there passed, and `m_dayref` was missed (v149) | A sentence quoting an index's move names the index (the KOSPI, the Nikkei, the PSEi, the S&P, the Nasdaq, the Dow), not "they" or a city |
+| A check that reads its own comments | The audit counted a key's name in its own source text, comments included, as a read; its v150 comment named a real dispute key as an example, so a record planted under that name passed (v152); 15 records also survived because a Sources title named them | The checker reads code without comments or the Sources list; plant a record and see it fail; mutant `m_srcdisp` |
+| A phrase typed for one session in a general note | "The lowest since August", "on the week" from a typed base date, "as the sell-off sent buyers to bonds" written into notes that are not keyed by session (v152 draft, found by review) | A level or reason word either sits in a date-keyed entry or reads its own dated key (`brent_low_since_date`); a week is measured from the series, not a typed date |
 | A word typed for one meeting | The page's setup line typed "The Fed held at" and "FedWatch has a hike by December at"; after the 9 Dec hike both would have misprinted, and the stress test quoted 2026 dots already delivered (v151) | Say a decision from its inputs (`_fed_move`, `fedverb`); a phrase true of one outcome ("the hike the score assumed", "as priced") sits in a branch on the move; mutant `m_fedverb` |
 | A comment counted as a read | The house-cleanup check counted a key's name anywhere in the engine, so 29 dispute records back to 23 Sep and an expired contract's last settle passed on the strength of their own comments (v150) | The audit reads the engine with its comments stripped; dispute records are exempt by pattern but kept to two weeks; mutant `m_commentread` |
 | "This review" in a record that outlives it | Six fund records said "found at this review" for findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new (v150) | A finding names its day; the audit fails on "this review" in a fund record or fee note; mutant `m_thisrev` |

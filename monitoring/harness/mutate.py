@@ -74,7 +74,9 @@ def m_dayref(d):                                                                
     # earnings note's trim - the Asia note's 3 Dec KOSPI and Nikkei moves (kospi_3dec_chg_pct) are the day-keyed figures now;
     # v149: and those went with the roll to 7 Dec - 4 Dec's falls (kospi_4dec_chg_pct) are the day-keyed figures now, the
     # sentence naming the KOSPI (the audit's day-key check reads only sentences that name the series)
-    r = d["regions"]["ASIA"]; r["why"] = r["why"].replace("On 4 Dec the KOSPI had fallen", "On 3 Dec the KOSPI had fallen", 1)
+    # v152: and those went with the trim - 10 Dec's rises (kospi_10dec_chg_pct) are the day-keyed figures now
+    r = d["regions"]["ASIA"]; r["why"] = r["why"].replace("On 10 Dec, the Fed's hike smaller than feared, the KOSPI had risen",
+                                                          "On 9 Dec, the Fed's hike smaller than feared, the KOSPI had risen", 1)
 def m_y1(d): r = d["dd_gauge"]["drivers"][1]; r["y1"] = round(r["y1"] + 0.5, 2)               # a year-1 score that no longer splits the 3-year path (v103)
 def m_tspan(d): t = d["dd_gauge"]["trend_spans"]["12M"]; k = next(iter(t)); t[k] = round(t[k] + 0.1, 2)   # a market's months 7-12 trend off year 1's (v103; v112)
 def m_t6(d): t = d["dd_gauge"]["trend_6m"]; k = next(iter(t)); t[k]["z"] = round(t[k]["z"] + 0.1, 2)   # a half-year momentum z off its two quarters (v112)
@@ -189,12 +191,15 @@ def m_relclk(d):                                                                
         d["macro"].pop(k)
 def m_rolekey(d):                                                                              # a latest move typed beside "4 Dec" in the source (v147)
     # v149: the earnings note names the KOSPI now ("Seoul fell" was a sentence the day-key check could not read)
-    d["__engine_sub__"] = ("the KOSPI fell {abs(MACRO['kospi_4dec_chg_pct'])", "the KOSPI fell {abs(MACRO['kospi_latest_chg_pct'])")
+    # v152: the 4 Dec sentence went with the earnings note's trim, and the date-keyed notes are outside this check by design;
+    # the stress test's "AI capex digestion" row (5 Nov, a typed day) is the target now
+    d["__engine_sub__"] = ("the KOSPI {abs(MACRO['kospi_5nov_chg_pct']):.2f}% ", "the KOSPI {abs(MACRO['kospi_latest_chg_pct']):.2f}% ")
 def m_commentread(d):                                                                          # an input named only in a comment (v150)
     d["macro"]["zz_comment_only"] = 1.5
     d["__engine_sub__"] = ('_u10 = dict(MACRO["ust_10y_history"])\n', '_u10 = dict(MACRO["ust_10y_history"])\n# zz_comment_only\n')
 def m_thisrev(d): d["funds"][1]["target_check"]["text"] += " A fee change was found at this review."   # an undated finding (v150)
 def m_fedverb(d): d["macro"]["fed_last_move_bp"] = 0                                         # the decision's move off the notes (v151)
+def m_srcdisp(d): d["macro"]["nikkei_disputed_12nov"] = [60758.34]                          # an old record named only in a source title (v152)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 
