@@ -2,6 +2,121 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-13 — v153: the week's check of all 22 funds - no fee or target change, A, B and C re-validated and unchanged; Nuveen's purchase of Schroders missed since 1 Oct
+
+The owner's instruction: "Update and validate all 22 atram funds and allocations". Cut-off: 13 Dec, 02:04 UTC, a Sunday.
+No market has traded since v152 (11 Dec closes), so the market data, the scores, the gauge (2.27) and the budget (25%) are
+as v152 left them; the data date stays 11 Dec and the review date moves to 13 Dec. ATRAM's site, uitf.com.ph and the
+managers' sites refuse connections here; each was read through search.
+
+**The 11 funds the portfolios choose from** (each record rewritten and dated 13 Dec; no trust fee, target, charge or
+mandate changed, so no forecast moved):
+- **Peso Money Market:** the A class's trust fee is 0.50% (uitf.com.ph; GCash's fee page), new as an input
+  (`phmm_trust_fee`); the 0.58% all-in charge from its KIIDS is carried.
+- **Nasdaq Equity Income:** no event. The UCITS line's own newest top 10 is one aggregator's at 14 Oct, so the US sister
+  fund's 31 Oct list (J.P. Morgan; Fidelity) stays, labelled. Launched in 2026, so no 1-year return.
+- **Asia Equity:** the trust-fee dispute holds - ATRAM's page 1.50%, uitf.com.ph 1.20% on 13 Dec, 1.18% carried from the
+  earlier KIIDS. J.P. Morgan's own top 10 at 30 Sep (TSMC, Samsung Electronics) is past the 60-day limit, so none is shown.
+  1-year 15.72% in pesos to 9 Dec (uitf.com.ph; ATRAM's page 15.45% to 7 Dec).
+- **Global Technology:** trust fee 1.50% since 14 Sep (uitf.com.ph; DragonFi). The 31 Oct top 10 is on Fidelity's
+  Singapore factsheet alone, its weights disagreeing with other reads, so the weights stay hidden. 1-year 16.56% in pesos
+  and 7.00% in dollars to 9 Dec (DragonFi 20.59% to 3 Dec). The gap test was not re-run: Endowus' 13.37% to 3 Nov is still
+  the newest target figure, so the 5 Nov test (a gap of 1.18 points) stays the record.
+- **Global Dividend:** Fidelity Singapore's 31 Oct top 10 (Roche, Unilever, TSMC) is one source, so the weights stay
+  hidden. 1-year 22.19% in pesos and 13.02% in dollars to 9 Dec (ATRAM's page 22.44% to 7 Dec); the pair puts the dollar
+  8.11% up on the peso over the year (`fx_1y_implied_now_pct`).
+- **Global Health Care:** uitf.com.ph still shows 1.20%, the fee before the 14 Sep rise; the 1.50% is carried (ATRAM's
+  page; the notice, via Poor Pinoy Investor). The newest holdings found are at 31 Aug (Fidelity Singapore; FSM), past the
+  limit. 1-year 17.78%.
+- **Global Infra Equity:** HSBC's AM2OSGD class, 1.86% (its own 30 Sep factsheet), added to the charges listed; the class
+  held is not published. HSBC's 30 Sep top 10 is past the limit. 1-year 21.31% (DragonFi 20.64% to 4 Dec).
+- **Global Equity Opportunity:** the AT class's charge 1.95% (Citywire) and 1.90% (Investing.com); its 1-year return found
+  for the first time, 7.31% in pesos and -0.83% in dollars.
+- **Global Consumer Trends:** 1-year -15.85%.
+- **Asian Multi-Asset Income:** the ownership change (error 1). 1-year 12.32%.
+- **Global Allocation:** BlackRock's October factsheet 1.77% (its Swiss edition 1.78%; `gall_a2_ocf_aug` renamed
+  `gall_a2_ocf_alt`). 1-year 9.56% to 9 Dec (ATRAM's page 9.26% to 7 Dec).
+- The 5 Nov set the table replaces, kept here: Asia Equity 18.23, Global Technology 19.89, Global Dividend 22.80 (USD class
+  14.99), Global Health Care 20.55, Global Infra Equity 19.35, Global Consumer Trends -16.87, Asian Multi-Asset Income
+  14.53; Global Allocation 13.55 to 4 Nov (ATRAM's page; `gall_feeder_1y` retired).
+- The payers: no notice of a stop, a start or a new rate was found (searched 13 Dec), so the rates carried stand; that
+  each still pays was not re-confirmed in two new sources (below).
+- The long-run assumptions: J.P. Morgan's 2027 edition is still the newest, US large caps at 7.5% (its 19 Oct release;
+  Funds Society).
+
+**The 11 held out - none admitted** (the standard: the trust fee on ATRAM's page or in two agreeing listings, and the
+target named with a published charge):
+- US Equity Opportunity: the fee still unconfirmed (1.20% and 1.50%).
+- Global Bond Income: the target named only in a 2020 disclosure; ATRAM's page lists KIIDS to September 2026, not readable.
+- Global AI: the fee 1.20% (uitf.com.ph) against 1.50% (DragonFi); no target named.
+- Global Multi-Asset Income: 1.25% on uitf.com.ph and DragonFi's fee page, 1.15% in DragonFi's help article; the target,
+  the JPMorgan Global Income Fund since July 2024, is on one 2025 fact sheet and its charge was not found.
+- Global Capital Accumulation FoF: one listing (0.90%). Global Equity High Income: one source, no target named. Global
+  Natural Resources: nothing found.
+- Global Gold Equity: the A USD fee 1.50% in two listings (uitf.com.ph; DragonFi), but no target named.
+- Global Financials: 1.50% on ATRAM's page, one of the six raised on 14 Sep; its target and charge last published in 2020.
+- US Multi-Asset Income: 1.50% in two listings; the Franklin Income Fund named on one; its charge not found.
+- Peso Liquid: no current fee found.
+
+**Allocations validated:** A, B and C hold the weights of v152 and every forecast is unchanged.
+- An independent check (a scratch script on the engine's own return, volatility and drawdown maths over the 11 funds) tried
+  every 5-point move between two funds:
+  - A: none beat 7.29% on the 10-year return within the 25% budget (-24.9%).
+  - B: none beat 7.19% on the macro return (-24.9%).
+  - C: none beat 6.61% (-20.9%) within its five funds and the 68% stock cap (it holds 67.5%).
+- Payouts as v152: A and B 6.90% to 7.40%, C 7.71% to 8.36%.
+- The held-out re-run: none of its 20 recorded figures differ; re-dated 13 Dec.
+
+**Errors found, each recorded before it was fixed:**
+1. **Nuveen's acquisition of Schroders, completed on 1 Oct, was missed by every fund check since,** the full checks of 5 and
+   16 Nov among them (Nuveen's release; Schroders' media centre; MarketScreener; PR Newswire). Schroders manages Asian
+   Multi-Asset Income's target, which A and B hold at 20% and C at 5%. The searches asked for fund notices (fees, targets,
+   mergers, closures) under the fund's and the manager's names, and a change of control at the manager's owner is in no
+   fund notice; it was found on 13 Dec in a Schroder letter of 16 Oct to another fund. Now on the slide
+   (`amip_parent_acq_date`). Schroders runs separately for 12-18 months and keeps its investment teams, and the fund's
+   fees and mandate are unchanged, so no forecast moves. The weekly check now also searches each manager's owner for an
+   acquisition or a change of control (step 2; the procedure; a known trap; lesson 214).
+2. **The 1-year test would have rolled with the returns it tested.** The test pairs Global Technology's 5 Nov feeder return
+   with the target's 3 Nov return, both read from `feeder_1y`. Rolling that table to 9 Dec would have set a 9 Dec return
+   against a 3 Nov one and printed a gap of 4.51 points, against the true 1.18. That is well beyond the fee stack, so it
+   would have read as a wrong fee or target. Found in the draft before it printed. The test now has its own dated inputs
+   (`gtec_test_date`, `gtec_test_feeder_1y`, `gtec_test_gldv_*`). The audit re-derives the gap from them and holds the test
+   date within seven days of the target's.
+3. **The review's new sources were cited and not listed** (Nuveen, Schroders, MarketScreener, PR Newswire; DragonFi's
+   pages for three held-out funds; ATRAM's Global Financials page). This is the trap of lesson 200, found by reading the
+   diff; all eight are added.
+4. Caught in the draft by the checks:
+   - A typed 20.64 with no input, caught by the traced-numbers check (now `ginf_feeder_1y_dragonfi`).
+   - A new input nothing read (`fx_1y_implied_now_pct`, now on Global Dividend's slide).
+   - The scratch allocation check was first wrong twice. It ran on the default four-fund set (an IndexError). It also took
+     the payload's equity share, which counts the money market as all stock, so C read 97.5% stocks and the cap test was
+     empty. Re-run over the 11 with the engine's `_stock_share()`.
+
+**Not done, so the full check stays dated 16 Nov:**
+- ATRAM's own fund pages were readable only through search.
+- The class each feeder holds is not published.
+- No top 10 newer than 60 days is in two sources.
+- No target return near 9 Dec was found.
+- No payer's distributions were re-confirmed in two new sources.
+The week-gap line on every slide now names the week, 8-13 Dec, and these five items.
+
+**Checks:**
+- Engine 271/271.
+- Audit 322/322. One check was tightened: the 1-year test reads its own dated inputs. v152's 323 differ only in
+  conditional checks, compared on a copy of v152's tree.
+- Page 31/31; the held-out re-run 20/20; mutants run after this commit (recorded in the next).
+
+**Due before the next review:**
+- 14 Dec: the T-bill auction and the new week's fund check.
+- 15 Dec: US PPI. 16 Dec: retail sales and the VIX's December future.
+- 17 Dec: BSP and the ECB. 18 Dec: the BoJ.
+- 19 Dec: the VIX strip's 30-day limit. 21 Dec: January WTI's last trade.
+- 23 Dec: US PCE (the inflation step to 1.67).
+- 30 Dec: the Nasdaq Equity Income holdings list's 60 days and C's cap step.
+- 31 Dec: February Brent's last trade.
+- 8 Jan: the December jobs report. 13 Jan: CPI. 27 Jan: the Fed.
+- The owner's answer on geopolitics.
+
 ## 2026-12-12 — v152: full review - November's CPI raises inflation to 1.56; every market to 11 Dec; nine errors, two in the checker
 
 The owner's instruction: "Do debugging. Do code review. Do sanity check. Do deep hunt and search for any errors to record

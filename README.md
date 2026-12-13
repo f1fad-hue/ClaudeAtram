@@ -56,8 +56,12 @@ Tokyo 3.76% to 57,564.61; the PSEi 5,574.54 (-1.28%); the peso 64.075 after a re
 6.0% to $84.77 on 11 Dec, the lowest since August** (7.5% on the week), as the Gulf's exports recovered, the US House
 voted (symbolically) to end the Iran war and Israel changed its government; January WTI $77.20. Treasuries: the 10-year
 4.88%, the 2-year 4.74%, the 30-year 5.26%. FedWatch put a 27 Jan hike at 71.2-80% in three reads, none carried.
-Geopolitics is held at 1.11 pending the owner. This week's full fund check could not be completed (ATRAM's own pages,
-the target classes and the 1-year test not re-done), so it stays dated 16 Nov.
+Geopolitics is held at 1.11 pending the owner. **On 13 Dec the week's full check of all 22 funds** found no fee or target
+change, so A, B and C are unchanged (re-validated outside the engine's search: no 5% move beats any of them); the feeders'
+1-year returns are rolled to 9 Dec; one event was missed since 1 Oct - Nuveen's acquisition of Schroders, the manager of
+Asian Multi-Asset Income's target - with fees and mandate unchanged. The check could not be completed (ATRAM's pages read
+only through search, the classes held unpublished, no newer top 10 in two sources, no target return near 9 Dec), so its
+date stays 16 Nov. None of the eleven held-out funds is admitted.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |

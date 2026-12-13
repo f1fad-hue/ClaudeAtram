@@ -59,6 +59,8 @@ payout clock and the section map (30 sections) cover it.
 
 **v152 (12 Dec), at my request (the same words):** a full review; inflation raised on its stated step. The house-cleanup checks no longer count a Sources title or a comment in the checker's own file as a read (mutant `m_srcdisp`); WTI's last-trade rule now knows the exchange's holidays; the engine's daily diaries moved to the changelog (about 1,450 lines). Two known traps added (a check that reads its own comments; a phrase typed for one session in a general note).
 
+**v153 (13 Dec), at my request ("Update and validate all 22 atram funds and allocations"):** the week's full check of the 22 funds and a validation of A, B and C, all three unchanged. It found no fee or target change, and one missed event: Nuveen's purchase of Schroders on 1 Oct, the owner of Asian Multi-Asset Income's target manager. The full check stays dated 16 Nov (five items not done). Steps 2 and the procedure now search each manager's owner. The 1-year test has its own dated inputs, so the returns can roll without it. One known trap added (a change of control filed by the parent, not the fund).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -231,6 +233,9 @@ Evidence rules (apply to everything below)
 • Every review: search ATRAM's notices and the target managers' notices for any of these:
   a fee change, merger, closure, manager change, target switch, share-class or mandate
   change, or new fund.
+• At each full check, also search each target manager's owner for an acquisition or a
+  change of control. It is filed by the parent company and reaches no fund notice: Nuveen's
+  purchase of Schroders (1 Oct) was missed until 13 Dec (v153).
 • Full check on the first review of each week, or whenever a notice turns up:
   ◦ ATRAM level: each fund's trust fee, read from ATRAM's own fund page.
   ◦ Target level, for each feeder:
@@ -640,6 +645,7 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A superlative typed in the page | Global Technology's slide role said "at the deepest drawdown" while Global Consumer Trends forecast −82.1% to its −58.2% (v147) | Role lines read the payload; the page check tests each superlative; step 9 |
 | A trigger that counts closes | The volatility note worded "every close under 19.5" and "the score has stepped", not the close between; 4 Dec's first close over would have printed "would take it to 1.44" beside 1.44 (v148) | Word each count a trigger can reach (0, 1, 2+); an engine check holds the score to the count |
 | A pronoun hides a figure from its check | The roll wrote "On 4 Dec they had fallen 5.01% and 2.70%" (and "Seoul fell"); the day-key check reads only sentences that name the series, so a wrong day there passed, and `m_dayref` was missed (v149) | A sentence quoting an index's move names the index (the KOSPI, the Nikkei, the PSEi, the S&P, the Nasdaq, the Dow), not "they" or a city |
+| A change of control above the manager | Nuveen bought Schroders, the manager of Asian Multi-Asset Income's target, on 1 Oct. Every fund check missed it until 13 Dec, the full checks of 5 and 16 Nov among them: the searches asked for fund notices under the fund's and the manager's names, and the parent's deal is in none (v153) | Search each manager's owner at each full check (step 2; lesson 214) |
 | A check that reads its own comments | The audit counted a key's name in its own source text, comments included, as a read; its v150 comment named a real dispute key as an example, so a record planted under that name passed (v152); 15 records also survived because a Sources title named them | The checker reads code without comments or the Sources list; plant a record and see it fail; mutant `m_srcdisp` |
 | A phrase typed for one session in a general note | "The lowest since August", "on the week" from a typed base date, "as the sell-off sent buyers to bonds" written into notes that are not keyed by session (v152 draft, found by review) | A level or reason word either sits in a date-keyed entry or reads its own dated key (`brent_low_since_date`); a week is measured from the series, not a typed date |
 | A word typed for one meeting | The page's setup line typed "The Fed held at" and "FedWatch has a hike by December at"; after the 9 Dec hike both would have misprinted, and the stress test quoted 2026 dots already delivered (v151) | Say a decision from its inputs (`_fed_move`, `fedverb`); a phrase true of one outcome ("the hike the score assumed", "as priced") sits in a branch on the move; mutant `m_fedverb` |
@@ -653,7 +659,8 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 
 ## Procedures
 
-**Weekly full fund check** (the first review of each week). Notices for all 22 funds and their managers; each trust fee
+**Weekly full fund check** (the first review of each week). Notices for all 22 funds and their managers, and each
+manager's owner (an acquisition or change of control, v153); each trust fee
 on ATRAM's page; each target's class, charge, mandate and benchmark; the top-10 lists (refresh any found in two sources,
 flag any past 60 days); the payers and their rates; the long-run assumptions' edition; the 1-year gap test; the held-out
 re-run. Record each fund's finding in its target-check record.

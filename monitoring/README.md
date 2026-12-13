@@ -216,6 +216,12 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+214. A NOTICES SEARCH FINDS ONLY WHAT IS FILED AS A NOTICE. Every fund check searched each fund and its manager for fee,
+   target, merger, closure and manager notices, and for ten weeks found nothing for Asian Multi-Asset Income. Yet on 1 Oct
+   its target's manager, Schroders, was bought outright by Nuveen. A change of control is announced by the parent company,
+   not the fund, and reaches a fund's holders, if at all, in a letter like the one sent on 16 Oct to another Schroder
+   fund. Search the owner as well as the manager. The same goes for any fact one level above the thing checked: it needs
+   its own search, because the thing's own documents will not carry it (v153).
 213. A CHECKER IS CODE TOO, AND ITS COMMENTS ARE NOT READS. v150 taught the audit that a comment naming a key is not a
    read of it - in the engine. The audit's own file was still counted whole, and its comment explaining the fix named a real
    dispute key as the example, so that key could never be found unread; the Sources list did the same for 15 more, each

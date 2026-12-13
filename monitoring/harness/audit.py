@@ -1011,13 +1011,15 @@ ck("a target charge marked confirmed is quoted at the charge the forecast carrie
 
 # v98: derived figures the notes quote, re-derived here from their inputs (the engine is not imported).
 _ALLF = D["funds"] + D["portfolio_b"]["funds"]
-_f1 = M["feeder_1y"]
-_fx = round(((1 + _f1["ATRGLDV"] / 100) / (1 + M["gldv_feeder_usd_1y"] / 100) - 1) * 100, 2)
+# v153: the test keeps its own dated inputs (5 Nov); the feeders' current returns (feeder_1y, 9 Dec) are a later table, and
+# a gap taken across the two dates would test nothing.
+_fx = round(((1 + M["gtec_test_gldv_php_1y"] / 100) / (1 + M["gtec_test_gldv_usd_1y"] / 100) - 1) * 100, 2)
 _tp = round(((1 + M["gtec_target_1y"] / 100) * (1 + _fx / 100) - 1) * 100, 2)
 _gtec = next(f for f in _ALLF if f["id"] == "ATRGTEC")
 ck("the 1-year gap test re-derives: the dollar's implied move, the target in pesos, and a gap no wider than the trust fee plus half a point",
    abs(_fx - M["fx_1y_implied_pct"]) < 1e-9 and abs(_tp - M["gtec_target_1y_php"]) < 1e-9
-   and abs(round(_tp - _f1["ATRGTEC"], 2) - M["gtec_gap_1y_pp"]) < 1e-9
+   and abs(round(_tp - M["gtec_test_feeder_1y"], 2) - M["gtec_gap_1y_pp"]) < 1e-9
+   and abs((dt.date.fromisoformat(M["gtec_test_date"]) - dt.date.fromisoformat(M["gtec_target_1y_date"])).days) <= 7
    and 0 <= M["gtec_gap_1y_pp"] <= _gtec["fee_feeder"] + 0.5
    and f"a gap of {M['gtec_gap_1y_pp']} points" in _gtec["target_check"]["text"],
    f"{_fx} {_tp} {M['gtec_gap_1y_pp']}")

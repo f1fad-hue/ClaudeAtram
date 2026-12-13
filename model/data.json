@@ -511,15 +511,15 @@
    ],
    [
     "Global Bond Income",
-    "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"
+    "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; ATRAM's page lists KIIDS to September 2026, not readable here; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"
    ],
    [
     "Global AI",
-    "trust fee listings disagree (1.20% and 1.50%); target fund not named in any document found"
+    "trust fee listings disagree (1.20% on uitf.com.ph, 1.50% on DragonFi, 13 Dec); target fund not named in any document found"
    ],
    [
     "Global Multi-Asset Income",
-    "trust fee listings disagree (1.15%, 1.19%, 1.25%)"
+    "trust fee 1.25% on uitf.com.ph and DragonFi's fee page, 1.15% in DragonFi's help article; target the JPMorgan Global Income Fund since July 2024 on one 2025 fact sheet, its charge not found"
    ],
    [
     "Global Capital Accumulation FoF",
@@ -535,19 +535,19 @@
    ],
    [
     "Global Gold Equity",
-    "launched 15 Jul 2026 and managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page); the target fund itself is not named in any document found"
+    "launched 15 Jul 2026, managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page), its A USD trust fee 1.50% (uitf.com.ph; DragonFi); the target fund itself is not named in any document found"
    ],
    [
     "Global Financials",
-    "current 1.50% trust fee on one secondary source; target and its charge last published in 2020"
+    "1.50% trust fee on ATRAM's fund page, one of the six raised on 14 Sep (the notice, via Poor Pinoy Investor); target and its charge last published in 2020"
    ],
    [
     "US Multi-Asset Income",
-    "trust fee on one listing only (1.50%, USD class); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), so its 2020 KIIDS no longer describes it"
+    "trust fee 1.50% (A USD class: uitf.com.ph; DragonFi); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), and the Franklin fund's charge for the class held is not found"
    ],
    [
     "Peso Liquid",
-    "no current fee found; the same job as the money market"
+    "no current fee found (searched 13 Dec); the same job as the money market"
    ]
   ],
   "pd_review_date": "2026-10-21",
@@ -607,7 +607,7 @@
   "aseq_target_alt": 1.82,
   "aseq_mgmt_fee": 1.5,
   "gall_a2_ocf": 1.77,
-  "gall_a2_ocf_aug": 1.78,
+  "gall_a2_ocf_alt": 1.78,
   "ghcp_target_iacc": 0.89,
   "geo_target_at": 1.95,
   "gct_target_z": 1.14,
@@ -619,19 +619,36 @@
   "ginf_target_bc": 1.1,
   "ginf_target_zd": 0.15,
   "amip_target_mgmt": 1.25,
-  "feeder_1y_date": "2026-11-05",
+  "amip_parent_acq_date": "2026-10-01",
+  "phmm_trust_fee": 0.5,
+  "ginf_target_am2osgd": 1.86,
+  "geo_target_at_alt": 1.9,
+  "feeder_1y_date": "2026-12-09",
   "feeder_1y": {
-   "ATRASEQ": 18.23,
-   "ATRGTEC": 19.89,
-   "ATRGLDV": 22.8,
-   "ATRGHCP": 20.55,
-   "M_GINF": 19.35,
-   "M_GCT": -16.87,
-   "ATRAMIP": 14.53
+   "ATRASEQ": 15.72,
+   "ATRGTEC": 16.56,
+   "ATRGLDV": 22.19,
+   "ATRGHCP": 17.78,
+   "M_GINF": 21.31,
+   "M_GCT": -15.85,
+   "ATRAMIP": 12.32,
+   "M_GEO": 7.31,
+   "M_GALL": 9.56
   },
-  "gldv_feeder_usd_1y": 14.99,
-  "gall_feeder_1y": 13.55,
-  "gall_feeder_1y_date": "2026-11-04",
+  "feeder_1y_atram_7dec": {
+   "ATRASEQ": 15.45,
+   "ATRGLDV": 22.44,
+   "M_GALL": 9.26
+  },
+  "ginf_feeder_1y_dragonfi": 20.64,
+  "ginf_feeder_1y_dragonfi_date": "2026-12-04",
+  "gldv_feeder_usd_1y": 13.02,
+  "gtec_feeder_usd_1y": 7.0,
+  "geo_feeder_usd_1y": -0.83,
+  "gtec_test_date": "2026-11-05",
+  "gtec_test_feeder_1y": 19.89,
+  "gtec_test_gldv_php_1y": 22.8,
+  "gtec_test_gldv_usd_1y": 14.99,
   "gtec_target_1y": 13.37,
   "gtec_target_1y_date": "2026-11-03",
   "aseq_trust_page": 1.5,
@@ -640,7 +657,7 @@
   "qiap_target_confirmed": 0.35,
   "heldout_run_cap": 25.0,
   "heldout_run_tie": 0.0,
-  "heldout_run_date": "2026-12-12",
+  "heldout_run_date": "2026-12-13",
   "amip_trust_alt": 1.2,
   "amip_w_a_alt": 35,
   "amip_w_b_alt": 25,
@@ -1832,7 +1849,7 @@
   "dow_wk_11dec_pct": -3.5,
   "usdphp_chg_ctvo": 1.0,
   "hormuz_vessel_drop_pct": 98.0,
-  "hormuz_transits_age_d": 6,
+  "hormuz_transits_age_d": 7,
   "vix_futs": [
    [
     "Dec",
@@ -1866,6 +1883,7 @@
   "fx_1y_implied_pct": 6.79,
   "gtec_target_1y_php": 21.07,
   "gtec_gap_1y_pp": 1.18,
+  "fx_1y_implied_now_pct": 8.11,
   "brent_2nov_chg_pct": -7.63
  },
  "vol_ts": [
@@ -2121,7 +2139,7 @@
   "vix3m_resid": -6.53,
   "vix3m_prev_strip_resid": -27.68,
   "prev_strip_date": "2026-10-20",
-  "strip_age_d": 23
+  "strip_age_d": 24
  },
  "drivers": [
   {
@@ -2314,10 +2332,10 @@
    "target_net_macro": null,
    "target_dd_macro": null,
    "target_check": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "first": "2026-11-16",
     "status": "no target",
-    "text": "No target fund: it holds Philippine deposits and bills directly. Its 0.58% all-in charge is from its KIIDS; ATRAM's page was not re-read (blocked). This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "No target fund: it holds Philippine deposits and bills directly. Its 0.58% all-in charge is from its KIIDS; the A class's trust fee is 0.50% (uitf.com.ph; GCash's fee page, 13 Dec). ATRAM's own page was not readable. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
    },
    "net_noval": 4.39,
    "net_neutral": 4.26,
@@ -2386,10 +2404,10 @@
    "target_net_macro": 9.18,
    "target_dd_macro": -32.0,
    "target_check": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "first": "2026-11-16",
     "status": "confirmed",
-    "text": "Target confirmed: JPMorgan Nasdaq Equity Premium Income Active UCITS ETF, USD (dist), IE000U9J8HX9 (ATRAM's launch notices; justETF). Its 0.35% charge is confirmed (justETF; Fidelity UK). Its benchmark is given as the Nasdaq-100 (justETF); the \"75% Nasdaq-100\" in this record is not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, refreshed to 31 Oct 2026 on 1 Dec (J.P. Morgan's factsheet; Fidelity's table). The feeder launched in 2026, so it has no 1-year return to compare. No merger, closure or manager change found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "Target confirmed: JPMorgan Nasdaq Equity Premium Income Active UCITS ETF, USD (dist), IE000U9J8HX9 (ATRAM's launch notices; justETF). Its 0.35% charge is confirmed (justETF; Fidelity UK). Its benchmark is given as the Nasdaq-100 (justETF); the \"75% Nasdaq-100\" in this record is not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, at 31 Oct 2026 (J.P. Morgan's factsheet; Fidelity's table); the UCITS line's own newest list is one aggregator's, at 14 Oct, so it is not used. The feeder launched in 2026, so it has no 1-year return to compare. No merger, closure or manager change found (13 Dec). This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
    },
    "net_noval": 7.59,
    "net_neutral": 7.76,
@@ -2467,10 +2485,10 @@
    "target_net_macro": 8.46,
    "target_dd_macro": -39.7,
    "target_check": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "first": "2026-11-16",
     "status": "disputed",
-    "text": "TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page now shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still has 1.20%. It is one source, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or C holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). Only a top five was found, past the 60-day limit. The feeder returned 18.23% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page shows 1.50% a year, beside a July 2026 KIIDS and a Declaration of Trust dated 16 Jul, against the 1.18% carried from the earlier KIIDS; uitf.com.ph's listing still had 1.20% on 13 Dec. No two agree, so the figure carried is kept; at 1.50% its net total-return CAGR falls 0.32pp, and none of A, B or C holds it, so none can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust. Its 1.5% management fee is published; the 1.55% charge carried is an estimate, and Investing.com lists 1.82% for an HKD class (undated, one source). The newest top 10 found is J.P. Morgan's own at 30 Sep, led by TSMC and Samsung Electronics, past the 60-day limit. The feeder returned 15.72% in pesos in the year to 9 Dec (uitf.com.ph; ATRAM's page 15.45% to 7 Dec); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
    },
    "net_noval": 7.19,
    "net_neutral": 7.36,
@@ -2543,10 +2561,10 @@
    "target_net_macro": 10.74,
    "target_dd_macro": -57.2,
    "target_check": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "first": "2026-11-16",
     "status": "partly confirmed",
-    "text": "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). Its 30 Sep holdings list, Fidelity's own, passed the 60-day limit on 30 Nov and no 31 Oct list is in two sources, so its weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is re-found for its Y-Acc-USD class (Citywire) and its W-Acc-GBP class (Hargreaves Lansdown); the class the feeder holds is not published. 1-YEAR TEST RUN: the feeder returned 19.89% in pesos in the year to 5 Nov (uitf.com.ph) and the target's Y-Acc-USD class 13.37% in dollars to 3 Nov (Endowus); with the dollar's 6.79% gain on the peso, as Global Dividend's two unit classes imply it, that is 21.07% in pesos, a gap of 1.18 points - about the trust fee, 1.15% until 14 Sep and 1.50% since. FOUND ON 16 NOV: a 22 Oct notice from Fidelity International lists this fund's share classes among those affected by proposed amendments to Articles 23 and 27 of Fidelity Funds' Articles of Incorporation and a new Article 24; the 1 Oct meeting lacked a quorum and a reconvened meeting is being prepared (Endowus' copy of the notice, one source). It changes the umbrella's articles, not this fund's fees or mandate as reported, so its net total-return CAGR does not move; no other events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+    "text": "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). The 1.50% trust fee since 14 Sep is on uitf.com.ph and DragonFi. Its 30 Sep holdings list passed the 60-day limit on 30 Nov; a 31 Oct list is on Fidelity's Singapore factsheet alone, and its weights disagree with the other reads, so its weights stay hidden (the owner's rule of 29 Nov). The 1.04% charge is re-found for its Y-Acc-USD class (Citywire) and its W-Acc-GBP class (Hargreaves Lansdown); the class the feeder holds is not published. 1-YEAR TEST, LAST RUN 5 Nov: the feeder returned 19.89% in pesos (uitf.com.ph) and the target's Y-Acc-USD class 13.37% in dollars to 3 Nov (Endowus); with the dollar's 6.79% gain on the peso, as Global Dividend's two unit classes implied it, that is 21.07% in pesos, a gap of 1.18 points - about the trust fee, 1.15% until 14 Sep and 1.50% since. Not re-run: the feeder returned 16.56% in pesos and its USD class 7.00% in the year to 9 Dec (uitf.com.ph), and no target figure newer than 3 Nov was found. A 22 Oct Fidelity notice proposes amendments to the umbrella's Articles of Incorporation, not this fund's fees or mandate (Endowus' copy, one source); no other events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
    },
    "net_noval": 9.15,
    "net_neutral": 9.47,
@@ -2773,7 +2791,7 @@
   "ppp_now": 3.5
  },
  "vix_quote_date": "2026-11-19",
- "review_date": "2026-12-12",
+ "review_date": "2026-12-13",
  "regional_tilt_per_pt": 0.675,
  "trend": {
   "end": "2026-09-30",
@@ -4875,15 +4893,15 @@
    },
    {
     "short": "Global Bond Income",
-    "why": "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"
+    "why": "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; ATRAM's page lists KIIDS to September 2026, not readable here; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"
    },
    {
     "short": "Global AI",
-    "why": "trust fee listings disagree (1.20% and 1.50%); target fund not named in any document found"
+    "why": "trust fee listings disagree (1.20% on uitf.com.ph, 1.50% on DragonFi, 13 Dec); target fund not named in any document found"
    },
    {
     "short": "Global Multi-Asset Income",
-    "why": "trust fee listings disagree (1.15%, 1.19%, 1.25%)"
+    "why": "trust fee 1.25% on uitf.com.ph and DragonFi's fee page, 1.15% in DragonFi's help article; target the JPMorgan Global Income Fund since July 2024 on one 2025 fact sheet, its charge not found"
    },
    {
     "short": "Global Capital Accumulation FoF",
@@ -4899,19 +4917,19 @@
    },
    {
     "short": "Global Gold Equity",
-    "why": "launched 15 Jul 2026 and managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page); the target fund itself is not named in any document found"
+    "why": "launched 15 Jul 2026, managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page), its A USD trust fee 1.50% (uitf.com.ph; DragonFi); the target fund itself is not named in any document found"
    },
    {
     "short": "Global Financials",
-    "why": "current 1.50% trust fee on one secondary source; target and its charge last published in 2020"
+    "why": "1.50% trust fee on ATRAM's fund page, one of the six raised on 14 Sep (the notice, via Poor Pinoy Investor); target and its charge last published in 2020"
    },
    {
     "short": "US Multi-Asset Income",
-    "why": "trust fee on one listing only (1.50%, USD class); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), so its 2020 KIIDS no longer describes it"
+    "why": "trust fee 1.50% (A USD class: uitf.com.ph; DragonFi); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), and the Franklin fund's charge for the class held is not found"
    },
    {
     "short": "Peso Liquid",
-    "why": "no current fee found; the same job as the money market"
+    "why": "no current fee found (searched 13 Dec); the same job as the money market"
    }
   ],
   "tie_pp": 0.0,
@@ -6401,10 +6419,10 @@
     "target_net_macro": 8.1,
     "target_dd_macro": -31.4,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "partly confirmed",
-     "text": "Target: Fidelity Funds - Global Dividend Fund. Its 30 Sep holdings list passed the 60-day limit on 30 Nov; the only 31 Oct list found is the UK sister fund's (Trustnet), so its stock weights are hidden (the owner's rule of 29 Nov). The 1.04% charge is its Y-Acc-USD figure (Fidelity; Investing.com); the class the feeder holds is not published. The feeder returned 22.80% in pesos and its USD class 14.99% in the year to 5 Nov (uitf.com.ph); the target's figures found are for 30 Sep and 17 Oct and disagree, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Fidelity Funds - Global Dividend Fund. Fidelity's Singapore factsheet has its 31 Oct top 10, led by Roche, Unilever and TSMC; it is one source (the 31 Oct list on Trustnet is the UK sister fund's), so its stock weights stay hidden (the owner's rule of 29 Nov) and its 30 Sep country mix stays. The 1.04% charge is its Y-Acc-USD figure (Fidelity; Investing.com); the class the feeder holds is not published. The feeder returned 22.19% in pesos and its USD class 13.02% in the year to 9 Dec (uitf.com.ph; ATRAM's page 22.44% to 7 Dec) - the pair puts the dollar 8.11% up on the peso over the year; the target's Y-Acc-USD figures found are undated and disagree, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 6.51,
     "net_neutral": 6.64,
@@ -6481,10 +6499,10 @@
     "target_net_macro": 8.62,
     "target_dd_macro": -33.2,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "partly confirmed",
-     "text": "Target: Fidelity Funds - Global Healthcare Fund. The 1.05% charge on the feeder's fact sheet is the ongoing charge Citywire lists for the Y-Acc-USD class, found on 10 Nov; Fidelity's I-Acc class is 0.89% and the class held is not published. Only partial holdings lists were found, so none is shown. The feeder returned 20.55% in pesos in the year to 5 Nov (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Fidelity Funds - Global Healthcare Fund. The 1.05% charge on the feeder's fact sheet is the ongoing charge Citywire lists for the Y-Acc-USD class; Fidelity's I-Acc class is 0.89% and the class held is not published. uitf.com.ph's page still shows 1.20%, the trust fee before the 14 Sep rise to the 1.50% carried (ATRAM's page; the notice, via Poor Pinoy Investor). Fidelity's newest top holdings found are at 31 Aug (its Singapore factsheet; FSM), past the 60-day limit, so none is shown. The feeder returned 17.78% in pesos in the year to 9 Dec (uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.03,
     "net_neutral": 7.14,
@@ -6561,10 +6579,10 @@
     "target_net_macro": 8.76,
     "target_dd_macro": -33.1,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15% - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10% (7.24%) and B 15% (7.14%). The newest full holdings list found is a year old. The feeder returned 19.35% in pesos in the year to 5 Nov (uitf.com.ph); the one target figure found is undated, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the 0.80% charge on ATRAM's fact sheet matches no HSBC class found - IC 1.00% (estimated), BC GBP 1.10%, ZD 0.15%, AM2OSGD 1.86% (HSBC's own 30 Sep factsheet) - and the class held is not published. At 1.00% its net total-return CAGR on the 1/3/5/10-year view is 7.06%; A would hold 15% (7.25% on its 10-year view), B 15% (7.16%). At 1.10% it nets 6.96%, and A holds 10% (7.24%) and B 15% (7.14%). HSBC's 30 Sep top 10, led by Cheniere Energy and American Tower, is past the 60-day limit. The feeder returned 21.31% in pesos in the year to 9 Dec (uitf.com.ph; DragonFi 20.64% to 4 Dec); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.17,
     "net_neutral": 7.34,
@@ -6641,10 +6659,10 @@
     "target_net_macro": 8.59,
     "target_dd_macro": -48.1,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "unconfirmed",
-     "text": "Target: Allianz Global Investors Fund - Allianz Thematica; benchmark MSCI AC World, net (Allianz's page). The 1.00% charge is from the feeder's KIID (31 Mar 2026); Allianz's retail AT class lists 1.95% (Citywire; HSBC's copy of Allianz's 31 Aug factsheet), and the class held is not published. A top six was found on 10 Nov, at 31 Aug (the same factsheet: Microsoft, Apple, Nvidia, TSMC, Amazon, Alphabet) - one source and past the 60-day limit, so none is shown. A UK fund of the same name was converted into Allianz Best Styles Global AC Equity on 6 Mar 2026 (Fidelity's adviser notices, one source); it is not the Luxembourg fund the feeder holds, which Allianz still prices. No 1-year return was found for the feeder, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Allianz Global Investors Fund - Allianz Thematica; benchmark MSCI AC World, net (Allianz's page). The 1.00% charge is from the feeder's KIID (31 Mar 2026); Allianz's retail AT class lists 1.95% (Citywire; 1.9% on Investing.com), and the class held is not published. No holdings table newer than 31 Aug was found, so none is shown. The feeder returned 7.31% in pesos and its USD class -0.83% in the year to 9 Dec (uitf.com.ph), its first 1-year figure found; no dated target figure was found, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.0,
     "net_neutral": 7.21,
@@ -6721,10 +6739,10 @@
     "target_net_macro": 8.64,
     "target_dd_macro": -81.0,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "mandate change",
-     "text": "Target: Invesco Global Consumer Trends Fund. MANDATE CHANGE, missed at the 4 Nov check: from 28 Sep it may hold up to 10% of its assets in China A-shares through Stock Connect, and Invesco says how it is managed and its risk profile are unchanged (its 28 Aug notice, Manulife's copy; its key facts, Hang Seng's copy). The fees are not touched and it stays a global consumer fund, so its base return, tilt and net total-return CAGR do not move. The 0.97% charge is from the feeder's later KIID; Invesco's Z class shows 1.14% ongoing costs (31 Aug) and its A USD class 1.87%, and the class held is not published. The 31 Aug top 10, now in two sources, is past the 60-day limit. The 1-year test was not run: the feeder lost 16.87% in pesos in the year to 5 Nov (uitf.com.ph), and the target's figures found are a month older and disagree. No other events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Invesco Global Consumer Trends Fund. MANDATE CHANGE, missed at the 4 Nov check: from 28 Sep it may hold up to 10% of its assets in China A-shares through Stock Connect, and Invesco says how it is managed and its risk profile are unchanged (its 28 Aug notice, Manulife's copy; its key facts, Hang Seng's copy). The fees are not touched and it stays a global consumer fund, so its base return, tilt and net total-return CAGR do not move. The 0.97% charge is from the feeder's later KIID; Invesco's Z class shows 1.14% ongoing costs (31 Aug) and its A USD class 1.87%, and the class held is not published. The newest top 10 found, 31 Aug, is past the 60-day limit. The feeder lost 15.85% in pesos in the year to 9 Dec (uitf.com.ph); no dated target figure was found, so the gap test was not run. No other events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 7.05,
     "net_neutral": 7.3,
@@ -6797,10 +6815,10 @@
     "target_net_macro": 7.45,
     "target_dd_macro": -18.6,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "manager change",
-     "text": "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. MANAGER CHANGE: a 14 Oct 2026 notice appoints Schroder Investment Management Limited as an additional sub-manager; the structure, risk profile and fees are unchanged (the notice, as copied by Taishin and HSBC), so its net total-return CAGR does not move. The 1.54% charge is an estimate; the A class's management fee is 1.25% (HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned 14.53% in pesos in the year to 5 Nov (uitf.com.ph); the target's figures found are for August and disagree, so the gap test was not run. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. OWNERSHIP CHANGE, missed since 1 Oct: Nuveen, TIAA's asset manager, completed its acquisition of Schroders plc that day; Schroders runs separately for 12-18 months and keeps its investment teams (Nuveen's release; Schroders' own; MarketScreener). A 14 Oct notice appoints Schroder Investment Management Limited as an additional sub-manager, the structure, risk profile and fees unchanged (Taishin's and HSBC's copies). Neither moves its fees or mandate, so its net total-return CAGR does not move. The 1.54% charge is an estimate; the A class's management fee is 1.25% (HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned 12.32% in pesos in the year to 9 Dec (uitf.com.ph); no dated target figure was found, so the gap test was not run. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 5.91,
     "net_neutral": 6.04,
@@ -6876,10 +6894,10 @@
     "target_net_macro": 7.54,
     "target_dd_macro": -21.3,
     "target_check": {
-     "date": "2026-12-12",
+     "date": "2026-12-13",
      "first": "2026-11-16",
      "status": "disputed",
-     "text": "TRUST FEE CORRECTED on 10 Nov: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or C holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock lists at 1.77% (30 Oct 2026; 1.78% in August), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder returned 13.55% in pesos in the year to 4 Nov (ATRAM's page); the target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found. This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov."
+     "text": "TRUST FEE CORRECTED on 10 Nov: 1.50% on ATRAM's fund page, DragonFi and uitf.com.ph's A PHP class, against the 1.20% carried from an older fact sheet; its net total-return CAGR falls 0.30pp, and none of A, B or C holds it, so none changes. Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 USD class, which BlackRock's October factsheet lists at 1.77% (1.78% in its Swiss edition), against the 1.13% on ATRAM's fact sheet carried here - the class or the charge is wrong. At 1.77% its net falls 0.64pp more. BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one continues. The feeder returned 9.56% in pesos in the year to 9 Dec (uitf.com.ph; ATRAM's page 9.26% to 7 Dec); no dated target figure was found, so the gap test was not run. No events found. This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only through search, the class each feeder holds is not published, no newer top 10 is in two sources and no target return near 9 Dec was found, so the full check stays dated 16 Nov."
     },
     "net_noval": 5.99,
     "net_neutral": 6.1,
@@ -7753,6 +7771,46 @@
  "payout_prior_label": "2025",
  "payout_fwd_basis": "the latest payout rate, annualised",
  "sources": [
+  {
+   "org": "Nuveen",
+   "what": "Nuveen completes acquisition of Schroders",
+   "url": "https://www.nuveen.com/global/insights/news/nuveen-completes-acquisition-of-schroders"
+  },
+  {
+   "org": "Schroders",
+   "what": "Nuveen completes acquisition of Schroders (media centre)",
+   "url": "https://www.schroders.com/en-us/us/individual/media-center/nuveen-completes-acquisition-of-schroders/"
+  },
+  {
+   "org": "MarketScreener",
+   "what": "Nuveen completes acquisition of Schroders",
+   "url": "https://www.marketscreener.com/quote/stock/SCHRODERS-PLC-9590124/news/Nuveen-completes-acquisition-of-Schroders-54406671/"
+  },
+  {
+   "org": "PR Newswire",
+   "what": "Nuveen completes acquisition of Schroders",
+   "url": "https://www.prnewswire.com/news-releases/nuveen-completes-acquisition-of-schroders-302895276.html"
+  },
+  {
+   "org": "DragonFi",
+   "what": "ATRAM Global Multi-asset Income Feeder Fund",
+   "url": "https://www.dragonfi.ph/market/funds/19UF15"
+  },
+  {
+   "org": "DragonFi",
+   "what": "ATRAM Global Artificial Intelligence Feeder Fund",
+   "url": "https://www.dragonfi.ph/market/funds/25UF39"
+  },
+  {
+   "org": "DragonFi",
+   "what": "ATRAM US Multi-asset Income Feeder Fund",
+   "url": "https://www.dragonfi.ph/market/funds/19UF16"
+  },
+  {
+   "org": "ATRAM",
+   "what": "ATRAM Global Financials Feeder Fund (fund page)",
+   "url": "https://www.atram.com.ph/funds/uitf-funds/details?fund=ATRGFNP"
+  },
   {
    "org": "Babypips",
    "what": "US CPI, Nov 2026: prices fall 0.1%, core rises 0.2%",

@@ -31,7 +31,7 @@ import numpy as _np
 AS_OF = "2026-12-11"        # newest completed session carried (v152: 11 Dec's in New York, the VIX, Seoul, Tokyo, Manila,
                             # the peso, the Brent and WTI settles and the Treasury curve). Each review's sessions are in its
                             # changelog entry.
-REVIEW_DATE = "2026-12-12"  # when this review was worked through (v152: 12 Dec, 10:52 UTC, every market shut for the weekend)
+REVIEW_DATE = "2026-12-13"  # when this review was worked through (v153: 13 Dec, 02:04 UTC, the weekly fund check; no session since 11 Dec)
 
 # ----------------------------------------------------------------------------
 # INVESTMENT HORIZON
@@ -716,18 +716,20 @@ MACRO = {
         ["US Equity Opportunity", "trust fee not confirmed: uitf.com.ph's listings read 1.20% (about 17 months old) and, in a 3 Nov search, 1.50% (USD class); at 1.50% it takes none of A or B (owner's hold, 2026-10-21)"],
         # v113: the trust fee is 1.00% on ATRAM's own fund page, uitf.com.ph's NAVpu page and DragonFi - the
         # 0.90% carried as its one listing since v63 was wrong (runbook 154). Still held out: the target.
-        ["Global Bond Income", "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"],
-        ["Global AI", "trust fee listings disagree (1.20% and 1.50%); target fund not named in any document found"],
-        ["Global Multi-Asset Income", "trust fee listings disagree (1.15%, 1.19%, 1.25%)"],
+        ["Global Bond Income", "target named only in a 2020 disclosure (PIMCO GIS Diversified Income), whose charge runs 0.69-1.59% by class; ATRAM's page lists KIIDS to September 2026, not readable here; the trust fee, 1.00%, is confirmed (ATRAM; uitf.com.ph; DragonFi)"],
+        ["Global AI", "trust fee listings disagree (1.20% on uitf.com.ph, 1.50% on DragonFi, 13 Dec); target fund not named in any document found"],
+        # v153: 1.25% on uitf.com.ph and DragonFi's fee page agree; DragonFi's help article has 1.15%. Its target, the JPMorgan
+        # Global Income Fund since 25 Jul 2024 (from the JPMorgan Multi Income Fund), is on a 2025 ATRAM fact sheet (Investa).
+        ["Global Multi-Asset Income", "trust fee 1.25% on uitf.com.ph and DragonFi's fee page, 1.15% in DragonFi's help article; target the JPMorgan Global Income Fund since July 2024 on one 2025 fact sheet, its charge not found"],
         ["Global Capital Accumulation FoF", "trust fee on one listing only (0.90%, USD class)"],
         ["Global Equity High Income", "launched 29 Sep 2026 with a 1.50% trust fee, against the MSCI ACWI Minimum Volatility index (ATRAM's fund page, one source); target fund not named in any document found"],
         ["Global Natural Resources", "no fee or target fund found"],
-        ["Global Gold Equity", "launched 15 Jul 2026 and managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page); the target fund itself is not named in any document found"],
-        ["Global Financials", "current 1.50% trust fee on one secondary source; target and its charge last published in 2020"],
+        ["Global Gold Equity", "launched 15 Jul 2026, managed by BlackRock against the MSCI ACWI Select Gold Miners index (ATRAM's fund page), its A USD trust fee 1.50% (uitf.com.ph; DragonFi); the target fund itself is not named in any document found"],
+        ["Global Financials", "1.50% trust fee on ATRAM's fund page, one of the six raised on 14 Sep (the notice, via Poor Pinoy Investor); target and its charge last published in 2020"],
         # v93: its target switched from Allianz Income and Growth to the Franklin Income Fund, fully
         # invested 27 Mar 2026, with a new benchmark (ATRAM's fact sheet via Investa; one source).
-        ["US Multi-Asset Income", "trust fee on one listing only (1.50%, USD class); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), so its 2020 KIIDS no longer describes it"],
-        ["Peso Liquid", "no current fee found; the same job as the money market"],
+        ["US Multi-Asset Income", "trust fee 1.50% (A USD class: uitf.com.ph; DragonFi); its target switched from Allianz Income and Growth to the Franklin Income Fund on 27 Mar 2026 (ATRAM's fact sheet, one source), and the Franklin fund's charge for the class held is not found"],
+        ["Peso Liquid", "no current fee found (searched 13 Dec); the same job as the money market"],
     ],
     # THE 21 OCT REVIEW of the ATRAM list on the JPM 2027 assumptions. Its best-worst-
     # case pick (the old B, 35% in the Long Term Peso Bond) went with the bond funds;
@@ -828,7 +830,7 @@ MACRO = {
     # OTHER TARGET-CHARGE FIGURES FOUND IN v93, recorded beside the charges carried (TARGET_CHECKS):
     "aseq_target_alt": 1.82,          # Investing.com, an HKD class, undated (one source)
     "aseq_mgmt_fee": 1.5,             # J.P. Morgan's HK factsheet, end-Aug 2026
-    "gall_a2_ocf": 1.77, "gall_a2_ocf_aug": 1.78,   # BlackRock SG page (30 Oct) / Aug factsheet
+    "gall_a2_ocf": 1.77, "gall_a2_ocf_alt": 1.78,   # BlackRock's October factsheet, UK edition / Swiss edition (re-read 13 Dec)
     "ghcp_target_iacc": 0.89,         # Fidelity's I-Acc class
     "geo_target_at": 1.95,            # Allianz Thematica AT (H2-SGD), 30 Oct 2026
     "gct_target_z": 1.14, "gct_target_a_usd": 1.87,  # Invesco Z (31 Aug) / A USD (HL)
@@ -838,17 +840,28 @@ MACRO = {
     "gct_china_a_cap_pct": 10, "gct_mandate_from": "2026-09-28", "gct_notice_date": "2026-08-28",
     "ginf_target_ic": 1.00, "ginf_target_bc": 1.10, "ginf_target_zd": 0.15,
     "amip_target_mgmt": 1.25,         # HSBC factsheet, A Acc HKD, 31 Aug 2026
-    # v98, THE WEEK'S FULL CHECK: each feeder's 1-year peso return from uitf.com.ph's daily table
-    # (as of 5 Nov 2026, read through search; the site itself is blocked). Global Dividend's USD
-    # class is beside its peso class, so the pair gives the peso's own 1-year move on that table.
-    "feeder_1y_date": "2026-11-05",
-    "feeder_1y": {"ATRASEQ": 18.23, "ATRGTEC": 19.89, "ATRGLDV": 22.80, "ATRGHCP": 20.55,
-                  "M_GINF": 19.35, "M_GCT": -16.87, "ATRAMIP": 14.53},
-    "gldv_feeder_usd_1y": 14.99,
-    # Global Allocation's is on ATRAM's own page instead, a day earlier.
-    "gall_feeder_1y": 13.55, "gall_feeder_1y_date": "2026-11-04",
-    # The one target with a dated 1-year figure near the feeders' date: Fidelity Global Technology
-    # Y-Acc-USD, 13.37% in dollars to 3 Nov 2026 (Endowus).
+    # v153: NUVEEN (TIAA's asset manager) COMPLETED ITS ACQUISITION OF SCHRODERS PLC ON 1 OCT 2026; Schroders runs separately
+    # for 12-18 months and keeps its investment teams (Nuveen's release; Schroders' own media centre; MarketScreener; PR
+    # Newswire). Missed by the 16 Nov full check and every notices search since; found on 13 Dec in a Schroder letter of 16 Oct.
+    "amip_parent_acq_date": "2026-10-01",
+    "phmm_trust_fee": 0.50,           # the A class (uitf.com.ph; GCash's fee page); 0.58 all-in on the KIIDS
+    "ginf_target_am2osgd": 1.86,      # HSBC's own factsheet, AM2OSGD class, 30 Sep 2026
+    "geo_target_at_alt": 1.90,        # Investing.com's AT USD expenses (Citywire 1.95)
+    # v153 (13 Dec), THE WEEK'S FULL CHECK: each feeder's 1-year peso return from uitf.com.ph's daily table at 9 Dec (read
+    # through search), with ATRAM's own page at 7 Dec (Asia Equity 15.45, Global Dividend 22.44, Global Allocation 9.26) or
+    # DragonFi's (Global Technology 20.59 to 3 Dec, Global Infra 20.64 to 4 Dec) beside it; Global Equity Opportunity's is
+    # found for the first time. Nasdaq Equity Income launched in 2026 and has none. The 5 Nov set is in the changelog.
+    "feeder_1y_date": "2026-12-09",
+    "feeder_1y": {"ATRASEQ": 15.72, "ATRGTEC": 16.56, "ATRGLDV": 22.19, "ATRGHCP": 17.78, "M_GINF": 21.31,
+                  "M_GCT": -15.85, "ATRAMIP": 12.32, "M_GEO": 7.31, "M_GALL": 9.56},
+    "feeder_1y_atram_7dec": {"ATRASEQ": 15.45, "ATRGLDV": 22.44, "M_GALL": 9.26},
+    "ginf_feeder_1y_dragonfi": 20.64, "ginf_feeder_1y_dragonfi_date": "2026-12-04",
+    "gldv_feeder_usd_1y": 13.02, "gtec_feeder_usd_1y": 7.00, "geo_feeder_usd_1y": -0.83,
+    # THE 1-YEAR TEST LAST RUN (v98, 5 Nov): the one target with a dated 1-year figure near its feeder's - Fidelity Global
+    # Technology Y-Acc-USD, 13.37% in dollars to 3 Nov (Endowus; re-found on 13 Dec, no newer figure) - against the feeder's
+    # 5 Nov peso return, carried into pesos by Global Dividend's two unit classes that day (22.80% and 14.99%).
+    "gtec_test_date": "2026-11-05", "gtec_test_feeder_1y": 19.89,
+    "gtec_test_gldv_php_1y": 22.80, "gtec_test_gldv_usd_1y": 14.99,
     "gtec_target_1y": 13.37, "gtec_target_1y_date": "2026-11-03",
     # v127's 1-year returns beside the payout (jepq_ucits_1y_*, FUND_1Y) RETIRED in v129: the owner wanted last year's
     # payout, not last year's return ("dividend payout 12 ttm vs dividend payout 1yr past ... not the past 1yr return").
@@ -860,7 +873,7 @@ MACRO = {
     # Nasdaq Equity Income's target charge as confirmed in v93 (justETF; Fidelity UK): the
     # forecast's fee_target must equal it while the check reads "confirmed".
     "qiap_target_confirmed": 0.35,
-    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-12",
+    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-13",
     # ASIAN MULTI-ASSET INCOME'S DISPUTED TRUST FEE (v75 CLAIMS; on the page from v77): ATRAM's
     # page has 1.50%, carried; the October 2025 KIID and uitf.com.ph 1.20%. Re-run 2026-10-28
     # (heldout_sens.run_refee) under the maximum-growth rule at 25%: the fund's net rises
@@ -2061,11 +2074,14 @@ MACRO["iran_frozen_funds_bn"] = 8    # the Iranian funds frozen in Qatar in the 
 # THE 1-YEAR GAP TEST (v98). The peso's 1-year fall against the dollar as the feeder table itself
 # implies it (one fund, two unit classes); a target's dollar return carried into pesos by it; and
 # the gap to the feeder, which should be about the trust fee.
-MACRO["fx_1y_implied_pct"] = round(((1 + MACRO["feeder_1y"]["ATRGLDV"] / 100)
-                                    / (1 + MACRO["gldv_feeder_usd_1y"] / 100) - 1) * 100, 2)
+# v153: the test's own inputs, dated 5 Nov; the feeders' current returns (9 Dec) give the peso's move to 9 Dec beside it.
+MACRO["fx_1y_implied_pct"] = round(((1 + MACRO["gtec_test_gldv_php_1y"] / 100)
+                                    / (1 + MACRO["gtec_test_gldv_usd_1y"] / 100) - 1) * 100, 2)
 MACRO["gtec_target_1y_php"] = round(((1 + MACRO["gtec_target_1y"] / 100)
                                      * (1 + MACRO["fx_1y_implied_pct"] / 100) - 1) * 100, 2)
-MACRO["gtec_gap_1y_pp"] = round(MACRO["gtec_target_1y_php"] - MACRO["feeder_1y"]["ATRGTEC"], 2)
+MACRO["gtec_gap_1y_pp"] = round(MACRO["gtec_target_1y_php"] - MACRO["gtec_test_feeder_1y"], 2)
+MACRO["fx_1y_implied_now_pct"] = round(((1 + MACRO["feeder_1y"]["ATRGLDV"] / 100)
+                                        / (1 + MACRO["gldv_feeder_usd_1y"] / 100) - 1) * 100, 2)
 
 # ----------------------------------------------------------------------------
 # 1c. PENDING CATALYSTS
@@ -4463,115 +4479,126 @@ _FB = {f["id"]: f for f in F + F_ADD}
 _ft = lambda fid: f"{_FB[fid]['fee_target']:.2f}%"
 _lt = lambda fid: f"{_dval(LOOKTHROUGH[fid]['as_of'])} {LOOKTHROUGH[fid]['as_of'][:4]}"
 TARGET_CHECKS = {
+    # v153 (13 Dec): every record re-read in the week's full check; what was found and what could not be done, fund by fund.
     "ATRPHMM": ("no target",
         "No target fund: it holds Philippine deposits and bills directly. Its "
-        f"{_FB['ATRPHMM']['fee_feeder']:.2f}% all-in charge is from its KIIDS; ATRAM's page was not re-read (blocked)."),
+        f"{_FB['ATRPHMM']['fee_feeder']:.2f}% all-in charge is from its KIIDS; the A class's trust fee is "
+        f"{MACRO['phmm_trust_fee']:.2f}% (uitf.com.ph; GCash's fee page, 13 Dec). ATRAM's own page was not readable."),
     "ATRQIAP": ("confirmed",
         "Target confirmed: JPMorgan Nasdaq Equity Premium Income Active UCITS ETF, USD (dist), IE000U9J8HX9 "
         f"(ATRAM's launch notices; justETF). Its {MACRO['qiap_target_confirmed']:.2f}% charge is confirmed (justETF; "
         "Fidelity UK). Its benchmark is given as the Nasdaq-100 (justETF); the \"75% Nasdaq-100\" in this record is "
-        f"not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, refreshed to {_lt('ATRQIAP')} "
-        "on 1 Dec (J.P. Morgan's factsheet; Fidelity's table). The feeder launched "
-        "in 2026, so it has no 1-year return to compare. No merger, closure or manager change found."),
+        f"not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, at {_lt('ATRQIAP')} "
+        "(J.P. Morgan's factsheet; Fidelity's table); the UCITS line's own newest list is one aggregator's, at 14 Oct, so "
+        "it is not used. The feeder launched in 2026, so it has no 1-year return to compare. No merger, closure or manager "
+        "change found (13 Dec)."),
     "ATRASEQ": ("disputed",
-        f"TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page now shows {MACRO['aseq_trust_page']:.2f}% a year, "
+        f"TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page shows {MACRO['aseq_trust_page']:.2f}% a year, "
         f"beside a July 2026 KIIDS and a Declaration of Trust dated {_dday('aseq_dot_date')}, against the "
-        f"{_FB['ATRASEQ']['fee_feeder']:.2f}% carried from the earlier KIIDS; uitf.com.ph's listing still has "
-        f"{MACRO['aseq_trust_listing']:.2f}%. It is one source, so the figure carried is kept; at "
+        f"{_FB['ATRASEQ']['fee_feeder']:.2f}% carried from the earlier KIIDS; uitf.com.ph's listing still had "
+        f"{MACRO['aseq_trust_listing']:.2f}% on 13 Dec. No two agree, so the figure carried is kept; at "
         f"{MACRO['aseq_trust_page']:.2f}% its net total-return CAGR falls "
         f"{MACRO['aseq_trust_page'] - _FB['ATRASEQ']['fee_feeder']:.2f}pp, and none of A, B or C holds it, so none "
-        "can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust (J.P. Morgan's factsheet, 30 Sep). "
+        "can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust. "
         f"Its {MACRO['aseq_mgmt_fee']}% management fee is published; the {_ft('ATRASEQ')} charge carried is an "
-        f"estimate, and Investing.com lists {MACRO['aseq_target_alt']}% for an HKD class (undated, one source). "
-        "Only a top five was found, past the 60-day limit. The feeder returned "
-        f"{MACRO['feeder_1y']['ATRASEQ']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); no dated "
-        "target figure was found, so the gap test was not run. No events found."),
+        f"estimate, and Investing.com lists {MACRO['aseq_target_alt']}% for an HKD class (undated, one source). The newest "
+        "top 10 found is J.P. Morgan's own at 30 Sep, led by TSMC and Samsung Electronics, past the 60-day limit. The "
+        f"feeder returned {MACRO['feeder_1y']['ATRASEQ']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph; "
+        f"ATRAM's page {MACRO['feeder_1y_atram_7dec']['ATRASEQ']}% to 7 Dec); no dated target figure was found, so the gap "
+        "test was not run. No events found."),
     "ATRGTEC": ("partly confirmed",
-        "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). Its 30 Sep holdings list, "
-        "Fidelity's own, passed the 60-day limit on 30 Nov and no 31 Oct list is in two sources, so its weights are "
-        f"hidden (the owner's rule of 29 Nov). The {_ft('ATRGTEC')} charge is re-found for its Y-Acc-USD class "
-        "(Citywire) and its W-Acc-GBP class (Hargreaves Lansdown); the class the feeder holds is not published. "
-        f"1-YEAR TEST RUN: the feeder returned {MACRO['feeder_1y']['ATRGTEC']}% in pesos in the year to "
-        f"{_dday('feeder_1y_date')} (uitf.com.ph) and the target's Y-Acc-USD class {MACRO['gtec_target_1y']}% in dollars "
-        f"to {_dday('gtec_target_1y_date')} (Endowus); with the dollar's {MACRO['fx_1y_implied_pct']}% gain on the peso, as "
-        f"Global Dividend's two unit classes imply it, that is {MACRO['gtec_target_1y_php']}% in pesos, a gap of "
+        "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). The "
+        f"{_FB['ATRGTEC']['fee_feeder']:.2f}% trust fee since 14 Sep is on uitf.com.ph and DragonFi. Its 30 Sep holdings "
+        "list passed the 60-day limit on 30 Nov; a 31 Oct list is on Fidelity's Singapore factsheet alone, and its weights "
+        "disagree with the other reads, so its weights stay hidden (the owner's rule of 29 Nov). The "
+        f"{_ft('ATRGTEC')} charge is re-found for its Y-Acc-USD class (Citywire) and its W-Acc-GBP class (Hargreaves "
+        "Lansdown); the class the feeder holds is not published. "
+        f"1-YEAR TEST, LAST RUN {_dday('gtec_test_date')}: the feeder returned {MACRO['gtec_test_feeder_1y']}% in pesos "
+        f"(uitf.com.ph) and the target's Y-Acc-USD class {MACRO['gtec_target_1y']}% in dollars to "
+        f"{_dday('gtec_target_1y_date')} (Endowus); with the dollar's {MACRO['fx_1y_implied_pct']}% gain on the peso, as "
+        f"Global Dividend's two unit classes implied it, that is {MACRO['gtec_target_1y_php']}% in pesos, a gap of "
         f"{MACRO['gtec_gap_1y_pp']} points - about the trust fee, {_FB['ATRGTEC']['fee_feeder_prev']:.2f}% until 14 Sep "
-        f"and {_FB['ATRGTEC']['fee_feeder']:.2f}% since. FOUND ON 16 NOV: a 22 Oct notice from Fidelity "
-        "International lists this fund's share classes among those affected by proposed amendments to Articles 23 and 27 "
-        "of Fidelity Funds' Articles of Incorporation and a new Article 24; the 1 Oct meeting lacked a quorum and a "
-        "reconvened meeting is being prepared (Endowus' copy of the notice, one source). It changes the umbrella's "
-        "articles, not this fund's fees or mandate as reported, so its net total-return CAGR does not move; no other events found."),
+        f"and {_FB['ATRGTEC']['fee_feeder']:.2f}% since. Not re-run: the feeder returned "
+        f"{MACRO['feeder_1y']['ATRGTEC']}% in pesos and its USD class {MACRO['gtec_feeder_usd_1y']:.2f}% in the year to "
+        f"{_dday('feeder_1y_date')} (uitf.com.ph), and no target figure newer than 3 Nov was found. A 22 Oct Fidelity "
+        "notice proposes amendments to the umbrella's Articles of Incorporation, not this fund's fees or mandate "
+        "(Endowus' copy, one source); no other events found."),
     "ATRGLDV": ("partly confirmed",
-        "Target: Fidelity Funds - Global Dividend Fund. Its 30 Sep holdings list passed the 60-day limit on 30 Nov; the "
-        "only 31 Oct list found is the UK sister fund's (Trustnet), so its stock weights are hidden (the owner's rule of "
-        "29 Nov). "
+        "Target: Fidelity Funds - Global Dividend Fund. Fidelity's Singapore factsheet has its 31 Oct top 10, led by "
+        "Roche, Unilever and TSMC; it is one source (the 31 Oct list on Trustnet is the UK sister fund's), so its stock "
+        "weights stay hidden (the owner's rule of 29 Nov) and its 30 Sep country mix stays. "
         f"The {_ft('ATRGLDV')} charge is its Y-Acc-USD figure (Fidelity; Investing.com); the class the feeder holds is "
         f"not published. The feeder returned {MACRO['feeder_1y']['ATRGLDV']:.2f}% in pesos and its USD class "
-        f"{MACRO['gldv_feeder_usd_1y']}% in the year to {_dday('feeder_1y_date')} (uitf.com.ph); the target's figures "
-        "found are for 30 Sep and 17 Oct and disagree, so the gap test was not run. No events found."),
+        f"{MACRO['gldv_feeder_usd_1y']:.2f}% in the year to {_dday('feeder_1y_date')} (uitf.com.ph; ATRAM's page "
+        f"{MACRO['feeder_1y_atram_7dec']['ATRGLDV']}% to 7 Dec) - the pair puts the dollar {MACRO['fx_1y_implied_now_pct']}% "
+        "up on the peso over the year; the target's Y-Acc-USD figures found are undated and disagree, so the gap test was "
+        "not run. No events found."),
     "ATRGHCP": ("partly confirmed",
         f"Target: Fidelity Funds - Global Healthcare Fund. The {_ft('ATRGHCP')} charge on the feeder's fact sheet is "
-        "the ongoing charge Citywire lists for the Y-Acc-USD class, found on 10 Nov; Fidelity's I-Acc class is "
-        f"{MACRO['ghcp_target_iacc']}% and the class held is not published. "
-        "Only partial holdings lists were found, so none is shown. The feeder returned "
-        f"{MACRO['feeder_1y']['ATRGHCP']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); no dated "
-        "target figure was found, so the gap test was not run. No events found."),
+        "the ongoing charge Citywire lists for the Y-Acc-USD class; Fidelity's I-Acc class is "
+        f"{MACRO['ghcp_target_iacc']}% and the class held is not published. uitf.com.ph's page still shows 1.20%, the "
+        f"trust fee before the 14 Sep rise to the {_FB['ATRGHCP']['fee_feeder']:.2f}% carried (ATRAM's page; the notice, "
+        "via Poor Pinoy Investor). Fidelity's newest top holdings found are at 31 Aug (its Singapore factsheet; FSM), past "
+        f"the 60-day limit, so none is shown. The feeder returned {MACRO['feeder_1y']['ATRGHCP']}% in pesos in the year to "
+        f"{_dday('feeder_1y_date')} (uitf.com.ph); no dated target figure was found, so the gap test was not run. No "
+        "events found."),
     "M_GINF": ("disputed",
         f"Target: HSBC GIF Global Infrastructure Equity (since March 2025). DISPUTED: the {_ft('M_GINF')} charge on "
         f"ATRAM's fact sheet matches no HSBC class found - IC {MACRO['ginf_target_ic']:.2f}% (estimated), BC GBP "
-        f"{MACRO['ginf_target_bc']:.2f}%, ZD {MACRO['ginf_target_zd']:.2f}% - and the class held is not published. "
+        f"{MACRO['ginf_target_bc']:.2f}%, ZD {MACRO['ginf_target_zd']:.2f}%, AM2OSGD {MACRO['ginf_target_am2osgd']:.2f}% "
+        "(HSBC's own 30 Sep factsheet) - and the class held is not published. "
         f"At {_GA('ginf_target_alt', 0):.2f}% its net total-return CAGR on the 1/3/5/10-year view is {_GA('ginf_net_alt', 0):.2f}%; "
         f"A would hold {_GA('ginf_w_a_alt', 0)}% ({_GA('ginf_cagr_a_alt', 0):.2f}% on its 10-year view), B "
         f"{_GA('ginf_w_b_alt', 0)}% ({_GA('ginf_cagr_b_alt', 0):.2f}%). "
         f"At {_GA('ginf_target_alt', 1):.2f}% it nets "
         f"{_GA('ginf_net_alt', 1):.2f}%, and A holds {_GA('ginf_w_a_alt', 1)}% ({_GA('ginf_cagr_a_alt', 1):.2f}%) and B "
-        f"{_GA('ginf_w_b_alt', 1)}% ({_GA('ginf_cagr_b_alt', 1):.2f}%). The newest "
-        "full holdings list found is a year old. The feeder returned "
-        f"{MACRO['feeder_1y']['M_GINF']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); the one "
-        "target figure found is undated, so the gap test was not run. No events found."),
+        f"{_GA('ginf_w_b_alt', 1)}% ({_GA('ginf_cagr_b_alt', 1):.2f}%). HSBC's 30 Sep top 10, led by Cheniere Energy and "
+        "American Tower, is past the 60-day limit. The feeder returned "
+        f"{MACRO['feeder_1y']['M_GINF']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph; DragonFi "
+        f"{MACRO['ginf_feeder_1y_dragonfi']}% to {_dday('ginf_feeder_1y_dragonfi_date')}); no dated target figure was found, so the gap test was not run. No events found."),
     "M_GEO": ("unconfirmed",
         "Target: Allianz Global Investors Fund - Allianz Thematica; benchmark MSCI AC World, net (Allianz's page). "
         f"The {_ft('M_GEO')} charge is from the feeder's KIID (31 Mar 2026); Allianz's retail AT class lists "
-        f"{MACRO['geo_target_at']}% (Citywire; HSBC's copy of Allianz's 31 Aug factsheet), and the class held is not "
-        "published. A top six was found on 10 Nov, at 31 Aug (the same factsheet: Microsoft, Apple, Nvidia, "
-        "TSMC, Amazon, Alphabet) - one source and past the 60-day limit, so none is shown. A UK fund "
-        "of the same name was converted into Allianz Best Styles Global AC Equity on 6 Mar 2026 (Fidelity's adviser "
-        "notices, one source); it is not the Luxembourg fund the feeder holds, which Allianz still prices. "
-        "No 1-year return was found for the feeder, so the gap test was not run. No events found."),
+        f"{MACRO['geo_target_at']}% (Citywire; {MACRO['geo_target_at_alt']}% on Investing.com), and the class held is not "
+        "published. No holdings table newer than 31 Aug was found, so none is shown. The feeder returned "
+        f"{MACRO['feeder_1y']['M_GEO']}% in pesos and its USD class {MACRO['geo_feeder_usd_1y']:.2f}% in the year to "
+        f"{_dday('feeder_1y_date')} (uitf.com.ph), its first 1-year figure found; no dated target figure was found, so the "
+        "gap test was not run. No events found."),
     "M_GCT": ("mandate change",
         "Target: Invesco Global Consumer Trends Fund. MANDATE CHANGE, missed at the 4 Nov check: from "
         f"{_dday('gct_mandate_from')} it may hold up to {MACRO['gct_china_a_cap_pct']}% of its assets in China A-shares "
         "through Stock Connect, and Invesco says how it is managed and its risk profile are unchanged (its "
         f"{_dday('gct_notice_date')} notice, Manulife's copy; its key facts, Hang Seng's copy). The fees are not touched "
-        "and it stays a global consumer "
-        "fund, so its base return, tilt and net total-return CAGR do not move. "
+        "and it stays a global consumer fund, so its base return, tilt and net total-return CAGR do not move. "
         f"The {_ft('M_GCT')} charge is from the feeder's later KIID; "
         f"Invesco's Z class shows {MACRO['gct_target_z']}% ongoing costs (31 Aug) and its A USD class "
-        f"{MACRO['gct_target_a_usd']}%, and the class held is not published. The 31 Aug top 10, now in two sources, is "
-        "past the 60-day limit. The 1-year test was not run: the feeder lost "
-        f"{abs(MACRO['feeder_1y']['M_GCT'])}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph), and the "
-        "target's figures found are a month older and disagree. No other events found."),
+        f"{MACRO['gct_target_a_usd']}%, and the class held is not published. The newest top 10 found, 31 Aug, is past the "
+        f"60-day limit. The feeder lost {abs(MACRO['feeder_1y']['M_GCT'])}% in pesos in the year to "
+        f"{_dday('feeder_1y_date')} (uitf.com.ph); no dated target figure was found, so the gap test was not run. No other "
+        "events found."),
     "ATRAMIP": ("manager change",
-        "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. MANAGER CHANGE: a 14 Oct 2026 notice "
-        "appoints Schroder Investment Management Limited as an additional sub-manager; the structure, risk profile "
-        "and fees are unchanged (the notice, as copied by Taishin and HSBC), so its net total-return CAGR does not move. The "
-        f"{_ft('ATRAMIP')} charge is an estimate; the A class's management fee is {MACRO['amip_target_mgmt']}% "
-        "(HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned "
-        f"{MACRO['feeder_1y']['ATRAMIP']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); the target's "
-        "figures found are for August and disagree, so the gap test was not run."),
+        "Target: Schroder Asian Asset Income Fund, a Hong Kong unit trust. OWNERSHIP CHANGE, missed since "
+        f"{_dday('amip_parent_acq_date')}: Nuveen, TIAA's asset manager, completed its acquisition of Schroders plc that "
+        "day; Schroders runs separately for 12-18 months and keeps its investment teams (Nuveen's release; Schroders' own; "
+        "MarketScreener). A 14 Oct notice appoints Schroder Investment Management Limited as an additional sub-manager, "
+        "the structure, risk profile and fees unchanged (Taishin's and HSBC's copies). Neither moves its fees or "
+        f"mandate, so its net total-return CAGR does not move. The {_ft('ATRAMIP')} charge is an estimate; the A class's "
+        f"management fee is {MACRO['amip_target_mgmt']}% (HSBC's factsheet, 31 Aug). No top 10 found. The feeder returned "
+        f"{MACRO['feeder_1y']['ATRAMIP']}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph); no dated target "
+        "figure was found, so the gap test was not run."),
     "M_GALL": ("disputed",
         f"TRUST FEE CORRECTED on 10 Nov: {_FB['M_GALL']['fee_feeder']:.2f}% on ATRAM's fund page, DragonFi and "
         f"uitf.com.ph's A PHP class, against the {_FB['M_GALL']['fee_feeder_prev']:.2f}% carried from an older fact "
         f"sheet; its net total-return CAGR falls {_FB['M_GALL']['fee_feeder'] - _FB['M_GALL']['fee_feeder_prev']:.2f}pp, and none of "
         "A, B or C holds it, so none changes. "
         "Target: BlackRock Global Funds - Global Allocation Fund. SHARE-CLASS MISMATCH: this record names the A2 "
-        f"USD class, which BlackRock lists at {MACRO['gall_a2_ocf']}% (30 Oct 2026; {MACRO['gall_a2_ocf_aug']}% in "
-        f"August), against the {_ft('M_GALL')} on ATRAM's fact sheet carried here - the class or the charge is wrong. "
-        f"At {MACRO['gall_a2_ocf']}% its net falls {MACRO['gall_a2_ocf'] - _FB['M_GALL']['fee_target']:.2f}pp more. "
-        "BlackRock's September prospectus liquidates two other Global "
-        "Funds sub-funds and merges a third; this one continues (its UK and Singapore prospectuses). The feeder "
-        f"returned {MACRO['gall_feeder_1y']}% in pesos in the year to {_dday('gall_feeder_1y_date')} (ATRAM's page); the "
-        "target's figure on BlackRock's page is unlabelled, so the gap test was not run. No events found."),
+        f"USD class, which BlackRock's October factsheet lists at {MACRO['gall_a2_ocf']}% ({MACRO['gall_a2_ocf_alt']}% in "
+        f"its Swiss edition), against the {_ft('M_GALL')} on ATRAM's fact sheet carried here - the class or the charge is "
+        f"wrong. At {MACRO['gall_a2_ocf']}% its net falls {MACRO['gall_a2_ocf'] - _FB['M_GALL']['fee_target']:.2f}pp more. "
+        "BlackRock's September prospectus liquidates two other Global Funds sub-funds and merges a third; this one "
+        f"continues. The feeder returned {MACRO['feeder_1y']['M_GALL']}% in pesos in the year to "
+        f"{_dday('feeder_1y_date')} (uitf.com.ph; ATRAM's page {MACRO['feeder_1y_atram_7dec']['M_GALL']}% to 7 Dec); no "
+        "dated target figure was found, so the gap test was not run. No events found."),
 }
 TARGET_CHECK_DATE = REVIEW_DATE
 # The findings above were researched on 4 Nov; on 6 Nov (v94) ATRAM's notices and the target
@@ -4595,8 +4622,14 @@ TARGET_CHECK_FIRST_BY = {}
 # (1.50%, one source each), the holdings lists (no list newer than the carried ones in two sources), the payers' rates (re-read
 # 6 Dec), the long-run assumptions' edition (J.P. Morgan's 2027, unchanged) and the held-out re-run. Not re-done: ATRAM's own
 # fund pages (not readable), the target share classes and charges, and the 1-year test (uitf.com.ph blocked).
-TARGET_CHECK_WEEK_GAP = ("This week's full check (8 Dec, re-tried 9, 10 and 12 Dec) was not completed: ATRAM's own fund pages, the target "
-                         "share classes and charges and the 1-year test were not re-done, so the full check stays dated 16 Nov.")
+# v153 (13 Dec, at the owner's request: "Update and validate all 22 atram funds and allocations"): the week's full check
+# worked through every item. Done: the trust fees (no change found; the Sep 14 rises re-confirmed), the notices (one missed:
+# Nuveen's acquisition of Schroders), the feeders' 1-year returns to 9 Dec, the targets' charges and holdings lists, the
+# held-out funds' blockers. Not done: ATRAM's own pages are readable only through search, no target publishes the class
+# the feeder holds, no top 10 newer than 60 days is in two sources, and no target return near 9 Dec was found.
+TARGET_CHECK_WEEK_GAP = ("This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only "
+                         "through search, the class each feeder holds is not published, no newer top 10 is in two sources and "
+                         "no target return near 9 Dec was found, so the full check stays dated 16 Nov.")
 for _f in F + F_ADD:
     _st, _tx = TARGET_CHECKS[_f["id"]]
     _f["target_check"] = {"date": TARGET_CHECK_DATE, "first": TARGET_CHECK_FIRST_BY.get(_f["id"], TARGET_CHECK_FIRST),
@@ -5578,6 +5611,24 @@ def run_scenarios(w, key, u=None):
 # 8. SOURCES
 # ----------------------------------------------------------------------------
 SOURCES = [
+    # v153: 13 Dec - the week's full check of the 22 funds: Nuveen's acquisition of Schroders (1 Oct); DragonFi's pages for
+    # three held-out funds; ATRAM's Global Financials page
+    ('Nuveen', 'Nuveen completes acquisition of Schroders',
+     'https://www.nuveen.com/global/insights/news/nuveen-completes-acquisition-of-schroders'),
+    ('Schroders', 'Nuveen completes acquisition of Schroders (media centre)',
+     'https://www.schroders.com/en-us/us/individual/media-center/nuveen-completes-acquisition-of-schroders/'),
+    ('MarketScreener', 'Nuveen completes acquisition of Schroders',
+     'https://www.marketscreener.com/quote/stock/SCHRODERS-PLC-9590124/news/Nuveen-completes-acquisition-of-Schroders-54406671/'),
+    ('PR Newswire', 'Nuveen completes acquisition of Schroders',
+     'https://www.prnewswire.com/news-releases/nuveen-completes-acquisition-of-schroders-302895276.html'),
+    ('DragonFi', 'ATRAM Global Multi-asset Income Feeder Fund',
+     'https://www.dragonfi.ph/market/funds/19UF15'),
+    ('DragonFi', 'ATRAM Global Artificial Intelligence Feeder Fund',
+     'https://www.dragonfi.ph/market/funds/25UF39'),
+    ('DragonFi', 'ATRAM US Multi-asset Income Feeder Fund',
+     'https://www.dragonfi.ph/market/funds/19UF16'),
+    ('ATRAM', 'ATRAM Global Financials Feeder Fund (fund page)',
+     'https://www.atram.com.ph/funds/uitf-funds/details?fund=ATRGFNP'),
     # v152: 10-12 Dec - November's CPI; New York, the VIX, Seoul, Tokyo, Manila, the peso, oil and Treasuries to 11 Dec;
     # FedWatch's January reads; Broadcom and Nscale; the House vote and Israel's government; the calendar's new dates
     ('Babypips', 'US CPI, Nov 2026: prices fall 0.1%, core rises 0.2%',
