@@ -4626,10 +4626,13 @@ TARGET_CHECK_FIRST_BY = {}
 # worked through every item. Done: the trust fees (no change found; the Sep 14 rises re-confirmed), the notices (one missed:
 # Nuveen's acquisition of Schroders), the feeders' 1-year returns to 9 Dec, the targets' charges and holdings lists, the
 # held-out funds' blockers. Not done: ATRAM's own pages are readable only through search, no target publishes the class
-# the feeder holds, no top 10 newer than 60 days is in two sources, and no target return near 9 Dec was found.
+# the feeder holds, no top 10 newer than 60 days is in two sources, no target return near 9 Dec was found, and no payer's
+# distributions were re-confirmed in two new sources (no notice of a stop, a start or a new rate found). J.P. Morgan's 2027
+# long-run edition is still the newest (its 19 Oct release; Funds Society).
 TARGET_CHECK_WEEK_GAP = ("This week's full check (8-13 Dec) could not be completed: ATRAM's own fund pages were readable only "
-                         "through search, the class each feeder holds is not published, no newer top 10 is in two sources and "
-                         "no target return near 9 Dec was found, so the full check stays dated 16 Nov.")
+                         "through search, the class each feeder holds is not published, no newer top 10 is in two sources, "
+                         "no target return near 9 Dec was found and no payer's distributions were re-confirmed in two new "
+                         "sources, so the full check stays dated 16 Nov.")
 for _f in F + F_ADD:
     _st, _tx = TARGET_CHECKS[_f["id"]]
     _f["target_check"] = {"date": TARGET_CHECK_DATE, "first": TARGET_CHECK_FIRST_BY.get(_f["id"], TARGET_CHECK_FIRST),

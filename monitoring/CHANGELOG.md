@@ -104,7 +104,7 @@ The week-gap line on every slide now names the week, 8-13 Dec, and these five it
 - Engine 271/271.
 - Audit 322/322. One check was tightened: the 1-year test reads its own dated inputs. v152's 323 differ only in
   conditional checks, compared on a copy of v152's tree.
-- Page 31/31; the held-out re-run 20/20; mutants run after this commit (recorded in the next).
+- Page 31/31; the held-out re-run 20/20; mutants 106/106 (run on a9da5c7; the payers item added to the slides after, a sentence no mutant or check reads).
 
 **Due before the next review:**
 - 14 Dec: the T-bill auction and the new week's fund check.
