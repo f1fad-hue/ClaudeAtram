@@ -43,33 +43,29 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 11 Dec 2026 (reviewed 12 Dec, 10:52 UTC, every market shut for the weekend):
-New York, the VIX, Seoul, Tokyo, Manila, the peso, the Brent and WTI settles and the 2-, 10- and 30-year Treasuries at
-11 Dec. **US November CPI: all items -0.1% on the month as gasoline fell 8.6%, core +0.2%** after three months at 0.3%,
-2.9% on the year - the step the inflation score set, so **inflation is RAISED to 1.56 from 1.44**; every other score held,
-the headline gauge 2.27 (2.25); the budget reading 2.93, a hold at 25%. New York fell on 10 Dec - the S&P 500 -2.91% to
-7,046.57, the Nasdaq -3.03%, the Dow -3.13% - on the sticky core, the Fed's 9 Dec hike and doubts over AI financing
-(Nscale paused a data centre; Nvidia about -5.5%), then steadied on 11 Dec: the S&P 7,066.17 (+0.28%), the Nasdaq
-23,587.96 (+1.09%, Broadcom up nearly 9% on its results), the Dow 48,993.88 (-0.31%); the S&P -3.2% on the week, 9.6%
-under its record. The VIX closed at 26.23 and 23.25, neither volatility trigger. Seoul fell 5.36% on 11 Dec to 5,064.32,
-Tokyo 3.76% to 57,564.61; the PSEi 5,574.54 (-1.28%); the peso 64.075 after a record intraday 64.25. **February Brent fell
-6.0% to $84.77 on 11 Dec, the lowest since August** (7.5% on the week), as the Gulf's exports recovered, the US House
-voted (symbolically) to end the Iran war and Israel changed its government; January WTI $77.20. Treasuries: the 10-year
-4.88%, the 2-year 4.74%, the 30-year 5.26%. FedWatch put a 27 Jan hike at 71.2-80% in three reads, none carried.
-Geopolitics is held at 1.11 pending the owner. **On 13 Dec the week's full check of all 22 funds** found no fee or target
-change, so A, B and C are unchanged (re-validated outside the engine's search: no 5% move beats any of them); the feeders'
-1-year returns are rolled to 9 Dec; one event was missed since 1 Oct - Nuveen's acquisition of Schroders, the manager of
-Asian Multi-Asset Income's target - with fees and mandate unchanged. The check could not be completed (ATRAM's pages read
-only through search, the classes held unpublished, no newer top 10 in two sources, no target return near 9 Dec), so its
-date stays 16 Nov. None of the eleven held-out funds is admitted.
+market assumptions. Market data as of 17 Dec 2026 (reviewed 18 Dec, 02:47 UTC, before Tokyo's and Seoul's closes):
+New York, the VIX, Seoul, Tokyo, Manila, the peso and the Brent and WTI settles at 17 Dec; the 10- and 2-year Treasuries at
+16 Dec and the 30-year at 15 Dec, 17 Dec's par curve not found. **Every score held**; the headline gauge 2.27; the budget
+reading a hold at 25%. **A changes by a tie-break, not a view**: 5pp from Global Health Care to Global Infra Equity (5% /
+25%), 7.30% against 7.29% at the same −24.9%, because the VIX futures board, re-quoted as its December contract settled on
+16 Dec, lowered every fund's volatility a little; B and C keep their weights. New York fell to its lowest close since 13 Apr
+on 15 Dec (the S&P 6,893.46) on hot core producer prices (+0.4% against 0.2%), then rose 3.19% to 7,196.60 on 17 Dec, its
+second-best day of the year, Nvidia up 11.9% on reports that Anthropic seeks about $17bn of debt to buy its chips; the VIX
+closed at 20.38, 0.88 over its long run. Seoul 5,153.66, Tokyo 59,765.96, the PSEi 5,560.05, the peso 64.17. **The ECB
+(2.75%) and BSP (5.75%, its fifth straight, its guidance softened) hiked on 17 Dec**; the BoJ decides on 18 Dec, after the
+data date. **At least eight tankers were hit in 24 hours on 16-17 Dec**, the war's record, and February Brent rose from
+$83.17 (15 Dec, the lowest since August) to $89.66; geopolitics is held at 1.11, neither trigger met as written, the
+owner's decision pending. US claims averaged 187k over four weeks, the fewest since June 1969; November's retail sales
+were flat; FactSet's forward P/E is 16.6x. The week's fund check found no event and refreshed Nasdaq Equity Income's
+look-through to 30 Nov; it stays incomplete, so its date stays 16 Nov.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |
 |---|---|---|---|
-| Allocation (eleven funds, in the order above) | 0 / 50 / 0 / 0 / 0 / 10 / 20 / 0 / 0 / 20 / 0 | **0 / 50 / 0 / 0 / 0 / 15 / 15 / 0 / 0 / 20 / 0** | 30 / 65 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 5 / 0 |
-| 10y net total-return CAGR after all fees | **7.29%** | 7.19% | 6.61% |
-| Expected max drawdown (10y) | −24.9% | −24.9% | **−20.9%** |
-| Return per unit of drawdown | 0.293 | 0.289 | **0.316** |
+| Allocation (eleven funds, in the order above) | 0 / 50 / 0 / 0 / 0 / 5 / 25 / 0 / 0 / 20 / 0 | **0 / 50 / 0 / 0 / 0 / 15 / 15 / 0 / 0 / 20 / 0** | 30 / 65 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 5 / 0 |
+| 10y net total-return CAGR after all fees | **7.30%** | 7.19% | 6.61% |
+| Expected max drawdown (10y) | −24.9% | −24.8% | **−20.8%** |
+| Return per unit of drawdown | 0.293 | 0.290 | **0.318** |
 | Payout yield, trailing 12 months (est.) | 6.90% | 6.90% | 7.71% |
 | Payout a year on ₱1,000,000 (est.; net of ATRAM's trust fee) | ₱69,000 (₱58,500) | ₱69,000 (₱58,500) | ₱77,100 (₱66,600) |
 | Payout yield, next 12 months (forecast at the latest rates) | 7.40% | 7.40% | 8.36% |
@@ -83,7 +79,7 @@ Asia Equity Opportunity, Global Dividend and Asian Multi-Asset Income quarterly)
 an allowed cash buffer, each at least 5%, no main fund and no single-fund cap - chosen by B's rule on B's
 view - and, from v131 (owner, 23 Nov 2026), at most 110 less the owner's age in stocks (68% at 42, 67% from 30 Dec,
 recomputed on each birthday): 65% Nasdaq Equity Income, 30% Peso Money Market and 5% Asian Multi-Asset Income, 67.5% in
-stocks, at 6.61% / −20.9%, 0.52pp a year below B (65% / 35% Nasdaq / Asian Multi-Asset at 7.07% / −25.0% before the cap).
+stocks, at 6.61% / −20.8%, 0.58pp a year below B (65% / 35% Nasdaq / Asian Multi-Asset at 7.07% / −24.9% before the cap).
 The cap, not the drawdown budget, now binds: C's mix is the same at every budget step from 21% to 30%. Payouts count inside each fund's net total-return CAGR, not on top.
 **The payout rows (v126, owner, 23 Nov 2026)** are estimates: no ATRAM fund's own payout rate was found, so each
 paying fund is read at its target fund's trailing-12-month distribution yield (Nasdaq Equity Income ~11.4% monthly; Asian
@@ -104,7 +100,7 @@ From 17 Nov (v111) to v124 C was the owner's three funds, Nasdaq Equity Income-l
 Global Technology (70 / 25 / 5 at 6.94% / −24.8% on 23 Nov); an earlier C, Nasdaq Equity Income pinned at
 50%, was retired on 12 Nov 2026 (v101). **A and B have had no single-fund cap, no cash floor and no fund limit since
 v139** (owner, 2 Dec 2026: "Then remove the cap to portfolio a and b", then "Remove also the 5% cash floor and the five
-fund limit"). They split again: B now holds what was D's mix, and A 5pp more Global Infra Equity in place of Global Health Care.
+fund limit"). They split again: B now holds what was D's mix, and A 10pp more Global Infra Equity in place of Global Health Care (5pp until v153).
 From v107 to v138 they were one mix, 5 / 35 / 10 / 25 / 25 (money market, Nasdaq Equity Income, Global Technology, Global
 Infra Equity, Asian Multi-Asset Income), at 7.13% / −24.9% on the 1/3/5/10-year view and 7.24% / −24.9% on the 10-year,
 with the 35% cap binding on Nasdaq Equity Income and the 5% floor on cash.
@@ -141,16 +137,17 @@ the same CAGR (since v77; until v76, the lowest drawdown within 0.05pp of the be
 budget is **the Budget tab's band**, from the owner's **−25% base** (27 Oct 2026, v75), for A,
 B and C alike: the band leaves the base only when two month-end reviews in a row read another
 band and, for a raise, both risk guards are clear. It is −25% today, in place of the derived
-−27.77% (the no-view baseline's drawdown less 2.83pp; −26.97% when the base was set on 27 Oct, moving with
+−27.67% (the no-view baseline's drawdown less 2.83pp; −26.97% when the base was set on 27 Oct, moving with
 the baseline's inputs since). The engine re-chooses
 each at every update:
-- **A, the 10-year view**: the rule on the four analyses read at 10 years alone (7.29% /
-  −24.9% there; 6,934,300 of the 30,045,015 inside the budget): 50% Nasdaq Equity Income, 20% Global
-  Infra Equity, 20% Asian Multi-Asset Income, 10% Global Health Care, no cash (v139; 5 / 35 / 10 / 25 / 25
+- **A, the 10-year view**: the rule on the four analyses read at 10 years alone (7.30% /
+  −24.9% there; 7,117,558 of the 30,045,015 inside the budget): 50% Nasdaq Equity Income, 25% Global
+  Infra Equity, 20% Asian Multi-Asset Income, 5% Global Health Care, no cash (v154, a tie-break: 10% Global Health
+  Care and 20% Global Infra Equity at 7.29% from v139 to v153, still 7.29% today; 5 / 35 / 10 / 25 / 25
   with the money market and Global Technology at 7.24% until v138).
 - **B, the 1/3/5/10-year view**: the rule on all four horizons: 50% Nasdaq Equity Income, 20% Asian
   Multi-Asset Income, 15% Global Health Care, 15% Global Infra Equity, no cash - **D's mix until D's retirement** - at 7.19% /
-  −24.9% (6,862,335 inside the budget; v139; A's mix at 7.13% from v107 to v138). Without the cap the rule
+  −24.8% (7,042,351 inside the budget; v139; A's mix at 7.13% from v107 to v138). Without the cap the rule
   lifts Nasdaq Equity Income to 50%; without the floor it meets the budget with Asian Multi-Asset Income's
   lower volatility rather than cash. The drawdown model does not price one manager holding half the money.
 

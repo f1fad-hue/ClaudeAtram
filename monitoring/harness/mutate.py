@@ -70,13 +70,16 @@ def m_guard(d):                                                                 
     gs = d["dd_gauge"]["guards"]; g = next((g for g in gs if not g["ok"]), gs[0]); g["ok"] = not g["ok"]
 def m_vixg(d): g = next(g for g in d["dd_gauge"]["guards"] if g["name"] == "vix"); g["ok"] = not g["ok"]   # the VIX guard flipped
 def m_dayref(d):                                                                               # a day-keyed move beside another day
-    # v144: retargeted - the note's 3 Nov KOSPI passage went with the trim; v148: and 23 Nov's Nasdaq move went with the
-    # earnings note's trim - the Asia note's 3 Dec KOSPI and Nikkei moves (kospi_3dec_chg_pct) are the day-keyed figures now;
-    # v149: and those went with the roll to 7 Dec - 4 Dec's falls (kospi_4dec_chg_pct) are the day-keyed figures now, the
-    # sentence naming the KOSPI (the audit's day-key check reads only sentences that name the series)
-    # v152: and those went with the trim - 10 Dec's rises (kospi_10dec_chg_pct) are the day-keyed figures now
-    r = d["regions"]["ASIA"]; r["why"] = r["why"].replace("On 10 Dec, the Fed's hike smaller than feared, the KOSPI had risen",
-                                                          "On 9 Dec, the Fed's hike smaller than feared, the KOSPI had risen", 1)
+    # v144-v152: retargeted at each roll or trim as its sentence went (3 Nov, 23 Nov, 3 Dec, 4 Dec, 10 Dec); v154: it reads
+    # its target from the payload - the first "On <day> the <index> had" in a region note, its day moved back one (the
+    # audit's day-key check reads only sentences that name the series)
+    for k in ("ASIA", "US", "PHILIPPINES", "EUROPE"):
+        r = d["regions"][k]
+        m = re.search(r"\bOn (\d{1,2}) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec),? the "
+                      r"(?:KOSPI|Nikkei|PSEi|S&P|Nasdaq|Dow) had\b", r["why"])
+        if m:
+            r["why"] = r["why"][:m.start(1)] + str(int(m.group(1)) - 1) + r["why"][m.end(1):]
+            return
 def m_y1(d): r = d["dd_gauge"]["drivers"][1]; r["y1"] = round(r["y1"] + 0.5, 2)               # a year-1 score that no longer splits the 3-year path (v103)
 def m_tspan(d): t = d["dd_gauge"]["trend_spans"]["12M"]; k = next(iter(t)); t[k] = round(t[k] + 0.1, 2)   # a market's months 7-12 trend off year 1's (v103; v112)
 def m_t6(d): t = d["dd_gauge"]["trend_6m"]; k = next(iter(t)); t[k]["z"] = round(t[k]["z"] + 0.1, 2)   # a half-year momentum z off its two quarters (v112)
@@ -199,7 +202,12 @@ def m_commentread(d):                                                           
     d["__engine_sub__"] = ('_u10 = dict(MACRO["ust_10y_history"])\n', '_u10 = dict(MACRO["ust_10y_history"])\n# zz_comment_only\n')
 def m_thisrev(d): d["funds"][1]["target_check"]["text"] += " A fee change was found at this review."   # an undated finding (v150)
 def m_fedverb(d): d["macro"]["fed_last_move_bp"] = 0                                         # the decision's move off the notes (v151)
-def m_srcdisp(d): d["macro"]["nikkei_disputed_12nov"] = [60758.34]                          # an old record named only in a source title (v152)
+def m_srcdisp(d):                                                                              # an old record named only in a source title (v152)
+    # v154: the titles no longer carry retired keys, so the mutant plants the title too, in the copied engine's Sources list
+    d["macro"]["nikkei_disputed_12nov"] = [60758.34]
+    d["__engine_sub__"] = ('retreat from session highs - 60,758.34, 12 Nov 2026"',
+                           'retreat from session highs - 60,758.34, 12 Nov 2026 (nikkei_disputed_12nov)"')
+def m_srcgone(d): d["sources"][0]["what"] += " (kospi_disputed_9dec)"                        # a Sources title naming a retired record (v154)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)
 

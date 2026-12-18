@@ -61,6 +61,8 @@ payout clock and the section map (30 sections) cover it.
 
 **v153 (13 Dec), at my request ("Update and validate all 22 atram funds and allocations"):** the week's full check of the 22 funds and a validation of A, B and C, all three unchanged. It found no fee or target change, and one missed event: Nuveen's purchase of Schroders on 1 Oct, the owner of Asian Multi-Asset Income's target manager. The full check stays dated 16 Nov (five items not done). Steps 2 and the procedure now search each manager's owner. The 1-year test has its own dated inputs, so the returns can roll without it. One known trap added (a change of control filed by the parent, not the fund).
 
+**v154 (18 Dec), at my request (the same words as v152):** a full review; every score held, and A moved on a near-tie (0.01pp) when the re-quoted VIX board lowered every fund's volatility. Three clocks learned the calendar: the release clock passes a series whose next month is scheduled within 60 days of that month's end (November's PCE, due 23 Dec); Michigan's check passes a first read exactly two weeks old when its final is on the calendar that day; and the VIX strip is re-quoted when its front contract settles, its last contract read by position, not by label. A new engine check pins the clock's year turn, which this review's draft got wrong (the audit's twin had it right). A new audit check holds every input a Sources title names to the payload (mutant `m_srcgone`), and `m_dayref` now finds its sentence in the payload, after going NO-OP at a fifth roll. Seven known traps added (a contract that settles under a label lookup; a scheduled print read as late; a year turn in date arithmetic; a hard bound on a quarter-end table; a direction typed in the page script; "this week" in a note; a dedupe that keeps the oldest title).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -577,19 +579,20 @@ of its limit.
 | FedWatch, next meeting | 5 days | the data date | Macro: monetary; Report: setup and calendar |
 | PH T-bill auction | 14 days (two weekly cycles) | the review date | Macro: monetary, Philippines; Funds: Peso Money Market look-through |
 | Hormuz transits (PortWatch) | 14 days (two publication cycles) | the review date | Macro: geopolitics |
-| VIX futures strip | under 30 days, and refreshed when overtaken (20%) or its front contract nears settlement | the review date | Macro: volatility; Portfolios: how each drawdown is estimated |
+| VIX futures strip | under 30 days, and refreshed when overtaken (20%) or its front contract nears settlement; re-quoted by the day a contract on it settles (v154: December settled on 16 Dec) | the review date | Macro: volatility; Portfolios: how each drawdown is estimated |
 | Top-10 holdings | 60 days; past it, hidden (owner, 29 Nov) | the review date | Funds: look-through, stock level |
 | Feeder 1-year returns | 75 days, or flagged stale with the date shown | the data date | Funds: target checks |
+| Trend sleeves' trailing 3- and 5-year returns | 75 days; then flagged stale (`trail_stale`) with the date in the source, to a hard 105 days (v110; two sleeves passed it in v154) | the data date | Budget: the trend reading; Funds: each slide's trend line |
 | Brent's year-ago base | within 3 days of the anniversary, or the base's own date quoted | the Brent date | Macro: inflation |
 | IMF outlook | the newest edition whose release window has closed | the review date | Macro: growth; Budget: year 1 |
-| Michigan sentiment | the final, or a first read under two weeks old | the review date | Macro: growth |
+| Michigan sentiment | the final, or a first read under two weeks old; at exactly two weeks, only while its final is on the calendar for that day, after the cut-off (v154) | the review date | Macro: growth |
 | Driver readings (6 months, year 1) | re-dated at every review | the review date | Budget: the research by span |
 | Target-fund checks: notices searched | dated this review | the review date | Funds: each slide's record; Report |
 | Target-fund checks: the full check | moved by the weekly check when every item was covered; 7 days, or the slide says what was not re-done (v144) | the review date | Funds: each slide ("Checked ...") |
 | Kpler Hormuz oil volume (`hormuz_crude_kpler_week`) | no mechanical limit: quoted with its week, a newer week sought at each weekly check, its age stated in the report | the review date | Macro: geopolitics; Report: the Hormuz what-if |
 | Held-out re-run | on or after the data date | the data date | Portfolios: adding funds |
 | Payout record | re-dated only when re-read | — | Portfolios: C, payout card; Funds: payout table, each slide |
-| Monthly prints quoted as the latest (CPI, HICP, PCE, PMIs, payrolls, ADP, retail sales) | the newest release out by the review date, per the checklist; mechanically, each series' newest month carried ends within 45 days (engine and audit, v140) | the review date | Macro: inflation, growth, regions; Budget: year 1 |
+| Monthly prints quoted as the latest (CPI, HICP, PCE, PMIs, payrolls, ADP, retail sales) | the newest release out by the review date, per the checklist; mechanically, each series' newest month carried ends within 45 days (engine and audit, v140), or its next month is on the calendar within 60 days of that month's end ("US November PCE"; v154) | the review date | Macro: inflation, growth, regions; Budget: year 1 |
 
 ## Monthly release checklist
 
@@ -656,6 +659,13 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A close not carried that a trigger counts | 7 Dec's VIX close was 23.25, 23.26 or 23.45 by source, so the series kept 4 Dec's 21.67; the trigger (two closes over 19.5) asked only the side, which every read agreed on (v149) | The engine counts an unsettled day only when every read is on one side and only after an unbroken run (`_VIX_UNSETTLED`); the note says the level is not carried and why the step is taken; mixed reads stop the count |
 | A roll's word in a fixed line | The Report's Brent line said "before February took over as front month" of December's high, skipping January (v140-v147) | Say only what holds for any number of rolls |
 | A trigger that lands on the floor | v144's rewrite kept "a clash with the convoy takes it to 1.0", which the floor rule forbids while the stress test models worse (v145) | A trigger whose step meets the floor says it is the owner's decision |
+| A contract that settles under a label lookup | The VIX's December future settled on 16 Dec; `vix_fut_dec` looked it up by its label and the engine stopped (StopIteration) (v154) | Re-quote the strip by the day a contract on it settles; read the last contract by position (`vix_fut_last`) |
+| A scheduled print read as late | October's PCE was 48 days past its month, over the 45-day clock, while November's was scheduled for 23 Dec on this year's delayed calendar (v154) | A series whose next month is on the calendar within 60 days of that month's end is not late; the calendar entry carries the proof |
+| A year turn in date arithmetic | The draft's next-month helper put December's next month in January of the same year; the audit's twin had it right, and the two agreed only on the months they were run on (v154) | Compute a next month from the first day after a month's end; an engine check pins Nov, Dec and Jan |
+| A hard bound on a quarter-end table | The trend sleeves' trailing returns come from quarter-end tables, so 31 Aug and 1 Sep figures passed the 105-day bound before the next table (v154) | Refresh each quarter's table when it appears; flag at 75 days (`trail_stale`); the bound's date goes in the review's near limits |
+| A direction typed in the page script | The Report's Hormuz what-if typed "Brent's fall prices a surplus" in static page text; Brent rose $6.49 on 16-17 Dec (v154) | No level or direction word in static text; say it from the payload, or say only what holds either way |
+| "This week" in a note | The earnings note's "This week Oracle's revenue rose" and "this week it answered itself" would have outlived the week (v154 draft) | Name the day, the session or the fiscal quarter |
+| A dedupe that keeps the oldest title | Removing seven duplicate URLs kept each URL's first entry, so the J.P. Morgan fact sheet read "31 August 2026" beside a 30 Nov look-through, and six more titles named old dates (v154) | A URL cited again takes its newest use in its title, the earlier in brackets; read the surviving entry after any dedupe |
 
 ## Procedures
 

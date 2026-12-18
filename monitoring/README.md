@@ -216,6 +216,18 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+216. REMOVING A DUPLICATE IS AN EDIT TO WHAT SURVIVES. The duplicate-URL check passed once seven repeated sources were
+   removed, but the entries kept were the old ones: the J.P. Morgan fact sheet's title said 31 August beside a look-through
+   of 30 Nov, and the register's row still listed 31 Oct. A check that counts duplicates cannot see which copy is right. When
+   a cited page is re-read, its one entry takes the newest use, and the rows that quote it move with it (v154).
+215. A CLOCK MEASURES AGE; LATENESS NEEDS THE CALENDAR. Three checks failed this review on figures that were not
+   stale: October's PCE at 48 days, with November's scheduled for 23 Dec; Michigan's first read at exactly 14 days, its final
+   due hours after the cut-off; and the VIX strip, whose December contract settled under a lookup by its label. Each clock
+   knew how old a figure was, not whether a newer one existed yet. Let the calendar answer: a print on the calendar inside
+   its window is not late, a final due after the cut-off is not missed, a strip is re-quoted by the day a contract on it
+   settles. The first fix carried its own bug - December's next month in the same year - which the audit's independent twin
+   did not share. Two implementations agree only on the cases they are run on, so pin the edges (a year turn, a month's
+   end) with a check of their own (v154).
 214. A NOTICES SEARCH FINDS ONLY WHAT IS FILED AS A NOTICE. Every fund check searched each fund and its manager for fee,
    target, merger, closure and manager notices, and for ten weeks found nothing for Asian Multi-Asset Income. Yet on 1 Oct
    its target's manager, Schroders, was bought outright by Nuveen. A change of control is announced by the parent company,

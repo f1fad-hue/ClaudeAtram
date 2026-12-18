@@ -2,6 +2,199 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-18 — v154: full review - every market to 17 Dec; the ECB and BSP hike, a record day of tanker attacks; every score held, A moves on a near-tie; fourteen errors, one in the draft's own clock
+
+The owner's instruction (the same words as v152): "Do debugging. Do code review. Do sanity check. Do deep hunt and search
+for any errors to record and rectify it. Do update and validate everything. Do house clean up. Do make the pages/tabs
+concise." Cut-off: 18 Dec, 02:47 UTC, before Tokyo's and Seoul's closes. **Closed since v153 (13 Dec, 02:04 UTC):** Seoul,
+Tokyo, Manila and the peso on 14-17 Dec; New York and the VIX on 14-17 Dec; the Brent and WTI settles of 14-17 Dec; the
+Treasury par curve of 14-16 Dec (17 Dec's not found); **US November PPI, retail sales and jobless claims; the ECB's and
+BSP's 17 Dec hikes**; the December flash PMIs, the Philly Fed, China's November activity, Japan's Tankan and November CPI
+(out on 18 Dec, before the cut-off); Oracle's and Micron's results; the year's last T-bill auction (14 Dec); the VIX's
+December future settled on 16 Dec. The BoJ decides on 18 Dec, after the cut-off. Periodic items: the week's fund check
+(14-18 Dec, below); Brent's year-ago base is nine days from its anniversary (error 10). Primary sites refuse connections
+here; each was read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York: 14 Dec S&P -1.15% to 6,984.58; **15 Dec -1.30% to 6,893.46, the lowest close since 13 Apr**, on November's hot
+  core producer prices, the Dow -1.62%, its fifth straight fall, erasing its gain for the year (Swingfolio; DeanFi;
+  investingLive); 16 Dec +1.17% to 6,974.08 on chips; **17 Dec +3.19% to 7,196.60, its second-best day of the year**, the
+  Nasdaq +4.14% to 24,420.18, the Dow +2.21% to 48,973.79, Nvidia +11.9% on reports that Anthropic seeks about $17bn of
+  debt to buy its chips (the AP, via the Toledo Blade; Swingfolio; CNBC; the Motley Fool; TipRanks); the S&P is 8.0%
+  under its record. 15 Dec's Dow 47,718.78 is one source (`us_disputed_15dec`); 16 Dec's reads are settled by 17 Dec's
+  +222.52.
+- The VIX: 24.61 (+5.85%), 25.40 (+3.21%), 23.77 (-6.42%), 20.38 (-14.26%) (AD HOC News; StreetStats; StockMarketWatch;
+  Zacks; Macrotrends; Vistap Global).
+- Seoul: 5,131.24 (+1.32%), 5,010.04 (-2.36%, foreigners net sellers of 2.8tn won), 5,039.69 (an intraday low of
+  4,862.12), 5,153.66 (+2.26%) (Korea JoongAng Daily; Seoul Economic Daily; SBS; AD HOC News). Tokyo: 58,683.56 (+1.94%,
+  on the Tankan), 58,198.21, 58,033.11, 59,765.96 (+2.99%; SoftBank Group +11.23%, Kioxia +10.72%) (AD HOC News; BBN
+  Times; Business Recorder).
+- Manila: the PSEi 5,580.13, 5,604.59, 5,522.55 (-1.46%), 5,560.05 (+0.68%) (Malaya Business Insight; the Tribune; the
+  Inquirer; BusinessWorld; GMA); the peso 64.18, 64.08, 63.991 (a two-week high), 64.17 after BSP's decision
+  (BusinessWorld; GMA; the Tribune; Rappler); 7 Dec's 64.195 is still the record close. **The 14 Dec auction, the year's
+  last:** 91-day 6.438% (-11.0bp), 182-day 6.643% (-8.7bp), 364-day 6.861% (-9.7bp) (BusinessWorld; BusinessMirror; the
+  Manila Bulletin).
+- February Brent: 84.78 (+0.01), **83.17 (-1.61) on 15 Dec, the lowest since 6 Aug**, 86.18 (+3.01), **89.66 (+3.48) on
+  17 Dec** on the tanker attacks (DTN; The Circuitry; AsiaOne, on Reuters; Business Recorder); January WTI 77.52, 76.08
+  (the lowest since 5 Aug), 78.34, 81.51.
+- Treasuries on the par curve: the 10-year 4.86 / 4.84 / 4.90 (14-16 Dec); the 2-year 4.71 (16 Dec; 15 Dec's 4.67 and
+  4.69 disagree, `ust_2y_disputed_15dec`); the 30-year 5.24 (15 Dec; 16 Dec's 5.30 is one par read against CNBC's 5.301
+  close, `ust_30y_disputed_16dec`) (StreetStats; StockMarketWatch; FRED's T10Y2Y; Helious; Macrotrends). 17 Dec's par
+  curve was not found by the cut-off.
+- Releases: **US November PPI -0.1% on the month, core +0.4% against 0.2% expected**, 5.7% and 4.9% on the year
+  (Babypips; First Trust); retail sales unchanged, ex-autos flat against +0.2% expected, ex-gasoline +0.5% (Census, via
+  HDFC Sky and TipRanks; CNBC); claims 181,000 in the week to 12 Dec, from a revised 195,000, the four-week average 187,000,
+  the fewest since June 1969 (Reuters, via ANI; FXStreet); the Philly Fed 2.3 from 6.3; the December flash composite PMI
+  51.3 from 53.7, services 51.7 against 54.4, the euro area's 51.3, a six-month low (stockanalysis.com; WHTC, on Reuters).
+  China's November industrial output 4.6% against 5.0%, retail sales 0.5% against 0.7%, fixed-asset investment -8.9% to
+  November, property -22.1% (CNBC; investingLive). Japan's Tankan +27 from +24, the highest since May 1991; its November
+  core CPI 2.6% from 2.2% (Reuters, via Investing.com; GazeWire). Philippine remittances $3.27bn in October, +3%.
+- Central banks, 17 Dec: **the ECB +25bp to a 2.75% deposit rate**, its third hike of 2026, no commitment on the next
+  move, Lagarde's last meeting, the next on 4 Feb (the ECB; Babypips; CNBC); **BSP +25bp to 5.75%**, its fifth straight,
+  as 19 of 22 analysts expected, dropping its readiness for more; its forecasts 5.9% for 2026 (6.1%) and 5.2% for 2027
+  (6.0%) (Rappler; BusinessWorld; the Tribune; Philstar). The BoE's hold is in one source, not carried.
+- FedWatch, the 27 Jan meeting: 85% after the PPI (InvestmentNews) and nearly 83% on 17 Dec (FXStreet), not alike, so
+  not carried; the note and the page quote the range of two reads.
+- Earnings: Oracle's fiscal second quarter, revenue $22.1bn (+38%) against $21.3bn, cloud infrastructure +146%, the backlog
+  $638bn from $664bn (Oracle; SiliconANGLE; stockanalysis.com); Micron's fiscal first quarter, revenue $63.61bn (+366%),
+  guidance $66.5-69.5bn against $67.4bn, its shares lower after hours on its margins (Investing.com; Seeking Alpha).
+  FactSet's 11 Dec edition: 16.6x forward on 10 Dec, the five-year average 19.7x (FactSet; Gotrade); the valuation step is
+  now measured from the 18.3x of 12 Nov (`spx_fwd_pe_raised_from`).
+- The Gulf: **at least eight tankers were hit in 24 hours on 16-17 Dec, the war's record**, three by drones near Fujairah
+  (Reuters, via Yahoo News and AsiaOne; Al Jazeera); the Guards declared a new phase of control; Iran's foreign minister
+  offered to reopen the Strait within 48 hours if the US honours June's Islamabad memorandum; CENTCOM called the claims of
+  mined escorted tankers false (13 Dec). No export terminal shut; no escorted ship's hit confirmed.
+- The Senate convicted the Vice President on 17 Dec, 15-4 (the Manila Times; GMA).
+- Calendar: RETIRED US PPI, retail sales, BSP and the ECB (each in its notes); ADDED the US December Michigan final (18
+  Dec), the BoJ's 22 Jan decision and the ECB's 4 Feb; BSP's first 2027 meeting is expected in February, no date
+  published, so `bsp_next_meeting` is retired.
+- **The week's fund check (14-18 Dec):** no notice from ATRAM, the managers or their owners; Nasdaq Equity Income's
+  look-through refreshed to its US sister fund's 30 Nov top 10 (J.P. Morgan's fact sheet; Fidelity: Apple 7.6%, Microsoft
+  5.5%, NVIDIA 5.5%), so its 60-day limit moves to 29 Jan. Not done: ATRAM's own pages (search only), the feeders' share
+  classes, any other top 10 in two sources, a target return near a feeder's latest, the payers in two new sources (the
+  target ETF's December payout, $0.2249, is in one). The full check stays dated 16 Nov.
+
+**Scores: every one HELD.** Monetary 1.44 (core producer prices ran hot, but no Fed meeting has met since the hike the score
+assumed; the ECB and BSP tightened with it); inflation 1.56 (its next step is November's core PCE on 23 Dec); growth 2.33
+(claims at a 57-year low against flat retail sales and softer surveys); earnings 3.67 (Oracle and Micron beat; the
+question is the financing); valuation 4.33 (FactSet's 16.6x); volatility 1.22 (eight closes since the 7 Dec step, none
+under 19.5 or over 28.18: 17 Dec's 20.38 is 0.88 over); **geopolitics 1.11** - the record day of attacks hit tankers, not
+a terminal, and no escorted ship's hit is confirmed, so neither trigger is met as written; whether it is the clash the
+trigger means is the owner's call. The headline gauge 2.27; the budget reading 2.93, a hold at 25%. The driver readings
+(six months, year 1) re-read and re-dated 18 Dec.
+
+**Portfolios: A moves on a near-tie; B and C keep their weights.**
+- A: 5pp from Global Health Care to Global Infra Equity - 50% Nasdaq Equity Income, 25% Global Infra Equity, 20% Asian
+  Multi-Asset Income, 5% Global Health Care - at 7.301% / -24.932% on its 10-year view, against v153's mix (50 / 20 / 20 / 10), now
+  7.290% / -24.773%: 0.01pp apart. No forecast moved; the re-quoted VIX board (error 1) lowered every fund's volatility a
+  little, which reordered the two. On the 1/3/5/10-year view A is at -25.003%, just past the budget before rounding (the
+  page says so).
+- B: 50 / 20 / 15 / 15 at 7.19% / -24.8% (-24.9%). C: 65 / 30 / 5 at 6.61% / -20.8% (-20.9%), 67.5% in stocks against the
+  68% cap.
+- An independent check (v152's scratch script on the engine's own maths) found no 5-point move that beats A, B or C.
+- Payouts as v153: A and B 6.90% to 7.40%, C 7.71% to 8.36%.
+- The held-out re-run changed seven recorded figures: US Equity Opportunity at its listed fee takes 10% of B (5%);
+  Global Infra Equity at its alternative charges takes 10% / 5% of A (15 / 10) and 15 / 10% of B (15 / 15), at 7.26 / 7.26%
+  (7.25 / 7.24) and 7.16 / 7.15% (7.16 / 7.14). Re-dated 18 Dec.
+- **C on 30 Dec:** the cap steps to 67% on the owner's birthday, under C's 67.5%. On today's inputs the rule then picks 65%
+  Nasdaq Equity Income and 35% Peso Money Market, 6.53% at -20.3%, 65.0% in stocks (a scratch run of the engine's C search
+  at 67%).
+
+**Errors found, each recorded before it was fixed:**
+1. **The VIX strip could not stand once its December contract settled (16 Dec).** The engine stopped (StopIteration): the
+   key `vix_fut_dec` looked the contract up by its label. The strip is RE-QUOTED to Cboe's 15 Dec settlement, January
+   23.75 under a 25.40 spot, in backwardation (squawkflow; thetrading.tools), with VIX3M 25.83 that close (VIXChart; one
+   source, for the test only). The last contract is now read by position (`vix_fut_last_lbl`, `vix_fut_last`), and the
+   base-case scenario reads it. Retired: `vix_fut_dec`, `vix_futs_parity_20nov`, `vix_futs_8dec_reads`, `vix6m_19nov`.
+2. **The release clock failed a print that was not late.** October's PCE was 48 days past its month at review, over the
+   45-day limit, while November's is scheduled for 23 Dec (this year's delayed calendar). The engine and the audit now pass
+   a family whose next month is on the calendar within 60 days of that month's end (`RELEASE_CLOCK_EVENT`).
+3. **The Michigan check failed a first read whose final was due after the cut-off.** 4 Dec's 55.7 was exactly 14 days old;
+   the final comes at 10:00 ET on 18 Dec. The engine and the audit pass it at 14 days when "US December Michigan final" is
+   on the calendar for that day. The entry is added, and Michigan joins the US clock (`US_CATALYST_RE`).
+4. **The trend sleeves' trailing returns passed their 105-day bound.** Global health care's (IXJ) were to 31 Aug, global
+   technology's 5-year (IXN) to 1 Sep. IXJ is refreshed to iShares' 30 Sep table, 3Y 9.05% and 5Y 5.53% (Schwab's 5.5%
+   agrees). IXN's 5-year is 18.2% (AAII; Yahoo 18.17%), undated, as M_GEO's. The 30 Sep figures (QQQ, AAXJ, IXJ) are
+   flagged `trail_stale` until the year-end tables; the bound falls on 13 Jan.
+5. **In this review's draft, the release clock's next month did not turn the year.** The new pass put December's next month
+   in January of the SAME year (2026-01-31), so a January print on the calendar would never have counted: a false failure in
+   every January review. The audit's twin had it right; the two agreed only on the months they had been run on. Fixed through
+   one helper (`_next_month_end`); a new engine check pins Nov to 31 Dec, Dec to 31 Jan of the next year and Jan to 28 Feb.
+   Found by code review.
+6. **Phrases typed for one week.** The earnings note's "This week Oracle's revenue rose" and "this week it answered itself
+   with more borrowing" (the draft). And the Report's Hormuz what-if, typed in the page script: "Brent's fall prices a surplus
+   the Strait's own barrels have not delivered", true of the slide into 15 Dec but false after Brent rose $6.49 on 16-17 Dec.
+   The note now names the fiscal quarters; the what-if now says only that later figures differ by source, week and measure.
+   Both found at the recheck.
+7. **The register's PH T-bill row had stood at 1 Dec's auction since v137**; now 14 Dec's. **The README's C line said "0.52pp
+   a year below B"**, which had been 0.58 since v152's figures. Both pre-existing.
+8. **The Philippines note** repeated the 16 Dec peso clause and quoted GMA's "stronger US retail sales" beside flat
+   November sales; rewritten (BSP's softer signals beside its hike, and dearer oil).
+9. **A tenor left behind:** the 30-year was held at 15 Dec with no record of why; `ust_30y_disputed_16dec` added.
+10. **Brent's year-ago base is nine days from its anniversary**, past the 3-day clock: the inflation summary now names the
+    base ("on its 8 Dec 2025 settle", `brent_yoy_on`). No nearer 2025 settle was found in two sources.
+11. **Notes over the word budget after the roll:** growth 474, geopolitics 505, the US 455, the Philippines 453; each trimmed
+    (below).
+12. Caught in the draft by the checks: a lost f-string prefix (`{MACRO['tsmc_q3_ni_yoy']}` printed raw; the placeholder
+    check); the 10-year run check needing "with the 2-year" in the monetary note; 11.23 and 10.72 typed with no input (the
+    traced-numbers check; now `softbank_17dec_chg_pct`, `kioxia_17dec_chg_pct`); the audit expecting "no longer overtaken"
+    where the note's branch says "not overtaken" (the audit now accepts either); seven duplicate source URLs; three new
+    inputs nothing read (`us_claims_dec5_rev`, `us_retail_nov`, `us_retail_nov_ex_auto`, now in the growth note).
+13. **This review's dedupe kept the older titles.** Removing the seven duplicate URLs kept each URL's first entry, so the J.P.
+    Morgan fact sheet read "31 August 2026" beside the page's 30 Nov look-through (it had been 31 Oct since v137), and
+    StreetStats' curve read "23 September", FRED's spread "20 Oct", VIXChart "19 Nov", thetrading.tools "20 Oct",
+    StockMarketWatch's bond page "9 Dec" and Fidelity's holdings "30 Oct". Each title now names its newest use, the
+    earlier in brackets. The register's JEPQ look-through row still showed the 31 Oct list, and its target row v137's
+    refresh; both rewritten. Found at the source recheck.
+14. **`m_dayref` planted nothing (NO-OP), so the first mutant run read 105/106.** Its target sentence, the Asia note's
+    10 Dec KOSPI rise, went with this roll - the fifth time since v144 (3 Nov, 23 Nov, 3 Dec, 4 Dec, 10 Dec). It now
+    finds its target in the payload, the first "On <day> the <index> had" in a region note, and moves the day back one;
+    run alone, it was caught (`kospi_15dec_chg_pct`).
+
+**House cleanup and conciseness:** 72 inputs retired, 78 added (657 to 663, every one read). Retired: 17 dispute records -
+the 15 older than two weeks (the 10-, 2- and 30-year's of 27 Nov to 2 Dec, `brent_disputed_1dec`, `us_disputed_1dec` and
+`_2dec`, `dow_disputed_30nov`, `nikkei_disputed_1dec` and `_2dec`, `kospi_disputed_30nov`, `vix_disputed_30nov` and
+`_2dec`) and two of the old chain that nothing reads (`kospi_disputed_9dec`, `psei_disputed_4dec`); the inputs nothing read
+(`ecb_oct_decision_date`, `ea_pmi_svc_oct` and `_flash`, `boj_oct_*`, `jp_svc_pmi_nov`, `china_exports_nov_*`,
+`china_imports_nov_yoy`, `china_svc_pmi_nov`, `usdphp_intraday_record`, `ph_tbill_weekly_rises`,
+`us_gdp_q3_second_consensus`, `us_ism_svc_nov_*`, `us_jolts_oct_m`, `ph_unemp_oct` and `_sep`, `jp_gdp_q3_saar_prelim`,
+the House and Knesset vote counts); the day keys of 4-11 Dec and the week-to-11-Dec derivations; the claims of 28 Nov and
+5 Dec, superseded; FactSet's earlier readings (`spx_fwd_pe_prev`, its date, the 20 Nov one-source read), replaced by
+`spx_fwd_pe_raised_from`; the four VIX keys of error 1. **39 Sources titles named 25 dispute keys retired in earlier
+reviews** (`vix_disputed_5nov` to this review's `kospi_disputed_9dec`): the names removed, and a new audit check holds every
+input a title names to the payload (mutant `m_srcgone`); `m_srcdisp` now plants its title in the copied engine, since no
+title carries a retired key any more. Sources +89 entries less 7 duplicates (1,461 listed). The week's fund-check line, on all 11 slides, cut from 66 words to 48.
+Notes in words: monetary 384, inflation 409, growth 401, earnings 359, valuation 240, volatility 301, geopolitics 414; the
+US 409, Europe 347, Asia 378, the Philippines 414.
+Macro tab 1,449 visible of 7,099; all tabs 6,491 visible of 45,938 (v152: 6,472 of 44,458; the Report +32 visible from the
+calendar's new entries; the Sources list folded).
+
+**Checks:** engine 272/272 (one new: the clock's year turn; two widened: the release clock's and Michigan's calendar
+passes); audit 324/324 (one new: a Sources title names only live inputs; the two calendar passes written again; the
+overtaken wording accepts either form); page 31/31; the held-out re-run 20/20; mutants 107/107 on the final tree (one new,
+`m_srcgone`; `m_dayref` retargeted and `m_srcdisp` re-planted, each run alone first; the first full run read 105/106,
+error 14).
+
+**Rechecked:** every tab read on the rendered page - the setup line, the calendar, the what-ifs, the span readings, the
+fund slides and their check line, the payout table, the stock-level cards; Macro 6/6 · Funds 6/6 · Portfolios 7/7 ·
+Budget 6/6 · Report 5/5 · header and footer, and the Sources list against the inputs. Five findings, each fixed: error 6's
+two phrases, the fund-check line's length, error 13's titles and register rows, and the 39 titles naming retired keys.
+
+**Near limits:**
+- The VIX strip: 17 Dec's close is 19.8% under the strip's 15 Dec spot, against the 20% flag for an overtaken strip.
+- A on the macro view: -25.003%, just past the budget before rounding.
+- C: 67.5% in stocks against a 68% cap that steps to 67% on 30 Dec (above).
+- The T-bill clock: the 14 Dec auction reaches its 14 days on 28 Dec, and the next auction is in January. The owner's
+  call: treat the year-end break as a holiday, or let the check fail from 29 Dec.
+- PortWatch's 6 Dec transit count reaches 14 days on 20 Dec (its 13 Dec count is in one source).
+- Kpler's Hormuz week is still 18 Oct (Bloomberg's 22.9 mb/d for the week to 7 Dec is one source).
+
+**Due before the next review:** 18 Dec, the BoJ and Michigan's December final; 20 Dec, PortWatch's 14 days; 21 Dec,
+January WTI's last trade; 23 Dec, US PCE (the inflation step to 1.67); 28 Dec, the T-bill clock; 30 Dec, C's cap to 67%;
+31 Dec, February Brent's last trade; 8 Jan, the December jobs report; 13 Jan, CPI and the trend sleeves' 105-day bound;
+14 Jan, the new strip's 30 days; 22 Jan, the BoJ; 27 Jan, the Fed; 29 Jan, the Nasdaq Equity Income holdings' 60 days;
+4 Feb, the ECB; February, BSP. The owner's answer on geopolitics.
+
 ## 2026-12-13 — v153: the week's check of all 22 funds - no fee or target change, A, B and C re-validated and unchanged; Nuveen's purchase of Schroders missed since 1 Oct
 
 The owner's instruction: "Update and validate all 22 atram funds and allocations". Cut-off: 13 Dec, 02:04 UTC, a Sunday.

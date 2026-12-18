@@ -730,8 +730,17 @@ for fam in ("us_cpi", "us_core_cpi", "us_ppi", "us_pce", "us_core_pce", "us_payr
     if newest:
         yr = REV.year if newest <= REV.month else REV.year - 1
         end = (dt.date(yr + 1, 1, 1) if newest == 12 else dt.date(yr, newest + 1, 1)) - dt.timedelta(days=1)
-    ck(f"the newest {fam} month carried ended within 45 days of the review ({end if newest else 'none'})",
-       bool(newest) and (REV - end).days <= 45)
+    # v154: a family whose NEXT month is on the page's calendar ("US November PCE"), dated within 60 days of that month's end,
+    # is not late - the newest published is the one carried (November's PCE comes on 23 Dec, 53 days after its month).
+    _lbl = {"us_pce": "PCE", "us_core_pce": "PCE", "us_cpi": "CPI", "us_core_cpi": "CPI", "us_payrolls": "jobs report"}.get(fam)
+    _sched = False
+    if newest and _lbl:
+        _nm = (end + dt.timedelta(days=1))
+        _nend = (dt.date(_nm.year + 1, 1, 1) if _nm.month == 12 else dt.date(_nm.year, _nm.month + 1, 1)) - dt.timedelta(days=1)
+        _sched = any(c["what"] == f"US {_nend:%B} {_lbl}" and d(c["date"]) <= _nend + dt.timedelta(days=60) for c in D["catalysts"])
+    ck(f"the newest {fam} month carried ended within 45 days of the review, or its next is on the calendar "
+       f"({end if newest else 'none'}{', next scheduled' if _sched else ''})",
+       bool(newest) and ((REV - end).days <= 45 or _sched))
 for k, v in D["lookthrough"].items():
     if v.get("as_of"):
         age = (REV - d(v["as_of"])).days
@@ -742,12 +751,15 @@ _due = max(dt.date(y, m, 1) for y in (REV.year - 1, REV.year)
            for m, last in ((1, 31), (4, 25), (7, 31), (10, 25)) if dt.date(y, m, last) <= REV)
 ck("the IMF edition carried is the newest whose release window has closed", _due <= d(M["imf_weo_vintage"]) <= REV,
    f"{M['imf_weo_vintage']} vs due {_due}")
-ck("Michigan sentiment is the final reading, or its first read is under two weeks old",
-   (M["us_umich_latest_final"] is True or (REV - d(M["us_umich_latest_date"])).days < 14)
-   and (REV - d(M["us_umich_latest_date"])).days <= 21)
+# v154: or, at exactly two weeks, its final is on the calendar for that day (due after the review's cut-off)
+_umd = (REV - d(M["us_umich_latest_date"])).days
+_umf = any(c["what"] == f"US {d(M['us_umich_latest_date']):%B} Michigan final"
+           and d(c["date"]) == d(M["us_umich_latest_date"]) + dt.timedelta(days=14) for c in D["catalysts"])
+ck("Michigan sentiment is the final reading, or its first read is under two weeks old (or its final is on the calendar that day)",
+   (M["us_umich_latest_final"] is True or _umd < 14 or (_umd == 14 and _umf)) and _umd <= 21)
 # v113: a US company's results after New York's close (Nvidia's) are a US-session event too; with Asia
 # rolled a day ahead of New York, they were compared with Seoul's date.
-_US = re.compile(r"^(Fed decision|FOMC\b|Nvidia\b|US .*\b(GDP|PCE|CPI|PPI|payrolls|jobs report|retail sales|midterm))")
+_US = re.compile(r"^(Fed decision|FOMC\b|Nvidia\b|US .*\b(GDP|PCE|CPI|PPI|payrolls|jobs report|retail sales|midterm|Michigan))")  # v154: Michigan
 # v122: the engine read "Fed decision" alone against the US clock and the 25 Nov PCE against Asia's; this pattern
 # missed "Fed decision". Each catalyst now publishes its clock, and it must be the one this pattern gives.
 ck("each catalyst's clock is its own market's: US releases and the Fed against the US session, the rest against the data date",
@@ -1027,7 +1039,8 @@ _over = abs(M["vix_latest"] / M["vix_spot"] - 1) * 100 > D["vol_channel"]["overt
 _vnote = next(x for x in D["drivers"] if x["name"].startswith("Volatility"))["note"]
 ck("the curve is flagged overtaken, on the page and in the volatility note, exactly when the latest close is past the flag",
    D["vol_channel"]["overtaken"] == _over and ("OVERTAKEN" in _vnote) == _over
-   and ("no longer overtaken" in _vnote) == (not _over), f"{_over}")
+   # v154: a re-quoted curve is "not overtaken"; one that was is "no longer overtaken" - either says the flag is down
+   and ("no longer overtaken" in _vnote or "not overtaken" in _vnote) == (not _over), f"{_over}")
 _pids = D["portfolio_a"]["ids"]
 # v151: THE LAST DECISION, AS THE INPUTS HAVE IT. The page's setup line read "The Fed held at" and "a hike by December",
 # typed when October held and December was next; after the 9 Dec hike it would have printed "held at 4.00-4.25%". The
@@ -1094,6 +1107,11 @@ sec("I. SOURCES AND INPUTS")
 urls = [s["url"] for s in D["sources"]]
 ck(f"no duplicate source URLs ({len(urls)} sources)", len(urls) == len(set(urls)), f"{[u for u in urls if urls.count(u) > 1][:2]}")
 ck("every source is https", all(u.startswith("https://") for u in urls), f"{[u for u in urls if not u.startswith('https://')][:2]}")
+# v154: A SOURCES TITLE THAT NAMES AN INPUT NAMES ONE THAT STILL EXISTS. Titles kept the keys of records retired since
+# (v152 edited two by hand; v154 found 39 titles naming 25 retired keys), pointing a reader at a record that is gone.
+_KEYTOK = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")
+_srcgone = sorted({t_ for s_ in D["sources"] for t_ in _KEYTOK.findall(s_["what"]) if t_ not in M})
+ck(f"every input a Sources title names is still an input ({len(D['sources'])} titles)", not _srcgone, f"{_srcgone[:3]}")
 _page = re.sub(r'<script id="D" type="application/json">.*?</script>', "", HTML, flags=re.S)
 _prose = " ".join(t for _, t in TXT)
 def used(k, v):
