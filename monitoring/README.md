@@ -216,6 +216,11 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+217. A FIGURE COPIED INTO A DOCUMENT NEEDS A READER, OR A DATE. The engine rolled PortWatch's count four times and the
+   held-out weights once, each checked; the register's row and the README's sentence that quoted them were read by no check,
+   so one stood a month stale and the other a review. A copy outside the payload is a second source of the same figure, and
+   it ages silently unless something compares it with the first. Either hold it to the payload with a check, or write it as
+   history - "at v121", "until v153" - so it cannot be read as now (v155).
 216. REMOVING A DUPLICATE IS AN EDIT TO WHAT SURVIVES. The duplicate-URL check passed once seven repeated sources were
    removed, but the entries kept were the old ones: the J.P. Morgan fact sheet's title said 31 August beside a look-through
    of 30 Nov, and the register's row still listed 31 Oct. A check that counts duplicates cannot see which copy is right. When

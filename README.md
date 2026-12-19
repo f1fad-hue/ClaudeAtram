@@ -43,21 +43,19 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 17 Dec 2026 (reviewed 18 Dec, 02:47 UTC, before Tokyo's and Seoul's closes):
-New York, the VIX, Seoul, Tokyo, Manila, the peso and the Brent and WTI settles at 17 Dec; the 10- and 2-year Treasuries at
-16 Dec and the 30-year at 15 Dec, 17 Dec's par curve not found. **Every score held**; the headline gauge 2.27; the budget
-reading a hold at 25%. **A changes by a tie-break, not a view**: 5pp from Global Health Care to Global Infra Equity (5% /
-25%), 7.30% against 7.29% at the same −24.9%, because the VIX futures board, re-quoted as its December contract settled on
-16 Dec, lowered every fund's volatility a little; B and C keep their weights. New York fell to its lowest close since 13 Apr
-on 15 Dec (the S&P 6,893.46) on hot core producer prices (+0.4% against 0.2%), then rose 3.19% to 7,196.60 on 17 Dec, its
-second-best day of the year, Nvidia up 11.9% on reports that Anthropic seeks about $17bn of debt to buy its chips; the VIX
-closed at 20.38, 0.88 over its long run. Seoul 5,153.66, Tokyo 59,765.96, the PSEi 5,560.05, the peso 64.17. **The ECB
-(2.75%) and BSP (5.75%, its fifth straight, its guidance softened) hiked on 17 Dec**; the BoJ decides on 18 Dec, after the
-data date. **At least eight tankers were hit in 24 hours on 16-17 Dec**, the war's record, and February Brent rose from
-$83.17 (15 Dec, the lowest since August) to $89.66; geopolitics is held at 1.11, neither trigger met as written, the
-owner's decision pending. US claims averaged 187k over four weeks, the fewest since June 1969; November's retail sales
-were flat; FactSet's forward P/E is 16.6x. The week's fund check found no event and refreshed Nasdaq Equity Income's
-look-through to 30 Nov; it stays incomplete, so its date stays 16 Nov.
+market assumptions. Market data as of 18 Dec 2026 (reviewed 19 Dec, 20:06 UTC, every market shut for the weekend):
+New York, the VIX, Seoul, Tokyo, Manila, the peso, the Brent and WTI settles and the 2-, 10- and 30-year Treasuries at
+18 Dec. **The VIX closed at 17.39, under its 19.5 long run for the first time since 3 Dec and the lowest close since
+4 Nov, so volatility is RAISED to 1.44 from 1.22** on the step the 8 Dec review set; every other score held, the headline
+gauge 2.29 (2.27); the budget reading 2.93, a hold at 25%. A, B and C keep their weights: the volatility score moves
+the headline gauge only. The S&P rose 1.46% to 7,301.33, its third straight rise, 3.3% higher on the week; the
+Nasdaq 24,888.18, the Dow 49,574.63. **The BoJ raised its rate to 1.50% from 1.25%, 7-2**; Tokyo rose 1.20% to
+60,482.35, Seoul slipped to 5,150.48; the PSEi 5,597.12, the peso 64.185, its second-weakest close. February Brent
+settled at $90.02, 6.2% higher on the week, and 50.5% above the $59.82 of exactly a year earlier, as Iran widened
+its attacks to the transfer zones off Oman and Fujairah; geopolitics is held at 1.11, neither trigger met as
+written, the owner's decision pending. Treasuries: the 10-year 4.98%, the 2-year 4.81%, the 30-year 5.37%.
+Michigan's December final was 56.4, the best since February; November's housing starts fell 7.1%. The VIX futures
+board, last quoted on 15 Dec, is now overtaken and no later board is in two sources.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |
@@ -199,7 +197,7 @@ from 4.75, and with it held at 4.75, B would keep 10% in cash and 10% in Global
 Technology. A and C kept their weights. (Those were the picks under the derived −26.97% budget;
 v75 moved all three to the owner's 25%; C was retired in v76.) US Equity Opportunity is
 held out until its trust fee is confirmed (at the listed 1.20% it would take 10% of A and
-5% of B, at the 25% budget); Global Bond Income would move the picks most (at its 1.00%
+10% of B, at the 25% budget; 5% of B until v153); Global Bond Income would move the picks most (at its 1.00%
 trust fee, confirmed in v113, 15-55% of A). **The Asian Multi-Asset Income trust fee is disputed** (1.50% on ATRAM's
 page, carried; 1.20% in its October 2025 KIID): at 1.20%, A would hold 35% of it against 20%
 now, and B 25% against 20% (`model/heldout_sens.py`, v139). The page states every figure here from the

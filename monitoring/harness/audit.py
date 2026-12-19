@@ -966,6 +966,13 @@ for k, v in M.items():
             if any(abs(a_ - abs(v)) < 1e-9 and _onday(dd_, mm_) for a_, dd_, mm_ in _KEYED.get(_SER[m_.group(1)], [])): continue
             if not _onday(_day, _mo): _dk.append(f"{k} in {src}")
 ck(f"a figure keyed to a day is quoted only beside that day ({_dq} quotes)", _dq > 0 and not _dk, "; ".join(_dk[:3]))
+# v155: THE CHECK ABOVE READS ONLY SENTENCES THAT NAME THE SERIES, so a dated move given to a pronoun ("On 15 Dec it had
+# fallen 1.30%") escapes it - v149's draft ("they had fallen", "Seoul fell") and v155's ("it had fallen"), both found by
+# m_dayref going NO-OP. A dated move names its index.
+_MON_RE = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+_pron = [m_.group(0) for _, t_ in TXT for m_ in re.finditer(
+    r"\bOn \d{1,2} " + _MON_RE + r",? (?:it|they|its index|the index) (?:had )?(?:risen|fallen|rose|fell|gained|lost|dropped|jumped)\b", t_)]
+ck("no sentence gives a dated move to a pronoun - a dated move names its index (known trap, v149; v155)", not _pron, f"{_pron[:2]}")
 # v94: a move kept under its own day's key (nasdaq_5nov_chg_pct) equals the series' latest move
 # while that day is the latest session - re-read from the payload, not from the engine's verdict.
 _LAT = {"spx": ("equity_date", "spx_chg_pct"), "nasdaq": ("equity_date", "nasdaq_chg_pct"),
@@ -1097,6 +1104,15 @@ for lab, v in REG:
        f"{head[:1]}")
 ck("the register's gauge row reads the payload's drawdown gauge", f"{G['value']:.2f} of 5" in CLAIMS)
 ck("the README dates the data the payload's way", f"Market data as of {AS_OF.day} {AS_OF:%b} {AS_OF.year}" in README)
+# v155: two doc figures drifted with no check: the register's PortWatch row read 15 Nov's count from v121 to v154 while the
+# engine rolled to 29 Nov, 6 Dec and 13 Dec; the README's held-out sentence kept "5% of B" after v154's re-run moved it to 10%.
+_pw = row("Hormuz — **vessel counts** (disputed, 1 to ~30/day by what and when)") or ""
+_pwd = d(M["hormuz_transits_date"])
+ck("the register's PortWatch row quotes the payload's latest count and its day",
+   f"**{M['hormuz_transits']} transit{'' if M['hormuz_transits'] == 1 else 's'} on {_pwd.day} {_pwd:%b}**" in _pw, _pw[:90])
+_rd1 = re.sub(r"\s+", " ", README)
+ck("the README's held-out sentence quotes US Equity Opportunity's recorded weights",
+   f"it would take {M['useq_w_a_listed']}% of A and {M['useq_w_b_listed']}% of B" in _rd1)
 # v144: the derived budget reference moved from 26.97 to 27.77 with the baseline's inputs while the README and the
 # register went on quoting 26.97 (since v117); both now quote the payload's figure.
 _dr = f"−{D['dd_budget']['derived_ref']:.2f}%"

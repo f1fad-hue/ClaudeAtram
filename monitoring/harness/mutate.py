@@ -207,6 +207,10 @@ def m_srcdisp(d):                                                               
     d["macro"]["nikkei_disputed_12nov"] = [60758.34]
     d["__engine_sub__"] = ('retreat from session highs - 60,758.34, 12 Nov 2026"',
                            'retreat from session highs - 60,758.34, 12 Nov 2026 (nikkei_disputed_12nov)"')
+def m_pwreg(d): d["macro"]["hormuz_transits_date"] = "2026-12-06"                          # the PortWatch count's day off the register's row (v155)
+def m_useqrd(d): d["macro"]["useq_w_b_listed"] = 5                                          # a held-out weight off the README's sentence (v155)
+def m_pronoun(d):                                                                              # a dated move given to a pronoun (v155)
+    r = d["regions"]["US"]; r["why"] = re.sub(r"\bOn (\d{1,2} \w{3}) the S&P had", r"On \1 it had", r["why"], count=1)
 def m_srcgone(d): d["sources"][0]["what"] += " (kospi_disputed_9dec)"                        # a Sources title naming a retired record (v154)
 def m_grind(d):
     r = next(r for r in d["portfolio_b"]["scenarios"] if r["name"].startswith("Grind")); r["cagr"] = round(r["cagr"] + 0.01, 2)

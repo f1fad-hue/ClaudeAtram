@@ -2,6 +2,120 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-19 — v155: full review - every market to 18 Dec; the VIX under its long run raises volatility to 1.44; the BoJ hikes to 1.50%; seven errors, two from v154 and before
+
+The owner's instruction (the same words as v152 and v154): "Do debugging. Do code review. Do sanity check. Do deep hunt
+and search for any errors to record and rectify it. Do update and validate everything. Do house clean up. Do make the
+pages/tabs concise." Cut-off: 19 Dec, 20:06 UTC, a Saturday, every market shut. **Closed since v154 (18 Dec, 02:47
+UTC):** Seoul, Tokyo, Manila and the peso on 18 Dec; New York and the VIX on 18 Dec, a record quadruple-witching expiry;
+the Brent and WTI settles of 18 Dec; the Treasury par curve of 17 and 18 Dec; **the BoJ's 18 Dec decision; Michigan's
+December final**; and, missed by v154, November's US housing starts (17 Dec, error 1). Periodic items: none - the week's
+fund check was v154's (this review re-searched ATRAM's notices on 19 Dec: none); January WTI's last trade is Monday 21
+Dec. Primary sites refuse connections here; each was read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York, 18 Dec: **the S&P +1.46% to 7,301.33**, its third straight rise, every sector up again, 3.3% higher on the week;
+  the Nasdaq +1.92% to 24,888.18; the Dow +1.23% to 49,574.63 (CEO Economy; News Daily About Equities; Swingfolio;
+  TheStreet; Yahoo Finance). The S&P is 6.6% under its record.
+- **The VIX 17.39 (-14.67%)**, under its 19.5 long run for the first time since 3 Dec and the lowest close since 4 Nov (News
+  Daily About Equities; Swingfolio; Yahoo Finance's quote); Hyperdash's 17.21 recorded (`vix_disputed_18dec`).
+- Tokyo: the Nikkei +1.20% to 60,482.35, 5.1% higher on the week (AD HOC News; Edge Consultancy; HK MoneyClub). Seoul: the
+  KOSPI -0.06% to 5,150.48 after touching 5,236.44, foreigners net sellers of 296.6bn won as Micron's forecast cooled the
+  chipmakers (Seoul Economic Daily; SBS; Korea JoongAng Daily; News1); Tokenpost's 5,150.36 recorded.
+- Manila: the PSEi +0.67% to 5,597.12 on foreign buying around FTSE's rebalancing (the Tribune; Malaya Business Insight; the
+  Inquirer); the peso 64.185, 1.5 centavos weaker, its second-weakest close (GMA; Malaya Business Insight; the Tribune); 7
+  Dec's 64.195 is still the record close.
+- February Brent $90.02 (+$0.36), 6.2% higher on the week, its biggest weekly gain in two months; January WTI $81.25
+  (-$0.26) (Energy News Beat; The Circuitry). **Brent's year-ago base RE-ANCHORED** to 18 Dec 2025's $59.82, the exact
+  anniversary (Reuters, via Yahoo Finance; Xinhua, via The Star): Brent is +50.5% y/y; v154's +43.5% was on a base ten days
+  early ($62.49, 8 Dec 2025) - the gap the clock flags, now closed.
+- Treasuries on the par curve: the 10-year 4.99 (17 Dec, +9bp) and 4.98 (18 Dec), 10bp higher on the week; the 2-year 4.81
+  on both days; the 30-year 5.37 (18 Dec) (FRED's DGS10 and T10Y2Y; Goodman Macro; StockMarketWatch; BondStats; Flash
+  Finance; Rateworkbench). All three tenors roll to 18 Dec together.
+- **The BoJ: +25bp to 1.50%, 7-2** (Asada and Sato for a hold), effective 21 Dec, the year's third hike and the highest since
+  1995, no date for the next (stockanalysis.com; UPI; Babypips; SmartScope). Next meeting 21-22 Jan.
+- **Michigan's December final: 56.4**, from a 55.7 first read and November's 51.5, the highest since February; year-ahead
+  inflation expectations 3.5% (stockanalysis.com; Advisor Perspectives; US News America; the Company Chronicle).
+- November's housing starts: 1.191m, -7.1%, against 1.254m expected; single-family the fewest since May 2020 (the Census
+  Bureau, via stockanalysis.com; the ABA Banking Journal; investingLive; GV Wire, on Reuters).
+- The Gulf: on 18 Dec Iran struck at the ship-to-ship transfer zones off Oman and Fujairah (Reuters, via Yahoo News; Clash
+  Report); the Houthis claimed strikes on Saudi refineries and a gas plant, and Riyadh confirmed only a fire at a Jazan
+  power substation, with no disruption to oil (The New Arab; Business Recorder; OilPrice). On 19 Dec Iran's Guards claimed
+  four more tankers hit by mines, unverified; CENTCOM says the routes are clear (Deccan Herald, on Reuters; SBS;
+  Investing.com). No export terminal shut; no escorted ship's hit confirmed. IMF PortWatch: 1 transit on 13 Dec against an
+  85 baseline (straits.live; hormuz.now).
+- Not carried: FedWatch's January odds after 17 Dec (TheStreet's 85% is one read; the 17 Dec reads, 83-85%, stay quoted);
+  FactSet's 18 Dec forward P/E of 16.9x (FactSet only; no edition on 25 Dec or 1 Jan, the next on 8 Jan); a VIX futures
+  board after 15 Dec (Kalkine's January 21.35 at 17 Dec's close is one source), so the 15 Dec strip is held and flagged
+  OVERTAKEN, the VIX 31.5% under its 25.40 spot.
+- Calendar: RETIRED Michigan's final and the BoJ (18 Dec), each in its notes; the BoJ's 22 Jan entry now reads the 18 Dec
+  hike.
+
+**Scores: Volatility RAISED 1.22 -> 1.44** on the step the 8 Dec review set (a close back under the 19.5 long run); its next
+steps, as v140 set them at 1.44: a close under 4 Nov's 16.61 raises it to 1.67, two closes running back over 19.5 cut it to
+1.22. The step moved to 18 Dec and the check holds the score to it. **Every other score HELD**: monetary 1.44 (the BoJ's
+hike tightens abroad; no Fed meeting since 9 Dec); inflation 1.56 (the step is November's core PCE on 23 Dec); growth 2.33
+(Michigan up, housing starts down); earnings 3.67; valuation 4.33; **geopolitics 1.11** - the attacks hit tankers and a
+substation, not an export terminal, and no escorted ship's hit is confirmed, so neither trigger is met as written; the
+owner's decision is still open. **The headline gauge 2.29** (2.27); the budget reading 2.93, a hold at 25%. The volatility
+score moves the headline gauge only, so **A, B and C keep their weights and figures**: A 7.30% / -24.9% (10-year view), B
+7.19% / -24.8%, C 6.61% / -20.8%; payouts as v154. The driver readings re-dated 19 Dec; volatility's six-month reading now
+says "as now" against the new score.
+
+**Errors found, each recorded before it was fixed:**
+1. **November's US housing starts (17 Dec, 8:30 ET) were missed by v154**, out six hours before its cut-off. The release
+   checklist had no row for them; added (around the 17th). Now in the growth note.
+2. **The register's PortWatch row read 15 Nov's count from v121 to v154** while the engine rolled to 29 Nov, 6 Dec and 13
+   Dec: no check read the row. Rewritten, and a new audit check holds it to the payload's count and day (mutant `m_pwreg`).
+3. **The README's held-out sentence said US Equity Opportunity "would take 10% of A and 5% of B"**; v154's re-run moved
+   B's to 10% and the sentence stayed. Fixed; a new audit check reads it against `useq_w_*` (mutant `m_useqrd`).
+4. **In this review's draft, the US note gave 15 Dec's move to a pronoun** ("On 15 Dec it had fallen 1.30%"), which the
+   day-key check cannot read - the v149 trap. Found when `m_dayref` went NO-OP; the S&P is named again, and a new audit
+   check fails any dated move given to "it" or "they" (mutant `m_pronoun`).
+5. **In this review's draft, the new "lowest close since" helper** would have printed "its lowest close since" the day
+   before on any day the VIX rose; it now needs the lower close five sessions back, and a new engine check holds the date
+   to the series.
+6. **In this review's draft, "its biggest weekly gain in two months" was typed into the geopolitics note**, which no session
+   keys; it now prints only on its own date (`brent_wk_best_date`).
+7. Caught in the draft by review and the checks: "its third straight rise" after the Dow (the S&P's), "chip names" twice in
+   one sentence, a comma left by a trim, two new inputs nothing read (Michigan's long-run expectations, dropped).
+
+**House cleanup and conciseness:** 18 inputs retired - two dispute records past two weeks (`ust_30y_disputed_3dec`,
+`vix_disputed_3dec`), the day keys of 14-17 Dec that the new notes no longer read (`dow_15dec_chg_pct`,
+`nikkei_14dec_chg_pct`, `softbank_17dec_chg_pct`, `kioxia_17dec_chg_pct`, `kospi_15dec_chg_pct`,
+`kospi_foreign_net_sell_15dec_tn`, `kospi_16dec_low`, `psei_16dec_chg_pct`) and the clauses trimmed for length (Korea's
+November exports, October's remittances, Goldman's Gulf export estimates, the Araghchi hours, Michigan's first-read
+consensus); 21 added (663 to 666, every one read). Sources +47 (1,508 listed); the two URLs already listed (FRED's DGS10,
+hormuz.now's FAQ) and two re-cited (StockMarketWatch's curve, FRED's T10Y2Y) take their newest use in their titles (lesson
+216). Notes in words: monetary 376, inflation 395, growth 408, earnings 359, valuation 240, volatility 310, geopolitics 419
+(452 in the draft, trimmed); the US 371, Europe 342, Asia 336, the Philippines 405. Macro tab 1,479 visible of 7,038; all
+tabs 6,417 visible of 46,720 (v154: 6,491 of 45,938; the Report -104 visible, two calendar entries retired).
+
+**Checks:** engine 273/273 (one new: the VIX's lowest-close date; one rewritten: the volatility trigger from the 18 Dec
+step); audit 327/327 (three new: the register's PortWatch row, the README's held-out sentence, a dated move given to a
+pronoun); page 31/31; the held-out re-run 20/20 (re-dated 19 Dec); mutants 110/110 on the final tree (three new: `m_pwreg`, `m_useqrd`, `m_pronoun`; `m_dayref` caught again once the S&P was named).
+
+**Rechecked:** every tab read on the rendered page - the setup line, the calendar, the volatility card (overtaken), the
+budget's guards (the VIX now clear, geopolitics not), the fund slides, the Sources list; Macro 6/6 · Funds 6/6 ·
+Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
+
+**Near limits:**
+- The VIX futures strip is OVERTAKEN (31.5% under its spot); its 30-day limit is 14 Jan.
+- FedWatch's January reads are dated 17 Dec: five days run to 22 Dec.
+- January WTI's last trade is Monday 21 Dec: the next review rolls WTI to February.
+- The T-bill clock: the 14 Dec auction reaches 14 days on 28 Dec, the next auction in January (the owner's call, asked in
+  v154: treat the year-end break as a holiday, or let the check fail from 29 Dec).
+- A on the macro view: -25.003%, just past the budget before rounding (as v154).
+- C: 67.5% in stocks against a 68% cap that steps to 67% on 30 Dec (C would then hold 65% Nasdaq Equity Income and 35%
+  Peso Money Market, 6.53% / -20.3%, on v154's inputs, which this review did not move).
+
+**Due before the next review:** 21 Dec, January WTI's last trade; 22 Dec, FedWatch's five days; 23 Dec, US PCE (the
+inflation step to 1.67); 27 Dec, PortWatch's 14 days; 28 Dec, the T-bill clock; 30 Dec, C's cap to 67%; 31 Dec, February
+Brent's last trade; 8 Jan, the December jobs report, FactSet's next edition and the end of Michigan's 21-day edition
+clock (January's first read is expected on the second Friday, 9 Jan - confirm it in two calendars and calendar it); 13 Jan, CPI and the trend sleeves' 105-day
+bound; 14 Jan, the strip's 30 days; 22 Jan, the BoJ; 27 Jan, the Fed; 29 Jan, the Nasdaq Equity Income holdings' 60 days;
+4 Feb, the ECB; February, BSP. The owner's answers on geopolitics and on the T-bill clock.
+
 ## 2026-12-18 — v154: full review - every market to 17 Dec; the ECB and BSP hike, a record day of tanker attacks; every score held, A moves on a near-tie; fourteen errors, one in the draft's own clock
 
 The owner's instruction (the same words as v152): "Do debugging. Do code review. Do sanity check. Do deep hunt and search
