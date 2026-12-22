@@ -65,6 +65,8 @@ payout clock and the section map (30 sections) cover it.
 
 **v155 (19 Dec), at my request (the same words as v152):** a full review; volatility raised to 1.44 on its stated step (a VIX close under the long run), the step moved to 18 Dec with its next triggers; A, B and C unchanged. Three audit checks added - the register's PortWatch row and the README's held-out sentence against the payload, and no dated move given to a pronoun - with mutants `m_pwreg`, `m_useqrd` and `m_pronoun`; the release checklist gains US housing starts. One known trap added (a copy of a figure that no check reads) and one extended (the pronoun).
 
+**v156 (22 Dec), at my request (the same words as v152):** a full review; every score held, the peso at a record-low close, Kpler's Hormuz volume refreshed (58% of pre-war, from 82% in October). Each hidden holdings list is now typed once (`LT_NEWEST`) and its reason worked out from its date; the audit gains that check, Global Dividend's own 1-year test and a check on every count of BSP's hikes (mutants `m_ltwhy`, `m_lttwo`, `m_gldvgap`, `m_bsphike`). FedWatch's reads print as one figure when they agree. The held-out script runs its eight jobs side by side (about 3 minutes). The release checklist gains Korea's 1-20 day exports, China's loan prime rates and US consumer confidence. Four known traps added (a fact typed in two blocks of one slide; a count that a roll leaves behind; a format that fits today's value; a check that reads nothing).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -451,7 +453,7 @@ Evidence rules (apply to everything below)
     checks. `python3 model/engine.py` runs the checks (about 50 s); `--json` prints the payload.
     A and B's search over 30,045,015 mixes needs numpy; every mix near a rounding edge or the
     budget is re-measured by the stdlib arithmetic.
-  ◦ model/heldout_sens.py: the held-out and disputed-fee re-runs (about 5 minutes; run it in
+  ◦ model/heldout_sens.py: the held-out and disputed-fee re-runs (about 3 minutes, four processes; run it in
     the background). It self-checks
     the figures it has recorded; re-date heldout_run_date when it is re-run.
   ◦ monitoring/harness/rebuild.sh: writes model/data.json and embeds it in dashboard.html.
@@ -608,7 +610,7 @@ spans.
 | Irregular | The World Bank's and the ADB's country updates (the Philippines; East Asia), the IMF's Article IV and WEO updates, BSP's month-ahead inflation range (late month) |
 | 8th to 15th | US CPI and PPI; China's CPI, PPI and trade; Japan's corporate goods prices; the Fed (eight meetings a year) |
 | 15th to 20th | US retail sales; **US housing starts (around the 17th; v154 missed November's)**; China's activity data; euro area final HICP; Japan's GDP (quarterly) |
-| 20th to 25th | Flash PMIs (euro area, Japan, US); Michigan's final sentiment |
+| 20th to 25th | Flash PMIs (euro area, Japan, US); Michigan's final sentiment; **China's loan prime rates (the 20th); Korea's exports for the month's first 20 days (the 21st); US consumer confidence (the Conference Board, around the last Tuesday; 22 Dec in 2026)** |
 | 25th to month-end | US PCE and GDP revisions; Tokyo CPI; the BoK, the BSP, the ECB and the BoJ by their own calendars; Brent's front contract expires on the last business day two months before delivery |
 
 ## Known traps
@@ -656,7 +658,7 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A word typed for one meeting | The page's setup line typed "The Fed held at" and "FedWatch has a hike by December at"; after the 9 Dec hike both would have misprinted, and the stress test quoted 2026 dots already delivered (v151) | Say a decision from its inputs (`_fed_move`, `fedverb`); a phrase true of one outcome ("the hike the score assumed", "as priced") sits in a branch on the move; mutant `m_fedverb` |
 | A comment counted as a read | The house-cleanup check counted a key's name anywhere in the engine, so 29 dispute records back to 23 Sep and an expired contract's last settle passed on the strength of their own comments (v150) | The audit reads the engine with its comments stripped; dispute records are exempt by pattern but kept to two weeks; mutant `m_commentread` |
 | "This review" in a record that outlives it | Six fund records said "found at this review" for findings of 10 Nov, 16 Nov and 1 Dec, and every later slide printed them as new (v150) | A finding names its day; the audit fails on "this review" in a fund record or fee note; mutant `m_thisrev` |
-| A shared word across a conditional's branches | "the hiking cycle, the Gulf and a " + ("sell-off ... into correction" or "November's sell-off") printed "a November's sell-off" (v150) | Put every word inside the branch that needs it; read both branches aloud |
+| A shared word across a conditional's branches | "the hiking cycle, the Gulf and a " + ("sell-off ... into correction" or "November's sell-off") printed "a November's sell-off" (v150); v155's "as now" ran into the shared "the year's 1.67" and was published so (v156) | Put every word inside the branch that needs it; read both branches aloud, in the rendered page |
 | A prior close that is also the record | The peso sentence's branches were "a record close" or "after X; the record close is Y": with the prior close the record, it would print 64.195 twice (v150, found before it printed) | Name the case where two roles share one figure, and give it its own words |
 | A close not carried that a trigger counts | 7 Dec's VIX close was 23.25, 23.26 or 23.45 by source, so the series kept 4 Dec's 21.67; the trigger (two closes over 19.5) asked only the side, which every read agreed on (v149) | The engine counts an unsettled day only when every read is on one side and only after an unbroken run (`_VIX_UNSETTLED`); the note says the level is not carried and why the step is taken; mixed reads stop the count |
 | A roll's word in a fixed line | The Report's Brent line said "before February took over as front month" of December's high, skipping January (v140-v147) | Say only what holds for any number of rolls |
@@ -668,6 +670,10 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A direction typed in the page script | The Report's Hormuz what-if typed "Brent's fall prices a surplus" in static page text; Brent rose $6.49 on 16-17 Dec (v154) | No level or direction word in static text; say it from the payload, or say only what holds either way |
 | "This week" in a note | The earnings note's "This week Oracle's revenue rose" and "this week it answered itself" would have outlived the week (v154 draft) | Name the day, the session or the fiscal quarter |
 | A dedupe that keeps the oldest title | Removing seven duplicate URLs kept each URL's first entry, so the J.P. Morgan fact sheet read "31 August 2026" beside a 30 Nov look-through, and six more titles named old dates (v154) | A URL cited again takes its newest use in its title, the earlier in brackets; read the surviving entry after any dedupe |
+| A fact typed in two blocks of one slide | The look-through and the target check each typed the newest holdings list found, and for three funds from v153 they named different ones ("a year old" beside "HSBC's 30 Sep top 10") (v156) | Type it once and let both read it (`LT_NEWEST`); a reason that follows from a date is worked out from the date; mutants `m_ltwhy`, `m_lttwo` |
+| A count that a roll leaves behind | The money market's build-up said BSP's rate followed "a fourth consecutive hike" after the fifth; the rate beside it had rolled (v154-v155) | Read counts from their input (`_ordw`); read the fund build-ups at each central-bank decision; mutant `m_bsphike` |
+| A format that fits today's value | The record the peso passed was printed at two decimals, right for 64.17 and wrong for 64.195 (v156, found before it printed); equal FedWatch reads would have printed "83-83%" | Print a level at its own precision; ask what the format does when the value changes shape: another decimal, two equal ends |
+| A check that reads nothing | v156's check on BSP's hikes ended a sentence at the "." of "5.75%", found no count in the text it was written for, and passed; its mutant was the only witness | A check that searches prose also counts what it found and fails on too few; run its mutant alone first (`mutate.py m_name`), then the full run |
 | A copy of a figure that no check reads | The register's PortWatch row read 15 Nov's count from v121 to v154, and the README's held-out sentence kept "5% of B" after v154's re-run, while the engine's figures were right (v155) | Every figure a doc quotes as current is held to the payload by a check, or is written as history with its version; the audit now reads both |
 
 ## Procedures

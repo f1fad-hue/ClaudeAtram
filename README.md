@@ -43,19 +43,17 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 18 Dec 2026 (reviewed 19 Dec, 20:06 UTC, every market shut for the weekend):
+market assumptions. Market data as of 21 Dec 2026 (reviewed 22 Dec, 02:26 UTC, Asia's 22 Dec sessions still open):
 New York, the VIX, Seoul, Tokyo, Manila, the peso, the Brent and WTI settles and the 2-, 10- and 30-year Treasuries at
-18 Dec. **The VIX closed at 17.39, under its 19.5 long run for the first time since 3 Dec and the lowest close since
-4 Nov, so volatility is RAISED to 1.44 from 1.22** on the step the 8 Dec review set; every other score held, the headline
-gauge 2.29 (2.27); the budget reading 2.93, a hold at 25%. A, B and C keep their weights: the volatility score moves
-the headline gauge only. The S&P rose 1.46% to 7,301.33, its third straight rise, 3.3% higher on the week; the
-Nasdaq 24,888.18, the Dow 49,574.63. **The BoJ raised its rate to 1.50% from 1.25%, 7-2**; Tokyo rose 1.20% to
-60,482.35, Seoul slipped to 5,150.48; the PSEi 5,597.12, the peso 64.185, its second-weakest close. February Brent
-settled at $90.02, 6.2% higher on the week, and 50.5% above the $59.82 of exactly a year earlier, as Iran widened
-its attacks to the transfer zones off Oman and Fujairah; geopolitics is held at 1.11, neither trigger met as
-written, the owner's decision pending. Treasuries: the 10-year 4.98%, the 2-year 4.81%, the 30-year 5.37%.
-Michigan's December final was 56.4, the best since February; November's housing starts fell 7.1%. The VIX futures
-board, last quoted on 15 Dec, is now overtaken and no later board is in two sources.
+21 Dec. Every score held, so the headline gauge stays 2.29 and the budget reading 2.93, a hold at 25%; A, B and C keep
+their weights. The S&P rose 0.66% to 7,349.16, its fourth straight rise; the Nasdaq 25,017.28, the Dow 49,799.83. The
+VIX closed at 17.00, its lowest since 4 Nov, neither of its triggers met. Tokyo rose 1.58% to 61,438.76 and Seoul 2.72%
+to 5,290.34 on record chip exports. **The peso closed at a record low, 64.237**, past 7 Dec's 64.195, and the PSEi fell
+to 5,527.63. February Brent settled at $90.61, 51.5% above a year earlier; January WTI expired at $81.94. **Oil through
+Hormuz fell to 9.9 mb/d in the week to 16 Dec, 58% of pre-war (Kpler), from 82% in mid-October**, though the Gulf's
+exports by every route held near pre-war; ships were still being hit on 20-21 Dec, but neither geopolitics trigger is
+met as written, so it is held at 1.11, the owner's decision pending. Treasuries: the 10-year 5.02%, the 2-year 4.86%,
+the 30-year 5.41%. FedWatch has a January hike at 83%. The VIX futures board, last quoted on 15 Dec, is still overtaken.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |
@@ -73,7 +71,7 @@ Not personal financial advice.
 Each column is on its own horizon (owner, 28 Oct 2026, v80): A on the 10-year forecasts, B and C
 on the 1/3/5/10-year. **Portfolio C (v125, owner, 23 Nov 2026)** is the dividend-income portfolio -
 two to five of the four ATRAM funds that pay income to their unitholders (Nasdaq Equity Income monthly;
-Asia Equity Opportunity, Global Dividend and Asian Multi-Asset Income quarterly) and Peso Money Market as
+Asia Equity Opportunity, Global Dividend and Asian Multi-Asset Income quarterly, Asia Equity's disputed) and Peso Money Market as
 an allowed cash buffer, each at least 5%, no main fund and no single-fund cap - chosen by B's rule on B's
 view - and, from v131 (owner, 23 Nov 2026), at most 110 less the owner's age in stocks (68% at 42, 67% from 30 Dec,
 recomputed on each birthday): 65% Nasdaq Equity Income, 30% Peso Money Market and 5% Asian Multi-Asset Income, 67.5% in

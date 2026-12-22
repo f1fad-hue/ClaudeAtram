@@ -1,8 +1,8 @@
 """What two held-out funds would do if admitted (2026-10-22), on the engine's own basis,
 and what a disputed fee on an admitted fund would do (2026-10-23).
 
-Run: python3 model/heldout_sens.py (several minutes from v139: A and B are searched over every 5%-grid mix of
-twelve funds, 84,672,315 of them, for each held-out fund).
+Run: python3 model/heldout_sens.py (about three minutes on four cores from v156: A and B are searched over every 5%-grid mix
+of twelve funds, 84,672,315 of them, for each held-out fund).
 Its results are recorded in engine.py as useq_w_* and gbi_w_*, and in Global
 Allocation's fee note; re-run it when any of those fees, or the universe, change.
 
@@ -15,7 +15,8 @@ the money market), so no held-out fund can enter it until it is admitted. The
 trust fee of Global Bond Income is read from the engine (gbi_trust_listed; 0.90 typed here
 until v113, when ATRAM's own page was found at 1.00). For the disputed fee it rebuilds the admitted fund in place and
 re-runs the same two."""
-import json, math, os, sys, time
+import os, sys, time
+from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E
 
@@ -77,46 +78,57 @@ def run_override(fid, **over):
     E._UF = E.UNIV[0]
     return fb, out
 
-if __name__ == "__main__":
-    shorts = [f["short"] for f in E.FUNDS + E.ADD_FUNDS]
-    res = {}
-    got = {}    # v124: every figure the engine records from this run, to be held equal to it below
-    for lab, sp in (("useq_listed", spec_useq(E.MACRO["useq_trust_listed"])), ("useq_peer", spec_useq(E.MACRO["useq_trust_peer"])),
-                    ("gbi_inst", spec_gbi(0.69)), ("gbi_retail", spec_gbi(1.59))):
-        t = time.time(); fb, out = run(sp); res[lab] = out
-        for k in "ab":
-            got[{"useq_listed": f"useq_w_{k}_listed", "useq_peer": f"useq_w_{k}_peer",
-                 "gbi_inst": f"gbi_w_{k}_low", "gbi_retail": f"gbi_w_{k}_high"}[lab]] = out[k]["new_w"]
-        print(f"{lab:12} fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']} vol {fb['vol']} dd {fb['dd_macro']}  ({time.time()-t:.0f}s)")
-        for k, v in out.items():
-            mix = ", ".join(f"{x}% {s}" for x, s in zip(v["w"], shorts + [fb["short"]]) if x)
-            print(f"   {k.upper()}: {v['new_w']}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
-    # Asia Equity Opportunity's trust fee (v98): 1.18% carried from its KIIDS, 1.50% on ATRAM's fund
-    # page (one source). Global Allocation's 1.50% case, run here from 2026-10-22, is now the fee
-    # the engine carries, so it left this script.
-    t = time.time(); fb, out = run_refee("ATRASEQ", E.MACRO["aseq_trust_page"])
-    print(f"aseq_150     fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']}  ({time.time()-t:.0f}s)")
-    for k, v in out.items():
-        mix = ", ".join(f"{x}% {s}" for x, s in zip(v["w"], shorts) if x)
-        print(f"   {k.upper()}: {v['fund_w']}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
+# v156: THE EIGHT RUNS ARE INDEPENDENT, so they run side by side, each in its own process (a run re-binds the engine's
+# globals, so two cannot share one): about three minutes on four cores. Each job returns
+# its printed lines and the figures the engine records from it; the order printed is the order listed.
+def _held_out(lab):
+    spec = {"useq_listed": lambda: spec_useq(E.MACRO["useq_trust_listed"]), "useq_peer": lambda: spec_useq(E.MACRO["useq_trust_peer"]),
+            "gbi_inst": lambda: spec_gbi(0.69), "gbi_retail": lambda: spec_gbi(1.59)}[lab]()
+    rec = {"useq_listed": "useq_w_{}_listed", "useq_peer": "useq_w_{}_peer", "gbi_inst": "gbi_w_{}_low", "gbi_retail": "gbi_w_{}_high"}[lab]
+    fb, out = run(spec)
+    return fb, out, "new_w", {rec.format(k): out[k]["new_w"] for k in "ab"}
+
+def _aseq(_):
+    # Asia Equity Opportunity's trust fee (v98): 1.18% carried from its KIIDS, 1.50% on ATRAM's fund page (one source).
+    # Nothing in the engine records its weights, so it is printed, not compared.
+    fb, out = run_refee("ATRASEQ", E.MACRO["aseq_trust_page"])
+    return fb, out, "fund_w", {}
+
+def _ginf(i_):
     # Global Infra Equity's target charge (v93): 0.80% on ATRAM's fact sheet matches no HSBC class
     # found; the IC class's 1.00% (estimated) and the BC GBP class's 1.10% are the alternatives.
-    for i_, chg in enumerate(E.MACRO["ginf_target_alt"]):
-        t = time.time(); fb, out = run_override("M_GINF", fee_target=chg)
-        got[("ginf_net_alt", i_)] = fb["net_macro"]
-        for k in "ab":
-            got[(f"ginf_w_{k}_alt", i_)] = out[k]["fund_w"]; got[(f"ginf_cagr_{k}_alt", i_)] = out[k]["cagr"]
-        print(f"ginf_{round(chg * 100)}     fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']}  ({time.time()-t:.0f}s)")
-        for k, v in out.items():
-            mix = ", ".join(f"{x}% {s}" for x, s in zip(v["w"], shorts) if x)
-            print(f"   {k.upper()}: {v['fund_w']}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
+    fb, out = run_override("M_GINF", fee_target=E.MACRO["ginf_target_alt"][i_])
+    got = {("ginf_net_alt", i_): fb["net_macro"]}
+    for k in "ab":
+        got[(f"ginf_w_{k}_alt", i_)] = out[k]["fund_w"]; got[(f"ginf_cagr_{k}_alt", i_)] = out[k]["cagr"]
+    return fb, out, "fund_w", got
+
+def _amip(_):
     # Asian Multi-Asset Income: 1.50% carried, 1.20% on the October 2025 KIID (2026-10-28).
-    t = time.time(); fb, out = run_refee("ATRAMIP", E.MACRO["amip_trust_alt"])
-    for k in "ab": got[f"amip_w_{k}_alt"] = out[k]["fund_w"]
-    print(f"amip_alt     fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']}  ({time.time()-t:.0f}s)")
+    fb, out = run_refee("ATRAMIP", E.MACRO["amip_trust_alt"])
+    return fb, out, "fund_w", {f"amip_w_{k}_alt": out[k]["fund_w"] for k in "ab"}
+
+JOBS = ([(lab, _held_out, lab) for lab in ("useq_listed", "useq_peer", "gbi_inst", "gbi_retail")]
+        + [("aseq_150", _aseq, None)]
+        + [(f"ginf_{round(c * 100)}", _ginf, i) for i, c in enumerate(E.MACRO["ginf_target_alt"])]
+        + [("amip_alt", _amip, None)])
+
+def _job(j):
+    lab, fn, arg = JOBS[j]
+    t = time.time(); fb, out, wk, got = fn(arg)
+    shorts = [f["short"] for f in E.FUNDS + E.ADD_FUNDS] + ([fb["short"]] if wk == "new_w" else [])
+    txt = [f"{lab:12} fund net base {fb['net_base']} 10y {fb['net_10y']} macro {fb['net_macro']} vol {fb['vol']} "
+           f"dd {fb['dd_macro']}  ({time.time()-t:.0f}s)"]
     for k, v in out.items():
         mix = ", ".join(f"{x}% {s}" for x, s in zip(v["w"], shorts) if x)
-        print(f"   {k.upper()}: {v['fund_w']}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
+        txt.append(f"   {k.upper()}: {v[wk]}% of it  | {mix}  {v['cagr']}% / {v['dd']}%")
+    return "\n".join(txt), got
+
+if __name__ == "__main__":
+    got = {}    # v124: every figure the engine records from this run, to be held equal to it below
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
+        for txt, g in ex.map(_job, range(len(JOBS))):
+            print(txt, flush=True); got.update(g)
     # v124: THE ENGINE'S RECORD OF THIS RUN MUST BE THIS RUN. From v119 to v123 the page printed what-if weights from an
     # older run (US Equity Opportunity's B at the peer fee, D at the listed fee, Global Bond Income's D at the high fee,
     # Global Infra Equity's B and D figures), because nothing compared the two. Re-record, re-date (heldout_run_date)

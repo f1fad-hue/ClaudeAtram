@@ -1042,6 +1042,40 @@ ck("the 1-year gap test re-derives: the dollar's implied move, the target in pes
    and 0 <= M["gtec_gap_1y_pp"] <= _gtec["fee_feeder"] + 0.5
    and f"a gap of {M['gtec_gap_1y_pp']} points" in _gtec["target_check"]["text"],
    f"{_fx} {_tp} {M['gtec_gap_1y_pp']}")
+# v156: Global Dividend's own test, on the peso's closes. The feeder's return is its unit price's, which its payouts leave, so
+# the gap may be as wide as the trust fee, a year's payouts and half a point.
+_gfx = round((M["gldv_test_fx"][1] / M["gldv_test_fx"][0] - 1) * 100, 2)
+_gtp = round(((1 + M["gldv_target_1y"] / 100) * (1 + _gfx / 100) - 1) * 100, 2)
+_gldv = next(f for f in _ALLF if f["id"] == "ATRGLDV")
+ck("Global Dividend's 1-year test re-derives: the peso's move, the target in pesos, and a gap no wider than fee, payouts and half a point",
+   abs(_gfx - M["gldv_test_fx_pct"]) < 1e-9 and abs(_gtp - M["gldv_target_1y_php"]) < 1e-9
+   and abs(round(_gtp - M["gldv_test_feeder_1y"], 2) - M["gldv_gap_1y_pp"]) < 1e-9
+   and abs((dt.date.fromisoformat(M["gldv_test_date"]) - dt.date.fromisoformat(M["gldv_target_1y_date"])).days) <= 7
+   and 0 <= M["gldv_gap_1y_pp"] <= _gldv["fee_feeder"] + D["fund_payout"]["ATRGLDV"]["ttm"] + 0.5
+   and f"a gap of {M['gldv_gap_1y_pp']} points" in _gldv["target_check"]["text"],
+   f"{_gfx} {_gtp} {M['gldv_gap_1y_pp']}")
+# v156: WHY A HOLDINGS LIST IS HIDDEN FOLLOWS FROM ITS DATE - inside 60 days it is in one source, past them it is too old -
+# and the fund's target check names no list of its own (from v153 three funds' two blocks named different ones).
+_ltbad = []
+for k_, v_ in D["lookthrough"].items():
+    m_ = re.search(r"Newest top 10 found: .*?, (\d{1,2}) ([A-Z][a-z]{2}), led by .*? - (one source|past the 60-day limit), so no weights", v_.get("note", ""))
+    if v_["kind"] != "gap" or (not m_ and k_ == "ATRAMIP"): continue
+    if not m_: _ltbad.append((k_, "no list named")); continue
+    _ld = dt.datetime.strptime(f"{m_.group(1)} {m_.group(2)} {REV.year}", "%d %b %Y").date()
+    if _ld > REV: _ld = _ld.replace(year=REV.year - 1)
+    if ((REV - _ld).days > 60) != m_.group(3).startswith("past"): _ltbad.append((k_, m_.group(0)[:80]))
+    if re.search(r"top 10|holdings list", next(f for f in _ALLF if f["id"] == k_)["target_check"]["text"], re.I): _ltbad.append((k_, "two lists"))
+ck("each hidden holdings list's reason follows from its date, and only the look-through names it", not _ltbad, f"{_ltbad[:2]}")
+# v156: A COUNT OF HIKES IS READ, NOT TYPED. The money market's build-up said BSP stood at 5.75% "after a fourth consecutive
+# hike (a half-point on 22 Oct)" for two reviews after the fifth; every figure beside it had rolled.
+_ORD = "zeroth first second third fourth fifth sixth seventh eighth ninth".split()
+# A decimal point does not end the sentence: the draft's pattern stopped at "5.75%", read no count at all in the build-up and
+# passed - m_bsphike, planted there, was missed. The check now also fails if it finds fewer than three counts to read.
+_hka = [(k_, x_) for k_, t_ in TXT + [("gross:" + f_["id"], f_.get("gross_note") or "") for f_ in _ALLF]
+        for x_ in re.findall(r"BSP(?:[^.;]|\.(?=\d))*?\b(" + "|".join(_ORD) + r")\b (?:straight |consecutive )?(?:hike|straight)", t_)]
+_hk = [h_ for h_ in _hka if h_[1] != _ORD[M["bsp_hikes_straight"]]]
+ck(f"every count of BSP's hikes in the notes and the build-ups is the input's ({len(_hka)} read)", not _hk and len(_hka) >= 3
+   and any(k_.startswith("gross:") for k_, _ in _hka), f"{_hk[:2]} {[h_[0] for h_ in _hka]}")
 _over = abs(M["vix_latest"] / M["vix_spot"] - 1) * 100 > D["vol_channel"]["overtaken_pct"]
 _vnote = next(x for x in D["drivers"] if x["name"].startswith("Volatility"))["note"]
 ck("the curve is flagged overtaken, on the page and in the volatility note, exactly when the latest close is past the flag",

@@ -2,7 +2,8 @@
 
 Each mutant plants one error in a copy of the published payload (data.json and the page's
 embedded copy); the audit must fail on it. A mutant the audit passes is a blind spot.
-  python3 monitoring/harness/mutate.py [-j 4]
+  python3 monitoring/harness/mutate.py [-j 4] [m_name ...]     names run those alone, while a check is being written (v156);
+                                                               the review's count is the full run's
 """
 import copy, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -209,6 +210,14 @@ def m_srcdisp(d):                                                               
                            'retreat from session highs - 60,758.34, 12 Nov 2026 (nikkei_disputed_12nov)"')
 def m_pwreg(d): d["macro"]["hormuz_transits_date"] = "2026-12-06"                          # the PortWatch count's day off the register's row (v155)
 def m_useqrd(d): d["macro"]["useq_w_b_listed"] = 5                                          # a held-out weight off the README's sentence (v155)
+def m_gldvgap(d): d["macro"]["gldv_test_feeder_1y"] = 25.5                                     # Global Dividend's feeder ahead of its target after fees (v156)
+def m_ltwhy(d):                                                                                # a hidden list's reason off its date (v156)
+    v = d["lookthrough"]["M_GINF"]; v["note"] = v["note"].replace("past the 60-day limit", "one source")
+def m_lttwo(d):                                                                                # a second holdings list typed in a target check (v156)
+    f = next(f for f in d["funds"] + d["portfolio_b"]["funds"] if f["id"] == "M_GINF")
+    f["target_check"]["text"] += " Its newest top 10 is a year old."
+def m_bsphike(d):                                                                              # a count of BSP's hikes left behind by a roll (v156)
+    f = d["funds"][0]; f["gross_note"] = f["gross_note"].replace("fifth straight hike", "fourth straight hike")
 def m_pronoun(d):                                                                              # a dated move given to a pronoun (v155)
     r = d["regions"]["US"]; r["why"] = re.sub(r"\bOn (\d{1,2} \w{3}) the S&P had", r"On \1 it had", r["why"], count=1)
 def m_srcgone(d): d["sources"][0]["what"] += " (kospi_disputed_9dec)"                        # a Sources title naming a retired record (v154)
@@ -251,10 +260,14 @@ def run(name, fn):
 
 if __name__ == "__main__":
     j = int(sys.argv[sys.argv.index("-j") + 1]) if "-j" in sys.argv else 4
-    print(f"{len(MUTS)} mutants")
+    only = [a for a in sys.argv[1:] if a.startswith("m_")]
+    muts = [m for m in MUTS if not only or m[0] in only]
+    if set(only) - {m[0] for m in muts}: sys.exit(f"no such mutant: {sorted(set(only) - {m[0] for m in muts})}")
+    print(f"{len(muts)} mutants" + (f" of {len(MUTS)}" if only else ""), flush=True)
+    out = []
     with ThreadPoolExecutor(j) as ex:
-        out = list(ex.map(lambda nf: run(*nf), MUTS))
-    for name, st, why in out: print(f"{name:<12} {st:<7} {why}")
+        for name, st, why in ex.map(lambda nf: run(*nf), muts):      # printed as each finishes, in order
+            out.append((name, st, why)); print(f"{name:<12} {st:<7} {why}", flush=True)
     bad = [o for o in out if o[1] in ("MISSED", "NO-OP")]
     print(f"\n{len(out) - len(bad)}/{len(out)} caught" + (f"; not caught: {[b[0] for b in bad]}" if bad else ""))
     sys.exit(1 if bad else 0)

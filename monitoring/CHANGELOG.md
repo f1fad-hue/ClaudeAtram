@@ -2,6 +2,123 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-22 — v156: full review - every market to 21 Dec; the peso's record-low close; Kpler's Hormuz flow down to 58% of pre-war; every score held; ten errors, six of them published
+
+The owner's instruction (the same words as v152, v154 and v155): "Do debugging. Do code review. Do sanity check. Do deep
+hunt and search for any errors to record and rectify it. Do update and validate everything. Do house clean up. Do make the
+pages/tabs concise." Cut-off: 22 Dec, 02:26 UTC; Tokyo's, Seoul's and Manila's 22 Dec sessions were still open. **Closed
+since v155 (19 Dec, 20:06 UTC):** every market's 21 Dec session. Periodic items: the week's full fund check (21-27 Dec,
+below) and January WTI's last trade (21 Dec). Primary sites refuse connections here; each was read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York: the S&P +0.66% to 7,349.16, its fourth straight rise, the longest run since October; the Nasdaq +0.52% to
+  25,017.28; the Dow +0.45% to 49,799.83 (CEO Economy; Swingfolio; StockMarketWatch; the AP, via WPTF; CNBC). The S&P is
+  6.0% under its record.
+- The VIX 17.00 (-2.24%), its lowest close since 4 Nov (AD HOC News; StockMarketWatch; Yahoo Finance's quote).
+- Seoul: the KOSPI +2.72% to 5,290.34, its highest since 10 Dec, as Korea's 1-20 December exports set a record, +83.5% on the
+  year, chips +237.3% to $39.28bn (Seoul Economic Daily; PIQ Markets; Korea JoongAng Daily; Xinhua). Tokyo: the Nikkei
+  +1.58% to 61,438.76, its highest since 3 Dec (AD HOC News; Business Recorder, on Reuters).
+- Manila: **the peso 64.237, 5.2 centavos weaker, A RECORD-LOW CLOSE** past 7 Dec's 64.195, on bets the Fed will hike again
+  (BusinessWorld; the Tribune); the PSEi -1.24% to 5,527.63 in thin holiday trade (the Tribune; the Manila Bulletin; the
+  Inquirer; BusinessWorld).
+- February Brent $90.61 (+$0.59) (Reuters, via MarineLink; Rigzone, on Bloomberg; Global Oil Shock), 51.5% over a year
+  earlier on a base three days short of the anniversary, inside its bound. **January WTI expired at $81.94** (+$0.69)
+  (Reuters, via MarineLink; The Circuitry); February settled at $81.67 (Bloomberg) or $81.64 (Reuters).
+- Treasuries: the 10-year 5.02 (+4bp), the 2-year 4.86 (+5bp), the 30-year 5.41 (+4bp), each off 18 Dec's par row (CEO
+  Economy; Helious; Trading Economics; the Daily Letter). The par row itself was not readable by the cut-off; Trading
+  Economics' 2-year, 4.87, is recorded (`ust_2y_disputed_21dec`).
+- **FedWatch CARRIED for the first time for January: 83%** (FXStreet, 21 Dec; 24/7 Wall St., 20 Dec), alike. The notes and the
+  page now print one figure when the reads agree and a range when they do not.
+- **Kpler's Hormuz volume, 14 mb/d in the week to 18 Oct since v90, REFRESHED: 9.9 mb/d on 10-16 Dec, 58% of pre-war**, from
+  82% (Iran International; Free Malaysia Today, on the AFP; Oil & Gas Middle East), on the same 17.1 mb/d base; the Gulf's
+  exports by every route stayed near their pre-war 23 mb/d in early December (Kpler, via Rigzone).
+- The Gulf: UKMTO reported a bulk carrier and a tanker hit in the Strait and a tanker off Sohar on 20-21 Dec (Gulf News; SRN
+  News, on Reuters; Middle East Eye); Rubio said the US is not close to a deal, Iran that it has no negotiations with
+  Washington (CNBC; Press TV). No export terminal reported shut; no escorted ship's hit confirmed.
+- Not carried: a VIX futures board (VIXChart alone, 19.60 and 20.41 at 18 Dec); the Philippine record count (the Tribune 35th,
+  BusinessWorld 40th); Seoul's 21 Dec foreign flows (disputed); the Chicago Fed index (one source); the trend sleeves'
+  newer returns (Fidelity alone has 30 Nov's).
+- Calendar: nothing retired; the 23 Dec PCE entry now names the third estimate of third-quarter GDP out with it.
+
+**Scores: every one HELD.** Volatility 1.44: 17.00 is the first close since the 18 Dec step, under 19.5 and over 16.61, neither
+trigger. Geopolitics 1.11: the volume through the Strait fell by a third from October's, but neither trigger is met as written
+and the owner's decision is still open. **The headline gauge 2.29; the budget reading 2.93, a hold at 25%.** A 7.30% / -24.9%, B
+7.19% / -24.8%, C 6.61% / -20.8%, weights and payouts unchanged. The six-month and year-1 readings re-dated 22 Dec, none moved.
+
+**The week's full fund check (21-27 Dec).** Done: ATRAM's notices (none for December), each target manager's and its owner's (no
+change of control found); the feeders' 1-year returns rolled from 9 to 16 Dec (uitf.com.ph); **Global Dividend's 1-year test,
+run for the first time**: the target +15.1% in dollars to 30 Nov (Fidelity's factsheet; its price, $42.93, on Cbonds' $37.29 of
+28 Nov 2025), 24.84% in pesos, the feeder 21.01% to 27 Nov (DragonFi), a gap of 3.83 points - the 1.50% trust fee plus the
+payouts, which leave the unit price; 30 Nov holdings lists found for Global Technology and Global Allocation, in one source
+each, so their weights stay hidden. Asia Equity's payout frequency is now disputed: ATRAM's notices of 22 Oct and 20 Nov
+(Etiqa) are a month apart against First Metro's "quarterly"; no portfolio holds it. Nasdaq Equity Income's unit price was 4.72%
+under its launch price on 16 Dec, payouts not counted. The held-out eleven: no blocker cleared. Not done, as last week: ATRAM's
+own pages, the feeders' share classes, a second source for any newer top 10 - so the full check stays dated 16 Nov.
+
+**Errors found, each recorded before it was fixed:**
+1. **Published in v155: the six-month volatility reading ended "stays well below neutral - 1.44, as now the year's 1.67"** - v155
+   made one branch "as now" and left "the year's 1.67" shared by both (the trap of v150, a shared word across branches).
+2. **Three funds' slides contradicted themselves on their holdings since v153**: Global Infra Equity's look-through said "the newest
+   list found is a year old" beside a target check naming HSBC's 30 Sep top 10; Asia Equity's an aggregator's 30 April list
+   beside J.P. Morgan's 30 Sep; Global Equity Opportunity's "no holdings table was reachable" beside one of 31 Aug. Each list is
+   now typed once (`LT_NEWEST`), its reason worked out from its date; an engine check and an audit check hold it (mutants
+   `m_ltwhy`, `m_lttwo`).
+3. **The money market's build-up said BSP stood at 5.75% "after a fourth consecutive hike (a half-point on 22 Oct)"** after its
+   fifth, on 17 Dec (v154, v155), and called the assumption's lean "a known upward bias" when the hikes put it low. The count is
+   read from the input; a new audit check covers every count of BSP's hikes (mutant `m_bsphike`).
+4. **Global Health Care's slide typed "largest holdings Eli Lilly and AbbVie (Aug 2026)"**, a list retired from the look-through
+   on 31 Oct. Removed.
+5. **The look-through's label said "not published"** for funds whose lists are published but in one source or too old; now "not
+   shown".
+6. In this review's roll, before it printed: **the record the peso passed was formatted to two decimals**, which suited 64.17 and
+   would have printed 64.195 as 64.19 or 64.20.
+7. The page's setup line and the note's check assumed the FedWatch reads always differ: equal reads would have printed
+   "83-83%".
+8. "The Strait is shut", carried since v154, stood beside oil passing it at more than half its pre-war volume. The note now says
+   only that neither talks nor a reopening has come.
+9. In this review's draft, the Report's setup line called 21 Dec's 10-year an "official close", though the Treasury's par row was
+   not readable: the day is now flagged provisional, which the page prints beside it.
+10. In this review's draft, **the new check on BSP's hikes read nothing in the text it was written for**: its pattern ended a
+   sentence at the decimal point of "5.75%", so it passed on every input. The first full mutation run missed `m_bsphike`
+   (113/114) and showed it; the check now reads past decimals and fails if it finds fewer than three counts.
+
+**Code review and house cleanup:** the held-out script's eight independent runs now run side by side in four processes (3 minutes 5
+seconds, from 4 minutes 23), its figures equal to the sequential run's, line for line. The mutation run takes names
+(`mutate.py m_bsphike`) to re-test a check while it is written, and prints each result as it lands. 17 inputs retired (three dispute records past
+two weeks, `vix_disputed_4dec`, `vix_disputed_7dec` and `kospi_disputed_4dec`, with five source titles that named them; 11 and 18
+Dec's closes and weeks; 7 Dec's returns from ATRAM's page and DragonFi's; the Fujairah count) and 18 added (666 to 667, every one
+read). The weekly-check sentence on each of eleven slides is 27 words, from 46; the holdings no longer appear twice on a slide.
+Version numbers taken out of two notes and a summary ("where v145 cut it" is "cut from 2.44 on 4 Dec"). The technology sleeve's
+3-year return (6 Oct) passed 75 days and is flagged stale. Sources +38 (1,546 listed); four re-cited URLs take their newest use in
+their titles. Notes in words: monetary 371, inflation 396, growth 409, earnings 359, valuation 239, volatility 303, geopolitics 408;
+the US 368, Europe 342, Asia 349, the Philippines 392. Macro tab 1,485 visible of 7,031; Funds 1,345 of 1,667;
+all tabs 6,438 visible of 47,405 (v155: 6,417 of 46,720; the rise is the Sources list).
+
+**Checks:** engine 274/274 (one new: each hidden holdings list typed once); audit 330/330 (three new: Global Dividend's 1-year test,
+a hidden list's reason from its date, every count of BSP's hikes); page 31/31; the held-out re-run 20/20 (re-dated 22 Dec); mutants
+114/114 (four new: `m_gldvgap`, `m_ltwhy`, `m_lttwo`, `m_bsphike`).
+
+**Rechecked:** the rendered page's text compared line by line with v155's, and every changed line read, plus the fund slides, the
+setup line, the what-ifs and the calendar in full; Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and
+footer.
+
+**Near limits:**
+- Brent's year-ago base (18 Dec 2025) is at its three-day bound: the next settle carried needs a nearer base (22 Dec 2025's).
+- The 10-year is provisional: confirm 21 Dec's par row and clear the flag, or the next roll fails on it.
+- The VIX futures strip is OVERTAKEN (33.1% under its spot); its 30-day limit is 14 Jan.
+- FedWatch's January reads, 21 Dec: five days run to 26 Dec.
+- The T-bill clock: the 14 Dec auction reaches 14 days on 28 Dec, the next auction in January (the owner's call, asked in v154).
+- A on the macro view: -25.003%, just past the budget before rounding.
+- C: 67.5% in stocks against a 68% cap that steps to 67% on 30 Dec (65% Nasdaq Equity Income and 35% Peso Money Market then, 6.53%
+  / -20.3%).
+
+**Due before the next review:** 22 Dec, US consumer confidence; 22 Dec's roll of WTI to February; 23 Dec, US PCE (core at 0.2% or
+less raises inflation to 1.67) and third-quarter GDP's third estimate; 27 Dec, PortWatch's 14 days; 28 Dec, the T-bill clock; the
+next weekly fund check (28 Dec to 3 Jan); 30 Dec, C's cap to 67%; 31 Dec, the month-end band review and February Brent's last
+trade; 8 Jan, the December jobs report, FactSet's next edition and the end of Michigan's 21-day edition clock; 13 Jan, CPI and the
+trend sleeves' 105-day bound (technology's 19 Jan); 14 Jan, the strip's 30 days; 22 Jan, the BoJ; 27 Jan, the Fed; 29 Jan, the
+Nasdaq Equity Income holdings' 60 days; 4 Feb, the ECB; February, BSP. The owner's answers on geopolitics and on the T-bill clock.
+
 ## 2026-12-19 — v155: full review - every market to 18 Dec; the VIX under its long run raises volatility to 1.44; the BoJ hikes to 1.50%; seven errors, two from v154 and before
 
 The owner's instruction (the same words as v152 and v154): "Do debugging. Do code review. Do sanity check. Do deep hunt
