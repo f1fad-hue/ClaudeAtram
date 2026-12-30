@@ -28,10 +28,10 @@ import numpy as _np
 # NO WEEKDAY IS TYPED HERE. The comment on REVIEW_DATE said "(Saturday)" on a
 # Sunday, because a weekday written beside a date is a second copy of the date
 # that nobody updates. Both weekdays are derived and checked below instead.
-AS_OF = "2026-12-21"        # newest completed session carried (v156: 21 Dec's in New York, the VIX, Seoul, Tokyo, Manila,
-                            # the peso, the Brent and WTI settles and the Treasury yields). Each review's sessions are in
-                            # its changelog entry.
-REVIEW_DATE = "2026-12-22"  # when this review was worked through (v156: 22 Dec, 02:26 UTC, Asia's 22 Dec sessions still open)
+AS_OF = "2026-12-29"        # newest completed session carried (v157: 29 Dec's in New York, the VIX, Seoul, Tokyo, Manila,
+                            # the peso and the Brent and WTI settles; the Treasury par curve to 28 Dec). Each review's
+                            # sessions are in its changelog entry.
+REVIEW_DATE = "2026-12-30"  # when this review was worked through (v157: 30 Dec, 02:04 UTC, Asia's 30 Dec sessions still open)
 
 # ----------------------------------------------------------------------------
 # INVESTMENT HORIZON
@@ -100,8 +100,13 @@ MACRO = {
     # the week to 21 Nov against 200k expected, from a revised 202k, tying the year's low (Reuters, via KELO; FXStreet;
     # Stock Analysis). Conference Board confidence, 24 Nov 10:00 ET: 103.3 from 91.9, its highest since January 2025
     # (the Conference Board, via PR Newswire; Advisor Perspectives; AP, via the Anchorage Daily News).
-    "us_pce_oct": 3.8, "us_core_pce_oct": 3.3, "us_pce_mom_oct": 0.3, "us_core_pce_mom_oct": 0.3,
-    "us_gdp_q3_second": 4.3,
+    # v157: NOVEMBER PCE (BEA, 23 Dec 8:30 ET; Babypips; Admiral Markets; the NAW): core +0.2% on the month against 0.3%
+    # expected, 3.4% on the year from 3.3%, the most since October 2023; all items +0.1% and 3.8%, October revised to 3.9%.
+    # THIRD-QUARTER GDP'S THIRD ESTIMATE, the same morning: 4.3%, unchanged from the second (from 3.4% in the first).
+    "us_pce_nov": 3.8, "us_pce_mom_nov": 0.1, "us_pce_oct_rev": 3.9,
+    "us_core_pce_nov": 3.4, "us_core_pce_mom_nov": 0.2, "us_core_pce_mom_nov_consensus": 0.3, "us_core_pce_oct": 3.3,
+    "us_core_pce_high_since": "October 2023",
+    "us_gdp_q3_third": 4.3,
     "us_saving_rate_sep": 3.8,
     # US THIRD-QUARTER GDP, advance (BEA, 29 Oct; NAW; Advisor Perspectives): 3.4% at an
     # annual rate against 3.1% expected (WSJ survey) and 2.2% in the second quarter, on
@@ -211,10 +216,16 @@ MACRO = {
         ("2026-12-16", 4.90),
         ("2026-12-17", 4.99),
         ("2026-12-18", 4.98),
-        # v156: 21 Dec 5.02, up 4bp, back over 5% as traders priced another hike and oil rose (CEO Economy; Trading Economics'
-        # table; the Daily Letter). Babypips' 5.018, CNBC's 5.018 and Quartz's 5.011 are market prints; Investing.com's 4.980 is
-        # 18 Dec's. The par row itself was not readable by the cut-off.
+        # v156: 21 Dec 5.02, up 4bp, back over 5% as traders priced another hike and oil rose (CEO Economy; the Daily Letter);
+        # confirmed in v157 by FRED's DGS10.
         ("2026-12-21", 5.02),
+        # v157: 22 Dec 5.02, 23 Dec 5.03, 24 Dec 5.04 (FRED's DGS10, the Fed's H.15; ECM Source; Allinvestview), 28 Dec 5.04 (the
+        # Treasury's par row; FRED; Forbes). StreetStats' 28 Dec row is a basis point lower in all three tenors. 29 Dec is not
+        # carried: no par row was readable, CNBC had 5.064 late in the session and Trading Economics 5.10.
+        ("2026-12-22", 5.02),
+        ("2026-12-23", 5.03),
+        ("2026-12-24", 5.04),
+        ("2026-12-28", 5.04),
     ],
     # 23 Sep is the 5.104% market-close print (CNBC, Wolf Street: "+13.7bp to
     # 5.104") rounded to 2dp, NOT a Treasury par-curve / H.15 figure: neither was
@@ -254,13 +265,12 @@ MACRO = {
     # 20 OCT CONFIRMED 2026-10-21: two republications of the Treasury par curve
     # (YourBestSavings and Forbes' Treasury-rates page) both read 5.12, and Mortgage
     # News Daily's market close was 5.123 - the 23 Sep rule (two par-curve sources).
-    # v156: 21 Dec's 5.02 is reported against 18 Dec's par row by three sources, the par row itself not yet readable.
-    "ust_10y_provisional": ["2026-12-21"],
+    "ust_10y_provisional": [],
     # 21 Oct was held back on 22 Oct on market quotes alone (Trading Economics 5.13,
     # Investing.com 5.127, CNBC intraday 5.109); carried from 2026-10-22 on the par curve.
     # 22 Oct was held back on 23 Oct on market quotes alone; carried from 2026-10-23 on
     # the par curve. Investing.com's 22 Oct table (5.065) is wrong on any basis.
-    "ust_10y_provisional_basis": "press reports; the Treasury's par curve pending",
+    "ust_10y_provisional_basis": "Treasury par curve; FRED H.15 pending",
     "ust_10y_disputed_23sep": [5.10, 5.11, 5.12],
     # 6 Oct was NOT CARRIED on 7 Oct: only market-basis quotes existed (Trading
     # Economics and the CBOE ^TNX at 5.27; CNBC 5.286% mid-session). RESOLVED
@@ -318,9 +328,11 @@ MACRO = {
     # Finance); its 17 Dec row (5.38 by the move) is in neither alone, so the tenor rolls from 15 Dec to 18 Dec.
     # v156: 21 Dec, the 2-year 4.86, up 5bp (Helious; CEO Economy; Trading Economics' table 4.87, recorded), and the 30-year
     # 5.41, up 4bp (Helious; Trading Economics' table; Quartz about 5.40).
-    "ust_2y": 4.86, "ust_2y_date": "2026-12-21",
-    "ust_2y_prev": 4.81, "ust_2y_prev_date": "2026-12-18",   # the last carried before, for the note's "from"
-    "ust_2y_disputed_15dec": [4.67, 4.69], "ust_2y_disputed_21dec": [4.87],
+    # v157: 28 Dec, the 2-year 4.85, as on 24 Dec (the Treasury's par row; FRED's T10Y2Y, 0.19; StockMarketWatch), and the
+    # 30-year 5.44 (the Treasury's par row; Forbes).
+    "ust_2y": 4.85, "ust_2y_date": "2026-12-28",
+    "ust_2y_prev": 4.86, "ust_2y_prev_date": "2026-12-21",   # the last carried before, for the note's "from"
+    "ust_2y_disputed_21dec": [4.87],
     "ust_30y_disputed_16dec": [5.30, 5.301],   # one par read, and CNBC's market close: the 30-year left at 15 Dec
     # v145: the 10-year's 2 Dec dispute SETTLED at 5.07 - FRED's DGS10 (the Fed's H.15) and StreetStats' close agree. The
     # 2- and 30-year stay at 1 Dec: their 2 Dec figures are market closes, the 2-year 4.87 against the 4.86 FRED's 10-2
@@ -329,9 +341,8 @@ MACRO = {
     # v149: the 30-year's 4 Dec row SETTLED at 5.37 - the Treasury's table and the Fed's H.15 release of 7 Dec agree.
     # v150: 7 Dec 5.37, unchanged (the Treasury's par row, via Kalshi's summary; Forbes's 8 Dec 5.38 "up 1bp from the day
     # before"); v149's 7 Dec market-close records retired, the session now carried on the par basis. 8 Dec: 5.38 on Forbes's
-    # par read alone; CNBC's 5.385 and 5.391 are market closes - not carried (ust_30y_disputed_8dec).
-    "ust_30y": 5.41, "ust_30y_date": "2026-12-21",
-    "ust_30y_disputed_8dec": [5.38, 5.385, 5.391],
+    # par read alone; CNBC's 5.385 and 5.391 are market closes - not carried.
+    "ust_30y": 5.44, "ust_30y_date": "2026-12-28",
     # v133: 23 Nov - the official curve not yet readable; market closes disagree: DealPlexus 4.92, Investing.com 4.927,
     # Reuters 4.94 (+2.4bp; the 2-year +7.4bp to 4.69). 20 Nov held.
     # v135: 24 Nov - the official curve not yet readable; reads disagree: Trading Economics-style 4.84, Longbridge 4.9038
@@ -359,11 +370,10 @@ MACRO = {
     # v154: after November's PPI (15 Dec), two reads, not alike - 85% (InvestmentNews, "up from 80.4% on Dec. 10") and
     # nearly 83% (17 Dec, FXStreet) - so none is carried; v152's three (71.2-80%) are in the changelog. Kalshi and Polymarket
     # had 82.5% for the same move (a betting market, not FedWatch).
-    # v156: CARRIED for the first time - 83% in two reads, FXStreet's of 21 Dec and 24/7 Wall St.'s "nearly 83% as of December
-    # 20"; other prints of the days around it are 82.7% (FXStreet, 22 Dec), 84% (Finimize) and 85% (Stocktwits; Admiral
-    # Markets, 18 Dec). v154's two (83% and 85%, not alike) are in the changelog.
-    "fed_hike_odds_jan_reads": [83.0, 83.0], "fed_hike_odds_jan_reads_date": "2026-12-21",
-    "fed_hike_odds_jan_reads_src": "FXStreet; 24/7 Wall St.",
+    # v157: 85% on 28 Dec in two reads (Seoul Economic Daily, on the Nikkei; Kalkine), up from the 83% of 21 Dec (FXStreet; 24/7
+    # Wall St.). One read of 23 Dec had 86%.
+    "fed_hike_odds_jan_reads": [85.0, 85.0], "fed_hike_odds_jan_reads_date": "2026-12-28",
+    "fed_hike_odds_jan_reads_src": "Seoul Economic Daily; Kalkine",
     "fed_waller_core_trigger": 0.3,   # the monthly core CPI at which Waller would consider a half-point
     "fed_hike_odds_sep_final": 92.0,
     "fed_hike_odds_sep_date": "2026-09-16",
@@ -415,7 +425,6 @@ MACRO = {
     # v154: THE SENATE CONVICTED VICE PRESIDENT SARA DUTERTE on 17 Dec, 15-4-1, on unexplained wealth, removing her from office
     # and barring her for life (the Manila Times; the Manila Bulletin; GMA; CP24).
     "ph_vp_conviction_date": "2026-12-17", "ph_vp_conviction_yes": 15, "ph_vp_conviction_no": 4,
-    "wb_ph_gdp_2026": 2.5, "wb_ph_gdp_2026_oct": 3.7, 
     # Initial claims, week to 7 Nov (Labor Department, 12 Nov; Reuters, via Investing.com; FXStreet;
     # RTTNews): 200,000, up 9,000 from the week to 31 Oct, revised to 191,000 from 189,000, against
     # 195,000 expected; the four-week average unchanged at 195,250. (v102: the 31 Oct inputs RETIRED.)
@@ -428,8 +437,14 @@ MACRO = {
     # 181,000, down 14,000 from a revised 195,000, against 195,000 expected (194,000 in FXStreet's poll); the four-week
     # average 187,000, the lowest since June 1969; continuing claims up 30,000 to 1.683 million. Citi notes that cyber-attacks
     # shut some states' claims websites. The 5 Dec week's first print (193,000) is in the changelog.
-    "us_claims_dec12": 181_000, "us_claims_dec12_consensus": 195_000, "us_claims_dec5_rev": 195_000,
-    "us_claims_4wk_dec12": 187_000, "us_claims_4wk_low_since": "June 1969",
+    # v157: week to 19 Dec (the Labor Department, 23 Dec; stockanalysis.com; CEO Economy; GSM Global News): 181,000, unchanged,
+    # against 190,000 expected; the four-week average 184,500, the lowest since June 1969; continuing claims 1.652 million.
+    # Cyber-attacks on state systems may still distort the count.
+    "us_claims_dec19": 181_000, "us_claims_dec19_consensus": 190_000,
+    "us_claims_4wk_dec19": 184_500, "us_claims_4wk_low_since": "June 1969",
+    # v157: CONSUMER CONFIDENCE, December (the Conference Board, 22 Dec; stockanalysis.com; Quartz; Advisor Perspectives): 92.2
+    # from 102.4, against about 102 expected; the expectations index 73.8.
+    "us_confidence_dec": 92.2, "us_confidence_nov": 102.4, "us_confidence_dec_consensus": 102,
     # OCTOBER RETAIL SALES (Census, 17 Nov; TheStreet; BigGo Finance; Finimize): +0.2% on the month, in line,
     # after September's 0.8%; the control group +0.6% against 0.4% expected; motor vehicles -1.6%.
     "us_retail_oct": 0.2, "us_retail_oct_control": 0.6, "us_retail_oct_control_consensus": 0.4,
@@ -450,7 +465,7 @@ MACRO = {
     # from 51.9, a six-month low, services 50.9, manufacturing 52.1, new orders the fastest in three months (Reuters, via WHTC;
     # the Company Chronicle). The Philadelphia Fed's December index 2.3 from 6.3, against about 10 expected (Babypips; TLDR).
     "us_pmi_comp_dec_flash": 51.3, "us_pmi_comp_nov": 53.7, "us_pmi_svc_dec_flash": 51.7, "us_pmi_svc_dec_consensus": 54.4,
-    "ea_pmi_comp_dec_flash": 51.3, "us_philly_dec": 2.3, "us_philly_nov": 6.3,
+    "ea_pmi_comp_dec_flash": 51.3,
     # NVIDIA'S THIRD QUARTER, fiscal 2027 (17 Nov, after the close; its release and the SEC filing; Panabee;
     # StockTitan): revenue $115.8bn, up 103% on a year, against about $109bn expected; data centre $107.6bn,
     # up 110%; fourth-quarter guidance $130.0bn, plus or minus 3%, with no data-centre compute revenue from
@@ -493,8 +508,7 @@ MACRO = {
     # v152: DECEMBER'S FIRST READ (4 Dec), MISSED BY v148-v151 and found by the edition check: 55.7, a ten-month high and
     # the best since February, from 51.5, against 53 expected; year-ahead inflation expectations 3.5% from 3.7%, long-run
     # 3.2% from 3.3% (Advisor Perspectives; the Rio Times; FXBrokerTrust; FinanceTrendWire). The final is due 18 Dec.
-    "us_umich_nov": 51.5, "us_umich_dec_prelim": 55.7,
-    "us_umich_dec_infl_1y": 3.5, "us_umich_nov_infl_1y": 3.7,
+    "us_umich_nov": 51.5,
     # v155: DECEMBER'S FINAL (18 Dec): 56.4, up from the 55.7 first read and November's 51.5, the highest since February;
     # current conditions 52.9, expectations 58.7; year-ahead inflation expectations 3.5%, long-run 3.2% from 3.3%; still under
     # February's reading before the war (stockanalysis.com; Advisor Perspectives; US News America; the Company Chronicle).
@@ -668,7 +682,10 @@ MACRO = {
     # Reuters, via AOL; Central Banking; MLQ). NewsLantern's "held at 3%" is not carried.
     # v136: Philippine November inflation is due on 4 Dec (the PSA's 2026 calendar; Philstar, 29 Nov), BSP seeing 7.2-8.2%
     # (Philstar; Astig.ph). US November CPI is due on 10 Dec at 8:30 ET (the BLS schedule, via FedRateCalc and ChartWatch).
-    "bsp_nov_cpi_fcst_lo": 7.2, "bsp_nov_cpi_fcst_hi": 8.2,
+    # v157: BSP's range for DECEMBER (29 Dec): 6.1-7.1%; the PSA publishes on 5 Jan (GMA; BusinessWorld; BusinessMirror).
+    "bsp_dec_cpi_fcst_lo": 6.1, "bsp_dec_cpi_fcst_hi": 7.1, "ph_cpi_dec_release": "2027-01-05",
+    # v157: the 2027 budget, P7.2tn, was ratified on 23 Dec and is to be signed on 4 Jan, so the year opens on a reenacted one
+    # (the Inquirer; Philstar; the Manila Times).
     # The headline decelerated for a fourth month, but the largest single food
     # component went the other way and hard. The peso sleeve's real-carry argument
     # rests on a FIFTH deceleration; a staple re-accelerating 2.3pp in one month is
@@ -693,7 +710,7 @@ MACRO = {
     # v145: PH NOVEMBER CPI (PSA, 4 Dec, 9:00 PHT - 01:00 UTC, before Manila's 4 Dec session): 7.4% from 7.8%, inside BSP's
     # 7.2-8.2% range and under the 7.6% a Manila Times poll expected; core 5.4%, unchanged; transport 16.1% from 20.1%,
     # 65.7% of the slowdown; January-November 5.8% (PSA; Philstar; the Tribune; the Manila Times; Rappler).
-    "ph_cpi_nov": 7.4, "ph_core_cpi_nov": 5.4, "ph_cpi_nov_transport": 16.1, "ph_cpi_nov_poll": 7.6,
+    "ph_cpi_nov": 7.4, "ph_core_cpi_nov": 5.4, "ph_cpi_nov_transport": 16.1,
     # THE PESO (BAP close). Spot and the record are separate inputs: the record moves one way, spot does not (a dated record
     # conflated with a moving level kept "another record low" on the page for five days in September). A wire story dated
     # the 15th reports the 14th's close: the trade date is checked against the publication date. Every close from 2 Sep to
@@ -718,17 +735,21 @@ MACRO = {
     # traded as weak as 64.245 (BusinessWorld, "Peso ends at fresh all-time low as hawkish Fed bets support dollar"; the
     # Tribune, "peso logs 35th record low"). The year's count of records differs again (the Tribune 35th, BusinessWorld 40th),
     # so none is carried. 64.185 + 0.052 = 64.237.
-    "usdphp": 64.237,          # 21 Dec
-    "usdphp_date": "2026-12-21",
-    "usdphp_prev": 64.185,     # 18 Dec
-    "usdphp_prev_date": "2026-12-18",
-    "usdphp_chg": 0.052,
-    "usdphp_record": 64.237,       # 21 Dec close - the weakest close on record (v156)
-    "usdphp_record_date": "2026-12-21",
-    "usdphp_record_prev": 64.195,  # 7 Dec close, the record it passed
-    "usdphp_record_prev_date": "2026-12-07",
-    # The weakest print on record is the 11 Dec intraday 64.25 (GMA; the Manila Times; the Manila Standard), past 27 Oct's
-    # 64.20 and 7 Dec's.
+    # v157: 22 Dec P64.23, 0.7 centavo stronger; 23 Dec P64.222, 0.8 stronger, the last before Christmas (the Tribune); 28 Dec
+    # P64.30, 7.8 weaker, A RECORD-LOW CLOSE past 21 Dec's 64.237 (BusinessWorld, "Peso sinks to new low vs US dollar"; the Manila
+    # Times); 29 Dec P64.28, 2 centavos stronger after trading as weak as 64.485, the weakest on record - the year's last session
+    # (the Manila Bulletin; the Manila Times; astig.ph; the Tribune). 64.237 - 0.007 = 64.23; - 0.008 = 64.222; + 0.078 = 64.30;
+    # - 0.02 = 64.28. The press's 9.34% fall for the year is spot over base; the model's is the loss of value, base over spot.
+    "usdphp": 64.28,           # 29 Dec
+    "usdphp_date": "2026-12-29",
+    "usdphp_prev": 64.30,      # 28 Dec
+    "usdphp_prev_date": "2026-12-28",
+    "usdphp_chg": -0.02,
+    "usdphp_record": 64.30,        # 28 Dec close - the weakest close on record (v157)
+    "usdphp_record_date": "2026-12-28",
+    "usdphp_record_prev": 64.237,  # 21 Dec close, the record it passed
+    "usdphp_record_prev_date": "2026-12-21",
+    "usdphp_29dec_low": 64.485,    # 29 Dec's weakest trade, the weakest on record
     # 24, not 23. BusinessWorld counted 62.625 (8 Sep) as the 23rd record of 2026
     # and 62.68 (11 Sep) as the 24th; this model had the count attached to the
     # level below it from launch until 2026-09-19. It is carried as-of the 11 Sep
@@ -756,15 +777,18 @@ MACRO = {
     # v155: 18 Dec +37.07 (+0.67%) to 5597.12 on foreign buying around FTSE's rebalancing and hopes BSP will pause, 88
     # gainers to 105 decliners (the Tribune; Malaya Business Insight; the Inquirer). 5560.05 + 37.07 = 5597.12.
     # v156: 21 Dec -69.49 (-1.24%) to 5527.63 in thin holiday trade, on worries over the 2027 budget and the weak peso (the
-    # Tribune; the Manila Bulletin; the Inquirer; BusinessWorld). 5597.12 - 69.49 = 5527.63. The exchange is shut on 24, 25, 30
-    # and 31 Dec.
-    "psei": 5527.63, "psei_chg_pts": -69.49, "psei_chg_pct": -1.24,
-    "psei_date": "2026-12-21",
+    # Tribune; the Manila Bulletin; the Inquirer; BusinessWorld). 5597.12 - 69.49 = 5527.63.
+    # v157: 22 Dec +67.62 (+1.22%) to 5595.25; 23 Dec +67.42 (+1.20%) to 5662.67 (the Tribune); 28 Dec +33.60 (+0.59%) to
+    # 5696.27 (the Tribune; the Manila Times has +33.42); 29 Dec +28.78 (+0.51%) to 5725.05, a fourth straight rise, 2026's last
+    # session and the lowest year-end since 2011 (the Tribune; the Manila Bulletin; the Manila Times; astig.ph). The exchange is
+    # shut on 30 and 31 Dec. 5527.63 + 67.62 = 5595.25; + 67.42 = 5662.67; + 33.60 = 5696.27; + 28.78 = 5725.05.
+    "psei": 5725.05, "psei_chg_pts": 28.78, "psei_chg_pct": 0.51,
+    "psei_date": "2026-12-29", "psei_yearend_low_since": 2011,
     "psei_4dec_chg_pct": -1.74,
     "psei_2dec_chg_pct": -0.52,
     "psei_1dec_chg_pct": -0.78,
     "psei_27nov_chg_pct": 2.22, 
-    "psei_prev": 5597.12,
+    "psei_prev": 5696.27,
     # PH T-BILLS carry their AUCTION date (from 24 Sep: the build's 2 Sep rates sat 22 days and ~30bp stale under the page's
     # own date, called "the live curve"). Every auction from 21 Sep to 1 Dec, each chained off the one before, with its
     # disputes, is in the changelog (v1-v151); treasury.gov.ph is blocked here, so the papers are read.
@@ -773,11 +797,14 @@ MACRO = {
     # P59.05bn of tenders, as November's inflation slowed.
     # v154: 14 Dec auction, the last of 2026 (BusinessWorld, "T-bill yields drop as market sees small BSP hike"; BusinessMirror;
     # the Manila Bulletin; Context.ph): 6.438 (-11.0bp), 6.643 (-8.7bp), 6.861 (-9.7bp), each chaining off 7 Dec; P17bn
-    # awarded against a P15bn plan on P52.1bn of tenders. The next auction is in January (ph_tbill_next_auction).
+    # awarded against a P15bn plan on P52.1bn of tenders. The next is on 4 Jan (v157: the
+    # Bureau of the Treasury's first-quarter schedule; BusinessWorld and the Manila Bulletin, 22 Dec: P1.34tn to be raised at home
+    # in the quarter, P780bn of it in bills), so the 14 Dec yields are the newest there are.
     "ph_tbill_91": 6.438, "ph_tbill_182": 6.643, "ph_tbill_364": 6.861,
     "ph_tbill_prev": [6.548, 6.730, 6.958],       # 7 Dec auction
     "ph_tbill_chg_bp": [-11.0, -8.7, -9.7],       # as reported
     "ph_tbill_date": "2026-12-14",
+    "ph_tbill_next_auction": "2027-01-04",
     "ph_tbill_cadence_d": 7,                      # BTr auctions T-bills weekly
     # THE PESO BOND FUNDS WERE REMOVED 2026-10-21 (owner: "remove from the lists and
     # portfolio allocations the atram long term and medium term peso bond"). Their
@@ -900,7 +927,7 @@ MACRO = {
     # RE-RUN 18 Dec 2026 (v154) after the VIX board's re-quote lowered every fund's volatility: US Equity Opportunity at the
     # listed 1.20% now takes 10% of B (5% until v153); Global Infra at 1.00% 10% of A (15%), at 1.10% 5% of A (10%) and 10% of
     # B (15%); the other 13 recorded figures came back identical. The live picks reproduce (A 7.3% / -24.9%, B 7.19% / -24.8%).
-    "useq_w_a_listed": 10, "useq_w_b_listed": 10, "useq_w_a_peer": 0, "useq_w_b_peer": 0,
+    "useq_w_a_listed": 15, "useq_w_b_listed": 10, "useq_w_a_peer": 5, "useq_w_b_peer": 0,   # v157: 15 / 10 / 5 / 0 on the re-quoted curve (10 / 10 / 0 / 0 from v154)
     # RE-RUN 2026-10-30 on the 30 Oct inputs (v84): every weight below came back identical.
     # (Portfolio C's weights in these runs - useq_w_c_*, gbi_w_c_*, amip_w_c_alt, ginf_w_c_alt and
     # ginf_cagr_c_alt - RETIRED in v101 with C itself.)
@@ -914,7 +941,7 @@ MACRO = {
     # Bond Income's at its target's retail 1.59% charge - 20% of A (25%) and none of B (20%); D 10% as before.
     # The live picks reproduce (A 7.31% / -24.9%, B 7.20% / -24.9%, D 7.25% / -24.8%).
     "gbi_w_a_low": 55, "gbi_w_b_low": 55,
-    "gbi_w_a_high": 15, "gbi_w_b_high": 5,
+    "gbi_w_a_high": 10, "gbi_w_b_high": 0,   # v157: 15 and 5 until then
     # ASIA EQUITY OPPORTUNITY's mandate floor, as its look-through note quotes it (v92: the note's
     # "70%" had been traced only by coincidence, to two unrelated inputs since retired).
     "aseq_mandate_div_min_pct": 70,
@@ -926,8 +953,8 @@ MACRO = {
     # The run (heldout_sens, 16 Nov - v107's forecasts - at the live budget and rule): the fund's net on
     # the 1/3/5/10-year view at each alternative, its weight in A and B, and their CAGRs on their own views.
     "ginf_net_alt": [7.06, 6.96],
-    "ginf_w_a_alt": [10, 5], "ginf_w_b_alt": [15, 10],
-    "ginf_cagr_a_alt": [7.26, 7.26], "ginf_cagr_b_alt": [7.16, 7.15],
+    "ginf_w_a_alt": [15, 5], "ginf_w_b_alt": [20, 15],        # v157's run, on the re-quoted curve
+    "ginf_cagr_a_alt": [7.32, 7.31], "ginf_cagr_b_alt": [7.21, 7.20],
     # OTHER TARGET-CHARGE FIGURES FOUND IN v93, recorded beside the charges carried (TARGET_CHECKS):
     "aseq_target_alt": 1.82,          # Investing.com, an HKD class, undated (one source)
     "aseq_mgmt_fee": 1.5,             # J.P. Morgan's HK factsheet, end-Aug 2026
@@ -948,14 +975,15 @@ MACRO = {
     "phmm_trust_fee": 0.50,           # the A class (uitf.com.ph; GCash's fee page); 0.58 all-in on the KIIDS
     "ginf_target_am2osgd": 1.86,      # HSBC's own factsheet, AM2OSGD class, 30 Sep 2026
     "geo_target_at_alt": 1.90,        # Investing.com's AT USD expenses (Citywire 1.95)
-    # v156 (22 Dec), THE WEEK'S FULL CHECK: each feeder's 1-year peso return from uitf.com.ph's daily table at 16 Dec (read
-    # through search; ATRAM's own page has the same 12.99 for Asia Equity). It is the unit price's change: a paying fund's
-    # payouts leave the price and are not counted. Nasdaq Equity Income launched in 2026 and has none; its unit price, 95.28 on
-    # 16 Dec, is 4.72% under its launch price. v153's set, to 9 Dec, is in the changelog.
-    "feeder_1y_date": "2026-12-16",
-    "feeder_1y": {"ATRASEQ": 12.99, "ATRGTEC": 14.60, "ATRGLDV": 15.97, "ATRGHCP": 13.68, "M_GINF": 18.05,
-                  "M_GCT": -9.91, "ATRAMIP": 11.63, "M_GEO": 5.69, "M_GALL": 6.70},
-    "gldv_feeder_usd_1y": 6.62, "gtec_feeder_usd_1y": 4.55, "qiap_unit_chg_pct": -4.72,
+    # v157 (30 Dec), THE WEEK'S FULL CHECK: each feeder's 1-year peso return from uitf.com.ph's daily table at 22 Dec (read
+    # through search). It is the unit price's change: a paying fund's payouts leave the price and are not counted. Nasdaq Equity
+    # Income launched in 2026 and has none; its unit price, 100.51 on 22 Dec, is 0.51% over its launch price (its dollar class,
+    # 0.9196, carried by the peso's fall since launch, gives about the same). v156's set, to 16 Dec, is in the changelog, and with
+    # it Global Technology's dollar class (gtec_feeder_usd_1y), which the 22 Dec table did not show.
+    "feeder_1y_date": "2026-12-22",
+    "feeder_1y": {"ATRASEQ": 14.14, "ATRGTEC": 19.03, "ATRGLDV": 18.33, "ATRGHCP": 13.92, "M_GINF": 23.09,
+                  "M_GCT": -7.51, "ATRAMIP": 12.32, "M_GEO": 9.34, "M_GALL": 9.08},
+    "gldv_feeder_usd_1y": 8.40, "qiap_unit_chg_pct": 0.51,
     # v156: GLOBAL DIVIDEND'S 1-YEAR TEST, run for the first time. The target's Y-Acc-USD class returned 15.1% in dollars to 30
     # Nov (Fidelity's factsheet; its price, $42.93, against $37.29 on 28 Nov 2025, Cbonds, is +15.1%); the feeder 21.01% in
     # pesos to 27 Nov, the last session before a holiday (DragonFi); the peso went from P58.76 (27 Nov 2025, the BAP's close,
@@ -978,13 +1006,12 @@ MACRO = {
     # Nasdaq Equity Income's target charge as confirmed in v93 (justETF; Fidelity UK): the
     # forecast's fee_target must equal it while the check reads "confirmed".
     "qiap_target_confirmed": 0.35,
-    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-22",
+    "heldout_run_cap": 25.0, "heldout_run_tie": 0.0, "heldout_run_date": "2026-12-30",
     # ASIAN MULTI-ASSET INCOME'S DISPUTED TRUST FEE (v75 CLAIMS; on the page from v77): ATRAM's
     # page has 1.50%, carried; the October 2025 KIID and uitf.com.ph 1.20%. Re-run 2026-10-28
-    # (heldout_sens.run_refee) under the maximum-growth rule at 25%: the fund's net rises
-    # 0.30pp, and A holds 35% of it (7.39% on its 10-year view), B 20% (7.26%; 30% before v107) -
-    # against 20% and none at 1.50%. Results of a run, at the run's budget and rule above.
-    "amip_trust_alt": 1.20, "amip_w_a_alt": 35, "amip_w_b_alt": 25,
+    # (heldout_sens.run_refee) under the maximum-growth rule at 25%: the fund's net rises 0.30pp. v157's run: A holds 30% of it
+    # (7.43% on its 10-year view), B 25% (7.31%), against 15% each at 1.50%. Results of a run, at the run's budget and rule above.
+    "amip_trust_alt": 1.20, "amip_w_a_alt": 30, "amip_w_b_alt": 25,   # v157: A 35 until then
     # BRENT NOW CARRIES ITS OWN DATE, which it never had - the date lived in this
     # comment, so nothing could check the level's age or say a session was missing.
     # That is the same gap the 10-year had, and the 10-year's cost two days of a
@@ -1091,11 +1118,17 @@ MACRO = {
         # v156: 21 Dec $90.61, +$0.59 (+0.66%), as more ships were hit in and around the Strait (Reuters, via MarineLink; Rigzone,
         # on Bloomberg; Global Oil Shock). 90.02 + 0.59 = 90.61.
         ("2026-12-21", 90.61),
+        # v157: 22 Dec $93.90, +$3.29 (+3.63%), as attacks spread to tankers off Iraq and the UAE (Edge Consultancy; GazeWire; Oil &
+        # Gas Middle East); 23 Dec $90.65, -$3.25 (-3.46%) (FinanceFeeds; Admiral Markets); 24 Dec $90.80, +$0.15 (Nation
+        # Thailand; Edge Consultancy); 28 Dec $90.15, -$0.65 (The Circuitry; Eastern Herald); 29 Dec $89.37, -$0.78 (-0.87%)
+        # (Nation Thailand; Edge Consultancy), March at $87.18. 90.61 + 3.29 = 93.90; - 3.25 = 90.65; + 0.15 = 90.80; - 0.65 =
+        # 90.15; - 0.78 = 89.37. FEBRUARY'S LAST TRADE IS 30 DEC (brent_last_trade): March is the front month from 31 Dec.
+        ("2026-12-22", 93.90),
+        ("2026-12-23", 90.65),
+        ("2026-12-24", 90.80),
+        ("2026-12-28", 90.15),
+        ("2026-12-29", 89.37),
     ],
-    # v152: 9 Dec's Brent settled at $89.70 by the chain (above); the other three reads stay. WTI's 9 Dec $82.35 (PrimeXBT)
-    # is against The Circuitry's 10 Dec "down 10 cents" to $81.91, which puts it at $82.01; neither is carried.
-    "brent_disputed_9dec": [90.10, 90.41, 90.62], "wti_disputed_9dec": [82.01, 82.35],
-    "brent_wk_best_date": "2026-12-18",   # v155: "its biggest weekly gain in two months" (Energy News Beat), said of this week only
     "brent_low_since": "August", "brent_low_since_date": "2026-12-15",   # v154: 15 Dec's, below 11 Dec's (Nation Thailand; The Private Banker: "since August 6")
     # ACROSS A ROLL the reported move is off the NEW contract's prior settle, which
     # is not in the front-month series. Carried here, dated by the session it is the
@@ -1133,7 +1166,7 @@ MACRO = {
                              "2026-10-28": 1.3, "2026-11-10": -1.17, "2026-11-12": 3.3},
     # A MOVE REPORTED IN CENTS (v84) is carried in cents, not turned into a percentage no
     # source printed: CNBC's 29 Oct "fell 44 cents". Each must land on the settle exactly.
-    "brent_reported_pts": {"2026-12-21": 0.59, "2026-12-18": 0.36, "2026-12-17": 3.48, "2026-12-16": 3.01, "2026-12-15": -1.61, "2026-12-14": 0.01, "2026-12-11": -5.41, "2026-12-10": 0.48, "2026-12-09": -1.05, "2026-12-08": 0.86, "2026-12-07": -1.74, "2026-12-04": -1.31, "2026-12-03": -2.39, "2026-12-02": 0.54, "2026-12-01": 4.35, "2026-11-30": 0.22, "2026-11-27": -1.13, "2026-11-26": 1.96, "2026-11-25": 3.21, "2026-11-24": 2.03, "2026-11-23": -3.20, "2026-11-20": 0.59, "2026-11-19": 0.03, "2026-11-18": -1.19, "2026-11-17": 0.70,
+    "brent_reported_pts": {"2026-12-29": -0.78, "2026-12-28": -0.65, "2026-12-24": 0.15, "2026-12-23": -3.25, "2026-12-22": 3.29, "2026-12-21": 0.59, "2026-12-18": 0.36, "2026-12-17": 3.48, "2026-12-16": 3.01, "2026-12-15": -1.61, "2026-12-14": 0.01, "2026-12-11": -5.41, "2026-12-10": 0.48, "2026-12-09": -1.05, "2026-12-08": 0.86, "2026-12-07": -1.74, "2026-12-04": -1.31, "2026-12-03": -2.39, "2026-12-02": 0.54, "2026-12-01": 4.35, "2026-11-30": 0.22, "2026-11-27": -1.13, "2026-11-26": 1.96, "2026-11-25": 3.21, "2026-11-24": 2.03, "2026-11-23": -3.20, "2026-11-20": 0.59, "2026-11-19": 0.03, "2026-11-18": -1.19, "2026-11-17": 0.70,
                            "2026-11-16": -3.40, "2026-11-13": 0.02, "2026-10-29": -0.44, "2026-10-30": 2.76, "2026-11-02": -8.66,
                            "2026-11-03": -1.17, "2026-11-04": -8.98, "2026-11-05": 3.67,
                            "2026-11-06": 0.03, "2026-11-09": -5.75, "2026-11-11": 1.27},
@@ -1269,8 +1302,11 @@ MACRO = {
     # nearer settle in two sources). Thursday 18 Dec 2025 is the exact anniversary, February then as now: the February contract
     # "gained 14 cents" to settle at $59.82 on talk of Russian sanctions and a US blockade of Venezuelan tankers (Reuters, via
     # Yahoo Finance and AOL; Xinhua, via The Star).
-    "brent_yr_ago": 59.82,
-    "brent_yr_ago_date": "2025-12-18",
+    # RE-ANCHORED 2026-12-30 (v157): with the 29 Dec 2026 settle carried, the 18 Dec 2025 base sat eleven days off. Monday 29 Dec
+    # 2025 is the exact anniversary, February then as now: Brent settled $1.30 (2.1%) higher at $61.94 on Russia-Ukraine tension
+    # and worry over Middle East supply (PFL's daily report; Yahoo Finance's BZ=F history; Reuters, via Investing.com).
+    "brent_yr_ago": 61.94,
+    "brent_yr_ago_date": "2025-12-29",
     "brent_yr_ago_bound_d": 3,
     # HORMUZ. Two different things get measured here and they do not agree, so both
     # are carried. VESSEL COUNTS differ ~5x across sources because they count
@@ -1297,8 +1333,8 @@ MACRO = {
     # REFRESHED 2026-11-29 (v136), on the 15 Nov reading's 14-day bound: PortWatch's newest published day is 22 Nov, 1
     # transit against the 85 baseline, 2.7 a day over the week to it (the Straits Daily Brief, 28 Nov; hormuz.now's
     # traffic page). Elestrecho's 3 a day for the week is another measure.
-    "hormuz_transits": 1,          # v155: IMF PortWatch, 13 Dec - 1 transit against the 85 baseline (straits.live; hormuz.now's FAQ, "latest: 13 December"); 2 on 6 Dec (v150)
-    "hormuz_transits_date": "2026-12-13",
+    "hormuz_transits": 3,          # v157: IMF PortWatch, 20 Dec - 3 transits against the 85 baseline (Global Oil Shock; straits.live); 1 on 13 Dec (v155)
+    "hormuz_transits_date": "2026-12-20",
     # v145: CENTCOM's count of commercial vessels its forces have turned back from Iran's ports under the blockade (Gulf News,
     # 4 Dec); the New York Times' count (2 Dec, citing US officials) of ships hit leaving the Strait under US escort in the
     # second half of November, which the Pentagon disputes (Gulf News; Business Standard; National Security Journal).
@@ -1364,6 +1400,11 @@ MACRO = {
     # Yahoo). JPMorgan's 15 mb/d for September-November is another measure (Rigzone, 21 Dec).
     "hormuz_crude_kpler": 9.9, "hormuz_crude_kpler_week": "2026-12-16", "hormuz_kpler_oct_pct": 82,
     "gulf_exports_kpler": 23,
+    # v157: KPLER'S MONTH TO 21 DEC, about 11.7 mb/d, 68% of pre-war (BBC Verify, via Yahoo News; Quartz; Hellenic Shipping News):
+    # the week to 16 Dec was a low, not the level. No newer week is in two sources - 11.9 mb/d and 70% for the seven days to 22
+    # Dec is one tracker's (Global Energy Flow), and 15.7 mb/d for the week to 17 Dec another outlet's, on another basis.
+    "hormuz_kpler_month": 11.7, "hormuz_kpler_month_pct": 68, "hormuz_kpler_month_to": "2026-12-21",
+    "ships_hit_wk_20dec": 13,      # v157: vessels attacked on 14-20 Dec, a weekly record (BBC Verify, on UKMTO's reports)
     # The October attacks on Gulf shipping and Saudi sites, and the casualty counts, are in the changelog (v1-v151).
     # BusinessWorld poll (20 Oct, "Inflation risks to keep BSP hawkish"): 20 of 22
     # analysts expect +25bp to 5.25% on 22 Oct, the other two +50bp.
@@ -1409,8 +1450,8 @@ MACRO = {
     # RE-QUOTED 2026-10-10 to the 5 Oct settlements - see vix_futs_levels.
     # RE-QUOTED 2026-10-21 to the 20 Oct settlements - see vix_futs_levels.
     # RE-QUOTED v117 (2026-11-21) to the 19 Nov settlements - see vix_futs_levels.
-    # RE-QUOTED v154 (2026-12-18) to the 15 Dec settlements - see vix_futs_levels.
-    "vix_spot": 25.40,         # 15 Dec close - the curve's own spot
+    # RE-QUOTED v157 (2026-12-30) to the 22 Dec settlements - see vix_futs_levels.
+    "vix_spot": 17.35,         # 22 Dec close - the curve's own spot
     # AN INDEPENDENT READ ON THE SAME SHAPE. VIX3M is a market-published constant-
     # maturity 3-month implied vol - it is not an input to the bootstrap, so the
     # ratio it implies is a free test of whether the forward-variance integration
@@ -1439,11 +1480,9 @@ MACRO = {
     # Options Analysis Suite's term structure, VIX9D 29.26, VIX 28.44, VIX3M 27.03, VIX6M 26.85) - the same
     # close as the re-quoted strip, the curve inverted from nine days to six months. Yahoo's 28.09 for
     # 20 Nov is in one source and has no strip beside it.
-    # RE-READ v154: VIX3M 25.83 at the 15 Dec close, the same close as the re-quoted strip, with a published VIX/VIX3M ratio of
-    # 0.983 that reproduces from 25.40 / 25.83 (VIXChart, citing Cboe) - ONE SOURCE: thetrading.tools has the VIX/VIX3M curve
-    # in contango that close but prints no level, and squawkflow's 25.06 is 14 Dec's. Carried for the test, not quoted as a
-    # market figure. v117's 19 Nov pair (27.03 at a 28.44 spot, VIX6M 26.85) is in the changelog.
-    "vix3m": 25.83, "vix3m_spot": 25.40, "vix3m_date": "2026-12-15",
+    # RE-READ v157: VIX3M 20.13 at the 22 Dec close, the same close as the re-quoted strip (FRED's VXVCLS), which reproduces the
+    # published VIX/VIX3M ratio of 0.8619 from 17.35 (thetrading.tools). v154's 15 Dec pair (25.83 at 25.40) is in the changelog.
+    "vix3m": 20.13, "vix3m_spot": 17.35, "vix3m_date": "2026-12-22",
     # SPOT HISTORY, newest last. This replaced a sprawl of one-off fields -
     # vix_latest / vix_next_close / vix_prev_close / vix_prev / vix_spike - that had
     # grown around a single two-day episode and did not generalise: adding the
@@ -1545,6 +1584,16 @@ MACRO = {
         # v156: 21 Dec 17.00, -0.39 (-2.24%), as the S&P rose a fourth straight day (AD HOC News; StockMarketWatch's digest;
         # Yahoo Finance's quote). 17.39 - 0.39 = 17.00.
         ("2026-12-21", 17.00),
+        # v157: 22 Dec 17.35, +0.35 (+2.06%), as chips fell (AD HOC News, correcting its 17.30; Nasdaq.com; Investing.com); 23 Dec
+        # 15.68, -1.67 (-9.63%), under 4 Nov's 16.61 (TheStreet; Investing.com; VistaShares); 24 Dec 14.82, -0.86 (-5.48%), the
+        # lowest close since 22 Sep (AD HOC News; Investing.com; Macrotrends); 28 Dec 15.43, +0.61 (+4.12%) (AD HOC News, correcting
+        # its 15.62; StockMarketWatch); 29 Dec 15.55, +0.12 (+0.78%) (Swingfolio; StockMarketWatch). 17.00 + 0.35 = 17.35; - 1.67 =
+        # 15.68; - 0.86 = 14.82; + 0.61 = 15.43; + 0.12 = 15.55.
+        ("2026-12-22", 17.35),
+        ("2026-12-23", 15.68),
+        ("2026-12-24", 14.82),
+        ("2026-12-28", 15.43),
+        ("2026-12-29", 15.55),
     ],
     # EACH SESSION'S REPORTED MOVE, at the precision it was reported. The series
     # above was self-checking only in a comment ("each day's percentage move must
@@ -1571,7 +1620,7 @@ MACRO = {
         "2026-11-06": -9.01, "2026-11-09": -22.31, "2026-11-10": -2.31,
         "2026-11-11": -10.12, "2026-11-12": 6.92, "2026-11-13": 3.21,
         "2026-11-16": 18.70, "2026-11-17": 11.13, "2026-11-18": -3.53, "2026-11-19": 15.80,
-        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3, "2026-12-02": -4.57, "2026-12-03": 0.44, "2026-12-04": 17.39, "2026-12-07": 7.34, "2026-12-08": -6.15, "2026-12-09": -5.04, "2026-12-10": 26.53, "2026-12-11": -11.36, "2026-12-14": 5.85, "2026-12-15": 3.21, "2026-12-16": -6.42, "2026-12-17": -14.26, "2026-12-18": -14.67, "2026-12-21": -2.24,
+        "2026-11-20": 26.20, "2026-11-23": -25.83, "2026-11-24": -0.98, "2026-11-25": 7.32, "2026-11-27": -15.8, "2026-11-30": -7.77, "2026-12-01": -12.3, "2026-12-02": -4.57, "2026-12-03": 0.44, "2026-12-04": 17.39, "2026-12-07": 7.34, "2026-12-08": -6.15, "2026-12-09": -5.04, "2026-12-10": 26.53, "2026-12-11": -11.36, "2026-12-14": 5.85, "2026-12-15": 3.21, "2026-12-16": -6.42, "2026-12-17": -14.26, "2026-12-18": -14.67, "2026-12-21": -2.24, "2026-12-22": 2.06, "2026-12-23": -9.63, "2026-12-24": -5.48, "2026-12-28": 4.12, "2026-12-29": 0.78,
     },
     # 28 Sep WITHHELD: two reports, 16.07 ("+1.20, +8.07%") and 16.30 ("+1.43,
     # +9.62%), and BOTH reproduce from 14.87 - the chain cannot choose, and one
@@ -1634,7 +1683,7 @@ MACRO = {
     # banks and tech sliding after an early rally (the Bell Recap; the AP's tally, via CT Post; Portfolio Terminal). 15 Dec:
     # S&P -91.12 (-1.30%) to 6893.46, its lowest close since 13 Apr; Nasdaq -202.32 (-0.87%) to 23106.43; Dow -786.04 (-1.62%)
     # to 47713.51, its fifth straight fall, erasing its 2026 gain, on the hot core PPI and AI financing; Oracle +9.86% on its
-    # results (Swingfolio; DeanFi; Vistap Global; investingLive). One print has the Dow at 47718.78 (us_disputed_15dec).
+    # results (Swingfolio; DeanFi; Vistap Global; investingLive). One print has the Dow at 47718.78.
     # 16 Dec: S&P +80.62 (+1.17%) to 6974.08; Nasdaq +342.07 (+1.48%) to 23448.50; Dow +202.91 (+0.43%) to 47916.42, the chip
     # stocks half the S&P's gain on Micron's Apple deal (Portfolio Terminal; Swingfolio; HDFC Sky; Eurasia Business News);
     # 6973.31 and 47914.16 are other prints, and Nasdaq.com's 6974.07 is settled by 17 Dec's reported +222.52. 17 Dec: S&P
@@ -1651,13 +1700,22 @@ MACRO = {
     # joined the Nasdaq 100; Nasdaq +129.10 (+0.52%) to 25017.28; Dow +225.20 (+0.45%) to 49799.83 (CEO Economy; Swingfolio;
     # StockMarketWatch; the AP, via WPTF; CNBC). 7301.33 + 47.83 = 7349.16; 24888.18 + 129.10 = 25017.28; 49574.63 + 225.20 =
     # 49799.83.
-    "equity_date": "2026-12-21",
-    "spx_close": 7349.16, "spx_chg_pct": 0.66, "spx_chg_pts": 47.83,
-    "nasdaq_close": 25017.28, "nasdaq_chg_pct": 0.52, "nasdaq_chg_pts": 129.10,
-    "dow_close": 49799.83, "dow_chg_pct": 0.45, "dow_chg_pts": 225.20,
+    # v157: 22 Dec S&P -31.09 (-0.42%) to 7318.07, ending the four-day run, chip stocks down 4.57% after S&P cut Nvidia's credit
+    # rating; Nasdaq -271.30 (-1.08%) to 24745.98; Dow -18.60 (-0.04%) to 49781.23 (CEO Economy; Yahoo Finance). 23 Dec S&P
+    # +60.37 (+0.82%) to 7378.44, Nasdaq +282.98 (+1.14%) to 25028.96, Dow +325.23 (+0.65%) to 50106.46 (Portfolio Terminal;
+    # Investrade). 24 Dec, an early close: S&P +52.49 (+0.71%) to 7430.93, Nasdaq +158.19 to 25187.15, Dow +432.69 to 50539.15, a
+    # second straight weekly gain on the US-China truce (Yahoo Finance; Nasdaq.com). 28 Dec S&P -11.96 (-0.16%) to 7418.97,
+    # Nasdaq -96.52 (-0.38%) to 25090.63, Dow -57.23 (-0.11%) to 50481.92 (Portfolio Terminal; Swingfolio; the AP). 29 Dec S&P
+    # -25.57 (-0.34%) to 7393.40, Nasdaq -154.30 (-0.61%) to 24936.33, Dow -25.98 (-0.05%) to 50455.94, big technology leading
+    # the fall as long yields rose (the AP, via Yahoo Finance; Swingfolio; StockMarketWatch; CNBC). Each session's move is the
+    # difference of its two closes; 7431.10 and 50538.62 are other prints of 24 Dec (us_disputed_24dec).
+    "equity_date": "2026-12-29",
+    "spx_close": 7393.40, "spx_chg_pct": -0.34, "spx_chg_pts": -25.57,
+    "nasdaq_close": 24936.33, "nasdaq_chg_pct": -0.61, "nasdaq_chg_pts": -154.30,
+    "dow_close": 50455.94, "dow_chg_pct": -0.05, "dow_chg_pts": -25.98,
+    "us_disputed_24dec": [7431.10, 50538.62],
     "spx_15dec": 6893.46, "spx_15dec_chg_pct": -1.30,   # 15 Dec under its own keys, for its prose
     "spx_15dec_low_since": "13 Apr",          # the lowest close since (Swingfolio; DeanFi)
-    "us_disputed_15dec": [47718.78], "spx_up_streak": 4,   # v156: straight rises to equity_date (CNBC; CEO Economy)
     "nvda_17dec_chg_pct": 11.9, "anthropic_nvda_debt_bn": 17,   # the Motley Fool; TipRanks; Stocks Down Under, on Bloomberg
     "nvda_10q_filed": "2026-12-09",
     "spx_7dec_chg_pct": -1.02, "nasdaq_7dec_chg_pct": -1.49,
@@ -1665,16 +1723,14 @@ MACRO = {
     # would delay its 10-Q, taking the five extra days the rule allows, while it reviews senior managers' relationships not
     # reported under its conflict-of-interest policy, Jensen Huang's among them. The Nasdaq's 4 Dec move under its own key.
     "nasdaq_4dec_chg_pct": -2.37,
-    "nvda_10q_due_extended": "2026-12-09",
     # v152: BROADCOM'S FOURTH QUARTER (9 Dec, after the close): revenue $35.44bn against $34.88bn expected, AI chip sales
     # +245% to $22.3bn; first-quarter guidance $38.7bn against $37.2bn (LSEG) (CNBC; Quartz; Zacks). Up nearly 9% on 11 Dec
     # (the Motley Fool; Yahoo Finance).
-    "avgo_q4_rev_bn": 35.44, "avgo_q4_rev_consensus_bn": 34.88, "avgo_ai_rev_bn": 22.3, "avgo_ai_rev_yoy": 245,
-    "avgo_q1_guide_bn": 38.7, "avgo_q1_guide_consensus_bn": 37.2,
+    "avgo_q4_rev_bn": 35.44, "avgo_q4_rev_consensus_bn": 34.88, "avgo_ai_rev_yoy": 245,
     # v154: ORACLE'S FISCAL SECOND QUARTER (14 Dec, after the close; Oracle's release; SiliconANGLE; stockanalysis.com): revenue
     # +38% to $22.1bn against about $21.3bn expected; cloud +80% to $14.3bn, infrastructure +146% to $10.0bn; remaining
     # performance obligations $638bn, from $664bn, against $681bn expected. Up 9.86% on 15 Dec (Swingfolio).
-    "orcl_q2_rev_bn": 22.1, "orcl_q2_rev_yoy": 38, "orcl_q2_rev_consensus_bn": 21.3, "orcl_q2_oci_yoy": 146,
+    "orcl_q2_rev_bn": 22.1, "orcl_q2_rev_yoy": 38, "orcl_q2_rev_consensus_bn": 21.3,
     "orcl_q2_rpo_bn": 638, "orcl_q1_rpo_bn": 664,
     # v154: MICRON'S FISCAL FIRST QUARTER (17 Dec, after the close; Investing.com; Seeking Alpha; investingLive): revenue $63.61bn,
     # +366%; adjusted EPS $39.93 against $38.44; second-quarter guidance $66.5-69.5bn against $67.4bn expected; the shares, up
@@ -1700,7 +1756,7 @@ MACRO = {
     # asserted in a sentence. This is the discipline that caught the 10-year's
     # dating error today and the VIX's on 17 Sep: a print that will not reproduce
     # the next session's published move is not a print.
-    "spx_prev": 7301.33, "nasdaq_prev": 24888.18, "dow_prev": 49574.63,   # v156: 18 Dec's closes
+    "spx_prev": 7418.97, "nasdaq_prev": 25090.63, "dow_prev": 50481.92,   # v157: 28 Dec's closes
     # WTI, the front contract by CME's last-trade rule (cl_last_trade): January from 23 Nov, after December expired on 20 Nov.
     # Across a roll the prior is the new contract's own settle. Every settle from 22 Sep to 8 Dec, with each roll, is in the
     # changelog (v1-v151).
@@ -1714,12 +1770,14 @@ MACRO = {
     # v156: 21 Dec, JANUARY'S LAST TRADE: $81.94, +$0.69 (+0.85%) (Reuters, via MarineLink; The Circuitry). 81.25 + 0.69 =
     # 81.94. February, front from 22 Dec, settled at $81.67 (Rigzone, on Bloomberg; Global Oil Shock) or $81.64 (Reuters), its
     # prior for the next roll: the two disagree, so the roll's reported move decides.
-    "wti_settle": 81.94, "wti_chg_pct": 0.85,
-    "wti_low_since": "August", "wti_low_since_date": "2026-12-15",   # DTN; Nation Thailand ("since August 5")
-    "wti_date": "2026-12-21", "wti_contract": "2027-01",
-    "wti_prev": 81.25, "wti_prev_date": "2026-12-18",
+    # v157: FEBRUARY, front since 22 Dec: 23 Dec $81.29 (-3.62%), 24 Dec $80.93, -$0.36, 28 Dec $79.89, -$1.04 (-1.29%), 29 Dec
+    # $78.93, -$0.96 (-1.20%) (Nation Thailand; Edge Consultancy; The Circuitry). 81.29 - 0.36 = 80.93; - 1.04 = 79.89; - 0.96 =
+    # 78.93.
+    "wti_settle": 78.93, "wti_chg_pct": -1.20,
+    "wti_date": "2026-12-29", "wti_contract": "2027-02",
+    "wti_prev": 79.89, "wti_prev_date": "2026-12-28",
 
-    "wti_expired_contract": "2026-12",
+    "wti_expired_contract": "2027-01",
     # The 2026 low MOVED and this model did not notice for nine days. 14.18 on
     # 17 Aug was widely reported as the year's low at the time, and was carried as
     # such; on 4 Sep the index slid to 13.80 just before the payrolls release and
@@ -1737,19 +1795,17 @@ MACRO = {
     # different measure, and agrees on the shape. The November contract settled on 18 Nov and is off the
     # strip. The 11 Nov and 10 Nov boards' inputs (Saxo's 19.20 / 19.77, Cboe's 19.9067) RETIRED: the note
     # quotes the board carried.
-    # v154 RE-QUOTED, the December contract having settled on 16 Dec: Cboe's 15 Dec settlement has January (VX/F7) at 23.7489
-    # under a 25.40 spot - squawkflow's term-structure page and thetrading.tools' (23.75), each citing Cboe's daily
-    # settlement - with December (VX/Z6) at 24.7431, a day from settling, so in backwardation. February is in neither, and
-    # squawkflow's August (VX/Q7, 23.52) in one, so the strip is January alone; past it the curve reverts to the long run.
-    # The 19 Nov board (December 24.54, January 23.99) is the superseded one below; Saxo's 20 Nov parity read and the two
-    # 8 Dec reads (Beinsure; Saxo) are in the changelog.
-    "vix_futs_levels": [("Jan", 2027, 1, 23.75)],
-    "vix_fut_sep": 23.75,
+    # v157 RE-QUOTED, the 15 Dec board overtaken since 18 Dec: Cboe's 22 Dec settlement has January (VX/F7) at 19.4596 under a
+    # 17.35 spot, in contango (InsiderFinance, 19.46; thetrading.tools, as the settlement before 23 Dec's 19.0050). February is in
+    # neither for that day, so the strip is January alone; past it the curve reverts to the long run. Newer boards are in one
+    # source each and not carried: 23 Dec, January 19.01 and February 19.95 (thetrading.tools); 28 Dec, January 17.86 and
+    # February 18.87 (Cboe's own settlement page). The 15 Dec board (January 23.75) is the superseded one below.
+    "vix_futs_levels": [("Jan", 2027, 1, 19.46)],
+    "vix_fut_sep": 19.46,
     # The superseded board, kept so its error is MEASURED on the page rather than
-    # described: the same VIX3M test is run on it below. Now the 20 Oct strip (v117; the 5 Oct strip until
-    # then - Oct 17.46, Nov 18.14, Dec 18.55, Jan 19.33).
-    "vix_futs_prev_levels": [("Dec", 2026, 12, 24.54), ("Jan", 2027, 1, 23.99)],
-    "vix_futs_prev_date": "2026-11-19",
+    # described: the same VIX3M test is run on it below. Now the 15 Dec strip (v157; the 19 Nov strip until then).
+    "vix_futs_prev_levels": [("Jan", 2027, 1, 23.75)],
+    "vix_futs_prev_date": "2026-12-15",
     "vix_longrun": 19.5,
     "variance_risk_premium": 3.5,
     # IMF WEO, OCTOBER 2026 (13 Oct; the IMF's page; Yahoo Finance UK; EACCNY; Fortune):
@@ -1899,13 +1955,16 @@ MACRO = {
     # the midday break; 5.1% higher on the week (AD HOC News; Edge Consultancy; HK MoneyClub). 59765.96 + 716.39 = 60482.35.
     # v156: 21 Dec +956.41 (+1.58%) to 61438.76, its highest close since 3 Dec, AI and defence shares leading (AD HOC News;
     # Business Recorder, on Reuters; MarketScreener); NordFX's 61,446 is another print. 60482.35 + 956.41 = 61438.76.
-    "nikkei_latest": 61438.76, "nikkei_latest_chg_pct": 1.58, "nikkei_latest_chg_pts": 956.41,
-    "nikkei_latest_date": "2026-12-21", "nikkei_21dec_high_since": "3 Dec",
-    "nikkei_disputed_9dec": [59313.58, 59321.67, 59336.0, 59368.0], "nikkei_8dec_chg_pct": 0.65,
+    # v157: 22 Dec about 61,013 (one source, the BBN Times' headline: not carried); 23 Dec 60196.63; 24 Dec +418.76 (+0.70%) to
+    # 60615.39; 25 Dec -370.35 (-0.61%) to 60245.04 (the Kopi Notes); 28 Dec -297.77 (-0.49%) to 59947.27 (BBN Times; Nikkei
+    # Indexes); 29 Dec +808.54 (+1.35%) to 60755.81 on a chip rebound (AD HOC News; Nikkei Indexes; FRED). 60615.39 - 418.76 =
+    # 60196.63; 60615.39 - 370.35 = 60245.04; - 297.77 = 59947.27; + 808.54 = 60755.81.
+    "nikkei_latest": 60755.81, "nikkei_latest_chg_pct": 1.35, "nikkei_latest_chg_pts": 808.54,
+    "nikkei_latest_date": "2026-12-29", "nikkei_8dec_chg_pct": 0.65,
     "nikkei_3dec_chg_pct": 1.61, "nikkei_4dec_chg_pct": -2.70, 
     "nikkei_2dec_chg_pct": 0.46,
     "nikkei_1dec_chg_pct": 0.47,
-    "nikkei_latest_prev": 60482.35,       # v156: 18 Dec's close
+    "nikkei_latest_prev": 59947.27,       # v157: 28 Dec's close
     # THE KOSPI. Every close from 28 Sep to 9 Dec, chained from the prior, with the prints that disagreed, is in the
     # changelog (v1-v151); 13 and 20 Nov are kept under their own keys for the budget's readings.
     # v152: 10 Dec +90.21 (+1.71%) to 5351.09, after opening 3.1% higher on the Fed's hike, smaller than feared, Samsung
@@ -1929,10 +1988,14 @@ MACRO = {
     # (Seoul Economic Daily; PIQ Markets; AD HOC News). 5150.48 + 139.86 = 5290.34. The day's foreign flows are disputed and
     # not carried. KOREA'S EXPORTS, 1-20 Dec: +83.5% on the year to $78.9bn, chips +237.3% to $39.28bn, both records for the
     # period (the Korea JoongAng Daily; Xinhua).
-    "kospi_latest": 5290.34, "kospi_latest_chg_pts": 139.86, "kospi_latest_chg_pct": 2.72,
-    "kospi_latest_date": "2026-12-21", "kospi_latest_prev": 5150.48, "kospi_21dec_high_since": "10 Dec",
-    "kr_exports_20dec_yoy": 83.5, "kr_chip_exports_20dec_yoy": 237.3, "kr_chip_exports_20dec_bn": 39.28,
-    "kospi_disputed_15dec": [5010.05], "kospi_disputed_17dec": [5153.09], "kospi_disputed_18dec": [5150.36],
+    # v157: 23 Dec +50.03 (+0.97%) to 5223.44, after a 2% fall on the 22nd (the Korea Times; the Korea JoongAng Daily; Seoul
+    # Economic Daily); 24 Dec +22.99 (+0.44%) to 5246.43; 28 Dec -107.34 (-2.05%) to 5139.09 on the US chip curbs (Seoul Economic
+    # Daily; HK MoneyClub); 29 Dec +99.35 (+1.93%) to 5238.44 (HK MoneyClub; KuCoin; Seoul Economic Daily). 5223.44 + 22.99 =
+    # 5246.43; - 107.34 = 5139.09; + 99.35 = 5238.44.
+    "kospi_latest": 5238.44, "kospi_latest_chg_pts": 99.35, "kospi_latest_chg_pct": 1.93,
+    "kospi_latest_date": "2026-12-29", "kospi_latest_prev": 5139.09, "kospi_28dec_chg_pct": -2.05,
+    "kr_chip_exports_20dec_yoy": 237.3,
+    "kospi_disputed_17dec": [5153.09], "kospi_disputed_18dec": [5150.36],
     "kospi_3dec_chg_pct": 3.17, "kospi_4dec_chg_pct": -5.01, 
     # v145: the 4 Dec report (the Wall Street Journal, via the Korea Times and Startup Fortune): OpenAI ended November with
     # revenue running about 20% under its own target; Samsung Electronics and SK Hynix fell more than 6%, SoftBank Group
@@ -1950,7 +2013,12 @@ MACRO = {
     # News; SRN News, on Reuters), and a tanker 8 nautical miles north of Sohar, its crew safe (Middle East Eye). Rubio: the US
     # is "not close" to a deal; Iran: no negotiations with the US (CNBC; CBS News; Press TV). Iran's army claimed another tanker
     # hit a mine east of Hormuz (Press TV), unverified.
-    "tanker_hits_24h_17dec": 8, "ukmto_ships_hit_21dec": 3,
+    # v157: 27 Dec, a Houthi strike hit a power plant at Jeddah, confirmed, and the group claimed Shedgum's gas plant and Jeddah's
+    # container terminal, unverified (Gulf News); 28 Dec, UKMTO: two tankers struck by projectiles off Kumzar and Khasab, a crew
+    # member hurt (GMA, on Reuters), and CENTCOM destroyed an Iranian sea drone laying mines (JNS; Sabq); 29 Dec, the IRGC claimed
+    # three tankers under US air cover hit mines, which the JMIC calls unconfirmed (SBS News; TIPP Insights). Talks: Iran will not
+    # negotiate while the blockade stands (the Khaleej Times); a US offer of direct talks "within days" is Axios's report.
+    "tanker_hits_24h_17dec": 8, "tankers_hit_28dec": 2,
     # v155: the Araghchi hours and Goldman's export estimates (20.4 and 25.2 mb/d) retired with the geopolitics note's trim.
     # v148: 5 Dec, after the close: UKMTO reported a tanker struck by a projectile 18 nautical miles east of Fujairah, its
     # fire put out and the crew safe (Reuters, via gCaptain; Middle East Eye; Armenpress), as the IRGC claimed five tankers
@@ -1966,7 +2034,6 @@ MACRO = {
     "kospi_2dec_chg_pct": 1.22,
     "kospi_1dec_chg_pct": 1.21, 
     "kospi_30nov_chg_pct": 6.21,
-    "vix_disputed_8dec": [21.54], "vix_disputed_9dec": [20.79], "vix_disputed_11dec": [23.29],
     "vix_disputed_18dec": [17.21],
     # v150: two reads of 8 Dec's futures board, not alike - December 21.70 and January 22.02 (Beinsure), December about 20.90
     # and January 22.00 (Saxo's options brief of 9 Dec) - both in contango; neither carried, the 19 Nov strip kept.
@@ -1974,7 +2041,15 @@ MACRO = {
     # v140: thetrading.tools' 1 Dec settlements, December and January - one source
     # v136: Tokyo's November CPI (27 Nov): core 2.9% from 2.6%, against 3.0% expected, the fastest since July 2025; core
     # ex energy 2.5% from 2.6%; headline 2.8% from 2.7% (Trading Economics; MLQ; ActionForex).
-    "jp_tokyo_core_cpi_nov": 2.9, "jp_tokyo_core_cpi_oct": 2.6, "jp_tokyo_core_cpi_nov_consensus": 3.0,
+    # v157: December (25 Dec): core 3.1% from 2.9%, against 3.2% expected; ex energy 2.6% from 2.5% (the Private Banker; PIQ
+    # Markets; Trading Economics).
+    "jp_tokyo_core_cpi_dec": 3.1, "jp_tokyo_core_cpi_nov": 2.9, "jp_tokyo_core_cpi_dec_consensus": 3.2,
+    # v157: S&P GLOBAL RATINGS CUT NVIDIA to AA- from AA, outlook negative, on 22 Dec, citing weak controls (CNBC; Bloomberg;
+    # StockTitan); the shares fell 4.6%, then rose 4.4% on 23 Dec (CEO Economy; Portfolio Terminal). THE EXPORT CONTROLS
+    # MODERNIZATION ACT, passed 331-0 by the House, bars sales of Blackwell-class chips to China and becomes law on 1 Jan without
+    # the president's signature (Forbes; the Cryptonomist; Seoul Economic Daily; TechNewsReel alone says it will be signed). The US-CHINA TRUCE was extended six months to 10 Jul 2027 on 23 Dec (CNBC; ABC7).
+    "nvda_rating_cut_date": "2026-12-22", "nvda_22dec_chg_pct": -4.6, "nvda_23dec_chg_pct": 4.4,
+    "us_china_truce_to": "2027-07-10",
     "kospi_6nov_chg_pct": -6.02, "kospi_5nov_chg_pct": -5.28, 
     "kospi_3nov_chg_pct": -3.59, 
     "skhynix_q3_op_tn": 83.33, "skhynix_q3_op_yoy": 632, 
@@ -2046,12 +2121,18 @@ def cl_last_trade(y, m):
 
 
 def brent_last_trade(y, m):
-    """ICE Brent, delivery month (y, m): trading ends on the last business day of
-    the second month before delivery."""
+    """ICE Brent, delivery month (y, m): trading ends on the last business day of the second month before delivery -
+    or, when that day is the one before Christmas Day or New Year's Day, on the business day before it.
+    v157: the year-end clause was missing, so February 2027 was read as ending on 31 Dec 2026; ICE ends it on 30 Dec."""
     py, pm = (y, m - 2) if m > 2 else (y - 1, m + 10)
     d = _dt.date(py + (pm == 12), pm % 12 + 1, 1) - _dt.timedelta(days=1)
     while d.weekday() >= 5:
         d -= _dt.timedelta(days=1)
+    nxt = d + _dt.timedelta(days=1)
+    while nxt.weekday() >= 5:
+        nxt += _dt.timedelta(days=1)
+    if (nxt.month, nxt.day) in ((12, 25), (1, 1)):
+        d = _bizdays_before(d, 1)
     return d
 
 
@@ -2083,7 +2164,7 @@ def front_contract(iso, last_trade):
 #     and measuring a 4 Sep curve from a 9 Sep origin would misdate every point.
 # ----------------------------------------------------------------------------
 
-VIX_QUOTE_DATE = "2026-12-15"   # the date every VIX level on the strip is from (v154; 19 Nov until then)
+VIX_QUOTE_DATE = "2026-12-22"   # the date every VIX level on the strip is from (v157; 15 Dec until then)
 VIX_FWD_WINDOW_D = 30           # a VIX future pays on 30-day forward implied vol
 # The IMF's WEO months and the day by which each edition has been out in recent years
 # (latest seen: 30 Jan 2024, 22 Apr 2025, 29 Jul 2025, 22 Oct 2024) - an ASSUMPTION about
@@ -2333,6 +2414,9 @@ def _dday(k):
 # A count in prose, as a word under ten (v92): "reported four ways" reads the list it counts.
 def _nword(n):
     return ("zero one two three four five six seven eight nine".split()[n] if 0 <= n < 10 else str(n))
+def _php(x):    # v157: the peso at its own precision, never under two decimals (rstrip("0") would print 64.30 as 64.3)
+    t = f"{x:.3f}"
+    return t[:-1] if t.endswith("0") else t
 def _ordw(n):   # v150: "a fifth day"
     return ("zeroth first second third fourth fifth sixth seventh eighth ninth".split()[n] if 0 <= n < 10 else f"{n}th")
 
@@ -2366,18 +2450,20 @@ CATALYSTS = [
     # and the ECB (17 Dec: +25bp to 2.75%), each in its notes. ADDED the BoJ's January decision on 22 Jan, the second day of
     # its 21-22 Jan meeting (the BoJ's 2027 schedule; Finance Calendar), and the ECB's on 4 Feb (the ECB's statement; CNBC).
     # BSP's first 2027 meeting is expected in February; no date is published (BusinessMirror; BusinessWorld).
-    # v156: nothing retired; the 23 Dec entry names the GDP estimate out with it.
     # v155: RETIRED the US December Michigan final (18 Dec: 56.4) and the BoJ's decision (18 Dec: +25bp to 1.50%, 7-2), each in
     # its notes.
-    ("2026-12-23", "US November PCE",
-     # v156: the third estimate of third-quarter GDP and durable goods come with it
-     f"At 8:30 ET, with the third estimate of third-quarter GDP: core at 0.2% or less on the month raises the inflation score to 1.67; October's core "
-     f"PCE rose {MACRO['us_core_pce_oct']}% on the year."),
+    # v157: RETIRED US November PCE (23 Dec: core +0.2%). ADDED the Fed's minutes on 30 Dec (the Fed's calendar; Kalkine) and
+    # Philippine December inflation on 5 Jan (the PSA; GMA; BusinessWorld), missing until now although the rule asks for the last
+    # inflation print before BSP's next meeting.
+    ("2026-12-30", "FOMC minutes",
+     f"At 14:00 ET: the 8-9 Dec meeting, which {'raised' if MACRO['fed_last_move_bp'] > 0 else 'set'} the rate {f"{MACRO['fed_last_votes_for']}-{MACRO['fed_last_votes_against']}"}."),
+    (MACRO["ph_cpi_dec_release"], "Philippine December inflation",
+     f"BSP expects {MACRO['bsp_dec_cpi_fcst_lo']}-{MACRO['bsp_dec_cpi_fcst_hi']}%, after {MACRO['ph_cpi_nov']}% in November."),
     ("2027-01-08", "US December jobs report",
      f"At 8:30 ET: November's payrolls fell by {abs(MACRO['us_payrolls_nov']):,}."),
     ("2027-01-13", "US December CPI",
      f"At 8:30 ET: November's core rose {MACRO['us_core_cpi_nov_mom']}% on the month; 0.3% or more cuts the inflation score back "
-     "to 1.44."),
+     "to 1.56, 0.2% or less raises it to 1.78."),
     ("2027-01-22", "BoJ decision",
      f"The second day of its 21-22 Jan meeting, with the Outlook Report, after the 18 Dec hike to {MACRO['boj_rate']:.2f}%."),
     (MACRO["fed_next_decision_date"], "Fed decision",
@@ -2962,40 +3048,42 @@ def _bp_move(bp):
 
 # v110: each latest session's sources and reason, by date (see the US note).
 US_LATEST_REASON = {
-    "2026-12-21": (f" (CEO Economy; Swingfolio; the AP, via WPTF), the S&P's {_ordw(MACRO['spx_up_streak'])} straight rise, the "
-                   "longest run since October (CEO Economy). On 15 Dec the S&P had fallen "
+    "2026-12-29": (" (the AP, via Yahoo Finance; Swingfolio; StockMarketWatch), a second straight fall, big technology leading it as "
+                   "long Treasury yields rose (CNBC). On 15 Dec the S&P had fallen "
                    f"{abs(MACRO['spx_15dec_chg_pct']):.2f}% to {MACRO['spx_15dec']:,.2f}, its lowest close since "
                    f"{MACRO['spx_15dec_low_since']}, on November's hot core producer prices (Swingfolio; DeanFi; investingLive); "
                    f"it is {MACRO['spx_off_record_pct']}% under its record"),
 }
 ASIA_LATEST_REASON = {
-    ("2026-12-21", "2026-12-21"): (
+    ("2026-12-29", "2026-12-29"): (
         f"On {_dday('nikkei_latest_date')} the Nikkei "
         f"{'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to "
-        f"{MACRO['nikkei_latest']:,.2f}, its highest close since {MACRO['nikkei_21dec_high_since']}, AI and defence shares leading, "
-        "and the KOSPI "
+        f"{MACRO['nikkei_latest']:,.2f} on a chip rebound, and the KOSPI "
         f"{'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to "
-        f"{MACRO['kospi_latest']:,.2f}, its highest since {MACRO['kospi_21dec_high_since']}, as Korea's exports for 1-20 December "
-        f"rose {MACRO['kr_exports_20dec_yoy']}% on the year, a record, chips {MACRO['kr_chip_exports_20dec_yoy']}% to "
-        f"${MACRO['kr_chip_exports_20dec_bn']}bn (AD HOC News; Business Recorder, on Reuters; Seoul Economic Daily; the Korea JoongAng "
-        "Daily; Xinhua). On "
+        f"{MACRO['kospi_latest']:,.2f} (AD HOC News; HK MoneyClub; Seoul Economic Daily). On 28 Dec the KOSPI had fallen "
+        f"{abs(MACRO['kospi_28dec_chg_pct']):.2f}% on the US ban on selling Blackwell-class chips to China, law from 1 Jan; "
+        f"the US-China truce was extended to {_dval(MACRO['us_china_truce_to'])} 2027 (Seoul Economic Daily; CNBC). Korea's chip "
+        f"exports rose {MACRO['kr_chip_exports_20dec_yoy']}% on the year in 1-20 December, a record (the Korea JoongAng Daily; "
+        "Xinhua). On "
         f"{_dday('boj_dec_decision_date')} the BoJ raised its rate to {MACRO['boj_rate']:.2f}% from {MACRO['boj_rate_prev']:.2f}%, "
         f"{MACRO['boj_dec_votes_for']}-{MACRO['boj_dec_votes_against']}, giving no date for the next (stockanalysis.com; UPI). "
         "Japan's large manufacturers' Tankan rose to "
         f"+{MACRO['jp_tankan_large_mfg_dec']}, from +{MACRO['jp_tankan_large_mfg_sep']} and above the "
         f"+{MACRO['jp_tankan_large_mfg_consensus']} expected, the highest since May 1991 (EBC; Nocta), and its November core "
-        f"CPI rose to {MACRO['jp_core_cpi_nov']}% from {MACRO['jp_core_cpi_oct']}% (Reuters, via Investing.com; GazeWire). "
+        f"CPI rose to {MACRO['jp_core_cpi_nov']}% from {MACRO['jp_core_cpi_oct']}% (Reuters, via Investing.com; GazeWire); Tokyo's "
+        f"was {MACRO['jp_tokyo_core_cpi_dec']}% in December (the Private Banker; PIQ Markets). "
         f"China's November data missed: industrial output +{MACRO['china_ip_nov']}% against {MACRO['china_ip_nov_consensus']}% "
         f"expected, retail sales +{MACRO['china_retail_nov']}% against {MACRO['china_retail_nov_consensus']}%, fixed-asset "
         f"investment {MACRO['china_fai_ytd_nov']}% in January-November, the worst since April 2020 (CNBC; investingLive; US "
         "News America)."),
 }
 PH_PESO_REASON = {
-    "2026-12-21": " on bets the Fed will hike again (BusinessWorld; the Tribune)",
+    "2026-12-29": (f" on 2026's last session, after trading as weak as {_php(MACRO['usdphp_29dec_low'])}, the weakest on record (the "
+                   "Manila Bulletin; the Manila Times)"),
 }
 PSEI_REASON = {
-    "2026-12-21": (" in thin holiday trade, on worries over the 2027 budget and the weak peso (the Tribune; the Manila Bulletin; "
-                   "BusinessWorld)"),
+    "2026-12-29": (", a fourth straight rise, closing the year at its lowest year-end since "
+                   f"{MACRO['psei_yearend_low_since']} (the Tribune; the Manila Bulletin; astig.ph)"),
 }
 REGIONS = {
     "US": {
@@ -3011,19 +3099,20 @@ REGIONS = {
                 + US_LATEST_REASON[MACRO["equity_date"]]
                 # v144: concise - the sessions from 30 Oct to 13 Nov and September's prints went to the changelog.
                 + ". The economy is mixed: initial claims were "
-                f"{MACRO['us_claims_dec12'] // 1000}k in the week to 12 Dec, from a revised {MACRO['us_claims_dec5_rev'] // 1000}k and "
-                f"against {MACRO['us_claims_dec12_consensus'] // 1000}k expected, the four-week average {MACRO['us_claims_4wk_dec12'] // 1000}k, the lowest since "
-                f"{MACRO['us_claims_4wk_low_since']} (the Labor Department, via Reuters and FXStreet), but November's payrolls fell "
+                f"{MACRO['us_claims_dec19'] // 1000}k in the week to 19 Dec, against {MACRO['us_claims_dec19_consensus'] // 1000}k "
+                f"expected, the four-week average {MACRO['us_claims_4wk_dec19'] / 1000:g}k, the lowest since "
+                f"{MACRO['us_claims_4wk_low_since']} (the Labor Department, via stockanalysis.com and CEO Economy), but November's payrolls fell "
                 f"{abs(MACRO['us_payrolls_nov']):,} (the BLS); November's retail sales "
                 + ("were unchanged" if MACRO['us_retail_nov'] == 0 else f"{'rose' if MACRO['us_retail_nov'] > 0 else 'fell'} {abs(MACRO['us_retail_nov'])}%")
                 + ", ex-autos " + ("flat" if MACRO['us_retail_nov_ex_auto'] == 0 else f"{MACRO['us_retail_nov_ex_auto']:+}%")
-                + f" against +{MACRO['us_retail_nov_ex_auto_consensus']}% expected (Census; CNBC), and the "
-                f"December flash composite PMI fell to {MACRO['us_pmi_comp_dec_flash']} from {MACRO['us_pmi_comp_nov']}, the lowest "
-                "since March (S&P Global, via stockanalysis.com; MLQ). "
-                f"Inflation is the problem: October's core PCE rose {MACRO['us_core_pce_oct']}% on the year, in November core "
-                f"consumer prices rose {MACRO['us_core_cpi_nov_mom']}% on the month and {MACRO['us_core_cpi_nov_yoy']}% on the year, "
-                f"though gasoline took the headline down {abs(MACRO['us_cpi_nov_mom'])}%, and core producer prices "
-                f"{MACRO['us_ppi_core_nov_mom']}% against {MACRO['us_ppi_core_nov_consensus']}% expected (BLS; Babypips; First Trust); "
+                + f" against +{MACRO['us_retail_nov_ex_auto_consensus']}% expected (Census; CNBC), the "
+                f"December flash composite PMI fell to {MACRO['us_pmi_comp_dec_flash']} from {MACRO['us_pmi_comp_nov']} "
+                f"(S&P Global, via stockanalysis.com; MLQ) and consumer confidence to {MACRO['us_confidence_dec']} from "
+                f"{MACRO['us_confidence_nov']} (the Conference Board; Quartz). "
+                f"Inflation is the problem, though it has slowed on the month: November's core PCE rose {MACRO['us_core_pce_mom_nov']}% "
+                f"on the month and {MACRO['us_core_pce_nov']}% on the year, the most since {MACRO['us_core_pce_high_since']}, core "
+                f"consumer prices {MACRO['us_core_cpi_nov_mom']}% and {MACRO['us_core_cpi_nov_yoy']}%, and core producer prices "
+                f"{MACRO['us_ppi_core_nov_mom']}% on the month against {MACRO['us_ppi_core_nov_consensus']}% expected (the BEA and the BLS, via Babypips); "
                 f"the Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on "
                 f"{_dday('fed_last_decision_date')}, {_fed_vote()}, and projects {MACRO['fed_sep_2027']}% for the end of 2027, and "
                 "the 10-year closed at "
@@ -3085,18 +3174,18 @@ REGIONS = {
                 f"as {MACRO['bsp_poll_hike']} of {MACRO['bsp_poll_n']} analysts expected - its {_ordw(MACRO['bsp_hikes_straight'])} "
                 "straight hike - and dropped its readiness for further action, saying only it would remain vigilant; its first 2027 "
                 "meeting is expected in February (Rappler; BusinessWorld; the Tribune). At the "
-                f"{_dday('ph_tbill_date')} auction, the year's last, 91-day bills "
+                f"{_dday('ph_tbill_date')} auction, the year's last, the next being on {_dday('ph_tbill_next_auction')}, 91-day bills "
                 f"{_bp_move(MACRO['ph_tbill_chg_bp'][0])} to {MACRO['ph_tbill_91']}%, 182-day bills "
                 f"{_bp_move(MACRO['ph_tbill_chg_bp'][1])} to {MACRO['ph_tbill_182']}% and 364-day bills "
                 f"{_bp_move(MACRO['ph_tbill_chg_bp'][2])} to {MACRO['ph_tbill_364']}% (BusinessWorld; BusinessMirror; Context.ph)"
                 + (", every tenor lower" if max(MACRO['ph_tbill_chg_bp']) < 0 else "") + ". The economy slowed under the hikes: "
                 f"third-quarter GDP grew {MACRO['ph_gdp_q3']}% on the year, against the {MACRO['ph_gdp_q3_poll']}% BusinessWorld's "
-                "poll expected (PSA; BusinessWorld), and on "
-                f"2 Dec the World Bank cut its 2026 forecast to {MACRO['wb_ph_gdp_2026']}% from {MACRO['wb_ph_gdp_2026_oct']}% "
-                f"(BusinessWorld; Rappler). On {_dday('ph_vp_conviction_date')} the Senate "
+                "poll expected (PSA; BusinessWorld). "
+                f"On {_dday('ph_vp_conviction_date')} the Senate "
                 f"convicted Vice President Sara Duterte, {MACRO['ph_vp_conviction_yes']}-{MACRO['ph_vp_conviction_no']}, removing her "
-                "from office (the Manila Times; the Manila Bulletin; GMA). "
-                "The peso closed at " + f"{MACRO['usdphp']:.3f}".rstrip("0")
+                "from office (the Manila Times; GMA), and the 2027 budget, ratified on 23 Dec, is to be signed on 4 Jan, so the year "
+                "opens on last year's (the Inquirer; Philstar). "
+                "The peso closed at " + _php(MACRO['usdphp'])
                 + f" on {_dday('usdphp_date')}, {abs(MACRO['usdphp_chg_ctvo']):g} centavo{'' if abs(MACRO['usdphp_chg_ctvo']) == 1 else 's'} "
                 f"{'stronger' if MACRO['usdphp_chg_ctvo'] < 0 else 'weaker'}"
                 + PH_PESO_REASON[MACRO["usdphp_date"]]
@@ -3106,23 +3195,23 @@ REGIONS = {
                 # 64.195 of 7 Dec"); the record is named once, as the close it moved from
                 # v156: the record it passed at its own precision - ":.2f" suited 27 Oct's 64.17 and would print 7 Dec's 64.195 as
                 # 64.19 or 64.20
-                + (": a record-low close, past the " + f"{MACRO['usdphp_record_prev']:.3f}".rstrip("0")
+                + (": a record-low close, past the " + _php(MACRO['usdphp_record_prev'])
                    + f" of {_dday('usdphp_record_prev_date')} - "
                    if MACRO["usdphp_date"] == MACRO["usdphp_record_date"] else
-                   f", off {_dday('usdphp_record_date')}'s record-low close of " + f"{MACRO['usdphp_record']:.3f}".rstrip("0") + " - "
+                   f", off {_dday('usdphp_record_date')}'s record-low close of " + _php(MACRO['usdphp_record']) + " - "
                    if MACRO["usdphp_prev_date"] == MACRO["usdphp_record_date"] else
-                   ", after " + f"{MACRO['usdphp_prev']:.3f}".rstrip("0") + f" on {_dday('usdphp_prev_date')}; the record close is "
-                   + f"{MACRO['usdphp_record']:.3f}".rstrip("0") + f" of {_dday('usdphp_record_date')} - ")
+                   ", after " + _php(MACRO['usdphp_prev']) + f" on {_dday('usdphp_prev_date')}; the record close is "
+                   + _php(MACRO['usdphp_record']) + f" of {_dday('usdphp_record_date')} - ")
                 + f"{_a_an(MACRO['usdphp_ytd_pct'])} {MACRO['usdphp_ytd_pct']}% loss of purchasing power against the dollar this year. The PSEi "
                 f"{'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f} on "
                 f"{_dday('psei_date')}"
                 + PSEI_REASON[MACRO["psei_date"]]
                 # v145: November's print replaces October's here (October's 7.8% was the fastest since February 2023).
                 + ". November "
-                f"inflation slowed to {MACRO['ph_cpi_nov']}% from {MACRO['ph_cpi_oct']}%, inside BSP's {MACRO['bsp_nov_cpi_fcst_lo']}-"
-                f"{MACRO['bsp_nov_cpi_fcst_hi']}% range and under the {MACRO['ph_cpi_nov_poll']}% a poll expected, core "
+                f"inflation slowed to {MACRO['ph_cpi_nov']}% from {MACRO['ph_cpi_oct']}%, core "
                 f"{MACRO['ph_core_cpi_nov']}% and transport {MACRO['ph_cpi_nov_transport']}% from {MACRO['ph_cpi_oct_transport']}% "
-                "(PSA; Philstar; the Tribune; the Manila Times): against it every tenor's real yield is below zero"
+                f"(PSA; Philstar; the Manila Times), and BSP expects {MACRO['bsp_dec_cpi_fcst_lo']}-{MACRO['bsp_dec_cpi_fcst_hi']}% "
+                f"for December, out on {_dday('ph_cpi_dec_release')} (GMA; BusinessWorld): against November's every tenor's real yield is below zero"
                 + (" by more than a point" if max(MACRO['ph_tbill_91'], MACRO['ph_tbill_182'], MACRO['ph_tbill_364'])
                    - MACRO['ph_cpi_nov'] < -1 else "")
                 + ". This sleeve's job - zero "
@@ -3235,7 +3324,7 @@ _STRIP_OVER = abs(_STRIP_MOVE) > STRIP_OVERTAKEN_PCT
 # volatility note "CUT to 1.5" - v94's moves - in a review that held both.
 # The last review's scores, on 1-5: v120's, unchanged since v117's two moves (v119 carried v117's 1-10
 # scores across by the fixed map 1 -> 1, 5.5 -> 3, 10 -> 5 at 2dp, which is what the page published).
-DRIVER_PREV = ("v155", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.56,
+DRIVER_PREV = ("v156", {"Monetary policy & liquidity": 1.44, "Inflation trajectory": 1.56,
                        "Growth momentum": 2.33, "Corporate earnings": 3.67, "Valuation support": 4.33,
                        "Volatility & risk appetite": 1.44, "Geopolitics & energy": 1.11})
 # (Defined above DRIVERS from v117, whose notes quote the score they move from.)
@@ -3243,21 +3332,21 @@ DRIVER_PREV = ("v155", {"Monetary policy & liquidity": 1.44, "Inflation trajecto
 # v118: what the latest VIX close was, keyed by its session (see US_SUMMARY_BY_DATE), so the claim cannot
 # outlive the close it describes; the "highest close" is also read from the series.
 VIX_LATEST_REASON = {
-    "2026-12-21": f"as the S&P rose a {_ordw(MACRO['spx_up_streak'])} straight day (AD HOC News; StockMarketWatch)",
+    "2026-12-29": "as big technology fell for a second day (Swingfolio; StockMarketWatch)",
 }
 # v150: THE TRIGGER SINCE THE STEP. v149 cut the score to 1.22 on 7 Dec's close, the second running over the long run, while
 # that close was still unsettled (three reads, none alike, every one over 19.5); v150 settles it at 23.26 into the series, so
 # the unsettled-day counter (v148's _VIX_ABOVE, v149's _VIX_UNSETTLED) retires. From the step, one close back under the long
 # run takes the score to 1.44 and one above 5 Nov's 28.18 to 1.0; the closes since the step are read here, and a check holds
 # the score to them.
-# v155: THE STEP MOVED to 18 Dec, whose 17.39 is the close back under the long run that took the score to 1.44. From it, as
-# v140 set at 1.44: a close under 4 Nov's 16.61 raises it to 1.67; two closes running back over the long run cut it to 1.22.
-_VIX_STEP_DATE = "2026-12-18"
+# v157: THE STEP MOVED to 23 Dec, whose 15.68 is the close under 4 Nov's 16.61 that takes the score to 1.67 (v155's step, 18
+# Dec's 17.39 to 1.44, before it). From it: one close back over the long run cuts it to 1.44, as v100-v110 had it at this
+# score; a close under 22 Sep's 14.21, the lowest in the series, raises it to 1.89, where it stood in September.
+_VIX_STEP_DATE = "2026-12-23"
 _VIX_SINCE = [(d, v) for d, v in MACRO["vix_history"] if d > _VIX_STEP_DATE]
-_VIX_LOW = [d for d, v in _VIX_SINCE if v < _vh_close("2026-11-04")]
-_VIX_OVER2 = [b[0] for a, b in zip(_VIX_SINCE, _VIX_SINCE[1:])
-              if a[1] > MACRO["vix_longrun"] and b[1] > MACRO["vix_longrun"]]
-_VIX_TRIGGER = bool(_VIX_LOW or _VIX_OVER2)
+_VIX_LOW = [d for d, v in _VIX_SINCE if v < _vh_close("2026-09-22")]
+_VIX_OVER = [d for d, v in _VIX_SINCE if v > MACRO["vix_longrun"]]
+_VIX_TRIGGER = bool(_VIX_LOW or _VIX_OVER)
 # v119 (owner, 2026-11-21: "Macroeconomics drivers update it 1-5 guauge. No more 1-10."): every score,
 # path point and reading below is on 1-5, 3 neutral, and moves on that scale. The history comments
 # above each driver keep the scores of their day: before v119 those are on the retired 1-10 scale
@@ -3275,9 +3364,9 @@ DRIVERS = [
      f"{MACRO['fed_sep_longrun']}% from {MACRO['fed_sep_longrun_prev']}% (the Fed; Advisor Perspectives; stockanalysis.com; "
      "EconoTimes). November's core CPI "
      f"rose {MACRO['us_core_cpi_nov_mom']}% on the month, under the {MACRO['fed_waller_core_trigger']}% Governor Waller set for "
-     f"considering a half-point, but core producer prices rose {MACRO['us_ppi_core_nov_mom']}% against "
-     f"{MACRO['us_ppi_core_nov_consensus']}% expected, {MACRO['us_ppi_core_nov_yoy']}% on the year (BLS; Babypips; First Trust), "
-     f"and October's core PCE rose {MACRO['us_core_pce_oct']}% on the year. FedWatch puts a hike at the "
+     f"considering a half-point, and its core PCE {MACRO['us_core_pce_mom_nov']}%, but that is {MACRO['us_core_pce_nov']}% on the "
+     f"year, and core producer prices rose {MACRO['us_ppi_core_nov_mom']}% against "
+     f"{MACRO['us_ppi_core_nov_consensus']}% expected (the BEA and the BLS, via Babypips). FedWatch puts a hike at the "
      f"{_dday('fed_next_decision_date')} meeting at {_JAN_READS} in "
      f"{_nword(len(MACRO['fed_hike_odds_jan_reads']))} reads ({MACRO['fed_hike_odds_jan_reads_src']}), "
      + ("alike, so it is carried. " if _JAN_ALIKE else
@@ -3286,7 +3375,7 @@ DRIVERS = [
      f"{MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}"
      + (f", {abs(round((MACRO['ust_10y'] - _U10_WK) * 100))}bp {'lower' if MACRO['ust_10y'] < _U10_WK else 'higher'} than a week "
         "earlier" if _U10_WK is not None and _U10_WK != MACRO['ust_10y'] else "")
-     + " (CEO Economy; Trading Economics; Helious; each off the Treasury's par curve of 18 Dec), with the 2-year at "
+     + " (the Treasury's par curve; FRED; Forbes), with the 2-year at "
      f"{MACRO['ust_2y']:.2f}% ({_dday('ust_2y_date')}), from {MACRO['ust_2y_prev']:.2f}% on {_dday('ust_2y_prev_date')}, and "
      f"the 30-year at {MACRO['ust_30y']:.2f}% ({_dday('ust_30y_date')}). "
      f"The 10-year's {_dday('ust_10y_peak_date')} intraday high of "
@@ -3298,7 +3387,7 @@ DRIVERS = [
      f"{_dday('boj_dec_decision_date')} the BoJ raised its rate to {MACRO['boj_rate']:.2f}% from {MACRO['boj_rate_prev']:.2f}%, "
      f"{MACRO['boj_dec_votes_for']}-{MACRO['boj_dec_votes_against']}, the highest since 1995 (stockanalysis.com; UPI; Babypips). "
      f"At the {_dday('ph_tbill_date')} auction, the year's "
-     f"last, Manila's 91-day bills {_bp_move(MACRO['ph_tbill_chg_bp'][0])} to {MACRO['ph_tbill_91']}%, "
+     f"last (the next is on {_dday('ph_tbill_next_auction')}), Manila's 91-day bills {_bp_move(MACRO['ph_tbill_chg_bp'][0])} to {MACRO['ph_tbill_91']}%, "
      f"182-day bills {_bp_move(MACRO['ph_tbill_chg_bp'][1])} to {MACRO['ph_tbill_182']}% and 364-day bills "
      f"{_bp_move(MACRO['ph_tbill_chg_bp'][2])} to {MACRO['ph_tbill_364']}% (BusinessWorld; BusinessMirror; Context.ph)"
      + (", every tenor lower" if max(MACRO['ph_tbill_chg_bp']) < 0 else "") + ". "
@@ -3308,35 +3397,33 @@ DRIVERS = [
      f"the median for 2027 raised above {MACRO['fed_sep_2027']}%, cuts it to 1.22; the futures pricing no 2027 hike raises it "
      "to 1.67."),
     # v152: RAISED 1.44 -> 1.56 on the step the 10 Dec review stated (core CPI of 0.2% or less in November).
-    ("Inflation trajectory", 0.15, 1.56,
-     f"HELD at 1.56, where the 12 Dec review raised it from 1.44 on the step it had set: November's core CPI rose "
-     f"{MACRO['us_core_cpi_nov_mom']}% on the month, after three months at {MACRO['us_core_cpi_oct_mom']}%, while all items fell "
+    # v157: RAISED 1.56 -> 1.67 on the step the 12 Dec review stated (November's core PCE at 0.2% or less on the month).
+    ("Inflation trajectory", 0.15, 1.67,
+     "RAISED to 1.67 from 1.56 on the step the 12 Dec review had set: November's core PCE, out on 23 Dec, rose "
+     f"{MACRO['us_core_pce_mom_nov']}% on the month, under the {MACRO['us_core_pce_mom_nov_consensus']}% expected, and all items "
+     f"{MACRO['us_pce_mom_nov']}%; on the year core rose {MACRO['us_core_pce_nov']}%, from {MACRO['us_core_pce_oct']}% and the most "
+     f"since {MACRO['us_core_pce_high_since']}, all items {MACRO['us_pce_nov']}% from a revised {MACRO['us_pce_oct_rev']}% (the BEA; "
+     "Babypips; Admiral Markets; the NAW). The month's core CPI had slowed too, to "
+     f"{MACRO['us_core_cpi_nov_mom']}% after three months at {MACRO['us_core_cpi_oct_mom']}%, all items falling "
      f"{abs(MACRO['us_cpi_nov_mom'])}% as gasoline dropped {abs(MACRO['us_cpi_nov_gasoline_mom'])}%; on the year prices rose "
-     f"{MACRO['us_cpi_nov_yoy']}% and core {MACRO['us_core_cpi_nov_yoy']}%, from {MACRO['us_core_cpi_sep_yoy']}% in September, "
-     f"shelter up {MACRO['us_cpi_nov_shelter_mom']}% on the month (BLS; Babypips; HousingWire; Benzinga). Producer prices fell "
-     f"{abs(MACRO['us_ppi_nov_mom'])}% in November as gasoline slid, {MACRO['us_ppi_nov_yoy']}% on the year, but core rose "
-     f"{MACRO['us_ppi_core_nov_mom']}% against {MACRO['us_ppi_core_nov_consensus']}% expected, {MACRO['us_ppi_core_nov_yoy']}% on "
-     "the year (BLS; Babypips; First Trust). October's PCE prices, out on 25 Nov, rose "
-     f"{MACRO['us_pce_mom_oct']}% on the month and {MACRO['us_pce_oct']}% on the year, core "
-     f"{MACRO['us_core_pce_mom_oct']}% and {MACRO['us_core_pce_oct']}%, the most since November 2023, as expected (Benzinga; "
-     f"Reuters). Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, "
+     f"{MACRO['us_cpi_nov_yoy']}% and core {MACRO['us_core_cpi_nov_yoy']}% (BLS; Babypips; HousingWire). Core producer prices "
+     f"rose {MACRO['us_ppi_core_nov_mom']}% against {MACRO['us_ppi_core_nov_consensus']}% expected, {MACRO['us_ppi_core_nov_yoy']}% "
+     "on the year (BLS; First Trust). "
+     f"Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, "
      f"{'up' if MACRO['brent_chg_pts'] > 0 else 'down'} ${abs(MACRO['brent_chg_pts']):.2f}"
      f"{' on the ' + _brent_month + ' contract' + chr(39) + 's last day' if _brent_expiry else ''}, {_brent_vs_high()}, "
      f"{_brent_wk_txt}{MACRO['brent_yoy_1dp']:.1f}% above the ${MACRO['brent_yr_ago']:.2f} of "
      + (f"{_dval(MACRO['brent_yr_ago_date'])} {MACRO['brent_yr_ago_date'][:4]}, {_nword(MACRO['brent_yr_ago_gap_d'])} days short of a year "
         "(no nearer settle was found in two sources)" if MACRO["brent_yr_ago_stale"] else "a year earlier")
      + f"; {_wti_month} WTI settled at "
-     f"${MACRO['wti_settle']:.2f} on {_dday('wti_date')}"
-     # v152: a level word stays on the session it was reported for (trap "a word typed for one meeting")
-     + (f", the lowest since {MACRO['wti_low_since']}, as the Gulf's exports recovered and the House voted to end the Iran "
-        "war (The Circuitry; FinanceFeeds; Newswire)" if MACRO['wti_date'] == MACRO['wti_low_since_date'] else "")
-     + f". The euro area's November flash is {MACRO['ea_hicp_nov_flash']}%, from "
+     f"${MACRO['wti_settle']:.2f} on {_dday('wti_date')} (Nation Thailand; Edge Consultancy). The euro area's November flash is {MACRO['ea_hicp_nov_flash']}%, from "
      f"{MACRO['ea_hicp_oct']}% in October and under the {MACRO['ea_hicp_nov_consensus']}% expected, energy "
      f"{MACRO['ea_energy_nov_flash']}% from {MACRO['ea_energy_oct']}% and core {MACRO['ea_core_nov_flash']}% (Eurostat; "
      f"FourWeekMBA; MLQ), and Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November from "
-     f"{MACRO['ph_cpi_oct']}%, inside BSP's {MACRO['bsp_nov_cpi_fcst_lo']}-{MACRO['bsp_nov_cpi_fcst_hi']}% range, core "
-     f"{MACRO['ph_core_cpi_nov']}% and transport {MACRO['ph_cpi_nov_transport']}% from {MACRO['ph_cpi_oct_transport']}% (PSA; "
-     f"Philstar; the Tribune); ISM's services prices index fell to {MACRO['us_ism_svc_nov_prices']} in November, its first "
+     f"{MACRO['ph_cpi_oct']}%, core "
+     f"{MACRO['ph_core_cpi_nov']}% and transport {MACRO['ph_cpi_nov_transport']}% from {MACRO['ph_cpi_oct_transport']}%, and BSP "
+     f"expects {MACRO['bsp_dec_cpi_fcst_lo']}-{MACRO['bsp_dec_cpi_fcst_hi']}% for December (PSA; "
+     f"Philstar; GMA); ISM's services prices index fell to {MACRO['us_ism_svc_nov_prices']} in November, its first "
      "reading under 70 in five months (ISM's release; TD Economics). China's factory-gate "
      f"prices rose {MACRO['china_ppi_nov']}% on the year in November, easing from October's {MACRO['china_ppi_oct']}%, the "
      f"fastest since June 2022, against {MACRO['china_ppi_nov_consensus']}% expected, and its consumer prices "
@@ -3345,13 +3432,11 @@ DRIVERS = [
      + " (Xinhua; China Daily). Japan's corporate goods prices rose "
      f"{MACRO['jp_cgpi_nov']}% on the year in November, from a revised {MACRO['jp_cgpi_oct']}%, against "
      f"{MACRO['jp_cgpi_nov_consensus']}% expected (the BoJ; investingLive; PIQ Markets), and its core CPI "
-     f"{MACRO['jp_core_cpi_nov']}%, from {MACRO['jp_core_cpi_oct']}%, as energy subsidies ended (Reuters, via Investing.com; "
-     "GazeWire). Held: the consumer prints the steps read have not changed since the raise; core producer prices at "
-     f"{MACRO['us_ppi_core_nov_mom']}% say the pipeline is still hot, and Brent has stopped falling, ${MACRO['brent']:.2f} on "
-     f"{_dday('brent_date')} against ${dict(MACRO['brent_history'])[MACRO['brent_low_since_date']]:.2f} on "
-     f"{_dday('brent_low_since_date')}, the lowest since {MACRO['brent_low_since']} - "
-     "neither is a step. Next: November's core PCE (23 Dec) at 0.2% or "
-     "less on the month raises it to 1.67; December's core CPI (13 Jan) at 0.3% or more cuts it back to 1.44."),
+     f"{MACRO['jp_core_cpi_nov']}%, from {MACRO['jp_core_cpi_oct']}%, with Tokyo's at {MACRO['jp_tokyo_core_cpi_dec']}% in December "
+     f"from {MACRO['jp_tokyo_core_cpi_nov']}%, against {MACRO['jp_tokyo_core_cpi_dec_consensus']}% expected (Reuters, via "
+     "Investing.com; the Private Banker; PIQ Markets). Raised by the step set, not more: the month has slowed twice, but the "
+     f"yearly rates are still rising and core producer prices at {MACRO['us_ppi_core_nov_mom']}% say the pipeline is hot. Next: "
+     "December's core CPI (13 Jan) at 0.2% or less raises it to 1.78, at 0.3% or more cuts it back to 1.56."),
     # CUT 4.25 -> 4.0 on 3 Oct on September's 29k payrolls; RAISED back 4.0 -> 4.25 (v94, 2026-11-06)
     # on October's 165k, the reversal of the reason for the cut.
     # v144 (owner, 2026-12-04: "make the pages and tabs concise"): September's prints, China's October data, the October
@@ -3369,24 +3454,24 @@ DRIVERS = [
      f"{MACRO['us_payrolls_oct_rev']:,} (the BLS; CNBC; Babypips; Morningstar); unemployment eased to "
      f"{MACRO['us_unemployment']}% from {MACRO['us_unemployment_oct']}% only as the labour force shrank, and hourly earnings "
      f"rose {MACRO['us_ahe_nov_yoy']}% on the year, under inflation. The rest of the US is not weakening: GDP grew at a "
-     f"{MACRO['us_gdp_q3_second']}% annual rate in the third quarter on the second estimate (Benzinga; Reuters), initial "
-     f"claims were {MACRO['us_claims_dec12'] // 1000}k in the week to 12 Dec, against {MACRO['us_claims_dec12_consensus'] // 1000}k "
-     f"expected, the four-week average {MACRO['us_claims_4wk_dec12'] // 1000}k, the lowest since {MACRO['us_claims_4wk_low_since']} "
-     "(the Labor Department, via Reuters and FXStreet), and ISM manufacturing was "
+     f"{MACRO['us_gdp_q3_third']}% annual rate in the third quarter on the final estimate (Babypips), initial "
+     f"claims were {MACRO['us_claims_dec19'] // 1000}k in the week to 19 Dec, against {MACRO['us_claims_dec19_consensus'] // 1000}k "
+     f"expected, the four-week average {MACRO['us_claims_4wk_dec19'] / 1000:g}k, the lowest since {MACRO['us_claims_4wk_low_since']} "
+     "(the Labor Department, via stockanalysis.com and CEO Economy), and ISM manufacturing was "
      f"{MACRO['us_ism_mfg_nov']} in November and services {MACRO['us_ism_svc_nov']} (ISM's releases). The December flash "
      "composite PMI fell "
      f"to {MACRO['us_pmi_comp_dec_flash']} from {MACRO['us_pmi_comp_nov']}, the lowest since March, services "
      f"{MACRO['us_pmi_svc_dec_flash']} against {MACRO['us_pmi_svc_dec_consensus']} expected (S&P Global, via stockanalysis.com; "
-     f"MLQ), and the Philadelphia Fed's index to {MACRO['us_philly_dec']} from {MACRO['us_philly_nov']} (Babypips). The consumer "
-     f"is the weak point: November's retail sales were unchanged, ex-autos flat against +{MACRO['us_retail_nov_ex_auto_consensus']}% "
+     f"MLQ). The consumer "
+     f"is the weak point: the Conference Board's confidence index fell to {MACRO['us_confidence_dec']} in December from "
+     f"{MACRO['us_confidence_nov']}, against about {MACRO['us_confidence_dec_consensus']} expected (stockanalysis.com; Quartz), November's retail sales were unchanged, ex-autos flat against +{MACRO['us_retail_nov_ex_auto_consensus']}% "
      f"expected and ex-gasoline up {MACRO['us_retail_nov_ex_gas']}% (Census; CNBC; TipRanks), housing starts fell "
      f"{abs(MACRO['us_housing_starts_nov_chg_pct'])}% to {MACRO['us_housing_starts_nov_m']}m against "
      f"{MACRO['us_housing_starts_nov_consensus_m']}m expected, single-family the fewest since {MACRO['us_sf_starts_low_since']} "
      "(Census, via stockanalysis.com; the ABA Banking Journal), and the saving rate is "
      f"{MACRO['us_saving_rate_sep']}%, though Michigan sentiment ended December at {MACRO['us_umich_dec_final']}, from "
-     f"{MACRO['us_umich_dec_prelim']} in the first read and {MACRO['us_umich_nov']} in November, the highest since February, "
-     f"year-ahead inflation expectations {MACRO['us_umich_dec_infl_1y']}% from {MACRO['us_umich_nov_infl_1y']}% "
-     "(stockanalysis.com; Advisor Perspectives; US News America). Abroad, "
+     f"{MACRO['us_umich_nov']} in November, the highest since February "
+     "(Advisor Perspectives; US News America). Abroad, "
      f"China's November data missed - industrial output +{MACRO['china_ip_nov']}%, retail sales +{MACRO['china_retail_nov']}%, "
      f"fixed-asset investment {MACRO['china_fai_ytd_nov']}% in January-November, property {MACRO['china_property_inv_ytd_nov']}% "
      "(CNBC; investingLive); the euro "
@@ -3396,7 +3481,7 @@ DRIVERS = [
      f"{MACRO['ph_gdp_q3']}% in the third quarter, against {MACRO['ph_gdp_q3_poll']}% expected, its factory PMI to "
      f"{MACRO['ph_pmi_nov']} in November (PSA; BusinessWorld; GMA). Cut by the step it was raised by, not more, and held since: "
      "layoffs are at a 1969 low, so hiring has stalled rather than turned, though the December surveys and November's spending "
-     "point the same soft way. Next: December's payrolls "
+     "point the same soft way; no payrolls have come since. Next: December's payrolls "
      "beating forecasts, or November's revised into a gain, put it back to 2.44; a second fall takes it to 2.22."),
     # v144: concise - the daily record of the AI sell-off from 29 Oct to 23 Nov went to the changelog. Fixed with it: the
     # note said the Nasdaq "rose -0.45% on 23 Nov, its best day since April 2025", reading the latest session's move
@@ -3411,27 +3496,23 @@ DRIVERS = [
      f"third-quarter operating profit was {MACRO['skhynix_q3_op_tn']:.1f}tn won, up {MACRO['skhynix_q3_op_yoy']}% on a year; "
      f"TSMC's net income rose {MACRO['tsmc_q3_ni_yoy']}%, above forecast; Samsung's quarter was a record "
      f"{MACRO['samsung_q3_op_tn']}tn won. Asia ex-Japan EPS of ~+{MACRO['asia_eps_2026']}% (2026) and "
-     f"~+{MACRO['asia_eps_2027']}% (2027) stands. On 9 Dec Broadcom beat - revenue ${MACRO['avgo_q4_rev_bn']}bn against "
-     f"${MACRO['avgo_q4_rev_consensus_bn']}bn expected, AI chip sales up {MACRO['avgo_ai_rev_yoy']}% to "
-     f"${MACRO['avgo_ai_rev_bn']}bn - and guided its next quarter to ${MACRO['avgo_q1_guide_bn']}bn against "
-     f"${MACRO['avgo_q1_guide_consensus_bn']}bn (CNBC; Quartz; Zacks). In its fiscal second quarter Oracle's revenue rose "
-     f"{MACRO['orcl_q2_rev_yoy']}% to ${MACRO['orcl_q2_rev_bn']}bn against about ${MACRO['orcl_q2_rev_consensus_bn']}bn expected, "
-     f"its cloud infrastructure {MACRO['orcl_q2_oci_yoy']}%, though its backlog slipped to ${MACRO['orcl_q2_rpo_bn']}bn from "
-     f"${MACRO['orcl_q1_rpo_bn']}bn (Oracle; SiliconANGLE; stockanalysis.com), and Micron's fiscal first quarter was a record - revenue "
-     f"${MACRO['mu_q1_rev_bn']}bn, up {MACRO['mu_q1_rev_yoy']}%, guidance of ${MACRO['mu_q2_guide_lo_bn']}-"
-     f"{MACRO['mu_q2_guide_hi_bn']}bn against ${MACRO['mu_q2_guide_consensus_bn']}bn expected - though its shares fell after "
-     "hours on its margins (Investing.com; Seeking Alpha). What is questioned is the financing, and the latest news answers "
-     "it with more borrowing: Nscale paused a data centre on 10 Dec while it seeks funding (GuruFocus; MarketScreener), "
-     f"and on 17 Dec Nvidia rose {MACRO['nvda_17dec_chg_pct']}% on reports that Anthropic seeks about "
-     f"${MACRO['anthropic_nvda_debt_bn']}bn of debt to buy its chips (the Motley Fool; TipRanks). Nvidia's 10-Q, filed on "
-     f"{_dday('nvda_10q_filed')}"
-     + (", the last of the extra days after its 4 Dec delay," if MACRO['nvda_10q_filed'] == MACRO['nvda_10q_due_extended'] else
-        ", inside the extra days," if MACRO['nvda_10q_filed'] < MACRO['nvda_10q_due_extended'] else ", after the extra days,")
-     + " restated nothing; it discloses SEC, Justice Department and Commerce investigations into matters related to "
-     "Megaspeed, whose diversion of Nvidia servers to China brought an indictment on 8 Dec in which Nvidia is not charged "
-     "(CNBC; its SEC filing; NBC News). Held on the step the note set: the numbers stand; the question is whether the "
-     "spending goes on and how it is paid for. Next: a restatement of any quarter, or a finding that changes its reported "
-     "numbers, cuts it to 3.44."),
+     f"~+{MACRO['asia_eps_2027']}% (2027) stands. December's reports were beats: Broadcom's revenue ${MACRO['avgo_q4_rev_bn']}bn against "
+     f"${MACRO['avgo_q4_rev_consensus_bn']}bn expected, its AI chip sales up {MACRO['avgo_ai_rev_yoy']}% (CNBC; Zacks); Oracle's up "
+     f"{MACRO['orcl_q2_rev_yoy']}% to ${MACRO['orcl_q2_rev_bn']}bn against about ${MACRO['orcl_q2_rev_consensus_bn']}bn, though its "
+     f"backlog slipped to ${MACRO['orcl_q2_rpo_bn']}bn from ${MACRO['orcl_q1_rpo_bn']}bn (Oracle; SiliconANGLE); Micron's up "
+     f"{MACRO['mu_q1_rev_yoy']}% to ${MACRO['mu_q1_rev_bn']}bn, guiding to ${MACRO['mu_q2_guide_lo_bn']}-"
+     f"{MACRO['mu_q2_guide_hi_bn']}bn against ${MACRO['mu_q2_guide_consensus_bn']}bn (Investing.com; Seeking Alpha). What is "
+     "questioned is how the spending is paid for and how Nvidia is run. "
+     f"On 17 Dec Nvidia rose {MACRO['nvda_17dec_chg_pct']}% on reports that Anthropic seeks about "
+     f"${MACRO['anthropic_nvda_debt_bn']}bn of debt to buy its chips (the Motley Fool; TipRanks); on {_dday('nvda_rating_cut_date')} it "
+     f"fell {abs(MACRO['nvda_22dec_chg_pct'])}% as S&P Global cut its credit rating to AA- from AA, outlook negative, citing weak "
+     f"controls (CNBC; Bloomberg; StockTitan), and it won back {MACRO['nvda_23dec_chg_pct']}% the next day. Its 10-Q of "
+     f"{_dday('nvda_10q_filed')} restated nothing; it discloses SEC, Justice Department and Commerce investigations into matters "
+     "related to Megaspeed, whose diversion of Nvidia servers to China brought an indictment in which Nvidia is not charged (CNBC; "
+     "NBC News). A ban on selling Blackwell-class chips to China becomes law on 1 Jan (Forbes; Seoul Economic Daily), "
+     "and Nvidia's guidance already counts nothing from China. Held on the step the note set: a rating is an opinion of "
+     "its controls, not of its reported numbers, which stand. Next: a restatement of any quarter, or a finding that changes its "
+     "reported numbers, cuts it to 3.44."),
     # RAISED 8.0 -> 8.5 (v117, 2026-11-21): the S&P fell 8.6% in the week to 20 Nov on earnings estimates still
     # rising, the condition the v94-v116 hold ("the S&P has risen since") said was missing. HELD (v118).
     ("Valuation support", 0.1, 4.33,
@@ -3495,28 +3576,29 @@ DRIVERS = [
     # 19.5, the lowest close since 4 Nov. Next step written in the note: a close under 4 Nov's 16.61 to 1.67; two closes running
     # back above 19.5 to 1.22.
     # HELD (v156, 2026-12-22): 21 Dec's 17.00, the first close since the step, is under 19.5 and over 16.61 - neither trigger.
-    ("Volatility & risk appetite", 0.1, 1.44,
-     f"HELD at 1.44, where the 19 Dec review raised it from 1.22 on 18 Dec's {_vh_close('2026-12-18'):.2f}, the close back under "
-     "the long run that the 8 Dec review had set as its step: the "
-     f"VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to "
+    # RAISED 1.44 -> 1.67 (v157, 2026-12-30): the step the v155 note set - the VIX closed at 15.68 on 23 Dec, under 4 Nov's
+    # 16.61. Next step written in the note: one close back over 19.5 to 1.44; one under 22 Sep's 14.21 to 1.89.
+    ("Volatility & risk appetite", 0.1, 1.67,
+     f"RAISED to 1.67 from 1.44 on the step the 19 Dec review had set: the VIX closed at {_vh_close(_VIX_STEP_DATE):.2f} on "
+     f"{_dval(_VIX_STEP_DATE)}, under {_dval('2026-11-04')}'s {_vh_close('2026-11-04'):.2f}, and at "
+     f"{_vh_close('2026-12-24'):.2f} on 24 Dec, the lowest since {_dval('2026-09-22')} (TheStreet; Investing.com; AD HOC News). It "
+     f"{'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to "
      f"{MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, " + VIX_LATEST_REASON[MACRO["vix_latest_date"]] + f", "
      f"{abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}"
      + (f" and its lowest close since {_dday('vix_low_since_date')}" if MACRO["vix_low_since_date"] else "")
      + ("" if not _VIX_SINCE else
         f", {'the first close' if len(_VIX_SINCE) == 1 else _nword(len(_VIX_SINCE)) + ' closes'} since the step"
         + (", neither trigger below" if not _VIX_TRIGGER else ", a trigger below met"))
-     + ". On 20 Nov it had closed at "
-     f"{_vh_close('2026-11-20'):.2f}, its first close above 30 since March and the highest in this series, which starts on "
-     f"{_dval(MACRO['vix_history'][0][0])} (AD HOC News; Yahoo Finance's quote; CNBC), as the S&P fell into correction; "
-     f"passing the {_vh_close('2026-11-05'):.2f} close of 5 Nov, it took the score to 1.0, the floor, and 30 Nov's "
-     f"{_vh_close('2026-11-30'):.2f} took it back to 1.22 and 1 Dec's {_vh_close('2026-12-01'):.2f}, under the long run, to "
-     f"1.44. The futures curve is Cboe's {_dval(VIX_QUOTE_DATE)} settlements (squawkflow; thetrading.tools), "
-     "no later board being in two sources: "
+     + ". The spike it has undone: on 20 Nov it had closed at "
+     f"{_vh_close('2026-11-20'):.2f}, the highest in this series, which starts on "
+     f"{_dval(MACRO['vix_history'][0][0])}, as the S&P fell into correction, taking the score to 1.0, the floor (AD HOC News; CNBC). "
+     f"The futures curve is RE-QUOTED to Cboe's {_dval(VIX_QUOTE_DATE)} settlements (InsiderFinance; thetrading.tools): "
      f"{_dt.date(MACRO['vix_futs_levels'][0][1], MACRO['vix_futs_levels'][0][2], 1):%B} at "
-     f"{MACRO['vix_futs_levels'][0][3]:.2f} under a {MACRO['vix_spot']:.2f} spot, "
-     + ("in backwardation - the market priced the week's spike fading" if MACRO['vix_futs_levels'][0][3] < MACRO['vix_spot']
-        else "in contango - the market priced more volatility ahead")
-     + f"; VIX3M was {MACRO['vix3m']} that close (VIXChart, citing Cboe; one source). The curve carried is "
+     f"{MACRO['vix_futs_levels'][0][3]:.2f} under a {MACRO['vix_spot']:.2f} spot, from {MACRO['vix_futs_prev_levels'][0][3]:.2f} on "
+     f"{_dval(MACRO['vix_futs_prev_date'])}, "
+     + ("in backwardation - the market prices the spike fading" if MACRO['vix_futs_levels'][0][3] < MACRO['vix_spot']
+        else "in contango - the market prices volatility rising back toward its average, not a spike")
+     + f"; VIX3M was {MACRO['vix3m']} that close (FRED). The curve carried is "
      + ("OVERTAKEN" if _STRIP_OVER else "not overtaken")
      + f": the latest close is {abs(_STRIP_MOVE):.1f}% {'above' if _STRIP_MOVE > 0 else 'below'} its spot, "
      + ("past" if _STRIP_OVER else "inside") + f" the {STRIP_OVERTAKEN_PCT:.0f}% flag, "
@@ -3527,8 +3609,8 @@ DRIVERS = [
      f"{VIX3M_MODEL:.2f} at three months, {abs(VIX3M_RESID):.2f}% {'below' if VIX3M_RESID < 0 else 'above'}, inside "
      f"the {VIX3M_BOUND_PCT:.0f}% bound; on forward vol it sits at "
      f"{VOL_BLEND:.2f}, {abs(VOL_RAMP):.2f} {'below' if VOL_RAMP < 0 else 'above'} the long run. "
-     f"Next: a close under {_dval('2026-11-04')}'s {_vh_close('2026-11-04'):.2f} raises it to 1.67; two closes running "
-     f"back over {MACRO['vix_longrun']} cut it to 1.22. It moves the headline gauge only: the drawdown budget gauge reads the "
+     f"Next: one close back over {MACRO['vix_longrun']} cuts it to 1.44; one under {_dval('2026-09-22')}'s "
+     f"{_vh_close('2026-09-22'):.2f}, the lowest in the series, raises it to 1.89. It moves the headline gauge only: the drawdown budget gauge reads the "
      "six-month and later readings, and the tilts "
      "and the forecasts read their own inputs."),
     # CUT 1.22 -> 1.11 (v136, 2026-11-29): the trigger the note carried - a strike on Gulf energy facilities, priced: a
@@ -3543,29 +3625,28 @@ DRIVERS = [
     # 28 Nov it had grown into (2,681 words) lives in the changelog and the history comment above.
     ("Geopolitics & energy", 0.1, 1.11,
      "HELD at 1.11, where the 29 Nov review cut it and the owner kept it. "
-     "The attacks on ships went on: after at least "
-     f"{MACRO['tanker_hits_24h_17dec']} tankers were hit in 24 hours on 16-17 Dec, the most in a day since the war began (Reuters, "
-     "via Yahoo News and AsiaOne; Al Jazeera), and Iran struck at the ship-to-ship transfer zones off Oman and Fujairah on 18 Dec "
-     "(Reuters, via Yahoo News; Clash Report), UKMTO reported "
-     f"{_nword(MACRO['ukmto_ships_hit_21dec'])} ships hit on 20-21 Dec: a bulk carrier and a tanker in the Strait and a tanker off "
-     "Sohar (Gulf News; SRN News, on Reuters; Middle East Eye). Secretary Rubio said the US is not close to a deal, and Iran that "
-     "it has no negotiations with Washington (CNBC; Press TV); it offers to reopen the Strait only on June's Islamabad terms (24 "
-     "News HD; Middle East Eye), and no export terminal was reported shut. The New York Times' 2 Dec report of at least "
-     f"{MACRO['nyt_escorted_ships_hit_nov']} escorted ships hit in late November, which the Pentagon disputes, would be the "
-     "convoy clash the trigger names if confirmed (Gulf News; Business Standard; SBS). "
+     f"The attacks on ships are the worst of the war: {MACRO['ships_hit_wk_20dec']} vessels were hit on 14-20 Dec, a weekly record (BBC "
+     f"Verify, on UKMTO's reports), with at least {MACRO['tanker_hits_24h_17dec']} tankers hit in 24 hours on 16-17 Dec (Reuters, via Yahoo "
+     f"News), and {_nword(MACRO['tankers_hit_28dec'])} more on 28 Dec off Oman's Musandam coast (GMA, on Reuters). On 27 Dec "
+     "a Houthi strike hit a power plant at Jeddah; the group's claims on a gas plant and Jeddah's port are unverified, and no "
+     "export terminal was reported shut (Gulf News). Iran's Guards said on 29 Dec that three tankers under US air cover hit mines, "
+     "which the navies' information centre calls unconfirmed (SBS News; TIPP Insights); with the New York Times' 2 Dec report of at "
+     f"least {MACRO['nyt_escorted_ships_hit_nov']} escorted ships hit in late November, which the Pentagon disputes, it would be the "
+     "convoy clash the trigger names if confirmed (Gulf News; Business Standard). Iran says it will not negotiate while the "
+     "blockade stands (the Khaleej Times). "
      f"Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, "
      f"{'up' if MACRO['brent_reported_pts'][MACRO['brent_date']] > 0 else 'down'} "
      f"${abs(MACRO['brent_reported_pts'][MACRO['brent_date']]):.2f}, "
      + (f"the lowest since {MACRO['brent_low_since']}, " if MACRO['brent_date'] == MACRO['brent_low_since_date'] else "")
      + (f"{abs(MACRO['brent_wk_chg_pct'])}% {'higher' if MACRO['brent_wk_chg_pct'] > 0 else 'lower'} than a week earlier"
-        # v155: a level word keyed to its session (trap "a phrase typed for one session in a general note")
-        + (", its biggest weekly gain in two months" if MACRO['brent_date'] == MACRO['brent_wk_best_date'] else "") + ", "
+        + ", "
         if MACRO['brent_wk_chg_pct'] is not None and not MACRO['brent_wk_via_roll'] else "")
-     + "on the attacks (Reuters, via MarineLink; Rigzone). Read on volume, the measure this note goes by, the loss has grown: "
-     f"Kpler had oil through Hormuz at about {MACRO['hormuz_crude_kpler']} mb/d in the week to "
-     f"{_dday('hormuz_crude_kpler_week')}, {100 - MACRO['hormuz_crude_kpler_below_pct']}% of pre-war, from "
-     f"{MACRO['hormuz_kpler_oct_pct']}% in mid-October (Iran International; Free Malaysia Today; Oil & Gas Middle East), while the "
-     f"Gulf's exports by every route stayed near their pre-war {MACRO['gulf_exports_kpler']} mb/d in early December, Red Sea and "
+     + f"after ${dict(MACRO['brent_history'])['2026-12-22']:.2f} on 22 Dec (Nation Thailand; Edge Consultancy). Read on volume, the "
+     f"measure this note goes by, oil through Hormuz averaged about {MACRO['hormuz_kpler_month']} mb/d in the month to "
+     f"{_dday('hormuz_kpler_month_to')}, {MACRO['hormuz_kpler_month_pct']}% of pre-war (Kpler, via BBC Verify and Quartz), and "
+     f"{MACRO['hormuz_crude_kpler']} mb/d, {100 - MACRO['hormuz_crude_kpler_below_pct']}% of pre-war, in the week to "
+     f"{_dday('hormuz_crude_kpler_week')}, from {MACRO['hormuz_kpler_oct_pct']}% in mid-October (Iran International; Free Malaysia "
+     f"Today), while the Gulf's exports by every route stayed near their pre-war {MACRO['gulf_exports_kpler']} mb/d, Red Sea and "
      "Gulf of Oman ports carrying the rest (Kpler, via Rigzone); vessel counts are not supply - IMF PortWatch counted "
      f"{MACRO['hormuz_transits']} transit{'' if MACRO['hormuz_transits'] == 1 else 's'} on {_dday('hormuz_transits_date')} "
      f"against {_a_an(MACRO['hormuz_baseline'])} {MACRO['hormuz_baseline']} baseline, a "
@@ -3628,7 +3709,7 @@ DRIVER_PATH = {
         "why": f"The VIX curve's own 3-year implied volatility, on the {_dval(VIX_QUOTE_DATE)} strip, is "
                f"{_VOL3Y:.2f}, {abs(_VOL3Y - MACRO['vix_longrun']):.2f} {'over' if _VOL3Y > MACRO['vix_longrun'] else 'under'} "
                f"the {MACRO['vix_longrun']} long run, and the hiking cycle and the Gulf keep risk appetite below "
-               "neutral: 2.55 for years 1-3, the spike priced to fade within them; neutral for years 4-5."},
+               "neutral: 2.55 for years 1-3, November's spike faded; neutral for years 4-5."},
     "Geopolitics & energy": {"3Y": 1.89, "5Y": 2.78,
         "why": "The oil market prices the shock out slowly: December 2027 Brent was quoted at "
                f"${MACRO['brent_dec2027_hi']} on 22 Oct (another table has ${MACRO['brent_dec2027_lo']}), still far above pre-war - 1.89 for "
@@ -3665,7 +3746,7 @@ DRIVER_Y1 = {
     "Growth momentum": (2.56,
         f"The IMF has the world growing {MACRO['imf_world_2027']}% in 2027, from {MACRO['imf_world_2026']}%, and "
         f"the Philippines {MACRO['imf_ph_2027']}% from {MACRO['imf_ph_2026']}%, and US jobless claims average "
-        f"{MACRO['us_claims_4wk_dec12'] // 1000}k over four weeks, the fewest since {MACRO['us_claims_4wk_low_since']}, though "
+        f"{MACRO['us_claims_4wk_dec19'] / 1000:g}k over four weeks, the fewest since {MACRO['us_claims_4wk_low_since']}, though "
         "November's payrolls fell and December's surveys softened - better than now, held back by the hikes: 2.56."),
     "Corporate earnings": (3.67,
         f"Analysts expect S&P 500 earnings to grow about {MACRO['spx_eps_2027_lo']:.0f}-{MACRO['spx_eps_2027_hi']}% "
@@ -3676,15 +3757,18 @@ DRIVER_Y1 = {
         f"{_dday('spx_fwd_pe_date')} reading ({MACRO['spx_fwd_pe']}x), below its averages, and Asia on {MACRO['asia_fwd_pe']}x; "
         f"a year is too short for the {MACRO['cape']} cyclically adjusted multiple to bite, but the discount narrows "
         "as prices recover: 4.0, from 3.89 on 17 Nov, the year ahead starting from a lower price."),
-    "Volatility & risk appetite": (1.67,
+    # v157: 1.67 -> 1.89, back where it stood until 20 Nov: that cut's reason was a futures curve pricing the spike fading, not
+    # the year back to calm, and the 22 Dec curve prices the calm (January 19.46 against 23.99 on 19 Nov). Years 2-3, implied by
+    # the unchanged 3-year reading, ease by half as much, so no forecast and no budget moves.
+    "Volatility & risk appetite": (1.89,
         f"The VIX closed at {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, "
         f"{abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its {MACRO['vix_longrun']} "
         f"long run, and the curve's own one-year implied volatility is {VOL_1Y:.2f}; the hiking cycle, the Gulf and "
         # v150: the shared "a " suited only this branch - the other printed "a November's sell-off"
         + ("a sell-off that has taken the S&P into correction" if MACRO["spx_off_record_pct"] >= 10
            else f"November's sell-off, the S&P still {MACRO['spx_off_record_pct']}% below its record,")
-        + " keep risk appetite below neutral for the year ahead - 1.67, "
-        "from 1.89 on 17 Nov: the futures price the spike fading, not the year back to calm."),
+        + " keep risk appetite below neutral for the year ahead - 1.89, back from the 1.67 of 20 Nov: the spike that cut it has "
+        "faded, and the futures no longer price another."),
     "Geopolitics & energy": (1.44,
         f"The EIA's November outlook has the Hormuz disruption easing to {MACRO['eia_hormuz_h1_2027']} mb/d in the first half of 2027 "
         f"and {MACRO['eia_hormuz_h2_2027']} mb/d in the second; shipping is still far below pre-war, the attacks reached a "
@@ -3709,7 +3793,7 @@ RELEASE_CLOCK_D = 45
 # v154: the calendar label of each US family's next print, for the clock's scheduled-release pass ("US November PCE")
 RELEASE_CLOCK_EVENT = {"us_pce": "PCE", "us_core_pce": "PCE", "us_cpi": "CPI", "us_core_cpi": "CPI",
                        "us_payrolls": "jobs report"}
-DRIVER_M6_DATE = "2026-12-22"   # v156: re-read on 22 Dec (FedWatch 83%, the VIX 17.00, Brent $90.61, Kpler's 9.9 mb/d); see the changelog for each.
+DRIVER_M6_DATE = "2026-12-30"   # v157: re-read on 30 Dec (FedWatch 85%, November's PCE, the VIX 15.55, Brent $89.37); see the changelog for each.
 VOL_6M = round(horizon_vol(0.5), 2)
 VOL_FWD_M712 = round(math.sqrt(2 * VOL_1Y ** 2 - VOL_6M ** 2), 2)   # the forward vol of months 7-12
 DRIVER_M6 = {
@@ -3719,17 +3803,19 @@ DRIVER_M6 = {
         f"{_JAN_READS} ({MACRO['fed_hike_odds_jan_reads_src']}); the ECB and BSP hiked on "
         f"{_dday('bsp_decision_date')}, BSP dropping its readiness for more, and the BoJ followed on {_dday('boj_dec_decision_date')}: the half-year ahead "
         "is the hiking end of the cycle, as hostile as now - 1.44, as for the year."),
-    "Inflation trajectory": (1.56,
-        f"Prices rise fastest in the months just ahead: US PCE inflation was {MACRO['us_pce_oct']}% in October, and "
+    # v157: 1.56 -> 1.67 with the score now (November's core PCE), the path rule leaving no room under it; the year's 1.78 stands
+    "Inflation trajectory": (1.67,
+        f"Prices rise fastest in the months just ahead: US PCE inflation was {MACRO['us_pce_nov']}% in November, core "
+        f"{MACRO['us_core_pce_nov']}%, and "
         f"Philippine inflation, though it slowed to {MACRO['ph_cpi_nov']}% in November, transport {MACRO['ph_cpi_nov_transport']}%, "
         f"is still far above BSP's target, and US core prices rose {MACRO['us_core_cpi_nov_yoy']}% on the year in November; the "
         f"EIA sees stocks rebuilding {MACRO['eia_stockbuild_h1_2027']} mb/d in the first half of 2027 and Brent below "
         f"${MACRO['eia_brent_q2_2027_below']} only from the second quarter (Oil & Gas Journal; Engine)"
         # v152: the settle is read against the EIA's path - Brent's 11 Dec $84.77 was already under it
         + (f", where Brent already is (${MACRO['brent']:.2f} on {_dday('brent_date')})" if MACRO['brent'] < MACRO['eia_brent_q2_2027_below'] else "")
-        + " - 1.56, as now, the easing landing in months 7-12."),
+        + " - 1.67, as now, the easing landing in months 7-12."),
     "Growth momentum": (2.56,
-        f"The US grew {MACRO['us_gdp_q3_second']}% in the third quarter and ISM services rose to {MACRO['us_ism_svc_nov']} in "
+        f"The US grew {MACRO['us_gdp_q3_third']}% in the third quarter and ISM services rose to {MACRO['us_ism_svc_nov']} in "
         f"November, but payrolls fell by {abs(MACRO['us_payrolls_nov']):,}, the Philippines grew {MACRO['ph_gdp_q3']}% and "
         f"China's factory PMI is {MACRO['china_pmi_nov']}, and the hikes still to land weigh on the half-year ahead: 2.56, a "
         "little better than now as layoffs stay low, as for the year."),
@@ -3742,16 +3828,13 @@ DRIVER_M6 = {
         f"its {MACRO['spx_fwd_pe_5y']}x five-year and {MACRO['spx_fwd_pe_10y']}x ten-year averages, and Asia on "
         f"{MACRO['asia_fwd_pe']}x; six months is too short for the discount to close or for the {MACRO['cape']} "
         "cyclically adjusted multiple to bite: 4.11, between now and the year's 4.0."),
-    "Volatility & risk appetite": (1.44,
+    # v157: 1.44 -> 1.78, between the raised score now and the year's restored 1.89
+    "Volatility & risk appetite": (1.78,
         f"The VIX closed at {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, "
         f"{'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its {MACRO['vix_longrun']} long run, the curve's own six-month implied volatility is {VOL_6M:.2f} and VIX3M was {MACRO['vix3m']} on "
-        f"{_dval(MACRO['vix3m_date'])}; with the Fed, the ECB and BSP still hiking, the Gulf fighting widening and the S&P "
+        f"{_dval(MACRO['vix3m_date'])}; with central banks still hiking, the Gulf fighting widening and the S&P "
         + ("in correction" if MACRO["spx_off_record_pct"] >= 10 else f"still {MACRO['spx_off_record_pct']}% below its record")
-        + ", the half-year ahead stays well below neutral - 1.44, "
-        # v155: the reading states its place against the score now, read (the raise to 1.44 made "between now and" false)
-        # v156: v155's "as now" ran straight into "the year's 1.67" and was published so; each branch now carries its own words
-        + ("as now, and under" if next(d_[2] for d_ in DRIVERS if d_[0].startswith('Volatility')) == 1.44 else "between now and")
-        + " the year's 1.67."),
+        + ", the half-year ahead stays well below neutral - 1.78, between now and the year's 1.89."),
     "Geopolitics & energy": (1.33,
         f"The EIA's November outlook had the Hormuz disruption at {MACRO['eia_hormuz_h1_2027']} mb/d through the first half of 2027, "
         f"easing to {MACRO['eia_hormuz_h2_2027']} mb/d only in the second, and Brent above "
@@ -3771,23 +3854,23 @@ GAUGE_PATH = {h: wavg2((w, DRIVER_PATH[n][h]) for n, w, _, _ in DRIVERS) for h i
 # story of one session ("the S&P's seventh straight fall", "its lowest close since April 2020"), so a roll that
 # does not write the new session's stops the build instead of printing the old story beside new numbers.
 US_SUMMARY_BY_DATE = {
-    "2026-12-21": f"Held: the S&P {'rose' if MACRO['spx_chg_pct'] > 0 else 'fell'} {abs(MACRO['spx_chg_pct']):.2f}% to {MACRO['spx_close']:,.2f} on {_dday('equity_date')}, its {_ordw(MACRO['spx_up_streak'])} straight rise, after its lowest close since {MACRO['spx_15dec_low_since']} on 15 Dec; it is {MACRO['spx_off_record_pct']}% under its record, and the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}.",
+    "2026-12-29": f"Held: the S&P {'rose' if MACRO['spx_chg_pct'] > 0 else 'fell'} {abs(MACRO['spx_chg_pct']):.2f}% to {MACRO['spx_close']:,.2f} on {_dday('equity_date')}, a second straight fall, {MACRO['spx_off_record_pct']}% under its record; the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}, and consumer confidence fell to {MACRO['us_confidence_dec']} in December.",
 }
 ASIA_SUMMARY_BY_DATE = {
-    ("2026-12-21", "2026-12-21"): f"Held: the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} and the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} on {_dday('kospi_latest_date')}, as Korea's chip exports rose {MACRO['kr_chip_exports_20dec_yoy']}% on the year in 1-20 December; the BoJ raised its rate to {MACRO['boj_rate']:.2f}% on {_dday('boj_dec_decision_date')}, and China's November data fell short of forecasts.",
+    ("2026-12-29", "2026-12-29"): f"Held: the Nikkei {'rose' if MACRO['nikkei_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['nikkei_latest_chg_pct']):.2f}% to {MACRO['nikkei_latest']:,.2f} and the KOSPI {'rose' if MACRO['kospi_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['kospi_latest_chg_pct']):.2f}% to {MACRO['kospi_latest']:,.2f} on {_dday('kospi_latest_date')}; on 28 Dec the coming US ban on advanced-chip sales to China had taken the KOSPI down {abs(MACRO['kospi_28dec_chg_pct']):.2f}%. Korea's chip exports rose {MACRO['kr_chip_exports_20dec_yoy']}% on the year in 1-20 December, and the BoJ raised its rate to {MACRO['boj_rate']:.2f}% on {_dday('boj_dec_decision_date')}.",
 }
 PH_SUMMARY_BY_DATE = {
-    ("2026-12-21", "2026-12-21"): f"Held: the peso closed at {f"{MACRO['usdphp']:.3f}".rstrip("0")} on {_dday('usdphp_date')}, a record-low close, and the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f}; BSP raised its rate {MACRO['bsp_hike_bp']}bp to {MACRO['bsp_rrp']:.2f}% on {_dday('bsp_decision_date')}, its {_ordw(MACRO['bsp_hikes_straight'])} straight hike, and dropped its readiness for more, November inflation was {MACRO['ph_cpi_nov']}%, and the Senate convicted the Vice President.",
+    ("2026-12-29", "2026-12-29"): f"Held: the peso closed the year at {_php(MACRO['usdphp'])} on {_dday('usdphp_date')}, off {_dday('usdphp_record_date')}'s record-low close of {_php(MACRO['usdphp_record'])}, and the PSEi {'rose' if MACRO['psei_chg_pct'] > 0 else 'fell'} {abs(MACRO['psei_chg_pct']):.2f}% to {MACRO['psei']:,.2f}, its lowest year-end since {MACRO['psei_yearend_low_since']}; BSP raised its rate to {MACRO['bsp_rrp']:.2f}% on {_dday('bsp_decision_date')}, its {_ordw(MACRO['bsp_hikes_straight'])} straight hike, and expects December inflation of {MACRO['bsp_dec_cpi_fcst_lo']}-{MACRO['bsp_dec_cpi_fcst_hi']}%, from {MACRO['ph_cpi_nov']}% in November.",
 }
 SUMMARY = {
     "Monetary policy & liquidity": f"Held: the Fed {_fed_move()} {MACRO['fed_funds_lower']:.2f}-{MACRO['fed_funds_upper']:.2f}% on {_dday('fed_last_decision_date')}, {_fed_vote()}{', as priced,' if MACRO['fed_last_move_bp'] > 0 and MACRO['fed_hike_odds_dec_final'] >= 90 else ','} and its projections put the median at {MACRO['fed_sep_2027']}% at the end of 2027, from {MACRO['fed_sep_2027_prev']}%; the 10-year closed at {MACRO['ust_10y']:.2f}% on {_dday('ust_10y_date')}, the 2-year at {MACRO['ust_2y']:.2f}%{' on ' + _dday('ust_2y_date') if MACRO['ust_2y_date'] != MACRO['ust_10y_date'] else ''}, Manila's 91-day bill rate {_bp_move(MACRO['ph_tbill_chg_bp'][0]).split()[0]} to {MACRO['ph_tbill_91']}% on {_dday('ph_tbill_date')}, and the BoJ raised its rate to {MACRO['boj_rate']:.2f}% on {_dday('boj_dec_decision_date')}.",
-    "Inflation trajectory": f"Held at 1.56, raised on 12 Dec: November's core CPI rose {MACRO['us_core_cpi_nov_mom']}% on the month after three months at {MACRO['us_core_cpi_oct_mom']}%, though core producer prices rose {MACRO['us_ppi_core_nov_mom']}% against {MACRO['us_ppi_core_nov_consensus']}% expected; Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November, and Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, +{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']}.",
-    "Growth momentum": f"Held at 2.33, cut from 2.44 on 4 Dec: US payrolls fell by {abs(MACRO['us_payrolls_nov']):,} in November against {MACRO['us_payrolls_nov_consensus_range'][0]:,} to {MACRO['us_payrolls_nov_consensus_range'][1]:,} expected, September and October revised down {abs(MACRO['us_payrolls_rev_2m']):,}, though jobless claims average {MACRO['us_claims_4wk_dec12'] // 1000}k over four weeks, the fewest since {MACRO['us_claims_4wk_low_since']}, the December flash PMI fell to {MACRO['us_pmi_comp_dec_flash']} and housing starts {abs(MACRO['us_housing_starts_nov_chg_pct'])}% in November, while Michigan sentiment ended December at {MACRO['us_umich_dec_final']}; Philippine growth slowed to {MACRO['ph_gdp_q3']}% in the third quarter against {MACRO['ph_gdp_q3_poll']}% expected, and the consumer is still the weak point.",
+    "Inflation trajectory": f"Raised to 1.67 from 1.56, the step the 12 Dec review set: November's core PCE rose {MACRO['us_core_pce_mom_nov']}% on the month against {MACRO['us_core_pce_mom_nov_consensus']}% expected, though {MACRO['us_core_pce_nov']}% on the year, the most since {MACRO['us_core_pce_high_since']}; Philippine inflation slowed to {MACRO['ph_cpi_nov']}% in November, and Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}, +{MACRO['brent_yoy_1dp']:.1f}% {MACRO['brent_yoy_on']}.",
+    "Growth momentum": f"Held at 2.33, cut from 2.44 on 4 Dec: US payrolls fell by {abs(MACRO['us_payrolls_nov']):,} in November against {MACRO['us_payrolls_nov_consensus_range'][0]:,} to {MACRO['us_payrolls_nov_consensus_range'][1]:,} expected, September and October revised down {abs(MACRO['us_payrolls_rev_2m']):,}, though jobless claims average {MACRO['us_claims_4wk_dec19'] / 1000:g}k over four weeks, the fewest since {MACRO['us_claims_4wk_low_since']}; the December flash PMI fell to {MACRO['us_pmi_comp_dec_flash']} and consumer confidence to {MACRO['us_confidence_dec']} from {MACRO['us_confidence_nov']}; Philippine growth slowed to {MACRO['ph_gdp_q3']}% in the third quarter against {MACRO['ph_gdp_q3_poll']}% expected, and the consumer is still the weak point.",
     # v147: led with 20-23 Nov's sessions two weeks on; the case now, from the note (a day's move reads its day's key)
-    "Corporate earnings": f"Held, the strongest pillar: Oracle's revenue rose {MACRO['orcl_q2_rev_yoy']}% and Micron guided to ${MACRO['mu_q2_guide_lo_bn']}-{MACRO['mu_q2_guide_hi_bn']}bn against ${MACRO['mu_q2_guide_consensus_bn']}bn expected, after Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}%. What is questioned is the financing, not the profits: Nvidia rose {MACRO['nvda_17dec_chg_pct']}% on 17 Dec on reports that Anthropic seeks about ${MACRO['anthropic_nvda_debt_bn']}bn of debt to buy its chips, and its 10-Q of {_dday('nvda_10q_filed')} restated nothing.",
+    "Corporate earnings": f"Held, the strongest pillar: Oracle's revenue rose {MACRO['orcl_q2_rev_yoy']}% and Micron guided to ${MACRO['mu_q2_guide_lo_bn']}-{MACRO['mu_q2_guide_hi_bn']}bn against ${MACRO['mu_q2_guide_consensus_bn']}bn expected, after Nvidia's revenue rose {MACRO['nvda_q3_rev_yoy']}%. What is questioned is the financing and Nvidia's controls, not the profits: S&P Global cut its credit rating on {_dday('nvda_rating_cut_date')}, but its 10-Q of {_dday('nvda_10q_filed')} restated nothing.",
     "Valuation support": f"Held at 4.33, raised from 4.11 on 21 Nov: FactSet's 11 Dec edition puts the forward multiple at {MACRO['spx_fwd_pe']}x, against five- and ten-year averages of {MACRO['spx_fwd_pe_5y']}x and {MACRO['spx_fwd_pe_10y']}x, near {MACRO['spx_fwd_pe_implied']}x at the {_dday('equity_date')} close; the KOSPI is {MACRO['kospi_off_2oct_pct']}% below its 2 Oct close.",
-    "Volatility & risk appetite": f"Held at 1.44, raised on 19 Dec as the VIX closed back under its long run: the VIX {'rose' if MACRO['vix_latest_chg_pct'] > 0 else 'fell'} {abs(MACRO['vix_latest_chg_pct'])}% to {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}{', its lowest close since ' + _dday('vix_low_since_date') if MACRO['vix_low_since_date'] else ''}; the futures curve of {_dval(VIX_QUOTE_DATE)} is in {'backwardation' if MACRO['vix_futs_levels'][0][3] < MACRO['vix_spot'] else 'contango'}{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
-    "Geopolitics & energy": f"Held at 1.11, the owner's decision pending: ships were still being hit in and around the Strait on 20-21 Dec, after at least {MACRO['tanker_hits_24h_17dec']} tankers in 24 hours on 16-17 Dec, and Kpler had oil through it at {100 - MACRO['hormuz_crude_kpler_below_pct']}% of pre-war in the week to {_dday('hormuz_crude_kpler_week')}, but no export terminal was shut and no escorted ship's hit is confirmed - neither trigger as written; February Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}{', the lowest since ' + MACRO['brent_low_since'] if MACRO['brent_date'] == MACRO['brent_low_since_date'] else ''}.",
+    "Volatility & risk appetite": f"Raised to 1.67 from 1.44, the step the 19 Dec review set: the VIX closed at {_vh_close(_VIX_STEP_DATE):.2f} on {_dval(_VIX_STEP_DATE)}, under {_dval('2026-11-04')}'s {_vh_close('2026-11-04'):.2f}, and at {MACRO['vix_latest']:.2f} on {_dday('vix_latest_date')}, {abs(MACRO['vix_lr_gap']):.2f} points {'under' if MACRO['vix_lr_gap'] < 0 else 'over'} its long-run {MACRO['vix_longrun']}; the futures curve, re-quoted to {_dval(VIX_QUOTE_DATE)}, is in {'backwardation' if MACRO['vix_futs_levels'][0][3] < MACRO['vix_spot'] else 'contango'}{' and now overtaken' if _STRIP_OVER else ''}. It moves the headline gauge only.",
+    "Geopolitics & energy": f"Held at 1.11, the owner's decision pending: {MACRO['ships_hit_wk_20dec']} vessels were hit in and around the Strait on 14-20 Dec, a weekly record, {_nword(MACRO['tankers_hit_28dec'])} more tankers on 28 Dec, and Kpler had oil through it at {MACRO['hormuz_kpler_month_pct']}% of pre-war in the month to {_dday('hormuz_kpler_month_to')}, but no export terminal was shut and no escorted ship's hit is confirmed - neither trigger as written; {_brent_month} Brent settled at ${MACRO['brent']:.2f} on {_dday('brent_date')}{', the lowest since ' + MACRO['brent_low_since'] if MACRO['brent_date'] == MACRO['brent_low_since_date'] else ''}.",
     "US": US_SUMMARY_BY_DATE[MACRO["equity_date"]],
     "EUROPE": f"Held: the ECB raised its deposit rate 25bp to {MACRO['ecb_depo']:.2f}% on {_dday('ecb_dec_decision_date')}, its third hike of the year, with inflation at {MACRO['ea_hicp_nov_flash']}% in November's flash, from {MACRO['ea_hicp_oct']}%, and the December flash composite PMI at {MACRO['ea_pmi_comp_dec_flash']}, a six-month low.",
     "ASIA": ASIA_SUMMARY_BY_DATE[(MACRO["kospi_latest_date"], MACRO["nikkei_latest_date"])],
@@ -4776,9 +4859,9 @@ TARGET_CHECKS = {
         f"not reconciled. The holdings shown are its US-listed sister fund's, labelled as such, refreshed on 18 Dec to "
         f"{_lt('ATRQIAP')} (J.P. Morgan's fact sheet; Fidelity's table), Apple first and NVIDIA third; the UCITS line's own "
         "newest list is one aggregator's, at 14 Oct, so it is not used. The feeder launched in 2026, so it has no 1-year "
-        f"return to compare; its unit price was {abs(MACRO['qiap_unit_chg_pct']):.2f}% under its launch price on "
+        f"return to compare; its unit price was {abs(MACRO['qiap_unit_chg_pct']):.2f}% {'under' if MACRO['qiap_unit_chg_pct'] < 0 else 'over'} its launch price on "
         f"{_dday('feeder_1y_date')} (uitf.com.ph), its payouts not counted. No merger, closure or manager change found "
-        "(22 Dec)."),
+        "(30 Dec)."),
     "ATRASEQ": ("disputed",
         f"TRUST FEE DISPUTED, found on 10 Nov: ATRAM's fund page shows {MACRO['aseq_trust_page']:.2f}% a year, "
         f"beside a July 2026 KIIDS and a Declaration of Trust dated {_dday('aseq_dot_date')}, against the "
@@ -4789,8 +4872,8 @@ TARGET_CHECKS = {
         "can change. Target: JPMorgan Asia Equity Dividend Fund, a Hong Kong unit trust. "
         f"Its {MACRO['aseq_mgmt_fee']}% management fee is published; the {_ft('ATRASEQ')} charge carried is an "
         f"estimate, and Investing.com lists {MACRO['aseq_target_alt']}% for an HKD class (undated, one source). The "
-        f"feeder returned {MACRO['feeder_1y']['ATRASEQ']:.2f}% in pesos in the year to {_dday('feeder_1y_date')} (uitf.com.ph; "
-        "ATRAM's page); no dated target figure was found, so the gap test was not run. No events found."),
+        f"feeder returned {MACRO['feeder_1y']['ATRASEQ']:.2f}% in pesos in the year to {_dday('feeder_1y_date')} "
+        "(uitf.com.ph); no dated target figure was found, so the gap test was not run. No events found."),
     "ATRGTEC": ("partly confirmed",
         "Target: Fidelity Funds - Global Technology Fund (MSCI ACWI Information Technology). The "
         f"{_FB['ATRGTEC']['fee_feeder']:.2f}% trust fee since 14 Sep is on uitf.com.ph and DragonFi. The "
@@ -4802,7 +4885,7 @@ TARGET_CHECKS = {
         f"Global Dividend's two unit classes implied it, that is {MACRO['gtec_target_1y_php']}% in pesos, a gap of "
         f"{MACRO['gtec_gap_1y_pp']} points - about the trust fee, {_FB['ATRGTEC']['fee_feeder_prev']:.2f}% until 14 Sep "
         f"and {_FB['ATRGTEC']['fee_feeder']:.2f}% since. Not re-run: the feeder returned "
-        f"{MACRO['feeder_1y']['ATRGTEC']:.2f}% in pesos and its USD class {MACRO['gtec_feeder_usd_1y']:.2f}% in the year to "
+        f"{MACRO['feeder_1y']['ATRGTEC']:.2f}% in pesos in the year to "
         f"{_dday('feeder_1y_date')} (uitf.com.ph), and no target figure newer than 3 Nov was found. A 22 Oct Fidelity "
         "notice proposes amendments to the umbrella's Articles of Incorporation, not this fund's fees or mandate "
         "(Endowus' copy, one source); no other events found."),
@@ -4814,7 +4897,7 @@ TARGET_CHECKS = {
         f"pesos with the dollar's {MACRO['gldv_test_fx_pct']}% gain, and the feeder {MACRO['gldv_test_feeder_1y']}% to "
         f"{_dday('gldv_test_date')} (DragonFi): a gap of {MACRO['gldv_gap_1y_pp']} points, about the "
         f"{_FB['ATRGLDV']['fee_feeder']:.2f}% trust fee plus the year's payouts, which leave the unit price. To {_dday('feeder_1y_date')} it returned {MACRO['feeder_1y']['ATRGLDV']:.2f}% in pesos and its USD "
-        f"class {MACRO['gldv_feeder_usd_1y']}% (uitf.com.ph), the dollar {MACRO['fx_1y_implied_now_pct']}% up on the peso over the "
+        f"class {MACRO['gldv_feeder_usd_1y']:.2f}% (uitf.com.ph), the dollar {MACRO['fx_1y_implied_now_pct']}% up on the peso over the "
         "year. No events found."),
     "ATRGHCP": ("partly confirmed",
         f"Target: Fidelity Funds - Global Healthcare Fund. The {_ft('ATRGHCP')} charge on the feeder's fact sheet is "
@@ -4920,8 +5003,14 @@ TARGET_CHECK_FIRST_BY = {}
 # Global Dividend's 1-year test, and 30 Nov holdings lists for Global Technology and Global Allocation (one source each). Asia
 # Equity's payouts: two notices a month apart (Etiqa, 22 Oct and 20 Nov) against First Metro's "quarterly". Not done, as last
 # week: ATRAM's own pages (search only), the feeders' share classes, a second source for any newer top 10.
-TARGET_CHECK_WEEK_GAP = ("The last full check stays 16 Nov: this week's (22 Dec) could not read ATRAM's pages or the feeders' share "
-                         "classes, nor find newer holdings in two sources.")
+# v157 (30 Dec): the week's check, 28 Dec-3 Jan. Done: the managers' and their owners' notices (no change of control found), the
+# feeders' returns to 22 Dec, the 30 Nov holdings lists re-sought (still one source each). Asia Equity's page has 1.20% on
+# uitf.com.ph. MISSED BY v156, which said ATRAM had no December notice: its documents page lists "Amendments to the Plan Rules of
+# Selected ATRAM UITFs", dated 6 Dec, whose text no search returns, so which funds it touches is not known. Not done, as last
+# week: ATRAM's own pages, the feeders' share classes, a second source for any newer top 10.
+TARGET_CHECK_WEEK_GAP = ("The last full check stays 16 Nov: this week's (30 Dec) could not read ATRAM's pages, among them its 6 Dec notice "
+                         "changing the plan rules of selected funds, or the feeders' share classes, nor find newer holdings in two "
+                         "sources.")
 for _f in F + F_ADD:
     _st, _tx = TARGET_CHECKS[_f["id"]]
     _f["target_check"] = {"date": TARGET_CHECK_DATE, "first": TARGET_CHECK_FIRST_BY.get(_f["id"], TARGET_CHECK_FIRST),
@@ -5067,7 +5156,7 @@ DDG_REVIEWS = [("2026-10-31", 2.93), ("2026-11-30", 2.93)]
 DDG_RULE_DATE = "2026-11-15"
 # v110: the date the year-1 readings were last researched - not the owner's rule date above, which the
 # v103 check compared with the data date by mistake and which would have failed at the first roll.
-DRIVER_Y1_DATE = "2026-12-22"   # v156: re-read on 22 Dec with the six-month readings. Earlier re-reads: the changelog.
+DRIVER_Y1_DATE = "2026-12-30"   # v157: re-read on 30 Dec with the six-month readings (volatility to 1.89). Earlier re-reads: the changelog.
 _VOL_FWD = {v["label"]: v["forward"] for v in VOL_TS}   # context beside the readings, not in them
 
 def _ddg_trend(h):
@@ -5906,6 +5995,120 @@ def run_scenarios(w, key, u=None):
 # 8. SOURCES
 # ----------------------------------------------------------------------------
 SOURCES = [
+    # v157: 22-29 Dec - New York, the VIX and its futures, Seoul, Tokyo, Manila's year-end, the peso's record low, Brent, WTI and
+    # Treasuries; November's PCE, confidence, claims; Nvidia's rating and the chip ban; the Gulf; the week's fund check
+    ("Yahoo Finance (the AP)", "How major US stock indexes fared, Tuesday 29 Dec 2026 - the S&P 500 7,393.40, the Nasdaq 24,936.33, the Dow 50,455.94",
+     "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"),
+    ("Swingfolio", "US close 29 Dec 2026 - the S&P 500 7,393.40, the VIX 15.55",
+     "https://swingfolio.com/daily/us/2026-12-29/afternoon"),
+    ("StockMarketWatch", "Market digest, Tuesday 29 Dec 2026 - the VIX 15.55 (+0.78%)",
+     "https://stockmarketwatch.com/digest/2026-12-29"),
+    ("CNBC", "S&P 500 books back-to-back losses as long-dated Treasury yields climb, 28-29 Dec 2026",
+     "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"),
+    ("Swingfolio", "US close 28 Dec 2026 - the S&P 500 7,418.97",
+     "https://swingfolio.com/daily/us/2026-12-28/afternoon"),
+    ("Portfolio Terminal", "Stock market close, 23 Dec 2026 - the S&P 500 7,378.44 (+0.82%), Nvidia +4.4%",
+     "https://portfolio-terminal.com/markets/stock-market-close/december-23-2026"),
+    ("Investrade", "Market review, 23 Dec 2026",
+     "https://investrade.com/market-review-december-23-2026/"),
+    ("CEO Economy", "New York's close, 22 Dec 2026 - the S&P 500 7,318.07 (-0.42%), chip stocks -4.57%",
+     "https://ceoeconomy.com/article/nyse-market-close-2026-12-22"),
+    ("AD HOC News", "VIX closed Monday at 15.43, up 4.12%, correcting prior data, 28 Dec 2026",
+     "https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-monday-at-15-43-up-4-12-prozent-correcting-prior-data/70708919"),
+    ("AD HOC News", "VIX closes 5.48% lower at 14.82 amid holiday trading, 24 Dec 2026",
+     "https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closes-5-48-prozent-lower-at-14-82-amid-holiday-trading/70700429"),
+    ("AD HOC News", "VIX closed Tuesday at 17.35, up 2.06%, on chip volatility, 22 Dec 2026",
+     "https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-tuesday-at-17-35-up-2-06-prozent-on-chip-volatility/70697207"),
+    ("Kalkine", "How the VIX slumped to its lowest close since 22 September, 24 Dec 2026",
+     "https://kalkine.com/news/general-news/how-the-vix-slumped-to-its-lowest-close-since-september-22"),
+    ("InsiderFinance", "VIX futures curve - January 2027 settled at 19.46 on 22 Dec 2026, the VIX at 17.35",
+     "https://www.insiderfinance.io/vix"),
+    ("AD HOC News", "Nikkei 225 closes 1.35% higher at 60,755.81 on a chip rebound, 29 Dec 2026",
+     "https://www.ad-hoc-news.de/boerse/news/marktberichte/nikkei-225-closes-1-35-prozent-higher-at-60-755-81-on-chip-rebound/70708917"),
+    ("BBN Times", "Nikkei 225 falls 0.49% to 59,947.27, losing the 60,000 level, 28 Dec 2026",
+     "https://www.bbntimes.com/financial/nikkei-225-falls-0-49-to-59-947-27-losing-the-60-000-level-as-softbank-advantest-and-kioxia-slide"),
+    ("The Kopi Notes Asia", "Asia wire: the Nikkei +0.70% to 60,615 on 24 Dec 2026",
+     "https://thekopinotesasia.substack.com/p/asia-wire-2026-12-25"),
+    ("Seoul Economic Daily", "KOSPI ends down 107.34 points, or 2.05%, at 5,139.09, 28 Dec 2026",
+     "https://en.sedaily.com/market/2026/12/28/kospi-ends-down-10734-points-or-205-percent-at-513909"),
+    ("Korea Times", "KOSPI shrugs off the Wall Street slump as chip stocks stabilise - 5,223.44, 23 Dec 2026",
+     "https://www.koreatimes.co.kr/economy/20261223/kospi-shrugs-off-wall-street-slump-as-korean-chip-stocks-stabilize"),
+    ("Korea JoongAng Daily", "Kospi rises nearly 1% as institutional buying offsets US chip export curbs, 23 Dec 2026",
+     "https://www.koreajoongangdaily.com/business/kospi-closes-higher-despite-us-chip-curbs/13037857"),
+    ("The Tribune", "Stocks, peso end 2026 in the red - the PSEi 5,725.05, the peso P64.28, 29 Dec 2026",
+     "https://tribune.net.ph/2026/12/29/stocks-peso-end-2026-in-the-red-2"),
+    ("Manila Bulletin", "Philippine markets wrap 2026: stocks climb, the peso hits a record low, 29 Dec 2026",
+     "https://mb.com.ph/2026/12/29/philippine-markets-wrap-2026-stocks-climb-peso-hits-record-low"),
+    ("Manila Times", "Peso recovers; PSEi extends winning streak, 29 Dec 2026",
+     "https://www.manilatimes.net/2026/12/30/business/top-business/peso-recovers-psei-extends-winning-streak/2498759"),
+    ("Astig.ph", "PSEi ends 2026 at a 15-year low while the peso finishes at P64.28 after a record intraday slide",
+     "https://astig.ph/psei-ends-2026-15-year-low-peso-64-28/"),
+    ("BusinessWorld", "Peso sinks to a new low against the US dollar - P64.30, 28 Dec 2026",
+     "https://bworldonline.com/top-stories/2026/12/28/803575/peso-sinks-to-new-low-vs-us-dollar/"),
+    ("The Tribune", "PSEi, peso gain ahead of the Christmas break - 5,662.67 and P64.222, 23 Dec 2026",
+     "https://tribune.net.ph/2026/12/23/psei-peso-gain-ahead-of-christmas-break"),
+    ("The Tribune", "PSEi rebounds 1.22% as the peso hits a fresh intraday low - P64.23, 22 Dec 2026",
+     "https://tribune.net.ph/2026/12/22/psei-rebounds-122-as-peso-hits-fresh-intraday-low"),
+    ("BusinessWorld", "BSP says inflation likely eased in December - 6.1-7.1%, 29 Dec 2026",
+     "https://bworldonline.com/top-stories/2026/12/29/803715/bsp-says-inflation-likely-eased-in-december/"),
+    ("Bureau of the Treasury", "Schedule of Treasury bills and bonds offering, first quarter of 2027 - the first bill auction on 4 Jan",
+     "https://www.treasury.gov.ph/wp-content/uploads/2026/12/Schedule-of-Treasury-Bills-and-Treasury-Bonds-Offering-for-the-1st-Quarter-of-2027.pdf"),
+    ("BusinessWorld", "Gov't eyes P1.3 trillion in domestic borrowings in the first quarter, 22 Dec 2026",
+     "https://bworldonline.com/top-stories/2026/12/22/803013/govt-eyes-p1-3-trillion-in-domestic-borrowings-in-q1/"),
+    ("Nation Thailand", "Oil, 29 Dec 2026 - February Brent $89.37 (-0.87%), WTI $78.93 (-1.20%)",
+     "https://www.nationthailand.com/news/world/40075221"),
+    ("Edge Consultancy", "Oil update, 29 December 2026 - WTI $78.93",
+     "https://edgeconsultancykw.com/oil-update-29-december-2026/"),
+    ("Edge Consultancy", "Commodities wrap, 22 December 2026 - February Brent +3.63%",
+     "https://edgeconsultancykw.com/commodities-wrap-22-december-2026/"),
+    ("GazeWire", "Brent settles at $93.90 as shipping risk widens beyond Hormuz, 22 Dec 2026",
+     "https://gazewire.com/energy-climate/oil-gas-petrochemicals/brent-settles-at-93-90-as-shipping-risk-widens-beyond-hormuz"),
+    ("Global Oil Shock", "Brent crude price: $90.80 last close, a new Gulf tanker hit, 27 Dec 2026 - February Brent expires on 30 Dec",
+     "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/"),
+    ("PFL Petroleum", "Petroleum markets report, 29 Dec 2025 - Brent $61.94 (+$1.30), WTI $58.08 (the year-ago base)",
+     "https://pflpetroleum.com/reports/petroleum-daily-report-12-29-2025"),
+    ("US Treasury", "Daily par yield curve rates, December 2026 - 28 Dec: the 2-year 4.85%, the 10-year 5.04%, the 30-year 5.44%",
+     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"),
+    ("Babypips", "US core PCE, November 2026: +0.2% on the month, 3.4% on the year; third-quarter GDP 4.3%, 23 Dec 2026",
+     "https://www.babypips.com/news/headline-us-core-pce-november-2026-yearly-rate-q3-gdp"),
+    ("Admiral Markets", "US PCE inflation, November 2026: the result",
+     "https://admiralmarkets.com/analytics/traders-blog/us-pce-inflation-november-2026-result"),
+    ("NAW", "PCE inflation at 3.8% in November as the core rate hits a three-year high, 23 Dec 2026",
+     "https://www.naw.org/mdm/news/pce-inflation-eases-to-3-8-in-november-as-core-rate-hits-3-year-high/"),
+    ("StockAnalysis", "Conference Board consumer confidence, December 2026: 92.2 from 102.4",
+     "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/"),
+    ("StockAnalysis", "Jobless claims, week to 19 Dec 2026: 181,000; the four-week average 184,500",
+     "https://stockanalysis.com/news/jobless-claims-december-23-2026/"),
+    ("Seoul Economic Daily", "Fed seen lifting rates in January for the first time in 21 years - FedWatch 85%, 28 Dec 2026",
+     "https://en.sedaily.com/world/2026/12/28/fed-seen-lifting-rates-in-january-for-first-time-in-21-years"),
+    ("Kalkine", "How will markets read the Fed minutes on 30 December, with January hike odds near 85%?",
+     "https://kalkine.com/news/general-news/how-will-markets-read-the-fed-minutes-on-december-30-with-january-hike-odds-near-85"),
+    ("CNBC", "S&P Global cuts Nvidia's credit rating to AA-, 22 Dec 2026",
+     "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"),
+    ("Forbes", "What the new chip export bill means for China and for us, 29 Dec 2026",
+     "https://www.forbes.com/sites/timbajarin/2026/12/29/what-the-new-chip-export-bill-means-for-china-and-for-us/"),
+    ("The Cryptonomist", "Chip export controls bar Nvidia's Blackwell sales to China, 29 Dec 2026",
+     "https://en.cryptonomist.ch/2026/12/29/chip-export-controls/"),
+    ("GMA News (Reuters)", "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says, 28 Dec 2026",
+     "https://gmanetwork.com/news/topstories/world/1013985/two-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says/story"),
+    ("Gulf News", "Trump claims total control of the Strait of Hormuz as two tankers are hit off Oman, 29 Dec 2026",
+     "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"),
+    ("SBS News", "Iran's Revolutionary Guard claims three tankers exploded after hitting mines in the Strait of Hormuz, 29 Dec 2026",
+     "https://news.sbs.co.kr/english/article.do?news_id=N1008915593"),
+    ("TIPP Insights", "US-Iran standoff deepens after a sea drone strike and tanker attacks, 29 Dec 2026",
+     "https://tippinsights.com/us-iran-standoff-deepens-after-sea-drone-strike-and-tanker-attacks/"),
+    ("Khaleej Times", "Iran says no talks with the US unless sanctions are lifted and the naval blockade ended, 28 Dec 2026",
+     "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026"),
+    ("Yahoo News (BBC Verify)", "Hormuz ship attacks reach a new weekly record - 13 vessels on 14-20 Dec; Kpler: 11.7 mb/d in the month to 21 Dec, 68% of pre-war",
+     "https://ca.news.yahoo.com/hormuz-ship-attacks-reach-weekly-140214373.html"),
+    ("Quartz", "Hormuz shapes oil prices as the US seeks talks with Iran - Kpler's 11.7 mb/d, December 2026",
+     "https://qz.com/things-to-know-about-the-strait-of-hormuz"),
+    ("Global Oil Shock", "Strait of Hormuz ship transits, IMF PortWatch - 3 on 20 Dec 2026",
+     "https://globaloilshock.com/en/data/strait-of-hormuz-ship-transits/"),
+    ("CNBC", "Trump says the US has total control of Hormuz as Iran questions Washington's commitment to talks, 29 Dec 2026",
+     "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"),
+    ("ATRAM", "Documents page - a notice of 6 Dec 2026, Amendments to the Plan Rules of Selected ATRAM UITFs (its text not read)",
+     "https://www.atram.com.ph/documents"),
     # v156: 21 Dec - New York, the VIX, Seoul, Tokyo, Manila, the peso's record low, Brent, January WTI's last settle and
     # Treasuries; FedWatch; Kpler's 10-16 Dec; the Gulf on 20-21 Dec; the week's fund check
     ("HSBC Asset Management", "HSBC GIF Global Infrastructure Equity monthly report (Hong Kong), 30 Sep 2026 - top 10",
@@ -6301,7 +6504,7 @@ SOURCES = [
      'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closes-at-26-23-up-26-53-prozent-as-ai-fears-hit-stocks/70663989'),
     ('DeanFi', 'S&P 500 down 2.91%: all 11 sectors fall as volatility jumps, 10 Dec 2026',
      'https://deanfi.com/insights/marketpulse/2026-12-10/'),
-    ('AD HOC News', 'VIX closes Friday at 23.29, down 11.21%, as oil eases - another print (vix_disputed_11dec)',
+    ('AD HOC News', 'VIX closes Friday at 23.29, down 11.21%, as oil eases - another print',
      'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closes-friday-at-23-29-down-11-21-prozent-as-oil-eases/70666719'),
     ('The Circuitry', 'WTI settles at $81.91 as Brent climbs to $90.18, 10 Dec 2026',
      'https://thecircuitry.to/article/wti-settles-at-8191-as-brent-climbs-to-9018-mxi2yn1o'),
@@ -6455,7 +6658,7 @@ SOURCES = [
      'https://swingfolio.com/daily/us/2026-12-09/afternoon'),
     ('the Nation', 'Brent falls 1.16% on 9 Dec as US crude stocks rise - the $89.70 settle',
      'https://www.nationthailand.com/news/world/40074465'),
-    ('PrimeXBT', 'Brent settles 0.7% lower at $90.10 as the US crude build outweighs Hormuz tanker attacks (brent_disputed_9dec, wti_disputed_9dec)',
+    ('PrimeXBT', 'Brent settles 0.7% lower at $90.10 as the US crude build outweighs Hormuz tanker attacks',
      'https://primexbt.com/news/brent-settles-0-7-lower-at-90-10-as-u-s-crude-build-outweighs-hormuz-tanker-atta/'),
     ('TheStreet', 'Fed rate cuts in 2027 look increasingly unlikely (9 Dec Treasury market closes)',
      'https://www.thestreet.com/fed/fed-rate-cuts-2027-inflation-rate-hikes'),
@@ -6495,7 +6698,7 @@ SOURCES = [
      'https://brecorder.com/news/40452792/japans-nikkei-falls-as-chip-related-shares-slump-game-makers-limit-losses'),
     ('Maaal (Radiocor)', 'Japanese stocks close lower, weighed down by chipmakers - 59,354.99, 9 Dec 2026',
      'https://maaal.com/en/news/details/japanese-stocks-close-lower-weighed-down-by-losses-in/'),
-    ('Pollar (the AP)', 'Asian stocks slide on AI worries ahead of the Fed decision - Nikkei 59,313.58 (nikkei_disputed_9dec)',
+    ('Pollar (the AP)', 'Asian stocks slide on AI worries ahead of the Fed decision - Nikkei 59,313.58',
      'https://pollar.news/en/event/asian-stocks-fall-on-ai'),
     ('BusinessWorld', 'Shares end higher on last-minute buying interest, 9 Dec 2026',
      'https://bworldonline.com/stock-market/2026/12/09/799840/shares-end-higher-on-last-minute-buying-interest/'),
@@ -6537,7 +6740,7 @@ SOURCES = [
      'https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closed-tuesday-at-21-83-down-6-15-prozent-ahead-of-fed/70660104'),
     ('Investing.com', 'CBOE Volatility Index (VIX) quote',
      'https://www.investing.com/indices/volatility-s-p-500'),
-    ('Beinsure', 'VIX eases above 22 as Wall Street awaits the December Fed decision - futures December 21.70, January 22.02 (vix_disputed_8dec)',
+    ('Beinsure', 'VIX eases above 22 as Wall Street awaits the December Fed decision - futures December 21.70, January 22.02',
      'https://beinsure.com/news/vix-wall-street-awaits-december-fed-rate-decision/'),
     ('Saxo', "The Fed moves to the front of the curve - options brief, 9 Dec 2026 (8 Dec's VIX futures settles)",
      'https://home.saxo/en-ch/content/articles/options/the-fed-moves-to-the-front-of-the-curve---options-brief---9-december-2026-09122026'),
@@ -6555,7 +6758,7 @@ SOURCES = [
      'https://longbridge.com/en/news/308118079'),
     ('Kalshi', '30-year US Treasury yield daily market, 8 Dec 2026 (7 Dec par 5.37)',
      'https://kalshi.com/markets/kxust30ad/ust-30-year-daily/kxust30ad-26dec08'),
-    ('CNBC', "Treasury yields edge higher ahead of the Fed's December meeting - the 30-year 5.385-5.391 (ust_30y_disputed_8dec)",
+    ('CNBC', "Treasury yields edge higher ahead of the Fed's December meeting - the 30-year 5.385-5.391",
      'https://www.cnbc.com/2026/12/08/treasury-yields-fed-rate-decision-december.html'),
     ('Xinhua', "China's CPI up 0.6 pct in November",
      'https://english.news.cn/20261209/fb9d2437a9ed420fa534e01d47855c64/c.html'),
@@ -7059,9 +7262,9 @@ SOURCES = [
      "https://www.nbcnews.com/business/energy/oil-prices-stocks-trump-iran-rcna602248"),
     ("Straits Daily Brief", "Strait of Hormuz status, 7 Oct 2026 - 206 vessels holding position; PortWatch 4 transits on 4 Oct",
      "https://straits.live/briefs/2026-10-07"),
-    ("FRED (St. Louis Fed)", "VXVCLS - Cboe 3-month volatility index: 17.72 on 7 Oct 2026, the VIX3M test of the re-quoted curve; 19.60 on 19 Oct",
+    ("FRED (St. Louis Fed)", "VXVCLS - Cboe 3-month volatility index: 20.13 on 22 Dec 2026 (v157); 17.72 on 7 Oct 2026, the VIX3M test of the re-quoted curve; 19.60 on 19 Oct",
      "https://fred.stlouisfed.org/series/VXVCLS"),
-    ("Investing.com", "CBOE Volatility Index historical data - 15.08 (7 Oct), 15.41 (8 Oct), 14.84 (9 Oct), 15.21 (12 Oct, +2.49%), 16.87 (14 Oct, +10.48%), 19.99 (16 Oct), 18.44 (19 Oct, -7.75%)",
+    ("Investing.com", "CBOE Volatility Index historical data - 17.35 (22 Dec 2026), 14.82 (24 Dec); 15.08 (7 Oct), 15.41 (8 Oct), 14.84 (9 Oct), 15.21 (12 Oct, +2.49%), 16.87 (14 Oct, +10.48%), 19.99 (16 Oct), 18.44 (19 Oct, -7.75%)",
      "https://www.investing.com/indices/volatility-s-p-500-historical-data"),
     # ---- added 2026-10-07, the 5-6 Oct roll ----
     ("Philippine Statistics Authority", "Summary Inflation Report, September 2026 - headline 7.2%, core 4.7%, food 6.7%, transport 14.6%, bottom 30% of households 9.0%",
@@ -7150,7 +7353,7 @@ SOURCES = [
      "https://www.cnbc.com/2026/10/02/treasury-yields-bonds-nonfarm-payrolls.html"),
     ("CNBC", "10-year yield higher as traders look past inflation data - 30-year 5.632%, 30 Sep 2026",
      "https://www.cnbc.com/2026/09/30/treasury-yields-bonds-selloff.html"),
-    ("FRED (St. Louis Fed)", "DGS10 - 10-year constant maturity: 4.99 on 17 Dec 2026 (v155); earlier 5.24 (28 Sep), 5.26 (29 Sep), 5.29 (30 Sep), 5.28 (2 Oct), 5.31 (5 Oct), 5.27 (6 Oct), 5.28 (7 Oct), 5.22 (8 Oct) 2026",
+    ("FRED (St. Louis Fed)", "DGS10 - 10-year constant maturity: 5.04 on 28 Dec 2026, 5.02 on 21 Dec (v157); 4.99 on 17 Dec (v155); earlier 5.24 (28 Sep), 5.26 (29 Sep), 5.29 (30 Sep), 5.28 (2 Oct), 5.31 (5 Oct), 5.27 (6 Oct), 5.28 (7 Oct), 5.22 (8 Oct) 2026",
      "https://fred.stlouisfed.org/series/DGS10"),
     ("FRED (St. Louis Fed)", "FEDTARMD - FOMC projections, median federal funds rate: 4.1 for 2026 and 2027, 3.9 for 2028, 3.6 for 2029 (September 2026 SEP)",
      "https://fred.stlouisfed.org/series/FEDTARMD"),
@@ -7298,7 +7501,7 @@ SOURCES = [
      "https://www.cnbc.com/2026/09/17/stock-market-today-live-updates.html"),
     ("CNBC", "Oil prices, 18 September 2026 - Brent settled $103.87 (-0.9%), WTI $100.30 (-1.6%); Brent lost nearly 1% on the week, WTI finished flat",
      "https://www.cnbc.com/2026/09/18/oil-prices-today-brent-wti-saudi-arabia-houthi.html"),
-    ("thetrading.tools", "VIX term structure - January 23.75 at Cboe's 15 Dec 2026 settlement (v154); earlier, the 20 Oct 2026 Cboe settlements carried from 21 Oct (Nov 18.4881, Dec 18.6965; October 17.2209 settles 21 Oct), VIX3M 18.99 with VIX 17.31 (ratio 0.9115); before them the 5 Oct settlements (Oct 17.46, Nov 18.14, Dec 18.55, Jan 19.33)",
+    ("thetrading.tools", "VIX term structure - January 19.4596 at Cboe's 22 Dec 2026 settlement, VIX/VIX3M 0.8619 (v157); January 23.75 at 15 Dec's (v154); earlier, the 20 Oct 2026 Cboe settlements carried from 21 Oct (Nov 18.4881, Dec 18.6965; October 17.2209 settles 21 Oct), VIX3M 18.99 with VIX 17.31 (ratio 0.9115); before them the 5 Oct settlements (Oct 17.46, Nov 18.14, Dec 18.55, Jan 19.33)",
      "https://www.thetrading.tools/vix-term-structure"),
     ("J.P. Morgan Asset Management", "2026 Long-Term Capital Market Assumptions - US equity 6.7%, EM equity 7.8%",
      "https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-releases-2026-long-term-capital-market-assumptions/"),
@@ -7642,7 +7845,7 @@ SOURCES = [
      "https://www.thenationalnews.com/business/energy/2026/10/21/non-iran-middle-east-oil-exports-recover-to-prewar-levels-with-hormuz-alternatives/"),
     ("YourBestSavings (US Treasury par curve)", "Treasury yields today, 20 Oct 2026 - 2-year 4.79%, 10-year 5.12%, 30-year 5.42% on the daily par curve",
      "https://yourbestsavings.com/treasury-yields/"),
-    ("FRED (St. Louis Fed)", "T10Y2Y - 10-year minus 2-year Treasury constant maturity: 0.18 on 17 Dec and 0.17 on 18 Dec 2026 (v155); 0.19 on 16 Dec; 0.33 on 20 Oct, 0.32 on 21 Oct",
+    ("FRED (St. Louis Fed)", "T10Y2Y - 10-year minus 2-year Treasury constant maturity: 0.19 on 28 Dec 2026 (v157); 0.18 on 17 Dec and 0.17 on 18 Dec 2026 (v155); 0.19 on 16 Dec; 0.33 on 20 Oct, 0.32 on 21 Oct",
      "https://fred.stlouisfed.org/series/T10Y2Y"),
     ("uitf.com.ph", "ATRAM Peso Money Market Fund (A Unit Class) - trust fee structure 0.50% p.a.",
      "https://www.uitf.com.ph/daily_navpu_details.php?fund_id=203"),
@@ -8356,7 +8559,7 @@ SOURCES = [
      "https://dragonfi.ph/market/funds/14UF06"),
     ("ATRAM", "ATRAM Asia Equity Opportunity Feeder Fund fund page - trust fee 1.50% p.a., KIIDS dated July 2026, Declaration of Trust dated 16 Jul 2026; 1 year 18.24% to 11 Nov 2026 (read through search; one source)",
      "https://www.atram.com.ph/funds/uitf-funds/details?fund=ATRASEQ"),
-    ("uitf.com.ph", "Daily NAVpu, ATRAM Trust - the feeders' unit prices and 1-year returns at 16 Dec 2026 (read through search)",
+    ("uitf.com.ph", "Daily NAVpu, ATRAM Trust - the feeders' unit prices and 1-year returns at 22 Dec 2026 (read through search)",
      "https://uitf.com.ph/daily_navpu.php?bank_id=31"),
     ("Endowus", "Fidelity Global Technology Fund, LU1560650563 - 1-year return 13.37% as of 3 Nov 2026",
      "https://endowus.com/en-hk/investment-funds-list/fidelity-global-technology-fund-LU1560650563"),
@@ -9940,6 +10143,11 @@ def report():
     checks.append(("WTI's last trade follows CME's calendar: January 2027 (CLF27) ends on 21 Dec 2026, the 25th a holiday (v152)",
                    cl_last_trade(2027, 1) == _dt.date(2026, 12, 21) and cl_last_trade(2026, 12) == _dt.date(2026, 11, 20)
                    and cl_last_trade(2026, 11) == _dt.date(2026, 10, 20)))
+    # v157: February 2027 ends on 30 Dec 2026, not 31 Dec, the business day before New Year's Day; Reuters has February 2026 ending
+    # on Tuesday 30 Dec 2025 the same way.
+    checks.append(("Brent's last trade follows ICE's year-end rule: February 2027 ends on 30 Dec 2026 (v157)",
+                   brent_last_trade(2027, 2) == _dt.date(2026, 12, 30) and brent_last_trade(2026, 2) == _dt.date(2025, 12, 30)
+                   and brent_last_trade(2027, 1) == _dt.date(2026, 11, 30) and brent_last_trade(2027, 3) == _dt.date(2027, 1, 29)))
     _wti_front = front_contract(MACRO["wti_date"], cl_last_trade)
     _wti_prev_front = front_contract(MACRO["wti_prev_date"], cl_last_trade)
     checks.append((f"WTI is quoted on the front-month contract for its date ({_wti_front})",
@@ -10406,8 +10614,7 @@ def report():
     _k4d = [("kospi_4dec_chg_pct", "kospi_latest_chg_pct", "kospi_latest_date"),
             ("nikkei_4dec_chg_pct", "nikkei_latest_chg_pct", "nikkei_latest_date"),
             ("nasdaq_4dec_chg_pct", "nasdaq_chg_pct", "equity_date")]
-    # v148: the volatility score follows its stated trigger. v150: since the 7 Dec step to 1.22, a close back under the long run
-    # takes it to 1.44 and one above 5 Nov's 28.18 to 1.0; otherwise it stays 1.22.
+    # v148: the volatility score follows its stated trigger, read since the last step (the check below).
     # v155: "its lowest close since D" holds against the series: D's close is lower than the latest, every close after D is not,
     # and D is five sessions or more back.
     _vls = MACRO["vix_low_since_date"]
@@ -10416,12 +10623,13 @@ def report():
                    _vls is None or (dict(_vhs)[_vls] < _vhs[-1][1]
                                     and all(v >= _vhs[-1][1] for d, v in _vhs[:-1] if d > _vls)
                                     and len([d for d, _ in _vhs if d > _vls]) >= 5)))
-    # v155: the 18 Dec step to 1.44 - 1.67 on a close under 4 Nov's 16.61, 1.22 on two closes running over the long run.
-    checks.append(("the volatility score follows its trigger since the 18 Dec step: 1.44 until a close under 4 Nov's (1.67) "
-                   "or two running over the long run (1.22)",
-                   _vh_close(_VIX_STEP_DATE) < MACRO["vix_longrun"]
+    # v157: the 23 Dec step to 1.67 - 1.44 on one close over the long run, 1.89 on one under 22 Sep's 14.21.
+    checks.append(("the volatility score follows its trigger since the 23 Dec step: 1.67 until a close over the long run (1.44) "
+                   "or under 22 Sep's (1.89)",
+                   _vh_close(_VIX_STEP_DATE) < _vh_close("2026-11-04")
+                   and _vh_close("2026-09-22") == min(v for _, v in MACRO["vix_history"][:-1])
                    and next(sc for n, _, sc, _ in DRIVERS if n.startswith("Volatility"))
-                   == (1.67 if _VIX_LOW else 1.22 if _VIX_OVER2 else 1.44)))
+                   == (1.44 if _VIX_OVER else 1.89 if _VIX_LOW else 1.67)))
     checks.append(("each 4 Dec day key equals the latest figure while its market's latest session is 4 Dec",
                    all(MACRO[a] == MACRO[b] for a, b, dk in _k4d if MACRO[dk] == "2026-12-04")))
     checks.append(("each 20 Nov day key equals the latest figure while its market's latest session is 20 Nov",

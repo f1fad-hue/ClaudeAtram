@@ -115,6 +115,7 @@ def m_umich2(d): d["macro"]["us_umich_latest_final"] = True; d["macro"]["us_umic
 def m_umich(d): d["macro"]["us_umich_latest_final"] = False; d["macro"]["us_umich_latest_date"] = "2026-10-09"
 def m_chain(d): d["macro"]["spx_chg_pts"] = round(d["macro"]["spx_chg_pts"] - 0.05, 2)         # a move 0.05 off its prior
 def m_vix(d): d["macro"]["vix_latest"] = d["macro"]["vix_history"][-2][1]                      # the VIX a session behind
+def m_bfront(d): d["macro"]["brent_contract"] = "2027-03"                                    # the next contract a day early: ICE's year-end rule (v157)
 def m_brent(d): d["macro"]["brent_yoy"] = round(d["macro"]["brent_yoy"] + 0.5, 2)
 def m_base(d): d["macro"]["brent_yr_ago_date"] = "2025-10-15"                                  # a year-ago base far off the anniversary
 def m_peso(d): d["macro"]["usdphp_chg"] = round(d["macro"]["usdphp_chg"] - 0.01, 3)
@@ -230,6 +231,14 @@ MUTS = [(n, f) for n, f in sorted(globals().items()) if n.startswith("m_") and c
 _defs = re.findall(r"^def (m_\w+)\(", open(__file__).read(), re.M)
 assert len(_defs) == len(set(_defs)) == len(MUTS), sorted({n for n in _defs if _defs.count(n) > 1})
 
+# v157: A CHECK THE CLEAN PAGE ALREADY FAILS PROVES NOTHING. With the T-bill clock failing by its own rule over the year-end,
+# every mutant would have read as caught by that line. The clean page's failures are read once and never counted.
+def _label(l): return re.sub(r"\d[\d.,]*", "#", l.strip().split("   ")[0])
+_CLEAN = set()
+def _clean_fails():
+    res = subprocess.run([sys.executable, os.path.join(HERE, "audit.py")], capture_output=True, text=True, cwd=ROOT)
+    return {_label(l) for l in res.stdout.splitlines() if l.strip().startswith("[FAIL]")}
+
 def run(name, fn):
     tmp = tempfile.mkdtemp(prefix="mut_")
     try:
@@ -251,7 +260,8 @@ def run(name, fn):
         open(os.path.join(tmp, "dashboard.html"), "w").write(h)
         res = subprocess.run([sys.executable, os.path.join(HERE, "audit.py")], capture_output=True, text=True,
                              env={**os.environ, "ATRAM_ROOT": tmp, "BASELINE_REF": os.environ.get("BASELINE_REF", "HEAD")}, cwd=ROOT)
-        fails = [l.strip() for l in res.stdout.splitlines() if l.strip().startswith("[FAIL]") and "embedded payload" not in l]
+        fails = [l.strip() for l in res.stdout.splitlines() if l.strip().startswith("[FAIL]") and "embedded payload" not in l
+                 and _label(l) not in _CLEAN]
         if not fails and res.returncode != 0 and "Traceback" in res.stderr:
             return name, "CRASH", res.stderr.strip().splitlines()[-1][:100]
         return name, "CAUGHT" if fails else "MISSED", (fails[0][:110] if fails else "")
@@ -263,7 +273,9 @@ if __name__ == "__main__":
     only = [a for a in sys.argv[1:] if a.startswith("m_")]
     muts = [m for m in MUTS if not only or m[0] in only]
     if set(only) - {m[0] for m in muts}: sys.exit(f"no such mutant: {sorted(set(only) - {m[0] for m in muts})}")
-    print(f"{len(muts)} mutants" + (f" of {len(MUTS)}" if only else ""), flush=True)
+    _CLEAN |= _clean_fails()
+    print(f"{len(muts)} mutants" + (f" of {len(MUTS)}" if only else "")
+          + (f"; the clean page already fails {len(_CLEAN)}, not counted: {sorted(_CLEAN)}" if _CLEAN else ""), flush=True)
     out = []
     with ThreadPoolExecutor(j) as ex:
         for name, st, why in ex.map(lambda nf: run(*nf), muts):      # printed as each finishes, in order

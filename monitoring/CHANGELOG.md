@@ -2,6 +2,107 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-30 — v157: full review - every market to 29 Dec; inflation and volatility raised on their stated steps; the VIX curve re-quoted, so A and B are one mix again; C's stock cap at 67%; nine errors, six of them published
+
+The owner's instruction (the same words as v152 and v154-v156): "Do debugging. Do code review. Do sanity check. Do deep hunt
+and search for any errors to record and rectify it. Do update and validate everything. Do house clean up. Do make the
+pages/tabs concise." Cut-off: 30 Dec, 02:04 UTC; Asia's 30 Dec sessions were still open and Manila is shut on 30-31 Dec. **Closed
+since v156 (22 Dec):** 22, 23, 24 and 28-29 Dec. Periodic items: C's stock cap (the owner's birthday), the week's full fund check
+(28 Dec-3 Jan), the T-bill clock. Primary sites refuse connections here; each was read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York: the S&P 7,318.07 (22 Dec), 7,378.44, 7,430.93, 7,418.97 and **7,393.40 on 29 Dec** (-0.34%), 5.4% under its record; the
+  Nasdaq 24,936.33; the Dow 50,455.94 (the AP; Swingfolio; StockMarketWatch; CEO Economy; Portfolio Terminal; Investrade).
+- The VIX 17.35, **15.68 on 23 Dec**, 14.82, 15.43 and 15.55 (AD HOC News; Investing.com; StockMarketWatch; Swingfolio).
+- **The VIX futures curve, overtaken since 18 Dec, RE-QUOTED: Cboe's 22 Dec settlement, January at 19.46 under a 17.35 spot**
+  (InsiderFinance; thetrading.tools), from 23.75 under 25.40 on 15 Dec; VIX3M 20.13 that close (FRED), 5.79% over the curve's own
+  three months, inside the 10% bound. Newer boards are in one source each and not carried: 23 Dec (19.01, 19.95) and 28 Dec
+  (17.86, 18.87, Cboe's own page).
+- Tokyo 60,755.81 (+1.35%); Seoul 5,238.44 (+1.93%), after -2.05% on 28 Dec on the US chip curbs (AD HOC News; HK MoneyClub;
+  Seoul Economic Daily). Manila's year-end: the PSEi 5,725.05, a fourth straight rise and the lowest year-end since 2011; **the peso's
+  record-low close is now 28 Dec's 64.30**, the year ending at 64.28 after 64.485 in the session (the Tribune; the Manila Bulletin;
+  the Manila Times; BusinessWorld; astig.ph).
+- February Brent $93.90, $90.65, $90.80, $90.15 and **$89.37 on 29 Dec** (Nation Thailand; Edge Consultancy), 44.3% over a year
+  earlier, the base re-anchored to 29 Dec 2025's $61.94 (PFL; Yahoo Finance); February WTI $78.93.
+- Treasuries on the par curve to 28 Dec: the 10-year 5.04, the 2-year 4.85, the 30-year 5.44 (the Treasury; FRED; Forbes). 21 Dec's
+  provisional 5.02 is confirmed (FRED). 29 Dec is not carried: no par row was readable. FedWatch's January hike 85% (28 Dec, two
+  reads).
+- **November's core PCE +0.2% on the month (0.3% expected)**, 3.4% on the year; third-quarter GDP's final estimate 4.3%; claims 181k
+  and a 184.5k average; consumer confidence 92.2 from 102.4; Tokyo's December core CPI 3.1%; S&P Global cut Nvidia's rating to AA-
+  on weak controls; the US ban on Blackwell-class chips to China, law from 1 Jan.
+- The Gulf: 13 vessels hit on 14-20 Dec, a weekly record (BBC Verify), two more tankers on 28 Dec (GMA, on Reuters); a Houthi strike on
+  a Jeddah power plant; the IRGC's claim of three tankers under US air cover hitting mines is unconfirmed. Kpler's month to 21 Dec,
+  11.7 mb/d and 68% of pre-war, now stands beside the week to 16 Dec (58%), which was a low; the Report quotes the month.
+  PortWatch: 3 transits on 20 Dec.
+- Calendar: PCE retired; the Fed's minutes (30 Dec) and **Philippine December inflation (5 Jan)** added.
+
+**Scores. Inflation RAISED 1.56 → 1.67**, the step the 12 Dec review set (November's core PCE at 0.2% or less). **Volatility RAISED
+1.44 → 1.67**, the step the 19 Dec review set (a close under 4 Nov's 16.61: 15.68 on 23 Dec). Next steps are in each note: December's
+core CPI (13 Jan) at 0.2% or less raises inflation to 1.78, at 0.3% or more cuts it to 1.56; one VIX close over 19.5 cuts volatility to
+1.44, one under 22 Sep's 14.21 raises it to 1.89. The other five held: earnings at 3.67, a rating being an opinion of Nvidia's
+controls and not a restatement; geopolitics at 1.11, neither trigger met as written and the owner's decision still open. The gauge
+2.33 (2.29); the budget reading 2.93, a hold at 25%. Readings: inflation's six months 1.67 (1.56), volatility's 1.78 (1.44) and its
+year 1.89 (1.67), back where it stood before 20 Nov, because the futures no longer price a spike; no forecast or budget moves on them.
+
+**Portfolios.** Only the re-quoted curve moved A and B: the ten-year level is 19.48% (19.88%), so every fund's volatility and drawdown
+fall. A and B are one mix, 50% Nasdaq Equity Income, 25% Global Infra Equity, 15% Asian Multi-Asset Income and 10% Global Health
+Care: A 7.35% / -24.9% (7.30%), B 7.26% / -25.0% (7.19%). **C at the 67% cap: 65% Nasdaq Equity Income and 35% Peso Money Market,
+6.53% / -19.8%** (6.61% / -20.8%), payout 7.41% (7.71%). Sensitivity: on Cboe's 28 Dec board A and C are unchanged and B moves 5
+points from Global Infra Equity to Global Health Care. The held-out re-run changed nine figures: US Equity Opportunity at 1.20%
+would take 15% of A (10%) and 10% of B, at 1.50% 5% of A (none); the rest are in the register.
+
+**The week's full fund check (28 Dec-3 Jan).** Done: the managers' and their owners' notices (no change of control found), the feeders'
+1-year returns to 22 Dec (uitf.com.ph), the 30 Nov holdings lists re-sought (still one source each). Nasdaq Equity Income's unit
+price is 0.51% over its launch price (4.72% under on 16 Dec), payouts not counted. **Open: ATRAM's documents page lists a 6 Dec notice,
+"Amendments to the Plan Rules of Selected ATRAM UITFs", whose text no search returns; which funds it touches is not known.** Not
+done, as last week: ATRAM's own pages, the feeders' share classes, a second source for any newer top 10 - the full check stays 16 Nov.
+
+**Errors found, each recorded before it was fixed:**
+1. **Published in v154-v156 (the runbook and changelogs): February Brent's last trade given as 31 Dec.** `brent_last_trade` had no
+   year-end clause; ICE ends trading a business day earlier when the last one is the eve of New Year's Day, so it is 30 Dec. Fixed,
+   with an engine check, the rule written again in the audit, and mutant `m_bfront`.
+2. **v156 said ATRAM had no December notice.** Its documents page lists one of 6 Dec (above).
+3. **The register's FedWatch row read "Not carried" from v154 through v156** while the page carried 83%.
+4. **The register's VIX quote-date row read 19 Nov from v154 through v156** while the strip was quoted at 15 Dec.
+5. **The register's Portfolio A row led with v139's mix from v154 through v156.** Two audit checks now hold these rows to the payload;
+   both fail on v156's register.
+6. **The calendar lacked the Philippines' December inflation** (5 Jan), though the rule asks for the last print before BSP's next
+   meeting.
+7. In this review's roll, before it printed: the peso's `rstrip("0")` would have written 64.30 as 64.3. One helper now prints every
+   peso price at its own precision, never under two decimals.
+8. The cap's next step printed as "66% from 30 Dec" on 30 Dec itself; it now carries its year. The Report's curve line rounded 19.45% to
+   19.4%; it prints two decimals.
+9. **The mutation run would have passed on nothing**: with the T-bill check failing on the clean page, every mutant would have read as
+   caught by that line. The clean page's failures are now read first and never counted.
+
+**The T-bill clock FAILS, by the rule as written:** the 14 Dec yields are 16 days old against 14. The Bureau of the Treasury's calendar
+has no auction before 4 Jan, so they are the newest there are; the owner has been asked since v154 whether the year-end break counts
+as a holiday, and has not answered, so the rule is unchanged. The notes name the next auction's date.
+
+**House cleanup and concision:** 45 inputs retired (ten dispute records past two weeks, with the source titles that named them;
+October's PCE, the 12 Dec claims, two spent superlatives, seven inputs only trimmed sentences read) and 33 added (667 to 655, every one
+read). Dead branches for 15 and 18 Dec's oil taken out. The owner's birth date, quoted in
+three documents, now stands in the engine alone. Sources +56 (1,602). Notes in words: monetary 371, inflation 377 (396), growth
+409, earnings 338 (359), valuation 239, volatility 263 (303), geopolitics 406; the US 379, Europe 342, Asia 376, the Philippines 409.
+Macro tab 1,478 visible (1,485); all tabs 6,435 visible (6,438) of 48,275, the rise in the folded text being the Sources list.
+
+**Checks:** engine 274/275, the T-bill clock the one failure (one new: ICE's year-end rule); audit 332/333, the same failure (three
+new); page 31/31; the held-out re-run recorded and re-dated 30 Dec; the mutation run follows this commit, against v156's, and its
+result is added here.
+
+**Rechecked:** the rendered page's text compared line by line with v156's, and every changed line read; phone and desktop views in light
+and dark; Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
+
+**Near limits:** the T-bill clock (failing, to 4 Jan); FedWatch's reads, five days to 2 Jan; PortWatch's 14 days to 3 Jan; B's
+drawdown, -25.0%, against the 25.00% budget; Michigan's 21-day clock, 8 Jan; the trend sleeves' 105 days, 13 Jan (technology's 19
+Jan); the VIX strip, 20 Jan, the day January settles; Nasdaq Equity Income's holdings, 29 Jan.
+
+**Due before the next review:** 30 Dec, February Brent's last trade and the Fed's minutes; 31 Dec, New York's last session and the
+month-end band review; 1 Jan, the chip law; 4 Jan, the T-bill auction and the 2027 budget; 5 Jan, Philippine inflation; the next weekly
+fund check (4-10 Jan), with ATRAM's 6 Dec notice; 8 Jan, the jobs report and FactSet; 13 Jan, US CPI (the inflation step); 22 Jan, the
+BoJ; 27 Jan, the Fed; 29 Jan, March Brent's last trade; 4 Feb, the ECB; February, BSP. The owner's answers on geopolitics and on the
+T-bill clock.
+
 ## 2026-12-22 — v156: full review - every market to 21 Dec; the peso's record-low close; Kpler's Hormuz flow down to 58% of pre-war; every score held; ten errors, six of them published
 
 The owner's instruction (the same words as v152, v154 and v155): "Do debugging. Do code review. Do sanity check. Do deep
@@ -1925,7 +2026,7 @@ Not personal financial advice.
 
 ## 2026-11-23 — v131: Portfolio C capped in stocks by the owner's age (110 less it)
 
-At the owner's instruction: "Update also portfolio C with my current age born Dec 30, 1983". Asked how the age should shape
+At the owner's instruction: "Update also portfolio C with my current age born [date in the engine only]". Asked how the age should shape
 C, the owner chose stocks at most 110 less the age: 68% at 42 today, 67% from 30 Dec, a point less each birthday.
 
 | Portfolio C | Before (v125-v130) | Now |

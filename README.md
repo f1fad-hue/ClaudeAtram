@@ -43,40 +43,42 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 21 Dec 2026 (reviewed 22 Dec, 02:26 UTC, Asia's 22 Dec sessions still open):
-New York, the VIX, Seoul, Tokyo, Manila, the peso, the Brent and WTI settles and the 2-, 10- and 30-year Treasuries at
-21 Dec. Every score held, so the headline gauge stays 2.29 and the budget reading 2.93, a hold at 25%; A, B and C keep
-their weights. The S&P rose 0.66% to 7,349.16, its fourth straight rise; the Nasdaq 25,017.28, the Dow 49,799.83. The
-VIX closed at 17.00, its lowest since 4 Nov, neither of its triggers met. Tokyo rose 1.58% to 61,438.76 and Seoul 2.72%
-to 5,290.34 on record chip exports. **The peso closed at a record low, 64.237**, past 7 Dec's 64.195, and the PSEi fell
-to 5,527.63. February Brent settled at $90.61, 51.5% above a year earlier; January WTI expired at $81.94. **Oil through
-Hormuz fell to 9.9 mb/d in the week to 16 Dec, 58% of pre-war (Kpler), from 82% in mid-October**, though the Gulf's
-exports by every route held near pre-war; ships were still being hit on 20-21 Dec, but neither geopolitics trigger is
-met as written, so it is held at 1.11, the owner's decision pending. Treasuries: the 10-year 5.02%, the 2-year 4.86%,
-the 30-year 5.41%. FedWatch has a January hike at 83%. The VIX futures board, last quoted on 15 Dec, is still overtaken.
+market assumptions. Market data as of 29 Dec 2026 (reviewed 30 Dec, 02:04 UTC, Asia's 30 Dec sessions still open):
+New York, the VIX, Seoul, Tokyo, Manila, the peso and the Brent and WTI settles at 29 Dec, the 2-, 10- and 30-year
+Treasuries at 28 Dec. **Two scores rise on steps set earlier**: inflation to 1.67 from 1.56 (November's core PCE +0.2% on the
+month) and volatility to 1.67 from 1.44 (the VIX closed at 15.68 on 23 Dec, under 4 Nov's 16.61). The headline gauge goes to
+2.33 from 2.29; the budget reading stays 2.93, a hold at 25%. **The VIX futures curve is re-quoted** to 22 Dec (January
+19.46, from 23.75 on 15 Dec), which lowers every fund's volatility, so A and B move and are one mix again; **C's stock cap
+stepped to 67%** on the owner's birthday, and C holds two funds. The S&P closed at 7,393.40, 5.4% under its record, the Nasdaq
+24,936.33, the Dow 50,455.94; the VIX at 15.55. Tokyo rose 1.35% to 60,755.81 and Seoul 1.93% to 5,238.44. **The peso closed at
+a record low, 64.30, on 28 Dec** and ended the year at 64.28; the PSEi ended it at 5,725.05, its lowest year-end since 2011.
+February Brent settled at $89.37, 44.3% above a year earlier, and WTI at $78.93. Ship attacks in the Gulf hit a weekly record on
+14-20 Dec, but neither geopolitics trigger is met as written, so it is held at 1.11, the owner's decision pending.
+Treasuries: the 10-year 5.04%, the 2-year 4.85%, the 30-year 5.44%. FedWatch has a January hike at 85%.
+**One check fails by the rule as written:** the Philippine T-bill yields are 16 days old against a 14-day limit, because no
+auction is held between 14 Dec and 4 Jan; the owner's call is open.
 Not personal financial advice.
 
 | | A · 10-year view | B · 1/3/5/10-year view | C · dividend income |
 |---|---|---|---|
-| Allocation (eleven funds, in the order above) | 0 / 50 / 0 / 0 / 0 / 5 / 25 / 0 / 0 / 20 / 0 | **0 / 50 / 0 / 0 / 0 / 15 / 15 / 0 / 0 / 20 / 0** | 30 / 65 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 5 / 0 |
-| 10y net total-return CAGR after all fees | **7.30%** | 7.19% | 6.61% |
-| Expected max drawdown (10y) | −24.9% | −24.8% | **−20.8%** |
-| Return per unit of drawdown | 0.293 | 0.290 | **0.318** |
-| Payout yield, trailing 12 months (est.) | 6.90% | 6.90% | 7.71% |
-| Payout a year on ₱1,000,000 (est.; net of ATRAM's trust fee) | ₱69,000 (₱58,500) | ₱69,000 (₱58,500) | ₱77,100 (₱66,600) |
-| Payout yield, next 12 months (forecast at the latest rates) | 7.40% | 7.40% | 8.36% |
-| Payout, next vs last 12 months | +0.50pp (₱74,000) | +0.50pp (₱74,000) | +0.65pp (₱83,600) |
-| Payout yield, 2025, for reference (est.) | 6.45% | 6.45% | 7.13% |
+| Allocation (eleven funds, in the order above) | 0 / 50 / 0 / 0 / 0 / 10 / 25 / 0 / 0 / 15 / 0 | **0 / 50 / 0 / 0 / 0 / 10 / 25 / 0 / 0 / 15 / 0** | 35 / 65 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 |
+| 10y net total-return CAGR after all fees | **7.35%** | 7.26% | 6.53% |
+| Expected max drawdown (10y) | −24.9% | −25.0% | **−19.8%** |
+| Return per unit of drawdown | 0.295 | 0.290 | **0.330** |
+| Payout yield, trailing 12 months (est.) | 6.60% | 6.60% | 7.41% |
+| Payout a year on ₱1,000,000 (est.; net of ATRAM's trust fee) | ₱66,000 (₱56,250) | ₱66,000 (₱56,250) | ₱74,100 (₱64,350) |
+| Payout yield, next 12 months (forecast at the latest rates) | 7.10% | 7.10% | 8.06% |
+| Payout, next vs last 12 months | +0.50pp (₱71,000) | +0.50pp (₱71,000) | +0.65pp (₱80,600) |
+| Payout yield, 2025, for reference (est.) | 6.15% | 6.15% | 6.83% |
 
 Each column is on its own horizon (owner, 28 Oct 2026, v80): A on the 10-year forecasts, B and C
 on the 1/3/5/10-year. **Portfolio C (v125, owner, 23 Nov 2026)** is the dividend-income portfolio -
 two to five of the four ATRAM funds that pay income to their unitholders (Nasdaq Equity Income monthly;
 Asia Equity Opportunity, Global Dividend and Asian Multi-Asset Income quarterly, Asia Equity's disputed) and Peso Money Market as
 an allowed cash buffer, each at least 5%, no main fund and no single-fund cap - chosen by B's rule on B's
-view - and, from v131 (owner, 23 Nov 2026), at most 110 less the owner's age in stocks (68% at 42, 67% from 30 Dec,
-recomputed on each birthday): 65% Nasdaq Equity Income, 30% Peso Money Market and 5% Asian Multi-Asset Income, 67.5% in
-stocks, at 6.61% / −20.8%, 0.58pp a year below B (65% / 35% Nasdaq / Asian Multi-Asset at 7.07% / −24.9% before the cap).
-The cap, not the drawdown budget, now binds: C's mix is the same at every budget step from 21% to 30%. Payouts count inside each fund's net total-return CAGR, not on top.
+view - and, from v131 (owner, 23 Nov 2026), at most 110 less the owner's age in stocks (67% at 43 from 30 Dec 2026,
+66% from 30 Dec 2027): 65% Nasdaq Equity Income and 35% Peso Money Market, at 6.53% / −19.8%, 0.73pp a year below B.
+The cap, not the drawdown budget, binds: C's mix is the same at every budget step from 20% to 30%. Payouts count inside each fund's net total-return CAGR, not on top.
 **The payout rows (v126, owner, 23 Nov 2026)** are estimates: no ATRAM fund's own payout rate was found, so each
 paying fund is read at its target fund's trailing-12-month distribution yield (Nasdaq Equity Income ~11.4% monthly; Asian
 Multi-Asset Income ~6.0%, Asia Equity Opportunity ~2.7% and Global Dividend ~2.3% quarterly), and the bracket assumes ATRAM
@@ -84,7 +86,7 @@ pays it net of its trust fee. A payout is part of the return, not added to it.
 **The year-before rows (v129)** set each portfolio's payout over the last 12 months against 2025's, read the same way
 from each target: Nasdaq Equity Income ~10.5% in 2025 (Parqet 10.45%; justETF's 9.63% disputed) against ~11.4% now;
 Asian Multi-Asset Income's 2025 rate was not found and is ASSUMED at its target's set 6% a year, which every portfolio
-holds (A and B 20%, C 5%). v127's 1-year return rows were retired: the owner asked for last year's payout, not last year's return.
+holds but C (A and B 15%). v127's 1-year return rows were retired: the owner asked for last year's payout, not last year's return.
 **The next-12-month rows (v130)** are a forecast at each payer's latest payout rate, annualised: Nasdaq Equity Income ~12.4%
 (J.P. Morgan's 12.37% for September; DivvyDiary 12.88% after November's payout), Asian Multi-Asset Income its target's set
 6% a year. They hold only if the rates do; a covered-call fund's income moves with volatility.
@@ -96,7 +98,8 @@ From 17 Nov (v111) to v124 C was the owner's three funds, Nasdaq Equity Income-l
 Global Technology (70 / 25 / 5 at 6.94% / −24.8% on 23 Nov); an earlier C, Nasdaq Equity Income pinned at
 50%, was retired on 12 Nov 2026 (v101). **A and B have had no single-fund cap, no cash floor and no fund limit since
 v139** (owner, 2 Dec 2026: "Then remove the cap to portfolio a and b", then "Remove also the 5% cash floor and the five
-fund limit"). They split again: B now holds what was D's mix, and A 10pp more Global Infra Equity in place of Global Health Care (5pp until v153).
+fund limit"). They split from v139 to v156, and are one mix again from v157:
+50% Nasdaq Equity Income, 25% Global Infra Equity, 15% Asian Multi-Asset Income and 10% Global Health Care.
 From v107 to v138 they were one mix, 5 / 35 / 10 / 25 / 25 (money market, Nasdaq Equity Income, Global Technology, Global
 Infra Equity, Asian Multi-Asset Income), at 7.13% / −24.9% on the 1/3/5/10-year view and 7.24% / −24.9% on the 10-year,
 with the 35% cap binding on Nasdaq Equity Income and the 5% floor on cash.
@@ -133,19 +136,16 @@ the same CAGR (since v77; until v76, the lowest drawdown within 0.05pp of the be
 budget is **the Budget tab's band**, from the owner's **−25% base** (27 Oct 2026, v75), for A,
 B and C alike: the band leaves the base only when two month-end reviews in a row read another
 band and, for a raise, both risk guards are clear. It is −25% today, in place of the derived
-−27.67% (the no-view baseline's drawdown less 2.83pp; −26.97% when the base was set on 27 Oct, moving with
-the baseline's inputs since). The engine re-chooses
+−26.97% (the no-view baseline's drawdown less 2.83pp; it moves with the baseline's inputs, −27.67% until v156 on the
+15 Dec VIX curve, and is back where it stood when the base was set on 27 Oct). The engine re-chooses
 each at every update:
-- **A, the 10-year view**: the rule on the four analyses read at 10 years alone (7.30% /
-  −24.9% there; 7,117,558 of the 30,045,015 inside the budget): 50% Nasdaq Equity Income, 25% Global
-  Infra Equity, 20% Asian Multi-Asset Income, 5% Global Health Care, no cash (v154, a tie-break: 10% Global Health
-  Care and 20% Global Infra Equity at 7.29% from v139 to v153, still 7.29% today; 5 / 35 / 10 / 25 / 25
-  with the money market and Global Technology at 7.24% until v138).
-- **B, the 1/3/5/10-year view**: the rule on all four horizons: 50% Nasdaq Equity Income, 20% Asian
-  Multi-Asset Income, 15% Global Health Care, 15% Global Infra Equity, no cash - **D's mix until D's retirement** - at 7.19% /
-  −24.8% (7,042,351 inside the budget; v139; A's mix at 7.13% from v107 to v138). Without the cap the rule
-  lifts Nasdaq Equity Income to 50%; without the floor it meets the budget with Asian Multi-Asset Income's
-  lower volatility rather than cash. The drawdown model does not price one manager holding half the money.
+- **A, the 10-year view**: the rule on the four analyses read at 10 years alone (7.35% /
+  −24.9% there; 8,097,170 of the 30,045,015 inside the budget): 50% Nasdaq Equity Income, 25% Global
+  Infra Equity, 15% Asian Multi-Asset Income, 10% Global Health Care, no cash (v157, on the re-quoted VIX curve;
+  5% Global Health Care and 20% Asian Multi-Asset Income at 7.30% from v154 to v156).
+- **B, the 1/3/5/10-year view**: the rule on all four horizons picks the same mix, at 7.26% / −25.0% (8,011,745 inside
+  the budget; from v139 to v156 20% Asian Multi-Asset Income, 15% Global Health Care and 15% Global Infra Equity beside the
+  50%, at 7.19%). The drawdown model does not price one manager holding half the money.
 
 **Portfolio D was retired on 3 Dec 2026 (v142)** at the owner's request ("Then remove portfolio D and do house
 cleanup"). D (owner, 7 Nov 2026, v96; re-set 12 Nov 2026, v99) was Nasdaq Equity Income as the largest holding of two
@@ -194,11 +194,11 @@ Equity and 5pp from Global Technology into Global Health Care (7.23% against 7.1
 from 4.75, and with it held at 4.75, B would keep 10% in cash and 10% in Global
 Technology. A and C kept their weights. (Those were the picks under the derived −26.97% budget;
 v75 moved all three to the owner's 25%; C was retired in v76.) US Equity Opportunity is
-held out until its trust fee is confirmed (at the listed 1.20% it would take 10% of A and
-10% of B, at the 25% budget; 5% of B until v153); Global Bond Income would move the picks most (at its 1.00%
-trust fee, confirmed in v113, 15-55% of A). **The Asian Multi-Asset Income trust fee is disputed** (1.50% on ATRAM's
-page, carried; 1.20% in its October 2025 KIID): at 1.20%, A would hold 35% of it against 20%
-now, and B 25% against 20% (`model/heldout_sens.py`, v139). The page states every figure here from the
+held out until its trust fee is confirmed (at the listed 1.20% it would take 15% of A and
+10% of B, at the 25% budget; 10% of A until v156); Global Bond Income would move the picks most (at its 1.00%
+trust fee, confirmed in v113, 10-55% of A). **The Asian Multi-Asset Income trust fee is disputed** (1.50% on ATRAM's
+page, carried; 1.20% in its October 2025 KIID): at 1.20%, A would hold 30% of it against 15%
+now, and B 25% against 15% (`model/heldout_sens.py`, v157). The page states every figure here from the
 engine; this table is a snapshot of it, and the review audit fails if it drifts.
 
 ## Layout

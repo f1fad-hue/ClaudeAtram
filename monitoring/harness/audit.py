@@ -362,7 +362,7 @@ _gC = [r_ for r_ in PCC["scenarios"] if r_["name"].startswith("Grind")]
 ck("C: its grind-on stress row is its own-horizon headline", len(_gC) == 1
    and (_gC[0]["cagr"], _gC[0]["vol"], _gC[0]["maxdd"]) == (PCC["macro"]["cagr"], PCC["macro"]["vol"], PCC["macro"]["maxdd"]))
 ck("C: its drawdown coefficient is its own mix", abs(D["dd_model"]["c_k"] - round(pk(wC), 5)) < 1e-6)
-# v131 (owner 2026-11-23: "Update also portfolio C with my current age born Dec 30, 1983"; asked, "Stocks <= 110 - age"):
+# v131 (owner 2026-11-23: "Update also portfolio C with my current age born [date in the engine only]"; asked, "Stocks <= 110 - age"):
 # the age is re-derived here from the birth date in the engine's source and the review date, and every C mix the audit
 # generates keeps its stock share - each fund's equity share, the money market none - within 110 less it.
 _bd = d(re.search(r'^OWNER_BIRTH = "(\d{4}-\d{2}-\d{2})"', ENGINE, re.M).group(1))
@@ -712,6 +712,22 @@ for lab, ser in (("VIX", M["vix_history"]), ("Brent", M["brent_history"]), ("10-
     ck(f"the {lab} series within 5d of the data date ({lag}d)", 0 <= lag <= 5)
     ck(f"the {lab} series is in date order with no repeats and nothing after the data date",
        [x[0] for x in ser] == sorted({x[0] for x in ser}) and d(ser[-1][0]) <= AS_OF)
+# v157: THE FRONT BRENT CONTRACT, re-derived: the last weekday of the second month before delivery, a business day earlier when
+# that day is the eve of Christmas Day or New Year's Day (ICE's rule; the engine lacked the year-end clause until v157).
+def _brent_ends(y_, m_):
+    e_ = dt.date(y_ if m_ > 1 else y_ - 1, (m_ - 1) or 12, 1) - dt.timedelta(days=1)      # the last day two months before delivery
+    while e_.weekday() > 4: e_ -= dt.timedelta(days=1)
+    n_ = e_ + dt.timedelta(days=1)
+    while n_.weekday() > 4: n_ += dt.timedelta(days=1)
+    if (n_.month, n_.day) in ((1, 1), (12, 25)):
+        e_ -= dt.timedelta(days=1)
+        while e_.weekday() > 4: e_ -= dt.timedelta(days=1)
+    return e_
+_bc = [int(x) for x in M["brent_contract"].split("-")]
+_bp = (_bc[0], _bc[1] - 1) if _bc[1] > 1 else (_bc[0] - 1, 12)
+ck("Brent's contract is the front month for its date by ICE's last-trade rule",
+   _brent_ends(*_bp) < d(M["brent_date"]) <= _brent_ends(*_bc) and _brent_ends(2027, 2) == dt.date(2026, 12, 30),
+   f"{M['brent_contract']} ends {_brent_ends(*_bc)}")
 for key, lim in (("ph_tbill_date", 14), ("hormuz_transits_date", 14)):
     age = (REV - d(M[key])).days
     ck(f"{key} within {lim}d of the review ({age}d, {lim - age}d left)", 0 <= age <= lim)
@@ -1138,6 +1154,21 @@ for lab, v in REG:
        f"{head[:1]}")
 ck("the register's gauge row reads the payload's drawdown gauge", f"{G['value']:.2f} of 5" in CLAIMS)
 ck("the README dates the data the payload's way", f"Market data as of {AS_OF.day} {AS_OF:%b} {AS_OF.year}" in README)
+# v157: two more rows drifted with no check: "FedWatch, January hike" stood at v154's "not carried" while the page carried 83%,
+# and "VIX quote date" at 19 Nov after the strip moved to 15 Dec (v154). Each headline now follows the payload.
+_fwr = re.findall(r"\*\*(.*?)\*\*", row("FedWatch, January hike") or "")[:1]
+_fwd = d(M["fed_hike_odds_jan_reads_date"])
+_fwx = f"{M['fed_hike_odds_jan_reads'][0]:g}%" if len(set(M["fed_hike_odds_jan_reads"])) == 1 else "Not carried"
+ck("the register's FedWatch and VIX quote-date rows follow the payload",
+   bool(_fwr) and _fwx in _fwr[0] and (_fwx == "Not carried" or f"{_fwd.day} {_fwd:%b}" in _fwr[0])
+   and D["vix_quote_date"] in (re.findall(r"\*\*(.*?)\*\*", row("VIX quote date") or "") or [""])[0],
+   f"{_fwr} vs {_fwx}")
+# v157: the register's three portfolio rows lead with the live weights (A's stood at v139's mix from v154 to v156).
+_prow = [(k_, next((l for l in _rows if l.startswith(f"| **Portfolio {k_} (") and "RETIRED" not in l[:260]), "")) for k_ in "ABC"]
+_pwant = {k_: " / ".join(f"{w_:g}" for w_ in D[f"portfolio_{k_.lower()}"]["weights"]) for k_ in "ABC"}
+ck("the register's Portfolio A, B and C rows lead with the live weights",
+   all((re.findall(r"\*\*(.*?)\*\*", l.split("|")[2]) or [""])[0] == _pwant[k_] for k_, l in _prow if l) and all(l for _, l in _prow),
+   f"{[k_ for k_, l in _prow if not l or (re.findall(r'[*][*](.*?)[*][*]', l.split('|')[2]) or [''])[0] != _pwant[k_]]}")
 # v155: two doc figures drifted with no check: the register's PortWatch row read 15 Nov's count from v121 to v154 while the
 # engine rolled to 29 Nov, 6 Dec and 13 Dec; the README's held-out sentence kept "5% of B" after v154's re-run moved it to 10%.
 _pw = row("Hormuz — **vessel counts** (disputed, 1 to ~30/day by what and when)") or ""

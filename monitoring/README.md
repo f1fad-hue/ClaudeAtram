@@ -216,6 +216,12 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+219. A TEST THAT ALREADY FAILS HIDES EVERY OTHER TEST BEHIND IT. The year-end left one check failing by its own rule, honestly,
+   for a reason outside the model. The mutation run asks only "did the audit fail?", so with that line red every planted
+   error would have read as caught, and the run would have printed a perfect score while testing nothing. A detector is
+   measured against its state before the plant: read the clean page's failures first, set them aside, and count only what
+   the planted error adds. The same holds for anyone reading the checks: one known red line is where a new one hides, so
+   name it, date its end, and compare the list, not the count (v157).
 218. ONE FACT, ONE PLACE - EVEN ON ONE SLIDE. Each fund's slide carried the newest holdings list found in two blocks, the
    look-through and the target check. v153 refreshed one and not the other, and for ten days three funds' slides disagreed
    with themselves: "the newest list found is a year old" beside "HSBC's 30 Sep top 10, past the 60-day limit". Every check

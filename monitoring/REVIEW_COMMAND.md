@@ -67,6 +67,8 @@ payout clock and the section map (30 sections) cover it.
 
 **v156 (22 Dec), at my request (the same words as v152):** a full review; every score held, the peso at a record-low close, Kpler's Hormuz volume refreshed (58% of pre-war, from 82% in October). Each hidden holdings list is now typed once (`LT_NEWEST`) and its reason worked out from its date; the audit gains that check, Global Dividend's own 1-year test and a check on every count of BSP's hikes (mutants `m_ltwhy`, `m_lttwo`, `m_gldvgap`, `m_bsphike`). FedWatch's reads print as one figure when they agree. The held-out script runs its eight jobs side by side (about 3 minutes). The release checklist gains Korea's 1-20 day exports, China's loan prime rates and US consumer confidence. Four known traps added (a fact typed in two blocks of one slide; a count that a roll leaves behind; a format that fits today's value; a check that reads nothing).
 
+**v157 (30 Dec), at my request (the same words as v152):** a full review over the year-end; inflation and volatility each raised to 1.67 on their stated steps, the VIX curve re-quoted to 22 Dec, so A and B are one mix again, and C at the 67% stock cap. Brent's last trade learned ICE's year-end rule. The audit gains three checks (the front Brent contract, the register's FedWatch and quote-date rows, its three portfolio rows), and the mutation run no longer counts a check the clean page already fails (mutant `m_bfront`). The T-bill check fails by its rule until the 4 Jan auction, my call still open. Four known traps added (a rule's holiday clause; a register row no check reads; a stripped zero; a mutation run on a failing page).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -606,12 +608,12 @@ spans.
 | When | Releases |
 |---|---|
 | Last day to 3rd | China's official PMIs (last day); ISM manufacturing (1st business day), US JOLTS; the Philippines', the euro area's and Japan's final manufacturing PMIs; **the euro area's flash HICP (the last business day or the 1st)**; Korea's exports (1st) and **CPI (around the 2nd)**; **ADP (the Wednesday before the jobs report)**; FactSet resumes after a US holiday week |
-| 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th); the US jobs report (first Friday); **Michigan's first read (the first or second Friday; v148-v151 missed December's)** |
+| 3rd to 7th | ISM services; euro area final composite and services PMIs; Philippine inflation (around the 5th; on the calendar from BSP's month-end range on, v157); the US jobs report (first Friday); **Michigan's first read (the first or second Friday; v148-v151 missed December's)** |
 | Irregular | The World Bank's and the ADB's country updates (the Philippines; East Asia), the IMF's Article IV and WEO updates, BSP's month-ahead inflation range (late month) |
 | 8th to 15th | US CPI and PPI; China's CPI, PPI and trade; Japan's corporate goods prices; the Fed (eight meetings a year) |
 | 15th to 20th | US retail sales; **US housing starts (around the 17th; v154 missed November's)**; China's activity data; euro area final HICP; Japan's GDP (quarterly) |
 | 20th to 25th | Flash PMIs (euro area, Japan, US); Michigan's final sentiment; **China's loan prime rates (the 20th); Korea's exports for the month's first 20 days (the 21st); US consumer confidence (the Conference Board, around the last Tuesday; 22 Dec in 2026)** |
-| 25th to month-end | US PCE and GDP revisions; Tokyo CPI; the BoK, the BSP, the ECB and the BoJ by their own calendars; Brent's front contract expires on the last business day two months before delivery |
+| 25th to month-end | US PCE and GDP revisions; Tokyo CPI; the BoK, the BSP, the ECB and the BoJ by their own calendars; Brent's front contract expires on the last business day two months before delivery (December's a business day earlier, v157) |
 
 ## Known traps
 
@@ -675,6 +677,10 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A format that fits today's value | The record the peso passed was printed at two decimals, right for 64.17 and wrong for 64.195 (v156, found before it printed); equal FedWatch reads would have printed "83-83%" | Print a level at its own precision; ask what the format does when the value changes shape: another decimal, two equal ends |
 | A check that reads nothing | v156's check on BSP's hikes ended a sentence at the "." of "5.75%", found no count in the text it was written for, and passed; its mutant was the only witness | A check that searches prose also counts what it found and fails on too few; run its mutant alone first (`mutate.py m_name`), then the full run |
 | A copy of a figure that no check reads | The register's PortWatch row read 15 Nov's count from v121 to v154, and the README's held-out sentence kept "5% of B" after v154's re-run, while the engine's figures were right (v155) | Every figure a doc quotes as current is held to the payload by a check, or is written as history with its version; the audit now reads both |
+| A rule's holiday clause | `brent_last_trade` took the last business day of the month; ICE ends a day earlier on the eve of New Year's Day, so the due lists of v154-v156 dated February's last trade a day late (v157) | Read an exchange rule to its end, exceptions included, and pin one real date for each; WTI's rule missed its holidays the same way (v152) |
+| A register row no check reads | The FedWatch, VIX quote-date and Portfolio A rows stood two to three reviews behind the page (v154-v156) | Every register row that states a live figure is held to the payload; when a value rolls, search the register for its old one |
+| A stripped zero | `f"{x:.3f}".rstrip("0")` prints 64.237 and 64.28 correctly and 64.30 as 64.3 (v157, found before it printed) | One helper per kind of price (`_php`), with a floor on its decimals |
+| A mutation run on a failing page | With one check failing on the clean page, every mutant reads as caught by that line (v157) | The run reads the clean page's failures first and does not count them; its first line names them |
 
 ## Procedures
 
@@ -685,7 +691,8 @@ flag any past 60 days); the payers and their rates; the long-run assumptions' ed
 re-run. Record each fund's finding in its target-check record.
 
 **Contract expiry and roll**
-- *Brent* (ICE): the front contract's last day is the last business day two months before delivery. On that day carry
+- *Brent* (ICE): the front contract's last day is the last business day two months before delivery, or the business day
+  before it when that day is the eve of Christmas Day or New Year's Day (February 2027 ends on 30 Dec 2026). On that day carry
   the expiring contract's settle in the series and say "on the X contract's last day"; record the next contract's settle
   the same day as its own input (as `brent_next_30nov`). When the next session is carried, move that settle into
   `brent_roll_priors[next date]` so the move chains within one contract.
