@@ -87,8 +87,8 @@ three documents, now stands in the engine alone. Sources +56 (1,602). Notes in w
 Macro tab 1,478 visible (1,485); all tabs 6,435 visible (6,438) of 48,275, the rise in the folded text being the Sources list.
 
 **Checks:** engine 274/275, the T-bill clock the one failure (one new: ICE's year-end rule); audit 332/333, the same failure (three
-new); page 31/31; the held-out re-run recorded and re-dated 30 Dec; the mutation run follows this commit, against v156's, and its
-result is added here.
+new); page 31/31; the held-out re-run recorded and re-dated 30 Dec; mutants 115/115 (one new, `m_bfront`), run on
+the committed files against v156's baseline, the T-bill line not counted.
 
 **Rechecked:** the rendered page's text compared line by line with v156's, and every changed line read; phone and desktop views in light
 and dark; Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
