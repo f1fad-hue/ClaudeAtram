@@ -137,12 +137,12 @@ const file = process.argv[2], live = process.argv.includes("--live");
     const pz = v => "\u20b1" + v.toLocaleString("en-US");
     const tot = info.inc.find(r => r[0].startsWith("A year, at the targets")), net = info.inc.find(r => r[0].startsWith("A year, net"));
     const payF = D.portfolio_b.ids.filter(id => D.fund_payout[id].freq && INCp.some(x => x.funds.some(r => r.id === id)));
-    ck("the income card and the headline table show each portfolio's trailing-12-month payout, fund by fund, at both rates",
+    ck("the income card shows each portfolio's trailing-12-month payout, fund by fund, at both rates, and no table repeats it",
       !!tot && !!net && INCp.every((x, k) => tot[k + 1].includes(pz(x.per_1m)) && tot[k + 1].includes(x.ttm_pct.toFixed(2) + "%")
                                    && net[k + 1].includes(pz(x.per_1m_net)) && net[k + 1].includes(x.net_pct.toFixed(2) + "%"))
       && payF.every(id => { const r = info.inc.find(c => c[0].startsWith(D.portfolio_b.shorts[D.portfolio_b.ids.indexOf(id)]));
            return r && INCp.every((x, k) => { const f = x.funds.find(q => q.id === id); return r[k + 1] === (f ? pz(f.per_1m) : "\u2013"); }); })
-      && info.ptabInc.length === 2 && INCp.every((x, k) => info.ptabInc[0][k + 1] === x.ttm_pct.toFixed(2) + "%" && info.ptabInc[1][k + 1] === pz(x.per_1m)),
+      && info.ptabInc.length === 0,   // v158: the headline table's payout rows repeated the payout card under it, and went
       JSON.stringify(tot) + " " + JSON.stringify(info.ptabInc));
     // v129 (owner, 23 Nov): the payout over the last 12 months against the year before (v127's 1-year return retired)
     const f2 = v => v == null ? "\u2013" : v.toFixed(2) + "%";
@@ -159,11 +159,10 @@ const file = process.argv[2], live = process.argv.includes("--live");
       JSON.stringify(prY) + " " + JSON.stringify(info.pr[0]));
     // v130 (owner, 23 Nov: "dividend payout 12 ttm vs dividend payout 1yr forecast"; "Make it vs"): the versus table
     ck("the payout versus table sets each portfolio's last 12 months against its next 12, with the change, as the payload has them",
-      info.payvs.length === 3 && info.ptabFw.length === 2
+      info.payvs.length === 3 && info.ptabFw.length === 0
       && INCp.every((x, k) => { const r = info.payvs[k];
            return r[0] === ["A", "B", "C"][k] && r[1].startsWith(f2(x.ttm_pct)) && r[1].includes(pz(x.per_1m)) && r[2] === "vs"
-             && r[3].startsWith(f2(x.fwd_pct)) && r[3].includes(pz(x.fwd_per_1m)) && r[4].startsWith(sg(x.fwd_change_pp))
-             && info.ptabFw[0][k + 1] === f2(x.fwd_pct) && info.ptabFw[1][k + 1] === sg(x.fwd_change_pp); }),
+             && r[3].startsWith(f2(x.fwd_pct)) && r[3].includes(pz(x.fwd_per_1m)) && r[4].startsWith(sg(x.fwd_change_pp)); }),
       JSON.stringify(info.payvs[0]) + " " + JSON.stringify(info.ptabFw));
     // v146 (owner, 6 Dec: "Update the funds with 12months ttm vs 12months forward"; "Funds tab"): each paying fund's
     // last 12 months against its next 12, in pesos and the change; the non-payers in one row; each slide's line
@@ -210,8 +209,8 @@ const file = process.argv[2], live = process.argv.includes("--live");
       && G.views.join() === "6M,12M,3Y,5Y", `${info.ddh} | ${info.ddw}`);
     // v117: the band sentence read the width of the LOWEST band (1.00-2.20, so "each 1.20 below 2.80") as the step down.
     const sw = G.step_w.toFixed(2), nt = info.ddnote.replace(/\s+/g, " ");
-    ck("the Budget tab's band sentence states the payload's step width both ways",
-      nt.includes(`each ${sw} below`) && nt.includes(`each ${sw} above`), nt.slice(0, 220));
+    ck("the Budget tab's band sentence states the payload's step width, one for both ways",
+      nt.includes(`each ${sw} beyond moves it a point`), nt.slice(0, 220));
     // v119 (owner, 21 Nov: "Macroeconomics drivers update it 1-5 guauge. No more 1-10."): no driver surface prints
     // the retired 1-10 scale, its 5.5 neutral or a "research scale" label, and the tables are headed 1-5.
     // v120 ("Regional driver update them to 1-5 gauge"): nor does the regional ranking or the year-by-year table.

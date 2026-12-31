@@ -69,6 +69,8 @@ payout clock and the section map (30 sections) cover it.
 
 **v157 (30 Dec), at my request (the same words as v152):** a full review over the year-end; inflation and volatility each raised to 1.67 on their stated steps, the VIX curve re-quoted to 22 Dec, so A and B are one mix again, and C at the 67% stock cap. Brent's last trade learned ICE's year-end rule. The audit gains three checks (the front Brent contract, the register's FedWatch and quote-date rows, its three portfolio rows), and the mutation run no longer counts a check the clean page already fails (mutant `m_bfront`). The T-bill check fails by its rule until the 4 Jan auction, my call still open. Four known traps added (a rule's holiday clause; a register row no check reads; a stripped zero; a mutation run on a failing page).
 
+**v158 (31 Dec), at my request (the same words as v152):** a full review before New York's last session; no score or portfolio moves, the tabs 13% shorter (nine funds' holdings gaps and the correlation matrix now fold), and 105 dead inputs retired. The cleanup check no longer takes an assignment for a read or excuses a family's old months and sessions. One known trap added (an input read by a built name).
+
 **v151 (10 Dec), at my request (the same words as v150):** a full review after the Fed's 9 Dec hike. A decided
 meeting now leaves one record (`fed_last_*`, `fed_hike_odds_dec_final` in RESOLVED_ODDS) and the next meeting's reads
 (`fed_next_decision_date`, `fed_hike_odds_jan_reads`); the setup line reads them, and the audit checks the notes say the
@@ -681,6 +683,7 @@ Each has cost a review a published error or a rebuild. Go through them at step 8
 | A register row no check reads | The FedWatch, VIX quote-date and Portfolio A rows stood two to three reviews behind the page (v154-v156) | Every register row that states a live figure is held to the payload; when a value rolls, search the register for its old one |
 | A stripped zero | `f"{x:.3f}".rstrip("0")` prints 64.237 and 64.28 correctly and 64.30 as 64.3 (v157, found before it printed) | One helper per kind of price (`_php`), with a floor on its decimals |
 | A mutation run on a failing page | With one check failing on the clean page, every mutant reads as caught by that line (v157) | The run reads the clean page's failures first and does not count them; its first line names them |
+| An input read by a built name | Retiring what no search finds took out three inputs that code reads as `f"spx_{day}_chg_pct"` or by family (v158, caught at once by their checks); the cleanup check had the opposite fault and excused every member of such a family | Before retiring, look for keys built from parts; excuse only the member the reader wants (the newest month, a recent session), and re-run all four checkers before writing it up |
 
 ## Procedures
 
@@ -738,7 +741,7 @@ them. This table is the recheck list (step 10). Every element id the page render
 (`validate.js`) fails on an id this map does not name, on one listed under another tab, on a section with no id named
 here, and on counts that differ from the page's (v147), so a new section or field comes here with the step that covers
 it. A review that skips a row has not covered the page. Visible / all is the words a reader sees
-before opening any fold against the words in all of them (v144: 6,315 / 40,018, the folded Sources list 21,925).
+before opening any fold against the words in all of them (v158: 5,596 / 48,637, the folded Sources list 30,340).
 
 | Tab | Section (element ids) | What to check | Step |
 |---|---|---|---|
@@ -748,16 +751,16 @@ before opening any fold against the words in all of them (v144: 6,315 / 40,018, 
 | Macro | Drivers now / 3Y / 5Y / 10Y (`dphead`, `dptab`, `dpnote`) | Paths, ten-year averages, the gauge at each horizon | 4 |
 | Macro | Regional ranking (`rhead`, `hzw1`, `tiltpp`, `rtab`, `rwhy`) | Four regions' scores, the horizon weights and the tilt per point; each latest session's reason keyed by its date; each note inside the word budget | 1, 4, 10 |
 | Macro | Market trend (`trendlede`, `trendtab`, `trendnote`, `trendmath`, `trendsrc`) | Quarters, z-scores, reversal; quarter-end roll; the sources | 4 |
-| Macro | Correlated sentiment (`corrtab`, `corrnote`, `cmat`) | The matrix and how each driver lands | 4 |
+| Macro | Correlated sentiment (`corrtab`, `corrnote`, `cmat`) | The matrix (folded since v158) and how each driver lands | 4 |
 | Funds | Fund slides (`fundsh`, `fundsheld`, `rail`, `dots`) | Eleven funds' jobs, fee stacks, forecasts, payout (last → next 12 months) and weight in A / B / C; each role line's claim, a superlative read from the payload (v147); each slide's note against its figures; the funds none holds; each target-check record and its two dates; Global Dividend's country line dated by its own sheet | 2 |
 | Funds | Side by side (`ftab`) | Each fund's net CAGR, drawdown and volatility | 2 |
 | Funds | Payout (`fpay`, `fpaynote`, `fpaysrc`) | Each payer's last 12 months against its next 12, on ₱1,000,000, and the change; the non-payers named; the rates' date and sources (v146) | 3 |
 | Funds | Fee transparency (`feetab`, `feenote`) | Feeder and target layers; estimates marked | 2 |
 | Funds | Look-through (`ltab`) | Regions and sectors underneath; each typed line (target, mandate, benchmark, former target) against the target's documents; a dated leaders line follows the 60-day rule | 2 |
-| Funds | Stock level (`stocks`) | Top holdings dated within 60 days, or a declared gap with "not published" | 2 |
+| Funds | Stock level (`stocks`) | Top holdings dated within 60 days; the funds without a list fold under one line with their count and each reason (v158) | 2 |
 | Portfolios | A vs B vs C (`vssec`, `pblede`, `listnote`, `donutA`, `donutB`, `donutC`, `donutAlr`, `donutBlr`, `donutClr`, `vswt`, `pbnote`, `abylede`, `abytab`, `abynote`, `addfunds`, `addfnote`) | The donuts and the weights table; the 22-fund list note; the four analyses year by year; adding funds (the held-out re-run) | 2, 4, 6 |
 | Portfolios | Portfolio C (`csec`, `chead`, `clede`, `cpay`, `cpaynote`, `ccount`, `ccountnote`, `cnote`) | Stock share against the age cap; what each fund pays and its sources; each count's best | 3, 6 |
-| Portfolios | Headline forecast (`hlsec`, `ptab`, `payvs`, `inctab`, `prtab`, `incnote`, `deltacard`, `pvs`, `ptab2`, `lenswin`) | The A-C table; the payout card (next vs last 12 months), fund by fund and 2025 (`prtab`); who wins where and the versus pairs; the three lenses | 3, 6 |
+| Portfolios | Headline forecast (`hlsec`, `ptab`, `payvs`, `inctab`, `prtab`, `incnote`, `deltacard`, `pvs`, `ptab2`, `lenswin`) | The A-C table (no payout rows since v158); the payout card (next vs last 12 months), fund by fund and 2025 (`prtab`); who wins where and the versus pairs; the three lenses | 3, 6 |
 | Portfolios | Feasible set (`ntotal`, `ntotal2`, `ntotal3`, `sixlim`, `nfeas`, `frontread`, `frontier`, `capnote`, `extremes`) | Mixes searched and inside the budget; the frontier; the extremes; the limit wording matches the rule in force (none for A and B since v139); the derived budget reference | 6 |
 | Portfolios | Stress test (`stab`, `sdesc`) | Scenario oil levels against today's markets; what each scenario assumes | 6 |
 | Portfolios | In pesos (`pesotab`) | ₱1,000,000 over ten years ties to each CAGR and drawdown | 6 |

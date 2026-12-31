@@ -43,19 +43,18 @@ Each fund is measured against its own target, not a house benchmark.
 ## Result
 
 Ten-year horizon, net of every fee layer, on J.P. Morgan's 2027 long-term capital
-market assumptions. Market data as of 29 Dec 2026 (reviewed 30 Dec, 02:04 UTC, Asia's 30 Dec sessions still open):
-New York, the VIX, Seoul, Tokyo, Manila, the peso and the Brent and WTI settles at 29 Dec, the 2-, 10- and 30-year
-Treasuries at 28 Dec. **Two scores rise on steps set earlier**: inflation to 1.67 from 1.56 (November's core PCE +0.2% on the
-month) and volatility to 1.67 from 1.44 (the VIX closed at 15.68 on 23 Dec, under 4 Nov's 16.61). The headline gauge goes to
-2.33 from 2.29; the budget reading stays 2.93, a hold at 25%. **The VIX futures curve is re-quoted** to 22 Dec (January
-19.46, from 23.75 on 15 Dec), which lowers every fund's volatility, so A and B move and are one mix again; **C's stock cap
-stepped to 67%** on the owner's birthday, and C holds two funds. The S&P closed at 7,393.40, 5.4% under its record, the Nasdaq
-24,936.33, the Dow 50,455.94; the VIX at 15.55. Tokyo rose 1.35% to 60,755.81 and Seoul 1.93% to 5,238.44. **The peso closed at
-a record low, 64.30, on 28 Dec** and ended the year at 64.28; the PSEi ended it at 5,725.05, its lowest year-end since 2011.
-February Brent settled at $89.37, 44.3% above a year earlier, and WTI at $78.93. Ship attacks in the Gulf hit a weekly record on
-14-20 Dec, but neither geopolitics trigger is met as written, so it is held at 1.11, the owner's decision pending.
-Treasuries: the 10-year 5.04%, the 2-year 4.85%, the 30-year 5.44%. FedWatch has a January hike at 85%.
-**One check fails by the rule as written:** the Philippine T-bill yields are 16 days old against a 14-day limit, because no
+market assumptions. Market data as of 30 Dec 2026 (reviewed 31 Dec, 01:40 UTC, before New York's last session of the year):
+New York, the VIX, Seoul, Tokyo and the Brent and WTI settles at 30 Dec; Manila and the peso at 29 Dec, their last session of
+2026; the 2-, 10- and 30-year Treasuries at 29 Dec. **No score moves.** The headline gauge stays 2.33 and the budget reading
+2.93, a hold at 25%. The portfolios are unchanged: the VIX futures curve is still 22 Dec's (January 19.46). The S&P closed at
+7,331.44, a third straight fall and 6.2% under its record, the Nasdaq 24,729.82, the Dow 49,962.51; the VIX at 16.82. Tokyo
+ended the year up 21.3% at 61,060.46 and Seoul up 22.9% at 5,177.80. The peso ended it at 64.28, after a record-low close of
+64.30 on 28 Dec, and the PSEi at 5,725.05, its lowest year-end since 2011. February Brent's last settle was $87.03, 40.5% above
+a year earlier (March $84.32), and WTI's $76.36. The Houthis warned ships out of seven Saudi Red Sea ports and three ships were
+hit on 30 Dec, but neither geopolitics trigger is met as written, so it is held at 1.11, the owner's decision pending.
+Treasuries: the 10-year 5.07%, the 2-year 4.85%, the 30-year 5.46%. FedWatch has a January hike at 85%, and the Fed's December
+minutes have almost all officials seeing more to come.
+**One check fails by the rule as written:** the Philippine T-bill yields are 17 days old against a 14-day limit, because no
 auction is held between 14 Dec and 4 Jan; the owner's call is open.
 Not personal financial advice.
 
@@ -198,7 +197,7 @@ held out until its trust fee is confirmed (at the listed 1.20% it would take 15%
 10% of B, at the 25% budget; 10% of A until v156); Global Bond Income would move the picks most (at its 1.00%
 trust fee, confirmed in v113, 10-55% of A). **The Asian Multi-Asset Income trust fee is disputed** (1.50% on ATRAM's
 page, carried; 1.20% in its October 2025 KIID): at 1.20%, A would hold 30% of it against 15%
-now, and B 25% against 15% (`model/heldout_sens.py`, v157). The page states every figure here from the
+now, and B 25% against 15% (`model/heldout_sens.py`, v158). The page states every figure here from the
 engine; this table is a snapshot of it, and the review audit fails if it drifts.
 
 ## Layout

@@ -1003,6 +1003,7 @@ for k, v in M.items():
         _dd.append((k, v, M[_LAT[m_.group(1)][1]]))
 ck(f"a day-keyed move on the series' latest day equals the latest move ({len(_dd)} keys)",
    all(v == w for _, v, w in _dd), f"{[x for x in _dd if x[1] != x[2]]}")
+# v158: the 20 and 27 Nov closes and weeks retired, so the counts may be 0; m_day20 adds a key on the latest day.
 # v118: the same for a day-keyed CLOSE (spx_20nov, kospi_20nov), and each week's move re-derived from its two
 # day-keyed closes - so the week stays the week to its own day after the roll, and a typo in either fails.
 _LATC = {"spx": "spx_close", "nasdaq": "nasdaq_close", "dow": "dow_close", "kospi": "kospi_latest",
@@ -1022,7 +1023,7 @@ for k, v in M.items():
     _wk.append((k, v, None if _end is None or _beg is None else round((_end / _beg - 1) * 100, 1)))
 ck(f"a day-keyed close on the series' latest day equals the latest close, and each week's move re-derives "
    f"from its own two closes ({len(_dc)} closes, {len(_wk)} weeks)",
-   all(v == w for _, v, w in _dc) and _wk and all(v == w for _, v, w in _wk),
+   all(v == w for _, v, w in _dc) and all(v == w for _, v, w in _wk),
    f"{[x for x in _dc if x[1] != x[2]]} {[x for x in _wk if x[1] != x[2]]}")
 # v94: Brent's y/y at one decimal is the EXACT ratio rounded half-up - re-derived from the two
 # settles, not read from the payload's own rounded figure (it printed 51.0% for 51.053%).
@@ -1292,9 +1293,29 @@ _ENGINE_CODE = _tk.untokenize([t_ for t_ in _tk.generate_tokens(_io.StringIO(ENG
 _pat_disp = re.compile(r"^[a-z0-9_]+?_(?:disputed|withheld)(?:_(\d{1,2})(%s)(?:_[a-z]+)?)?$" % _MONR)
 def _read_by_name(k):
     w_ = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])")
-    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\']\s*:', _ENGINE_CODE))
+    # v158: an assignment, MACRO["k"] = ..., defines the input; it was counted as a read, so 15 derived figures nothing read passed
+    defs_ = len(re.findall(r'["\']' + re.escape(k) + r'["\'](?:\s*:|\]\s*=(?!=))', _ENGINE_CODE))
     return len(w_.findall(_ENGINE_CODE)) > defs_ or bool(w_.search(_rd))
-_orph = [k for k in M if not _pat_read.match(k) and not _pat_disp.match(k) and not _read_by_name(k)]
+# v158: THE PATTERN EXCUSES ONLY WHAT IT READS. The release clock reads a family's newest month and the coincidence check a recent
+# session, but the pattern excused every month and session ever carried (55 of them, back to August): now a family's newest month, a
+# move no older than two weeks, and an index's move on a recorded VIX shock day.
+_fam_new, _MOL = {}, _MONR.split("|")
+_fkey = re.compile(r"^([a-z_]+?)_(%s)(?:_|$)" % _MONR)
+for k in M:
+    m_ = _fkey.match(k)
+    if m_ and _pat_read.match(k):
+        _ago = (AS_OF.month - _MOL.index(m_.group(2)) - 1) % 12
+        _fam_new[m_.group(1)] = min(_ago, _fam_new.get(m_.group(1), 99))
+def _pattern_reads(k):
+    if not _pat_read.match(k): return False
+    m_ = re.match(r"^([a-z]+)_(\d{1,2})(%s)_chg_pct$" % _MONR, k)
+    if m_:
+        day_ = dt.date(AS_OF.year, _MOL.index(m_.group(3)) + 1, int(m_.group(2)))
+        if day_ > AS_OF: day_ = day_.replace(year=day_.year - 1)
+        return (AS_OF - day_).days <= 14 or (m_.group(1) == "spx" and day_.isoformat() in M["vix_shock_days"])
+    m_ = _fkey.match(k)
+    return not m_ or (AS_OF.month - _MOL.index(m_.group(2)) - 1) % 12 == _fam_new[m_.group(1)]
+_orph = [k for k in M if not _pattern_reads(k) and not _pat_disp.match(k) and not _read_by_name(k)]
 ck(f"every input is read by name by the engine, the page or a harness ({len(M)} inputs; house cleanup)", not _orph,
    ", ".join(_orph[:12]))
 # v150: a dispute record is kept while its session can still be re-tried and settled - two weeks back from the data date

@@ -53,7 +53,10 @@ def m_cstock(d):                                                                
     c = d["portfolio_c"]; w = c["weights"]; i_mm = c["ids"].index("ATRPHMM"); i_q = c["ids"].index("ATRQIAP")
     w[i_mm] -= 5; w[i_q] += 5; c["stock_pct"] = round(c["stock_pct"] + 5, 2)
 def m_orphan(d): d["macro"]["fed_50bp_odds_dec_99nov"] = 4.3                             # a new input nothing reads, its value quoted elsewhere (v116)
-def m_day20(d): d["macro"]["spx_20nov"] = round(d["macro"]["spx_20nov"] + 10, 2)                # a day-keyed close off the latest, the week off it (v118)
+def m_day20(d):                                                                                # a day-keyed close off the latest (v118); v158: a
+    # key made on the payload's own latest day, so it cannot go stale when old day keys retire
+    y = __import__("datetime").date.fromisoformat(d["macro"]["equity_date"])
+    d["macro"][f"spx_{y.day}{y:%b}".lower()] = round(d["macro"]["spx_close"] + 10, 2)
 def m_cold(d): d["macro"]["gbi_w_c_low"] = 0                                                   # the old C's held-out inputs back (v111)
 def m_cap_k(d): d["dd_model"]["b_k"] = round(d["dd_model"]["b_k"] + 0.01, 5)
 def m_gauge(d): d["gauge"] = round(d["gauge"] + 0.01, 2)

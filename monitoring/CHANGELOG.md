@@ -2,6 +2,81 @@
 
 Newest first. Every error found gets recorded before it gets fixed.
 
+## 2026-12-31 — v158: full review - New York, Tokyo, Seoul and oil to 30 Dec; no score or portfolio moves; the tabs 13% shorter; 105 dead inputs retired; seven errors, four of them published
+
+The owner's instruction (the same words as v152 and v154-v157): "Do debugging. Do code review. Do sanity check. Do deep hunt
+and search for any errors to record and rectify it. Do update and validate everything. Do house clean up. Do make the
+pages/tabs concise." Cut-off: 31 Dec, 01:40 UTC, before New York's last session of 2026. **Closed since v157 (30 Dec):** one
+session, 30 Dec, in New York, Tokyo, Seoul and oil; Manila and the peso ended their year on 29 Dec. Periodic items: the T-bill
+clock; the week's fund check was done in v157, and the month-end band review waits for 31 Dec's close. Primary sites refuse
+connections here; each was read through search.
+
+**Rolled (two sources each, each chaining from the prior close):**
+- New York on 30 Dec: the S&P 7,331.44 (-0.84%), a third straight fall and 6.2% under its record; the Nasdaq 24,729.82 (-0.83%); the
+  Dow 49,962.51 (-0.98%) (the AP; CEO Economy; StockMarketWatch). The VIX 16.82 (+8.17%) (AD HOC News; StockMarketWatch;
+  Swingfolio).
+- Year-ends: Tokyo 61,060.46 (+0.50%), +21.3% on the year (Nation Thailand, on Jiji; BigGo Finance); Seoul 5,177.80 (-1.16%), +22.9%
+  (Seoul Economic Daily; Korea JoongAng Daily; NoCut News).
+- February Brent $87.03 (-2.62%) on its last trade, March $84.32; February WTI $76.36 (-3.26%), as US crude stocks rose (Nation
+  Thailand; BBN Times; Edge Consultancy). Brent is 40.5% over a year earlier.
+- Treasuries on the par curve to 29 Dec: the 10-year 5.07, the 2-year 4.85, unchanged, the 30-year 5.46 (Forbes; Trend & Ticker).
+  30 Dec is in one source and not carried.
+- **The Fed's December minutes**: every official behind the hike, almost all seeing more to come, a couple open to a half-point, most
+  judging that progress on inflation had stalled (CNBC; Bloomberg; stockanalysis.com). FedWatch's January hike 85% in two reads (CNBC;
+  PANews).
+- The Chicago PMI 53.9 from 57.4; Korea's December CPI 2.9% from 2.7%. China's December PMI is in one source and not carried.
+- The Gulf: the Houthis claimed strikes on Saudi energy storage and a pumping station and warned ships out of seven Red Sea ports;
+  UKMTO reported three ships hit on 30 Dec; Trump met his security team with no decision reported. Kpler's week to 27 Dec, 11.7 mb/d
+  and 69% of pre-war; PortWatch 3 transits on 27 Dec.
+
+**Scores. All seven held**; the gauge 2.33, the budget reading 2.93, a hold at 25%. Volatility's triggers read against 16.82: under 19.5
+and over 14.21. Geopolitics stays at 1.11: a warning is not a shut terminal, and no escorted ship's hit is confirmed; whether the run of
+attacks is the clash the trigger means is still the owner's call.
+
+**Portfolios.** Unchanged: A 7.35% / -24.9%, B 7.26% / -25.0%, C 6.53% / -19.8%. The VIX curve is still 22 Dec's; no later board is in
+two sources. The held-out re-run matched all 20 recorded figures and is re-dated 31 Dec.
+
+**Errors found, each recorded before it was fixed:**
+1. **Published: the Report's what-ifs read "B holds ... for 7.33% (unchanged)"**, as if the return had not moved, when only the weights
+   had not. They now read "B keeps its weights, at 7.33%".
+2. **Published: Global Technology's macro tilt called "one of the deepest"**, a word for a drawdown on a figure of -0.02pp. Now "one of the
+   lowest".
+3. **Published: v157's changelog said every input was read; 70 of 655 were not.** The cleanup check had two holes: it took an
+   assignment (`MACRO["k"] = ...`) for a read (15 of them), and it excused whole families by pattern (55), every month and session back to August, where
+   the readers want only the newest. Both closed; it fails on v157's files and found one more (`kospi_3nov_chg_pct`) on this review's.
+4. **Published: a Sources title carried an internal key** ("(vix_10nov_reports)"). Removed with the key.
+5. In this review's cleanup: three inputs were retired that code reads by a built name (the S&P's 5 Nov move, November's PPI and ADP).
+   The VIX shock-day check and the release clock failed at once and they went back.
+6. In the roll, before it printed: two equal 2-year closes would have read "from 4.85% on 28 Dec"; the note says "unchanged from".
+7. A plan to archive superseded source links, dropped: its rule also took out a source still supporting the S&P's 2027 earnings growth.
+
+**House cleanup:** 105 inputs retired and 10 added (655 to 560): August to October's releases, November's weekly moves and their
+base closes, spent daily moves, a superseded 10-year peak, and two engine checks that could no longer fire (the 20 Nov and 4 Dec day
+keys). `m_day20` now makes its key on the payload's own latest day, so it cannot go stale. Sources +30 (1,632).
+
+**Concision: 5,596 words visible (6,435), 13% fewer.** The nine funds with no current holdings list fold under one line; the full
+correlation matrix folds; payout rows that repeated the payout card left the headline table; the limits and band sentences are said
+once. Notes in words: monetary 386, inflation 404, growth 401 (409), earnings 338, valuation 239, volatility 274, geopolitics 394 (406);
+the US 379, Europe 342, Asia 382, the Philippines 409.
+
+**The T-bill clock FAILS, by the rule as written:** the 14 Dec yields are 17 days old against 14, and no auction is held before 4 Jan;
+the owner's call is open.
+
+**Checks:** engine 271/272, the T-bill clock the one failure (three checks retired: two spent, one on the superseded peak); audit
+332/333, the same failure; page 31/31; the held-out re-run matched; mutants MUTCOUNT.
+
+**Rechecked:** the rendered page's text compared line by line with v157's, and every changed line read; phone and desktop views;
+Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
+
+**Near limits:** the T-bill clock (failing, to 4 Jan); FedWatch's reads, five days to 4 Jan; Michigan's 21-day clock, 8 Jan;
+PortWatch's 14 days to 10 Jan; B's drawdown, -25.0%, against the 25.00% budget; the trend sleeves' 105 days, 13 Jan (technology's 19
+Jan); the VIX strip, 20 Jan; Nasdaq Equity Income's holdings, 29 Jan.
+
+**Due before the next review:** 31 Dec, New York's last session, US claims and the month-end band review; 1 Jan, the chip law; 4 Jan, the
+T-bill auction, the 2027 budget and the week's fund check (4-10 Jan), with ATRAM's 6 Dec notice; 5 Jan, Philippine inflation; 8 Jan,
+the jobs report and FactSet; 13 Jan, US CPI (the inflation step); 22 Jan, the BoJ; 27 Jan, the Fed; 29 Jan, March Brent's last trade;
+4 Feb, the ECB; February, BSP. The owner's answers on geopolitics, the T-bill clock and the ATRAM notice.
+
 ## 2026-12-30 — v157: full review - every market to 29 Dec; inflation and volatility raised on their stated steps; the VIX curve re-quoted, so A and B are one mix again; C's stock cap at 67%; nine errors, six of them published
 
 The owner's instruction (the same words as v152 and v154-v156): "Do debugging. Do code review. Do sanity check. Do deep hunt

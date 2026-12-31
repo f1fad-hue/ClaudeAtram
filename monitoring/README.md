@@ -216,6 +216,11 @@ truth; the artifact is a rendering of it.
    roll window, because past that the front contract has settled), and an
    INDEPENDENT reading that the model never sees - VIX3M measured the error at
    -4.97% and gave its sign, which disclosure alone never did.
+220. AN EXEMPTION GROWS WHILE NOBODY LOOKS AT IT. The cleanup check excused inputs read by pattern - a release series, an index's
+   daily move - by the shape of their names. The readers want one member of each family, the newest; the exemption covered all
+   of them, for ever, so fifty-five dead figures gathered under it while the changelog reported that every input was read. An
+   exemption is a claim that something else is watching: write it as narrowly as that something reads, and count what it lets
+   through, not only what it stops (v158).
 219. A TEST THAT ALREADY FAILS HIDES EVERY OTHER TEST BEHIND IT. The year-end left one check failing by its own rule, honestly,
    for a reason outside the model. The mutation run asks only "did the audit fail?", so with that line red every planted
    error would have read as caught, and the run would have printed a perfect score while testing nothing. A detector is
