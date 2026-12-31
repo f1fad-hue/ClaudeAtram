@@ -63,7 +63,7 @@ the US 379, Europe 342, Asia 382, the Philippines 409.
 the owner's call is open.
 
 **Checks:** engine 271/272, the T-bill clock the one failure (three checks retired: two spent, one on the superseded peak); audit
-332/333, the same failure; page 31/31; the held-out re-run matched; mutants MUTCOUNT.
+332/333, the same failure; page 31/31; the held-out re-run matched; mutants 115/115 caught.
 
 **Rechecked:** the rendered page's text compared line by line with v157's, and every changed line read; phone and desktop views;
 Macro 6/6 · Funds 6/6 · Portfolios 7/7 · Budget 6/6 · Report 5/5 · header and footer.
